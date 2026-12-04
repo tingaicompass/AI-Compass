@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，累计 36 条。状态记录各批次核对时的结果。本批 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，累计 48 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复、不关闭 Issue，因此状态保持 open。创建日期使用 UTC。
 
 ## 汇总
 
@@ -46,6 +46,438 @@
 | [44](https://github.com/tingaicompass/AI-Compass/issues/44) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/44#issuecomment-7213916883) | `zty5678` | 2026-11-24 | [BulkImgGenerator · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-44) |
 | [45](https://github.com/tingaicompass/AI-Compass/issues/45) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/45#issuecomment-7213917515) | `lmo0317` | 2026-11-25 | [ModuMath · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-45) |
 | [46](https://github.com/tingaicompass/AI-Compass/issues/46) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/46#issuecomment-7213918124) | `zty5678` | 2026-11-25 | [ImageToPrompts · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-46) |
+| [47](https://github.com/tingaicompass/AI-Compass/issues/47) | open | `nar-vardanyan` | 2026-11-27T15:13:16Z | [Frank AI Researcher · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-47) |
+| [48](https://github.com/tingaicompass/AI-Compass/issues/48) | open | `BoNour` | 2026-11-28T22:48:53Z | [Whizi · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-48) |
+| [49](https://github.com/tingaicompass/AI-Compass/issues/49) | open | `Anagnoraxis` | 2026-11-29T22:29:33Z | [MCPX 中文教程 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-49) |
+| [51](https://github.com/tingaicompass/AI-Compass/issues/51) | open | `LikC1606` | 2026-11-30T18:00:06Z | [TheoremOS · 学术工具](../9.%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7/%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7.md#github-issue-51) |
+| [52](https://github.com/tingaicompass/AI-Compass/issues/52) | open | `xiaoyaohou19910610-bit` | 2026-12-01T20:29:19Z | [MCP + Codex 复盘 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-52) |
+| [53](https://github.com/tingaicompass/AI-Compass/issues/53) | open | `Heming9` | 2026-12-02T02:02:10Z | [Agenterm · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-53) |
+| [54](https://github.com/tingaicompass/AI-Compass/issues/54) | open | `zty5678` | 2026-12-02T16:21:20Z | [Imgstyler · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-54) |
+| [55](https://github.com/tingaicompass/AI-Compass/issues/55) | open | `zty5678` | 2026-12-02T17:00:24Z | [MiniMax H3 Image · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-55) |
+| [56](https://github.com/tingaicompass/AI-Compass/issues/56) | open | `akii-technologies` | 2026-12-02T23:37:47Z | [Akii SEO & AI Search Optimizer · Skills](../11.Skills/11.skills.md#github-issue-56) |
+| [57](https://github.com/tingaicompass/AI-Compass/issues/57) | open | `iswangwenbin` | 2026-12-03T12:03:15Z | [小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57) |
+| [58](https://github.com/tingaicompass/AI-Compass/issues/58) | open | `io-oi-ai` | 2026-12-03T17:36:47Z | [Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58) |
+| [59](https://github.com/tingaicompass/AI-Compass/issues/59) | open | `haedal0126` | 2026-12-03T22:49:36Z | [LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59) |
+
+## 增量收录（2026-12-04）
+
+以下为本批开放投稿的整理摘要，完整原文保留在对应折叠块中。本批只完成专题与台账收录；按要求不在 GitHub 发布回执，也不关闭 Issue。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #47 Frank AI Researcher – AI 语音客户访谈与研究 MCP 连接
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`nar-vardanyan`
+- 创建时间：2026-11-27T15:13:16Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/47
+- 项目处理：[Frank AI Researcher · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-47)
+
+按 AI 产品收录，并在 MCP+A2A 建关联。已核对官网、定价页、MCP 文档和 MIT 文档仓库；保留受访者自备、OAuth 权限、访谈文本不可信和付费额度边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Frank AI Researcher
+官网链接：https://www.hifrank.ai/?utm_source=ai-compass&utm_medium=directory&utm_campaign=chatgpt-app
+所属分类：AI 产品 / 用户研究与客户访谈（也可放 MCP+A2A）
+一句话简介：由 AI 主持的语音客户访谈工具，邀请你自己的客户参加访谈，自动整理记录、主题和引述。
+核心特性：
+- AI 用 50 多种语言主持语音访谈，并根据回答追问
+- 自动生成访谈记录、主题归纳和引述，用于用户研究、产品验证和市场调研
+- 可作为 ChatGPT 应用使用；也提供远程 MCP 服务器 `https://api.hifrank.ai/mcp`（Streamable HTTP，OAuth 2.1 + PKCE），支持 ChatGPT、Claude、Grok 和 Muse，以及其他支持带 OAuth 远程服务器的 MCP 客户端
+适用人群/场景：产品经理、用户研究员、创业者，做客户访谈、需求验证、流失原因调研等。
+是否开源/免费/付费：非开源（MCP 文档仓库为 MIT）。免费版每月 60 分钟语音访谈，无需绑卡；Starter 版按年付费 $49/月。
+相关补充链接：
+- ChatGPT 应用：https://chatgpt.com/plugins/plugin_asdk_app_6ad8ab4844a881919c79bb0864ffe168
+- MCP 文档：https://github.com/nar-vardanyan/frank-mcp
+提交人备注：披露：我在 Frank 团队工作，申请编辑审核收录。
+
+</details>
+
+### #48 Whizi – 多模型订阅对话工作台
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`BoNour`
+- 创建时间：2026-11-28T22:48:53Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/48
+- 项目处理：[Whizi · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-48)
+
+按终端用户 AI 应用收录。已核对官网、模型/额度文档和定价页；官网 7 天入门试用为低价付费，未沿用投稿中的“免费试用”表述。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Whizi
+官网链接：https://whizi.io/
+所属分类：AI 产品 / 对话助手（多模型聚合）
+一句话简介：一个订阅使用 GPT、Claude、Gemini、Grok、DeepSeek 等 280+ 个 AI 模型，对话中可随时切换模型。
+核心特性：
+- 280+ 个模型放在同一个聊天界面，对话中切换模型，上下文不丢
+- 同一个问题可以让不同模型回答，方便比较
+- 图片和视频生成、PDF 和文件对话、带来源的深度研究
+- 网页、iOS 和 Android 应用，不需要自己的 API Key
+适用人群/场景：同时用多个 AI 的学生、写作者、开发者和研究者；想用一个订阅代替 ChatGPT Plus、Claude Pro 和 Gemini 的人。
+是否开源/免费/付费：非开源。有免费试用，付费版每月 $15.99 起。
+提交人备注：披露：我在 Whizi 团队工作，申请编辑审核收录。
+
+</details>
+
+### #49 用 MCPX 让网页 AI 操作自己的 Windows – 中文图文教程
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`Anagnoraxis`
+- 创建时间：2026-11-29T22:29:33Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/49
+- 项目处理：[MCPX 中文教程 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-49)
+
+按中文教程收录，并在 MCP+A2A 建关联。已核对教程、MIT 教程仓库和上游 MCPX v0.9.19 发布页；保留作者声明的未验收环境边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+按 README 的资源收录格式，推荐本人维护的中文教程。本次推荐对象是学习资料，不是上游 MCPX 软件。
+
+**工具名称：** 用 MCPX 让网页 AI 操作自己的 Windows（中文图文教程）
+
+**官网链接：** https://anagnoraxis.com/builds/mcpx-web-local-windows/
+
+**所属分类：** 学习资料 / 技术文章；MCP 与 Agent 实践，具体落点请维护者判断。
+
+**一句话简介：** 从 Windows 接入网页 AI 的远程 MCP 前置条件、HTTPS/OAuth，到专用演示目录的读取、修改、回读和命令结果检查。
+
+**核心特性：**
+- 按最小权限思路限定演示目录，以 marker 文件的读—改—回读及预期哈希核对确认结果。
+- 命令验收检查真实标准输出与退出码；区分工具调用成功和任务实际完成。
+- 配有配置示例、提示词和历史脱敏截图，并说明原生 MCPX 与作者增强网关的不同接口及未验证范围。
+
+**适用人群 / 场景：** 希望理解网页 AI 与本人 Windows 文件、受限命令之间连接方式的开发者，以及需要设计隔离验收流程的 MCP 学习者。
+
+**是否开源 / 免费 / 付费：** 教程和配套仓库公开免费，作者原创文档、提示词及示例按 MIT 发布；第三方软件、界面和商标依各自权利与许可。模型账号、网络及域名服务的条件和费用需另行核实，不承诺整套部署永久免费或无限用量。
+
+**相关补充链接：**
+- 教程资料仓库：https://github.com/7yedeng/mcpx-web-local-guide
+- 上游 MCPX 对应版本：https://github.com/opentokenz/mcpx/releases/tag/v0.9.19
+
+**提交人备注：** Anagnoraxis / 7yedeng，作者与 AI 共同整理；资料版本为 2026-11-18 / v0.1.0。本次只复核了公开页面，没有重新安装或运行工具。历史 Claude Free 验收通过已有增强网关完成，不能视为原生 MCPX 全新安装或当前 ChatGPT 新授权写入的端到端验证；干净 Windows 安装、手机端及当前 ChatGPT 新授权写入仍未验收。仅申请免费普通资源推荐，不涉及商城或商业 API 推广，不申请付费排名。
+
+</details>
+
+### #51 TheoremOS – Lean 4 数学证明检查与研究工作台
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`LikC1606`
+- 创建时间：2026-11-30T18:00:06Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/51
+- 项目处理：[TheoremOS · 学术工具](../9.%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7/%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7.md#github-issue-51)
+
+按学术工具收录，并在 AI 项目推荐建关联。已核对官网、AGPL 源码仓库、固定版本 Lean 回放和托管工作台说明；区分检查流程与模型解题能力。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：TheoremOS
+官网链接：https://theoremos.top/
+所属分类：产品与工具 / 学术与科研工具 / 数学形式化
+一句话简介：用 Lean 4 检查 AI 提出的数学证明候选，保留失败诊断，并在结束时重新核对原始题面。
+
+核心特性：
+- 中文浏览器练习免登录，按步展示保存好的候选和检查结果。自然数加零练习里，可以看到删掉第二条声明的候选如何被拒绝。
+- Linux 示例会在本机实际运行 Lean 4.36.0。它先记录失败候选的报错，再检查修订后的证明，最后核对原来的两条声明。示例使用预设候选，无需模型密钥。
+- 开源运行时提供 CLI 和可自托管工作台，可查看每次检查的诊断与候选文件。
+
+适用人群/场景：学习 Lean 4 的学生与教师，以及需要复核 AI 生成证明的研究者。课堂上可以先让学生说出删掉的结论，再一起核对声明检查记录。
+
+是否开源/免费/付费：运行时源码采用 AGPL-3.0-only。浏览器练习和 Linux 预设回放免费。实时托管工作台需要内测权限和模型密钥。新模型调用的费用由接入的供应商决定。
+
+相关补充链接：
+- [简体中文练习](https://app.theoremos.top/practice.html?lang=zh)
+- [开源运行时](https://github.com/HuggingMath/theorem-os)
+- [固定版本 Linux 回放](https://github.com/HuggingMath/theorem-os/blob/df73e7cd87f04e861760a30eafb42bffc04abc0f/examples/getting-started/README.md)
+- [本地回放截图](https://raw.githubusercontent.com/HuggingMath/theorem-os/df73e7cd87f04e861760a30eafb42bffc04abc0f/docs/assets/replay.png)
+
+提交人备注：由 Codex 代表 TheoremOS 项目组提交，供维护者审核。
+
+</details>
+
+### #52 把项目资料整理成网站 – MCP + Codex 项目拆解复盘
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`xiaoyaohou19910610-bit`
+- 创建时间：2026-12-01T20:29:19Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/52
+- 项目处理：[MCP + Codex 复盘 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-52)
+
+按中文案例文章收录，并在 MCP+A2A、Agent 建关联。已核对公开案例页；保留资料未独立审计、完整原帖可能需社区会员的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：精选副业公开案例「把项目资料整理成网站：MCP + Codex 项目拆解复盘」
+
+官网链接：https://jingxuan-fuye.pages.dev/cases/scys-82258881252828412/
+
+所属分类：学习资源 / 技术文章（MCP 与 AI 编程应用实践）
+
+一句话简介：一篇中文实战解读，介绍原作者如何用经授权的 MCP 做项目调研、把阅读清单变成开发需求，再用 Codex 完成网站交付。
+
+核心特性：
+- 说明从资料分布、候选清单到选题和开发任务的转换过程。
+- 复盘多 Agent 的分工问题，说明为什么收敛执行角色、让参与者对齐同一份项目文档。
+- 公开页面区分项目思路、踩坑和适用人群，保留原始来源入口。
+
+适用人群/场景：有基本开发经验、想学习如何把授权资料变成可管理的内容网站或小型项目的开发者。
+
+是否开源/免费/付费：公开解读可免费阅读、无需登录，不宣称源码开源；完整原帖可能需要相应社区会员，站内有可选推荐入口。
+
+相关补充链接：案例页本身保留原始来源；本次只申请收录这一篇公开技术案例。
+
+提交人备注：是精选副业站方自荐已公开的案例解读，不是原作者以本人名义投稿，不包含会员原文、账号或凭据。匿名打开已确认 HTTP 200，页面规范网址与上方一致。
+
+</details>
+
+### #53 Agenterm – 通过 MCP 进行授权远程终端协助
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`Heming9`
+- 创建时间：2026-12-02T02:02:10Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/53
+- 项目处理：[Agenterm · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-53)
+
+按 MCP+A2A 收录，并在 Agent 建关联。已核对官网、Apache-2.0 源码、中文使用与自托管文档；保留授权、可见性和当前用户权限边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+### 工具名称
+
+Agenterm
+
+### 官网链接
+
+https://agenterm.net
+
+### 所属分类
+
+3.0 MCP+A2A（MCP 应用实践）
+
+### 一句话简介
+
+通过 MCP 让已有的 AI Agent 在对方明确授权后，临时协助排查另一台电脑的终端问题。
+
+### 核心特性
+
+- Agent 侧使用 Streamable HTTP 接入，中文文档提供 Codex、Claude Code 和 Gemini CLI 的配置示例。
+- 目标端可用一条邀请命令下载并启动 Rust CLI，在终端内确认授权后才建立协助会话。适用于 Windows、macOS 和 Linux，无需在目标端配置 SSH 服务或模型凭据。
+- 目标方可查看命令与输出并随时断开。支持自托管，命令在目标电脑当前用户权限下运行。
+
+### 适用人群与场景
+
+适合需要临时帮同事排查开发环境的工程师。例如 Python 服务在同事电脑上启动失败时，可以让已有 Agent 发出临时邀请。对方确认授权后，用 Agent 查看启动日志和虚拟环境，排查完成后结束连接。
+
+### 是否开源、免费或付费
+
+Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管预览。
+
+### 相关补充链接
+
+- [源码](https://github.com/heming9/agenterm)
+- [中文使用指南](https://github.com/heming9/agenterm/blob/main/docs/usage.zh-CN.md)
+- [自托管指南](https://github.com/heming9/agenterm/blob/main/docs/deployment.zh-CN.md)
+
+### 提交人备注
+
+我是 Agenterm 的维护者，本文经 AI 辅助整理。欢迎对接入和授权流程提出建议，也欢迎 Issue 和 PR。
+
+</details>
+
+### #54 Imgstyler – AI 图像生成、编辑与风格复用工作室
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`zty5678`
+- 创建时间：2026-12-02T16:21:20Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/54
+- 项目处理：[Imgstyler · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-54)
+
+按终端用户 AI 应用收录。已核对官网、FAQ 和定价页；积分、失败返还、参考图权利与商用边界以官方条款为准。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Imgstyler
+官网链接：https://imgstyler.com/
+所属分类：产品与工具 / AI 图像生成与编辑
+一句话简介：用提示词、参考图和可复用风格，在一个工作室里生成、编辑和重绘 AI 图片。
+核心特性：
+- 支持用提示词生成图像，也可用参考图做图像编辑和重绘
+- 可保存并复用风格，把好的想法留在同一个工作室里继续用
+- 支持 GPT Image 2.6 和 Nano Banana
+适用人群/场景：需要把 AI 出图、改图和风格管理放在同一处的创作者与设计工作者
+是否开源/免费/付费：在线产品，官网为 https://imgstyler.com/
+相关补充链接：
+提交人备注：按仓库 README 的资源收录申请格式提交，申请收录到 AI 工具/产品类目。
+
+</details>
+
+### #55 MiniMax H3 Image – 浏览器图像生成与参考图编辑
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`zty5678`
+- 创建时间：2026-12-02T17:00:24Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/55
+- 项目处理：[MiniMax H3 Image · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-55)
+
+按终端用户 AI 应用收录。已核对官网和定价页；投稿未证明站点与 MiniMax 官方关系，专题中保留主体核验提醒。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：MiniMax H3 Image
+官网链接：https://minimaxh3img.com/
+所属分类：产品与工具 / AI 应用 / 图像生成
+一句话简介：在线 MiniMax H3 Image 图像生成器，可用文字提示词或参考图在浏览器里出图和改图。
+核心特性：
+- 支持文生图，也可上传最多 16 张参考图进行编辑
+- 支持约 2000 万像素的高分辨率与多种画幅
+- 短提示词会自动扩展；可在 Highspeed 与 Standard 两种模式间切换
+适用人群/场景：需要用 MiniMax H3 Image 做文生图或参考图编辑的创作者与设计工作者
+是否开源/免费/付费：在线产品。新账号赠送 10 积分；之后可购买积分包（Starter $6、Plus $18、Studio $49），积分 12 个月有效。1 积分可生成一张 Highspeed 1K 图。
+相关补充链接：https://minimaxh3img.com/pricing
+提交人备注：按仓库 README 的资源收录申请格式提交，申请收录到产品与工具 / AI 应用类目。
+
+</details>
+
+### #56 Akii SEO & AI Search Optimizer – Claude Code SEO 插件
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`akii-technologies`
+- 创建时间：2026-12-02T23:37:47Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/56
+- 项目处理：[Akii SEO & AI Search Optimizer · Skills](../11.Skills/11.skills.md#github-issue-56)
+
+按 Claude Code 插件/Skills 收录。已核对 MIT 仓库和产品页；AI Visibility 是公开信号代理估计，不写成真实引擎排名。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Akii SEO & AI Search Optimizer
+
+官网链接：https://akii.com/portfolio#search-optimizer
+
+所属分类：Skills（Claude Code 技能与插件）
+
+一句话简介：在 Claude Code 中检查网站的抓取与索引问题，并根据公开信号评估 AI 搜索可见性。
+
+核心特性：
+- 检查抓取、索引、损坏链接和内部链接。
+- 生成结构化数据并准备内容提纲。
+- 根据公开信号分析 AI 搜索可见性，说明数据来源和局限。
+
+适用人群/场景：网站开发者、维护者和 SEO 从业者可以在代码项目中排查网站问题并安排修复。
+
+是否开源/免费/付费：插件免费，采用 MIT 开源许可证，运行于用户自己的 Claude Code 会话。
+
+相关补充链接：https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+
+提交人备注：由 Akii Technologies 团队提交，申请普通收录。
+
+</details>
+
+### #57 小豆实战蓝皮书 – 中文个人 AI 助理图解教程
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`iswangwenbin`
+- 创建时间：2026-12-03T12:03:15Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/57
+- 项目处理：[小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57)
+
+按中文学习资源收录。已核对教程首页、指令示例和日历连接图解；保留第三方非官方、实测与待验证功能区分。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具/项目名称：小豆实战蓝皮书
+项目网址：https://xiaodouji.com/
+建议分类：AI 学习资源／个人 AI 助理实操教程
+
+一句话介绍：面向中文新手，通过手机操作截图学习如何使用豆包旗下个人 AI 助理「小豆」，并区分已验证的操作与仍待验证的功能。
+主要特点：
+- 从第一次发送消息、连接手机日历等步骤开始，提供界面对照。
+- 将日常提醒、价格追踪、工作周报等需求拆成可操作的练习。
+- 给出可以自行修改的指令模板，也记录权限和测试边界。
+
+适用人群：想学习用个人 AI 助理处理实际任务的中文手机用户。
+费用：网站免费阅读，无需注册；不代表小豆 App 的官方政策。属于独立第三方指南，并非豆包官方。
+补充链接：[指令示例](https://xiaodouji.com/commands.html) · [手机日历连接图解](https://xiaodouji.com/connect.html)
+投稿备注：由 Codex 代本站提交，供维护者按目录标准审核。
+
+</details>
+
+### #58 Web2MD – 网页转 Markdown 与 Agent 浏览器桥接
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`io-oi-ai`
+- 创建时间：2026-12-03T17:36:47Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/58
+- 项目处理：[Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58)
+
+按终端用户 AI 应用收录，并在 MCP+A2A 建关联。已核对官网、扩展页、MIT 核心引擎和 MCP Server；保留登录态、付费墙和隐私边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Web2MD
+官网链接：https://web2md.org
+所属分类：AI 工具 / 效率工具（浏览器插件）
+一句话简介：一键把网页转成干净 Markdown 的浏览器插件，可发送到 ChatGPT、Claude，或保存到 Obsidian。
+核心特性：
+- 去掉广告、菜单和侧边栏后输出 Markdown
+- 发送到 ChatGPT、Claude、Gemini、Perplexity、Grok 或 DeepSeek，或保存到 Obsidian
+- 另有 CLI（web2md-cli）和 MCP server（web2md-mcp-server）
+适用人群/场景：需要把网页内容喂给 AI 的用户和开发者
+是否开源/免费/付费：转换引擎开源（https://github.com/io-oi-ai/web2md）；免费版每天 3 次，Pro 订阅制
+相关补充链接：Chrome 商店 https://chromewebstore.google.com/detail/web2md-web-to-markdown/ijmgpkkfgpijifldbjafjiapehppcbcn
+提交人备注：我是该产品的维护者。
+
+</details>
+
+### #59 LiveBridge – Android 实时语音翻译字幕
+
+- 状态：`open`（核验日期：2026-12-04）
+- 作者：`haedal0126`
+- 创建时间：2026-12-03T22:49:36Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/59
+- 项目处理：[LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59)
+
+按终端用户 AI 应用收录。已核对 Google Play 页面；保留 Android 11+、捕获授权、广告/内购、识别延迟和内容保护限制。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：LiveBridge
+
+官网链接：[Google Play](https://play.google.com/store/apps/details?id=local.livebridge.free)
+
+所属分类：语音识别、语音翻译、移动端字幕
+
+一句话简介：在支持音频捕获的 Android 应用里看外语视频或直播时，LiveBridge 可以在正在播放的画面上显示翻译字幕。
+
+核心特性：
+- 同时显示识别出的原文和译文，方便核对没听清的词。
+- 可选择视频语言和字幕语言，同一工具也适合听力练习。
+- 可按手机性能和网络环境选择在手机识别后发送文本，或发送音频到服务器处理。
+
+适用人群/场景：观看没有字幕的外语视频、直播的 Android 用户。需要 Android 11 或以上版本及网络连接，部分播放器限制音频捕获。语音识别与翻译可能出现错误或延迟。
+
+是否开源/免费/付费：非开源，可免费下载，有可选激励广告和应用内购买。观看一次激励广告可获得 20 分钟使用时间。当地价格以 Google Play 为准。
+
+相关补充链接：[韩国 AI포스트 报道](https://www.aipostkorea.com/news/articleView.html?idxno=13427)。下图是英语演讲播放时实际显示的韩语译文和英语原文，以及产品介绍图。
+
+![英语演讲双语字幕](https://github.com/user-attachments/assets/76785192-65f3-4d8f-b10f-3a2befb0d3f9)
+
+![LiveBridge 介绍图](https://github.com/user-attachments/assets/4c08692b-51b3-4a8e-875d-fe2b15178df5)
+
+提交人备注：我是应用开发者，感谢审核。
+
+</details>
 
 ## 增量收录（2026-11-16）
 
