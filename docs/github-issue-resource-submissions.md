@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，累计 48 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复、不关闭 Issue，因此状态保持 open。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，累计 48 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。创建日期使用 UTC。
 
 ## 汇总
 
@@ -46,26 +46,26 @@
 | [44](https://github.com/tingaicompass/AI-Compass/issues/44) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/44#issuecomment-7213916883) | `zty5678` | 2026-11-24 | [BulkImgGenerator · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-44) |
 | [45](https://github.com/tingaicompass/AI-Compass/issues/45) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/45#issuecomment-7213917515) | `lmo0317` | 2026-11-25 | [ModuMath · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-45) |
 | [46](https://github.com/tingaicompass/AI-Compass/issues/46) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/46#issuecomment-7213918124) | `zty5678` | 2026-11-25 | [ImageToPrompts · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-46) |
-| [47](https://github.com/tingaicompass/AI-Compass/issues/47) | open | `nar-vardanyan` | 2026-11-27T15:13:16Z | [Frank AI Researcher · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-47) |
-| [48](https://github.com/tingaicompass/AI-Compass/issues/48) | open | `BoNour` | 2026-11-28T22:48:53Z | [Whizi · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-48) |
-| [49](https://github.com/tingaicompass/AI-Compass/issues/49) | open | `Anagnoraxis` | 2026-11-29T22:29:33Z | [MCPX 中文教程 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-49) |
-| [51](https://github.com/tingaicompass/AI-Compass/issues/51) | open | `LikC1606` | 2026-11-30T18:00:06Z | [TheoremOS · 学术工具](../9.%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7/%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7.md#github-issue-51) |
-| [52](https://github.com/tingaicompass/AI-Compass/issues/52) | open | `xiaoyaohou19910610-bit` | 2026-12-01T20:29:19Z | [MCP + Codex 复盘 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-52) |
-| [53](https://github.com/tingaicompass/AI-Compass/issues/53) | open | `Heming9` | 2026-12-02T02:02:10Z | [Agenterm · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-53) |
-| [54](https://github.com/tingaicompass/AI-Compass/issues/54) | open | `zty5678` | 2026-12-02T16:21:20Z | [Imgstyler · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-54) |
-| [55](https://github.com/tingaicompass/AI-Compass/issues/55) | open | `zty5678` | 2026-12-02T17:00:24Z | [MiniMax H3 Image · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-55) |
-| [56](https://github.com/tingaicompass/AI-Compass/issues/56) | open | `akii-technologies` | 2026-12-02T23:37:47Z | [Akii SEO & AI Search Optimizer · Skills](../11.Skills/11.skills.md#github-issue-56) |
-| [57](https://github.com/tingaicompass/AI-Compass/issues/57) | open | `iswangwenbin` | 2026-12-03T12:03:15Z | [小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57) |
-| [58](https://github.com/tingaicompass/AI-Compass/issues/58) | open | `io-oi-ai` | 2026-12-03T17:36:47Z | [Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58) |
-| [59](https://github.com/tingaicompass/AI-Compass/issues/59) | open | `haedal0126` | 2026-12-03T22:49:36Z | [LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59) |
+| [47](https://github.com/tingaicompass/AI-Compass/issues/47) | closed | `nar-vardanyan` | 2026-11-27T15:13:16Z | [Frank AI Researcher · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-47) |
+| [48](https://github.com/tingaicompass/AI-Compass/issues/48) | closed | `BoNour` | 2026-11-28T22:48:53Z | [Whizi · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-48) |
+| [49](https://github.com/tingaicompass/AI-Compass/issues/49) | closed | `Anagnoraxis` | 2026-11-29T22:29:33Z | [MCPX 中文教程 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-49) |
+| [51](https://github.com/tingaicompass/AI-Compass/issues/51) | closed | `LikC1606` | 2026-11-30T18:00:06Z | [TheoremOS · 学术工具](../9.%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7/%E5%AD%A6%E6%9C%AF%E5%B7%A5%E5%85%B7.md#github-issue-51) |
+| [52](https://github.com/tingaicompass/AI-Compass/issues/52) | closed | `xiaoyaohou19910610-bit` | 2026-12-01T20:29:19Z | [MCP + Codex 复盘 · 文章集](../9.%E6%96%87%E7%AB%A0%E9%9B%86/%E6%96%87%E7%AB%A0%E9%9B%86.md#github-issue-52) |
+| [53](https://github.com/tingaicompass/AI-Compass/issues/53) | closed | `Heming9` | 2026-12-02T02:02:10Z | [Agenterm · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-53) |
+| [54](https://github.com/tingaicompass/AI-Compass/issues/54) | closed | `zty5678` | 2026-12-02T16:21:20Z | [Imgstyler · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-54) |
+| [55](https://github.com/tingaicompass/AI-Compass/issues/55) | closed | `zty5678` | 2026-12-02T17:00:24Z | [MiniMax H3 Image · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-55) |
+| [56](https://github.com/tingaicompass/AI-Compass/issues/56) | closed | `akii-technologies` | 2026-12-02T23:37:47Z | [Akii SEO & AI Search Optimizer · Skills](../11.Skills/11.skills.md#github-issue-56) |
+| [57](https://github.com/tingaicompass/AI-Compass/issues/57) | closed | `iswangwenbin` | 2026-12-03T12:03:15Z | [小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57) |
+| [58](https://github.com/tingaicompass/AI-Compass/issues/58) | closed | `io-oi-ai` | 2026-12-03T17:36:47Z | [Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58) |
+| [59](https://github.com/tingaicompass/AI-Compass/issues/59) | closed | `haedal0126` | 2026-12-03T22:49:36Z | [LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59) |
 
 ## 增量收录（2026-12-04）
 
-以下为本批开放投稿的整理摘要，完整原文保留在对应折叠块中。本批只完成专题与台账收录；按要求不在 GitHub 发布回执，也不关闭 Issue。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批已完成专题与台账收录；按要求不在 GitHub 发布回执。收录完成后用户要求关闭，12 条均已按完成关闭。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #47 Frank AI Researcher – AI 语音客户访谈与研究 MCP 连接
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`nar-vardanyan`
 - 创建时间：2026-11-27T15:13:16Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/47
@@ -95,7 +95,7 @@
 
 ### #48 Whizi – 多模型订阅对话工作台
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`BoNour`
 - 创建时间：2026-11-28T22:48:53Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/48
@@ -123,7 +123,7 @@
 
 ### #49 用 MCPX 让网页 AI 操作自己的 Windows – 中文图文教程
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`Anagnoraxis`
 - 创建时间：2026-11-29T22:29:33Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/49
@@ -163,7 +163,7 @@
 
 ### #51 TheoremOS – Lean 4 数学证明检查与研究工作台
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`LikC1606`
 - 创建时间：2026-11-30T18:00:06Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/51
@@ -200,7 +200,7 @@
 
 ### #52 把项目资料整理成网站 – MCP + Codex 项目拆解复盘
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`xiaoyaohou19910610-bit`
 - 创建时间：2026-12-01T20:29:19Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/52
@@ -236,7 +236,7 @@
 
 ### #53 Agenterm – 通过 MCP 进行授权远程终端协助
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`Heming9`
 - 创建时间：2026-12-02T02:02:10Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/53
@@ -291,7 +291,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #54 Imgstyler – AI 图像生成、编辑与风格复用工作室
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`zty5678`
 - 创建时间：2026-12-02T16:21:20Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/54
@@ -319,7 +319,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #55 MiniMax H3 Image – 浏览器图像生成与参考图编辑
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`zty5678`
 - 创建时间：2026-12-02T17:00:24Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/55
@@ -347,7 +347,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #56 Akii SEO & AI Search Optimizer – Claude Code SEO 插件
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`akii-technologies`
 - 创建时间：2026-12-02T23:37:47Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/56
@@ -383,7 +383,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #57 小豆实战蓝皮书 – 中文个人 AI 助理图解教程
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`iswangwenbin`
 - 创建时间：2026-12-03T12:03:15Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/57
@@ -413,7 +413,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #58 Web2MD – 网页转 Markdown 与 Agent 浏览器桥接
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`io-oi-ai`
 - 创建时间：2026-12-03T17:36:47Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/58
@@ -441,7 +441,7 @@ Apache-2.0 开源，支持自行部署。官网也提供有使用限制的托管
 
 ### #59 LiveBridge – Android 实时语音翻译字幕
 
-- 状态：`open`（核验日期：2026-12-04）
+- 状态：`closed`（收录后按完成关闭，核验日期：2026-12-04）
 - 作者：`haedal0126`
 - 创建时间：2026-12-03T22:49:36Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/59
