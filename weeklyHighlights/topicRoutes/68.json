@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "issue": 68,
+  "content_sha256": "5b24f2c3d2c977271b59d6f7a34e100ea1858351789eae99173f820390420a1d",
+  "items": [
+    {
+      "section_id": "item-9ccf7fc298",
+      "title": "Gemini 4 Live – 谷歌推出的实时语音模型",
+      "weekly_anchor": "item-9ccf7fc298",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-9ccf7fc298"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c9ad20efc4",
+      "title": "Kuka-T – TRAE 上线的匿名代码模型",
+      "weekly_anchor": "item-c9ad20efc4",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-68-item-c9ad20efc4"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-a6e9c389bf",
+      "title": "SANA-Video 2.5 – 英伟达推出的音画联合扩散模型",
+      "weekly_anchor": "item-a6e9c389bf",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-a6e9c389bf"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-9bb47214b9",
+      "title": "Nemotron 4 Super – 英伟达推出的 Nemotron 4 系列 AI 模型",
+      "weekly_anchor": "item-9bb47214b9",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-68-item-9bb47214b9"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f0957ca018",
+      "title": "Seed TTS 3.0 – 火山引擎推出的新一代豆包语音合成模型",
+      "weekly_anchor": "item-f0957ca018",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-f0957ca018"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-b6fb687150",
+      "title": "Step 5 – 阶跃星辰推出的最新旗舰大模型",
+      "weekly_anchor": "item-b6fb687150",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-68-item-b6fb687150"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9604ebbc03",
+      "title": "Seed Audio 1.5 – 字节跳动推出的新一代音频生成模型",
+      "weekly_anchor": "item-9604ebbc03",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-9604ebbc03"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-35ccc1448d",
+      "title": "Qwen-Audio-3.1-Live – 阿里千问推出的全双工实时语音模型",
+      "weekly_anchor": "item-35ccc1448d",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-35ccc1448d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-9a30792de4",
+      "title": "豆包工作 AI 同事 – 豆包工作推出的团队智能体",
+      "weekly_anchor": "item-9a30792de4",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-68-item-9a30792de4"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-8a507a6d64",
+      "title": "Seedream 5.5 vs GPT Image 2.6 多轮改图实测对比",
+      "weekly_anchor": "item-8a507a6d64",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-8a507a6d64"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-b90732e402",
+      "title": "阶跃星辰 Step 5 对比 GLM-5.4、Hy4，四项实战任务横评",
+      "weekly_anchor": "item-b90732e402",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-68-item-b90732e402"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-5a4f69d913",
+      "title": "LibTV桌面端 –  LiblibAI 推出的桌面 AI 影视创作应用",
+      "weekly_anchor": "item-5a4f69d913",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-68-item-5a4f69d913"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.7 AI Robot/3.AIRobot.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-0de05c1dee",
+      "title": "平行变量 – AI 事前社会推演平台，多智能体协作推理",
+      "weekly_anchor": "item-0de05c1dee",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-68-item-0de05c1dee"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e93e69b82d",
+      "title": "QBot – Qoder 推出的 7×24 小时在线 AI 团队",
+      "weekly_anchor": "item-e93e69b82d",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-68-item-e93e69b82d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.0 MCP+A2A/3.MCP+A2A.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-83363dabee",
+      "title": "MiniMax Code 实测 – 一键完成图文、视频、PPT等多模态任务",
+      "weekly_anchor": "item-83363dabee",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-83363dabee"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-5dfd08556f",
+      "title": "MiniMax M4 – MiniMax 稀宇科技开源的旗舰大模型",
+      "weekly_anchor": "item-5dfd08556f",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-68-item-5dfd08556f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-09386f96e4",
+      "title": "Qwen4-35B-A3B – 阿里千问开源的多模态模型",
+      "weekly_anchor": "item-09386f96e4",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-09386f96e4"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-dea63846ac",
+      "title": "Ergo – 亚马逊开源的首款自研推理模型",
+      "weekly_anchor": "item-dea63846ac",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-68-item-dea63846ac"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e017c8f1ef",
+      "title": "HyBioBench – 腾讯混元等推出的生命科学智能体评测基准",
+      "weekly_anchor": "item-e017c8f1ef",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-68-item-e017c8f1ef"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-4b43e09c9d",
+      "title": "AI开源项目周刊 – 黄仁勋重返英伟达，百度开源文心 5.5 Flash Preview",
+      "weekly_anchor": "item-4b43e09c9d",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-4b43e09c9d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-4d57b79e34",
+      "title": "Google Antigravity 保姆级教程，附 10 个新手必学提示词",
+      "weekly_anchor": "item-4d57b79e34",
+      "primary": {
+        "topic_path": "1.1 Prompt工程/2.Prompt工程.md",
+        "anchor": "weekly-item-68-item-4d57b79e34"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-8f12b25472",
+      "title": "SteerSound – 人大联合腾讯等推出的指令式音频编辑模型",
+      "weekly_anchor": "item-8f12b25472",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-8f12b25472"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-687462e317",
+      "title": "KnowLine – 情感机器实验室开源的决策模型系列",
+      "weekly_anchor": "item-687462e317",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-68-item-687462e317"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-b30b1c27b8",
+      "title": "Shirudo – OpenAI 与思科联合开源的 Linux 安全平台",
+      "weekly_anchor": "item-b30b1c27b8",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-b30b1c27b8"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-c1fd0a42c2",
+      "title": "BigBang-V1 – 无尽前沿团队开源的基座大模型",
+      "weekly_anchor": "item-c1fd0a42c2",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-c1fd0a42c2"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-4e3c35cb46",
+      "title": "Xing4.1-Preview – 中国电信开源的千亿级大模型",
+      "weekly_anchor": "item-4e3c35cb46",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-4e3c35cb46"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-2bb1c3a5dc",
+      "title": "Auto Ontology – 英伟达开源的企业数据语义层工具",
+      "weekly_anchor": "item-2bb1c3a5dc",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-2bb1c3a5dc"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-185915a5fb",
+      "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
+      "weekly_anchor": "item-185915a5fb",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-68-item-185915a5fb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-eda5f8939d",
+      "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
+      "weekly_anchor": "item-eda5f8939d",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-eda5f8939d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-2f1cc066bf",
+      "title": "WePM – 微信 AI 开源的端侧统一多模态模型系列",
+      "weekly_anchor": "item-2f1cc066bf",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-2f1cc066bf"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-47bd554d14",
+      "title": "文心 Unlimited SVG – 百度开源的图片转矢量图模型",
+      "weekly_anchor": "item-47bd554d14",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-47bd554d14"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-ef98afb7e1",
+      "title": "Xiaomi-Lens-0 – 小米开源的 4B 多模态模型",
+      "weekly_anchor": "item-ef98afb7e1",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-ef98afb7e1"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-e33162248d",
+      "title": "LingBot-Map 2.0 – 蚂蚁灵波开源的流式三维重建模型",
+      "weekly_anchor": "item-e33162248d",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-e33162248d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-2d7dbf2be3",
+      "title": "WeMM-Ecom – 腾讯开源的电商多模态基础模型家族",
+      "weekly_anchor": "item-2d7dbf2be3",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-68-item-2d7dbf2be3"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-90de3b730f",
+      "title": "LingBot-Navi – 蚂蚁灵波开源带跨任务空间记忆的导航模型",
+      "weekly_anchor": "item-90de3b730f",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-68-item-90de3b730f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.7 AI Robot/3.AIRobot.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9e4d52734f",
+      "title": "AniShort - AI Short Drama Collaboration Platform",
+      "weekly_anchor": "item-9e4d52734f",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-68-item-9e4d52734f"
+      },
+      "related_topics": []
+    }
+  ]
+}

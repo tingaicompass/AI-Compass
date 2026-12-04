@@ -1,19 +1,19 @@
 ---
 id: weekly-highlights-latest
 type: pointer
-latest_issue: 67
-latest_file: ./67.md
-latest_title: AI Compass前沿速览：gBench与ShellBench把评测覆盖到开放模型与真实终端，GLM-5.4与Claude Ship把代码工作流拉回可控交付
-published_at: 2026-11-27
-last_updated: 2026-11-27
+latest_issue: 68
+latest_file: ./68.md
+latest_title: AI Compass前沿速览：Xing4.1-Preview 与 MiniMax M4 把稀疏MoE压向低激活成本，Shirudo 与 HyBioBench 把安全防护和智能体评测接入真实工作流
+published_at: 2026-12-04
+last_updated: 2026-12-04
 ---
 
 # weeklyHighlights 最新一期
 
-- 最新期数：67
-- 发布时间：2026-11-27
-- 文件入口：[67.md](./67.md)
-- 标题：AI Compass前沿速览：gBench与ShellBench把评测覆盖到开放模型与真实终端，GLM-5.4与Claude Ship把代码工作流拉回可控交付
+- 最新期数：68
+- 发布时间：2026-12-04
+- 文件入口：[68.md](./68.md)
+- 标题：AI Compass前沿速览：Xing4.1-Preview 与 MiniMax M4 把稀疏MoE压向低激活成本，Shirudo 与 HyBioBench 把安全防护和智能体评测接入真实工作流
 
 ## AI 使用建议
 
