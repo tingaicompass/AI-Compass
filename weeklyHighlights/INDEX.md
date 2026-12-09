@@ -2,7 +2,7 @@
 id: weekly-highlights-index
 type: catalog
 scope: weeklyHighlights
-last_updated: 2026-12-04
+last_updated: 2026-12-09
 ---
 
 # weeklyHighlights 索引
@@ -88,6 +88,7 @@ last_updated: 2026-12-04
 | 66 | 前沿速览 | [66.md](./66.md) | AI Compass前沿速览：Reveric与OpenMotion把视频创作推入本地开源，GLM-5.4与Gemini 4 Neon把模型能力落到效率分层 |
 | 67 | 前沿速览 | [67.md](./67.md) | AI Compass前沿速览：gBench与ShellBench把评测覆盖到开放模型与真实终端，GLM-5.4与Claude Ship把代码工作流拉回可控交付 |
 | 68 | 前沿速览 | [68.md](./68.md) | AI Compass前沿速览：Xing4.1-Preview 与 MiniMax M4 把稀疏MoE压向低激活成本，Shirudo 与 HyBioBench 把安全防护和智能体评测接入真实工作流 |
+| 69 | 前沿速览 | [69.md](./69.md) | AI Compass前沿速览：BluePixel与Mage-VL-Cowork把智能体工作流落到开放可复现的图像编辑与电脑操作，Qwen4-35B-A3B与MFlashKV把开源模型部署带入低激活成本与长上下文加速 |
 
 ## 给 AI 的使用约定
 

@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "issue": 69,
+  "content_sha256": "1af39937cab0609d33291d06077b2aea0b0a0863c516dcd1c654bb6696830725",
+  "items": [
+    {
+      "section_id": "item-0bbe164793",
+      "title": "Nano Banana 3 – 谷歌推出的最新图像生成模型",
+      "weekly_anchor": "item-0bbe164793",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-0bbe164793"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-5d40d0e488",
+      "title": "Dessa – 支付公司 Block 旗下推出的全双工语音转语音模型",
+      "weekly_anchor": "item-5d40d0e488",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-5d40d0e488"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ff873335ad",
+      "title": "MAI Transcribe 2.5 – 微软推出的语音识别模型",
+      "weekly_anchor": "item-ff873335ad",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-ff873335ad"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-44a4056bdd",
+      "title": "FLUX 3.1 Image – 黑森林推出的图像生成与编辑模型",
+      "weekly_anchor": "item-44a4056bdd",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-44a4056bdd"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-9ccf7fc298",
+      "title": "Gemini 4 Live – 谷歌推出的实时语音模型",
+      "weekly_anchor": "item-9ccf7fc298",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-9ccf7fc298"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        },
+        {
+          "topic_path": "3.2 Agent/3.Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c9ad20efc4",
+      "title": "Kuka-T – TRAE 上线的匿名代码模型",
+      "weekly_anchor": "item-c9ad20efc4",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-69-item-c9ad20efc4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-382f881317",
+      "title": "HappyWan 实测 – 70 个全模态参考，多角色一致性全程在线",
+      "weekly_anchor": "item-382f881317",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-382f881317"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-9a30792de4",
+      "title": "豆包工作 AI 同事 – 豆包工作推出的团队智能体",
+      "weekly_anchor": "item-9a30792de4",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-69-item-9a30792de4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.7 AI Robot/3.AIRobot.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4b43e09c9d",
+      "title": "AI开源项目周刊 – 阿里 Qwen4-35B 开源、浏览器 10MB 跑 Linux",
+      "weekly_anchor": "item-4b43e09c9d",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-69-item-4b43e09c9d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-3c6d7ade98",
+      "title": "BluePixel – vivo 联合南大等开源的图像编辑 Agent",
+      "weekly_anchor": "item-3c6d7ade98",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-3c6d7ade98"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.Agent.md"
+        },
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4cfd9fbcf4",
+      "title": "Mage-VL-Cowork – 微软开源的电脑操作智能体",
+      "weekly_anchor": "item-4cfd9fbcf4",
+      "primary": {
+        "topic_path": "3.2 Agent/3.Agent.md",
+        "anchor": "weekly-item-69-item-4cfd9fbcf4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f023d32b69",
+      "title": "ReelCue – 开源 AI 视频配乐 Skill，Seed Audio 1.5 开源平替",
+      "weekly_anchor": "item-f023d32b69",
+      "primary": {
+        "topic_path": "11.Skills/11.skills.md",
+        "anchor": "weekly-item-69-item-f023d32b69"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-185915a5fb",
+      "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
+      "weekly_anchor": "item-185915a5fb",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-69-item-185915a5fb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-eda5f8939d",
+      "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
+      "weekly_anchor": "item-eda5f8939d",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-69-item-eda5f8939d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4c14e8c9ec",
+      "title": "Vidu S3 – 生数科技开源的实时视频生成模型",
+      "weekly_anchor": "item-4c14e8c9ec",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-4c14e8c9ec"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5745b3bfe5",
+      "title": "LingDT-Decision-Fast-1.0 – 蚂蚁数科开源的轻量模型",
+      "weekly_anchor": "item-5745b3bfe5",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-69-item-5745b3bfe5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4754784e73",
+      "title": "DefakerOne2 – 蚂蚁AI等推出的统一视觉防伪大模型",
+      "weekly_anchor": "item-4754784e73",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-4754784e73"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5d6aa6cc42",
+      "title": "Crashtral – Mistral 推出的整车正面碰撞仿真基础模型",
+      "weekly_anchor": "item-5d6aa6cc42",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-69-item-5d6aa6cc42"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c9b1657e4d",
+      "title": "PaddleOCR-VL-1.8 – 百度飞桨开源的轻量级文档解析模型",
+      "weekly_anchor": "item-c9b1657e4d",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-c9b1657e4d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5dfd08556f",
+      "title": "MiniMax M4 – MiniMax 稀宇科技开源的旗舰大模型",
+      "weekly_anchor": "item-5dfd08556f",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-69-item-5dfd08556f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-890aa6ac7d",
+      "title": "MFlashKV – MiniMax 开源的高性能推理加速组件",
+      "weekly_anchor": "item-890aa6ac7d",
+      "primary": {
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+        "anchor": "weekly-item-69-item-890aa6ac7d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-09386f96e4",
+      "title": "Qwen4-35B-A3B – 阿里千问开源的多模态模型",
+      "weekly_anchor": "item-09386f96e4",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "anchor": "weekly-item-69-item-09386f96e4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9e4d52734f",
+      "title": "AniShort - AI Short Drama Collaboration Platform",
+      "weekly_anchor": "item-9e4d52734f",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-69-item-9e4d52734f"
+      },
+      "related_topics": []
+    }
+  ]
+}

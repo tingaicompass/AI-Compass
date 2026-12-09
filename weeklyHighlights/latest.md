@@ -1,19 +1,19 @@
 ---
 id: weekly-highlights-latest
 type: pointer
-latest_issue: 68
-latest_file: ./68.md
-latest_title: AI Compass前沿速览：Xing4.1-Preview 与 MiniMax M4 把稀疏MoE压向低激活成本，Shirudo 与 HyBioBench 把安全防护和智能体评测接入真实工作流
-published_at: 2026-12-04
-last_updated: 2026-12-04
+latest_issue: 69
+latest_file: ./69.md
+latest_title: AI Compass前沿速览：BluePixel与Mage-VL-Cowork把智能体工作流落到开放可复现的图像编辑与电脑操作，Qwen4-35B-A3B与MFlashKV把开源模型部署带入低激活成本与长上下文加速
+published_at: 2026-12-09
+last_updated: 2026-12-09
 ---
 
 # weeklyHighlights 最新一期
 
-- 最新期数：68
-- 发布时间：2026-12-04
-- 文件入口：[68.md](./68.md)
-- 标题：AI Compass前沿速览：Xing4.1-Preview 与 MiniMax M4 把稀疏MoE压向低激活成本，Shirudo 与 HyBioBench 把安全防护和智能体评测接入真实工作流
+- 最新期数：69
+- 发布时间：2026-12-09
+- 文件入口：[69.md](./69.md)
+- 标题：AI Compass前沿速览：BluePixel与Mage-VL-Cowork把智能体工作流落到开放可复现的图像编辑与电脑操作，Qwen4-35B-A3B与MFlashKV把开源模型部署带入低激活成本与长上下文加速
 
 ## AI 使用建议
 
