@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，累计 56 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，累计 56 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -31,9 +31,9 @@
 | [25](https://github.com/tingaicompass/AI-Compass/issues/25) | open | `Pygmalione` | 2026-11-02 | 9.学习平台/学习平台.md |
 | [26](https://github.com/tingaicompass/AI-Compass/issues/26) | open | `wzh0907` | 2026-11-04 | 4.AI 应用/4.AI应用.md |
 | [27](https://github.com/tingaicompass/AI-Compass/issues/27) | open | `u5196173364-svg` | 2026-11-06 | 1.1 Prompt工程/2.Prompt工程.md |
-| [28](https://github.com/tingaicompass/AI-Compass/issues/28) | open | `alexadams6ix` | 2026-11-10T05:52:53Z | [Imagera · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-28) |
-| [29](https://github.com/tingaicompass/AI-Compass/issues/29) | open | `alexadams6ix` | 2026-11-10T05:53:14Z | [Imagera LLM API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-29) |
-| [30](https://github.com/tingaicompass/AI-Compass/issues/30) | open | `alexadams6ix` | 2026-11-10T05:53:35Z | [Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30) |
+| [28](https://github.com/tingaicompass/AI-Compass/issues/28) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/28#issuecomment-7541910277) | `alexadams6ix` | 2026-11-10T05:52:53Z | [Imagera · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-28) |
+| [29](https://github.com/tingaicompass/AI-Compass/issues/29) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/29#issuecomment-7541911516) | `alexadams6ix` | 2026-11-10T05:53:14Z | [Imagera LLM API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-29) |
+| [30](https://github.com/tingaicompass/AI-Compass/issues/30) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/30#issuecomment-7541912795) | `alexadams6ix` | 2026-11-10T05:53:35Z | [Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30) |
 | [31](https://github.com/tingaicompass/AI-Compass/issues/31) | open | `BlueSkyID666` | 2026-11-11 | 4.AI 应用/4.AI应用.md |
 | [32](https://github.com/tingaicompass/AI-Compass/issues/32) | open | `KKKKhazix` | 2026-11-13 | 0.AI导航工具集/0.AI导航工具集.md |
 | [34](https://github.com/tingaicompass/AI-Compass/issues/34) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/34#issuecomment-7213910155) | `dennisw3255` | 2026-11-17 | [Sapien1 · LLM 评估框架](../2.3%20LLM%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6/2.LLM%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.md#github-issue-34) |
@@ -61,19 +61,19 @@
 | [57](https://github.com/tingaicompass/AI-Compass/issues/57) | closed | `iswangwenbin` | 2026-12-03T12:03:15Z | [小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57) |
 | [58](https://github.com/tingaicompass/AI-Compass/issues/58) | closed | `io-oi-ai` | 2026-12-03T17:36:47Z | [Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58) |
 | [59](https://github.com/tingaicompass/AI-Compass/issues/59) | closed | `haedal0126` | 2026-12-03T22:49:36Z | [LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59) |
-| [60](https://github.com/tingaicompass/AI-Compass/issues/60) | open | `shisan12323` | 2026-12-06T08:42:13Z | [Giky API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-60) |
-| [61](https://github.com/tingaicompass/AI-Compass/issues/61) | open | `16692219182pang-cmyk` | 2026-12-06T19:35:10Z | [小辰 AI 中转站 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-61) |
-| [62](https://github.com/tingaicompass/AI-Compass/issues/62) | open | `lmdk321321` | 2026-12-07T02:10:59Z | [GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62) |
-| [63](https://github.com/tingaicompass/AI-Compass/issues/63) | open | `fangnster` | 2026-12-07T17:11:41Z | [千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63) |
-| [64](https://github.com/tingaicompass/AI-Compass/issues/64) | open | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
+| [60](https://github.com/tingaicompass/AI-Compass/issues/60) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/60#issuecomment-7541914045) | `shisan12323` | 2026-12-06T08:42:13Z | [Giky API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-60) |
+| [61](https://github.com/tingaicompass/AI-Compass/issues/61) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/61#issuecomment-7541915286) | `16692219182pang-cmyk` | 2026-12-06T19:35:10Z | [小辰 AI 中转站 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-61) |
+| [62](https://github.com/tingaicompass/AI-Compass/issues/62) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/62#issuecomment-7541916603) | `lmdk321321` | 2026-12-07T02:10:59Z | [GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62) |
+| [63](https://github.com/tingaicompass/AI-Compass/issues/63) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/63#issuecomment-7541917845) | `fangnster` | 2026-12-07T17:11:41Z | [千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63) |
+| [64](https://github.com/tingaicompass/AI-Compass/issues/64) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/64#issuecomment-7541919100) | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
 
 ## 增量收录（2026-12-09）
 
-以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批先完成专题与台账收录；公开回执和关闭状态在收到真实 GitHub 结果后再回写。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批已完成专题与台账收录，8 条均已发布收录回执并按完成关闭。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #28 Imagera
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/28#issuecomment-7541910277)（核验日期：2026-12-09）
 - 作者：`alexadams6ix`
 - 创建时间：2026-11-10T05:52:53Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/28
@@ -103,7 +103,7 @@
 
 ### #29 Imagera LLM API
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/29#issuecomment-7541911516)（核验日期：2026-12-09）
 - 作者：`alexadams6ix`
 - 创建时间：2026-11-10T05:53:14Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/29
@@ -133,7 +133,7 @@
 
 ### #30 Imagera Code
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/30#issuecomment-7541912795)（核验日期：2026-12-09）
 - 作者：`alexadams6ix`
 - 创建时间：2026-11-10T05:53:35Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/30
@@ -163,7 +163,7 @@
 
 ### #60 Giky API（图像和视频生成 REST API）
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/60#issuecomment-7541914045)（核验日期：2026-12-09）
 - 作者：`shisan12323`
 - 创建时间：2026-12-06T08:42:13Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/60
@@ -201,7 +201,7 @@
 
 ### #61 小辰 AI 中转站（api.208314.xyz）
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/61#issuecomment-7541915286)（核验日期：2026-12-09）
 - 作者：`16692219182pang-cmyk`
 - 创建时间：2026-12-06T19:35:10Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/61
@@ -236,7 +236,7 @@
 
 ### #62 GPT-Rankings（GPT API 中转排行榜）
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/62#issuecomment-7541916603)（核验日期：2026-12-09）
 - 作者：`lmdk321321`
 - 创建时间：2026-12-07T02:10:59Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/62
@@ -272,7 +272,7 @@
 
 ### #63 千里策 ApplyMentor
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/63#issuecomment-7541917845)（核验日期：2026-12-09）
 - 作者：`fangnster`
 - 创建时间：2026-12-07T17:11:41Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/63
@@ -308,7 +308,7 @@
 
 ### #64 Hearl
 
-- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/64#issuecomment-7541919100)（核验日期：2026-12-09）
 - 作者：`io-oi-ai`
 - 创建时间：2026-12-08T02:18:44Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/64
