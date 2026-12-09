@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，累计 48 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，累计 56 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。创建日期使用 UTC。
 
 ## 汇总
 
@@ -31,6 +31,9 @@
 | [25](https://github.com/tingaicompass/AI-Compass/issues/25) | open | `Pygmalione` | 2026-11-02 | 9.学习平台/学习平台.md |
 | [26](https://github.com/tingaicompass/AI-Compass/issues/26) | open | `wzh0907` | 2026-11-04 | 4.AI 应用/4.AI应用.md |
 | [27](https://github.com/tingaicompass/AI-Compass/issues/27) | open | `u5196173364-svg` | 2026-11-06 | 1.1 Prompt工程/2.Prompt工程.md |
+| [28](https://github.com/tingaicompass/AI-Compass/issues/28) | open | `alexadams6ix` | 2026-11-10T05:52:53Z | [Imagera · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-28) |
+| [29](https://github.com/tingaicompass/AI-Compass/issues/29) | open | `alexadams6ix` | 2026-11-10T05:53:14Z | [Imagera LLM API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-29) |
+| [30](https://github.com/tingaicompass/AI-Compass/issues/30) | open | `alexadams6ix` | 2026-11-10T05:53:35Z | [Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30) |
 | [31](https://github.com/tingaicompass/AI-Compass/issues/31) | open | `BlueSkyID666` | 2026-11-11 | 4.AI 应用/4.AI应用.md |
 | [32](https://github.com/tingaicompass/AI-Compass/issues/32) | open | `KKKKhazix` | 2026-11-13 | 0.AI导航工具集/0.AI导航工具集.md |
 | [34](https://github.com/tingaicompass/AI-Compass/issues/34) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/34#issuecomment-7213910155) | `dennisw3255` | 2026-11-17 | [Sapien1 · LLM 评估框架](../2.3%20LLM%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6/2.LLM%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.md#github-issue-34) |
@@ -58,6 +61,278 @@
 | [57](https://github.com/tingaicompass/AI-Compass/issues/57) | closed | `iswangwenbin` | 2026-12-03T12:03:15Z | [小豆实战蓝皮书 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-57) |
 | [58](https://github.com/tingaicompass/AI-Compass/issues/58) | closed | `io-oi-ai` | 2026-12-03T17:36:47Z | [Web2MD · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-58) |
 | [59](https://github.com/tingaicompass/AI-Compass/issues/59) | closed | `haedal0126` | 2026-12-03T22:49:36Z | [LiveBridge · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-59) |
+| [60](https://github.com/tingaicompass/AI-Compass/issues/60) | open | `shisan12323` | 2026-12-06T08:42:13Z | [Giky API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-60) |
+| [61](https://github.com/tingaicompass/AI-Compass/issues/61) | open | `16692219182pang-cmyk` | 2026-12-06T19:35:10Z | [小辰 AI 中转站 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-61) |
+| [62](https://github.com/tingaicompass/AI-Compass/issues/62) | open | `lmdk321321` | 2026-12-07T02:10:59Z | [GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62) |
+| [63](https://github.com/tingaicompass/AI-Compass/issues/63) | open | `fangnster` | 2026-12-07T17:11:41Z | [千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63) |
+| [64](https://github.com/tingaicompass/AI-Compass/issues/64) | open | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
+
+## 增量收录（2026-12-09）
+
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批先完成专题与台账收录；公开回执和关闭状态在收到真实 GitHub 结果后再回写。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #28 Imagera
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`alexadams6ix`
+- 创建时间：2026-11-10T05:52:53Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/28
+- 项目处理：[Imagera · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-28)
+
+按 AI 应用收录，并在多模态专题建关联。已核对官网、开发者 API、MCP 与价格入口；保留闭源商业、积分/订阅、模型数量与价格随页面变化的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Imagera
+官网链接：https://imagera.ai
+所属分类：AI 图像 / AI 视频 / AIGC 创作平台
+一句话简介：在一个工作台里并排使用多款主流图片和视频模型，生成、编辑图片和视频，并提供配音和音乐生成。
+核心特性：
+- Sandbox 并排运行多款主流图片、视频模型，生成前显示积分价格，结果保存在作品库
+- Character ID：同一张脸或同一个产品在每个镜头里保持一致
+- 配音、声音克隆和音乐生成；面向开发者另有 API 和 MCP 服务器
+适用人群/场景：电商产品图、营销视频、短视频和社媒内容创作
+是否开源/免费/付费：闭源商业产品，按积分或订阅付费，价格见 https://imagera.ai/pricing
+相关补充链接：开发者 API https://imagera.ai/developers ；MCP https://imagera.ai/mcp
+提交人备注：我在 Imagera 工作（披露关系）。
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+</details>
+
+### #29 Imagera LLM API
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`alexadams6ix`
+- 创建时间：2026-11-10T05:53:14Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/29
+- 项目处理：[Imagera LLM API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-29)
+
+按 AI 产品收录。已核对官方 API 文档、公开模型列表与 OpenAI 兼容调用方式；保留闭源预付计费、路由与模型可用性需自行复核的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Imagera LLM API
+官网链接：https://imagera.ai/llm-api
+所属分类：模型服务 / 大模型 API
+一句话简介：一个 OpenAI 兼容接口（https://api.imagera.ai/llm/v1），用一个 API 密钥调用 48 家机构的 320 多个语言模型，按 token 计费。
+核心特性：
+- 兼容 OpenAI SDK：改 base URL 和模型名即可切换模型
+- 支持流式输出（server-sent events）
+- 公开模型列表和每百万 token 价格，无需密钥：https://api.imagera.ai/llm/v1/models
+适用人群/场景：需要在一个账户里调用 GPT、Claude、Gemini、DeepSeek、Qwen 等多家模型的开发者
+是否开源/免费/付费：商业服务，预付余额按 token 付费，价格见页面
+相关补充链接：文档 https://api.imagera.ai/docs/llm-api.md
+提交人备注：我在 Imagera 工作（披露关系）。
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+</details>
+
+### #30 Imagera Code
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`alexadams6ix`
+- 创建时间：2026-11-10T05:53:35Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/30
+- 项目处理：[Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30)
+
+按 Agent 收录，并在 AI 应用建关联。已核对官网终端编程 Agent 工作流、npm 安装入口和订阅说明；保留闭源商业、模型数量变化及私有仓库接入需评估权限的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Imagera Code
+官网链接：https://imagera.ai/code
+所属分类：AI 编程工具 / 终端编程 Agent
+一句话简介：终端里的 AI 编程 agent，读取并修改项目、运行命令和测试，一个订阅可用 276 个编程模型。
+核心特性：
+- 读取、修改项目文件，运行命令和测试，展示 diff
+- 可非交互运行（imagera-code run，适合脚本和 CI），可把 MCP 服务器当作工具
+- 包括 GPT、Claude、Gemini 在内的 276 个编程模型；没有 3 小时锁定，只有每周额度
+适用人群/场景：在终端里写代码、修 bug、跑测试的开发者
+是否开源/免费/付费：闭源商业产品，$20/月起；安装 npm i -g imagera-code
+相关补充链接：npm https://www.npmjs.com/package/imagera-code
+提交人备注：我在 Imagera 工作（披露关系）。
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+</details>
+
+### #60 Giky API（图像和视频生成 REST API）
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`shisan12323`
+- 创建时间：2026-12-06T08:42:13Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/60
+- 项目处理：[Giky API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-60)
+
+按 AI 产品收录。已核对官网、快速开始、计费说明和 OpenAPI；保留托管商业服务、预充美元余额、异步任务对账和未执行付费生成的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　Giky API
+
+**官网链接**　https://gikyapi.com/
+
+**所属分类**　AI 应用 / 视觉生成开发工具
+
+**一句话简介**　面向应用开发者的异步图像和视频生成 REST API。
+
+**核心特性**
+
+- 在公开模型目录查看可用的模型标识、配置、输入参数和美元价格。
+- 支持的配置可把文本或参考图转成短视频，也可生成图像。
+- 使用 Bearer API Key 调用 POST /v1/tasks，记录任务 ID 后通过 GET /v1/tasks/{id} 查询进度及结果链接。
+- 例如，电商素材应用可用自有马克杯商品图和“镜头慢速绕物一圈”的文字提示制作短视频草稿，再人工筛选结果。此处是合成接入示例，本次未执行付费生成。
+
+**适用人群和场景**　做素材库、商品动效或分镜预览的开发团队。模型支持的输入、输出、可用性和价格因配置而异。
+
+**是否开源、免费或付费**　托管商业服务。查看模型目录无需 API Key，发起真实生成需要创建 Key 并预充美元余额，按选定配置计费。无订阅。请以生成前的公开配置报价为准。
+
+**相关链接**　[快速开始](https://gikyapi.com/docs/quickstart/) · [充值和任务计费](https://gikyapi.com/docs/billing/) · [OpenAPI 定义](https://gikyapi.com/openapi.json)
+
+**提交人备注**　代表 Giky API 提交收录申请。本次已核对官网、快速开始、计费说明与 OpenAPI 接口路径。
+
+</details>
+
+### #61 小辰 AI 中转站（api.208314.xyz）
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`16692219182pang-cmyk`
+- 创建时间：2026-12-06T19:35:10Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/61
+- 项目处理：[小辰 AI 中转站 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-61)
+
+按 AI 导航工具集中的模型 API 服务收录。已核对官网、接入文档、模型广场和公开价格入口；保留闭源商业、按量计费、未独立验证模型身份与稳定性的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+标题：资源收录申请：小辰 AI 中转站
+
+工具名称：小辰 AI 中转站
+官网链接：https://api.208314.xyz
+所属分类：产品与工具模块 / AI 产品（OpenAI 兼容的模型 API 入口）
+一句话简介：OpenAI 兼容的模型 API 中转入口，一个 Base URL 即可调用 DeepSeek、GLM、Kimi 等模型。
+核心特性：
+- OpenAI 兼容单一入口，Base URL 为 https://api.208314.xyz/v1，主接口 /v1/chat/completions，OpenAI SDK 与常见客户端改 base_url 即可接入
+- 邮箱注册 + 邮箱验证，控制台自建 API Key；公开配置接口显示 invitation_code_enabled:false（无邀请码）
+- 当前公开目录 6 个模型：kimi-k3、glm-5.3、glm-5.2、deepseek-v4.1-flash、deepseek-v4-flash、glm-5.3-flash；公开价格接口无需登录可读
+适用人群/场景：需要统一模型入口的开发者、编程助手（Claude Code / Codex / Cursor 等客户端）用户、做模型对比与成本核算的团队
+是否开源/免费/付费：闭源商业服务，按量计费（无免费额度承诺）。当前分组 DeepSeek 0.05x，rate_multiplier = 0.05；实付价 USD / 1M tokens（输入/输出）：kimi-k3 $2.00/$10.00、glm-5.3 $0.80/$2.80、glm-5.2 $0.80/$2.80、deepseek-v4.1-flash $0.10/$0.40、deepseek-v4-flash $0.10/$0.40、glm-5.3-flash $0.08/$0.28。缓存：glm 系列写入 $0.00 / 读取 $0.20；deepseek-v4*-flash 读取 $0.002；kimi-k3 写入 $2.00 / 读取 $0.20
+相关补充链接：
+- 接入文档：https://api.208314.xyz/api-quickstart.html
+- 模型广场：https://api.208314.xyz/model-plaza
+- 公开价格 JSON：https://api.208314.xyz/api/v1/model-plaza?timezone=Asia%2FShanghai
+- 公开配置 JSON：https://api.208314.xyz/api/v1/settings/public
+- 无 Key 调用 POST https://api.208314.xyz/v1/chat/completions 返回 HTTP 401 + {"code":"API_KEY_REQUIRED",...}
+提交人备注：我是该站点的运营方（operator / affiliated），本条为运营方自投。价格与分组会调整，以模型广场当前页为准。
+
+</details>
+
+### #62 GPT-Rankings（GPT API 中转排行榜）
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`lmdk321321`
+- 创建时间：2026-12-07T02:10:59Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/62
+- 项目处理：[GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62)
+
+按 AI 导航工具集收录。已核对 GitHub README 的 150 站分级资料；保留非 API 服务、未见 LICENSE、排名非逐站独立实测且不构成稳定性保证的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：GPT-Rankings
+
+官网链接：https://github.com/lmdk321321/GPT-Rankings
+
+所属分类：AI 导航工具集 / API 选型参考资料（非通用模型能力基准榜）
+
+一句话简介：一个 GPT API 中转排行榜，集中整理服务入口、标示倍率、号池类型及项目测评记录，方便开发者查找和对比候选。
+
+核心特性：
+- 通过分级概览和站名查找定位候选服务。
+- 在同一张表中查看入口、标示倍率、号池类型等字段。
+- 以公开仓库形式呈现资料，可按版本回看变更。
+
+适用人群/场景：为聊天客户端、编程工具或个人项目筛选 GPT API 中转服务时，先查候选，再自行核对输出表现与实际扣费。
+
+是否开源/免费/付费：公开资料仓库，免费查阅；当前未见 LICENSE 文件，不宣称具备明确开源许可。排行榜本身不提供 API、账号或额度。
+
+相关补充链接：同上，可直接阅读仓库 README。
+
+提交人备注：协助推广此项目。表内数值和排名是项目整理的信息，并非提交人逐站独立实测；排名适合初筛，不代表模型身份认证或长期稳定性保证。
+
+</details>
+
+### #63 千里策 ApplyMentor
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`fangnster`
+- 创建时间：2026-12-07T17:11:41Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/63
+- 项目处理：[千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63)
+
+按 AI 应用收录，并在 AI 项目推荐建关联。已核对官网演示、GitHub 源码、MIT 许可和模型预算文档；保留外部模型收费及用户内容会发送给所选服务商的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：千里策 ApplyMentor
+
+官网链接：https://fangnster.github.io/applymentor/?lang=zh
+
+所属分类：AI 应用实践 / 开源效率工具
+
+一句话简介：找岗位、改简历、跟踪投递、练面试，在自己的电脑上就能搞定。免费开源，简历无需上传，AI 可选。
+
+核心特性：
+- 无模型时可按规则查找岗位、编辑投递材料、记录进度和练习面试。
+- 模型请求前显示提示词、服务地址和预计用量，可设置日、月限额。
+- 开发者可查看批处理如何预留预算，以及请求中断后如何处理不确定的消耗。
+
+适用人群：求职中的软件、数据与 AI 从业者，以及研究本地应用和模型预算管理的开发者。
+
+是否开源/免费/付费：MIT，软件免费。外部模型可能收费，服务商会收到用户选择发送的内容。
+
+相关补充链接：[源码](https://github.com/fangnster/applymentor) · [模型配置与预算设计](https://github.com/fangnster/applymentor/blob/main/docs/ai.md)
+
+提交人备注：维护者自荐。网页演示使用样例，真实模型调用在本机版配置。
+
+</details>
+
+### #64 Hearl
+
+- 状态：`open`（专题与台账收录核验日期：2026-12-09）
+- 作者：`io-oi-ai`
+- 创建时间：2026-12-08T02:18:44Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/64
+- 项目处理：[Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64)
+
+按 AI 产品收录，并在 MCP+A2A、Skills 建关联。已核对官网、GitHub MIT 仓库、CLI/MCP/Skill 文档；保留免费额度以官网为准、写操作权限和 Agent 不自动公开发帖的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Hearl
+官网链接：https://hearl.org
+所属分类：AI 工具 / 社媒监听与客户反馈
+一句话简介：面向产品团队的公开讨论收件箱，收集 X、Reddit、Hacker News 等渠道上提到你产品的帖子，并跟进到负责人和结果。
+核心特性：
+- AI 判断帖子是否相关、是否需要回复，拿不准的进入复核列表
+- 为每个会话指定负责人、截止日期并记录结果
+- 提供 CLI（npx hearl）、MCP server、agent skill；不会自动公开发帖
+适用人群/场景：需要跟进用户公开反馈的产品团队
+是否开源/免费/付费：MIT 开源（https://github.com/io-oi-ai/hearl）；提供免费版（1 个产品、2 个席位，每月 500 条对话）
+相关补充链接：https://hearl.org/mcp
+提交人备注：我是该产品的维护者。
+
+</details>
 
 ## 增量收录（2026-12-04）
 
