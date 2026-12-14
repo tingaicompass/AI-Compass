@@ -14,7 +14,7 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 
 | 区域 | 用途 | 关键入口 |
 | --- | --- | --- |
-| 根 README | 总导航、投稿格式、周报首屏 | `README.md`、`README-EN.md` |
+| 根 README | 总导航、投稿格式、周报首屏（三端互通） | `README.md`、`README-CLASSIC.md`、`README-EN.md` |
 | 本地知识库 Skill | 检索规则与安装 | `SKILL.md`、`Install.md`、`install.sh` |
 | 基础知识 | 导航、Prompt、模型、多模态 | `0.AI导航工具集/`、`1.*/` |
 | 技术框架 | Embedding、训练、推理、评估、RLHF | `2.*/` |
@@ -23,7 +23,9 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 | 学习资源 | 竞赛、课程、Python、数据库、ML、CV、RL、图谱 | `6.*/`、`8.*/` |
 | 社区与企业生态 | 社区、学术工具、软件、企业开源 | `9.*/`、`10.*/` |
 | 长文与代码 | 博客、课程、可运行示例 | `11.blog/`、`11.code/` |
-| 周度增量与图片 | 周报、共享图片资源 | `weeklyHighlights/`、`picture/main/`、`picture/minor/` |
+| Agent Skills | Coding Agent 技能包规范、教程与精选 Skill | `11.Skills/` |
+| 周度增量与图片 | 周报、README 亮白视觉资产与共享图片 | `weeklyHighlights/`、`picture/banners/`、`picture/main/`、`picture/minor/` |
+| 维护与渲染工具 | 周报安全同步、README 元数据刷新与双语 Banner 渲染流水线 | `tools/sync_weekly_highlight_safe.sh`、`tools/sync_readme_metadata.py`、`tools/render_readme_banners.py` |
 
 信息冲突时，优先级为：`README.md` 说明当前公开结构；`weeklyHighlights/latest.md` 说明最新期；`weeklyHighlights/INDEX.md` 说明历史时间线；编号专题页说明长期知识；`SKILL.md`、`Install.md` 与 `install.sh` 说明本地知识库行为。来源冲突时报告路径与日期，不得静默覆盖。
 
@@ -35,6 +37,7 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 | --- | --- |
 | Prompt、模型、多模态、评测、训练、推理、RLHF | 匹配的 `1.*`、`2.*` 专题页 |
 | Agent、Coding Agent、MCP/A2A、RAG、DeepSearch、GraphRAG、NL2SQL | 匹配的 `3.*` 专题页 |
+| Agent Skills 与技能包生态 | `11.Skills/11.skills.md` |
 | 完整终端用户应用，语音/图像/视频/文档工作流，AI 编程产品 | `4.AI 应用/4.AI应用.md` |
 | MaaS、企业应用、产品平台与产品分析 | `5.AI产品/5.AI产品.md` |
 | 可复用开源项目、框架组件、学习型实现 | `7.AI项目推荐/7.AI项目推荐.md` |
@@ -67,16 +70,19 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 1. 每个正文条目标题前创建稳定的 `<a id="item-..."></a>` 锚点。
 2. 更新 `weeklyHighlights/latest.md` 的期号、文件、标题和日期。
 3. 将该期加入 `weeklyHighlights/INDEX.md`，用于历史检索。
-4. 更新 `README.md` 的历史列表与最新期首屏；`README-EN.md` 保持同一最新期、结构和锚点。
+4. 更新 `README.md` 与 `README-CLASSIC.md` 的历史列表与最新期首屏，同步推进 `README-EN.md` 的往期归档与 `<!-- AUTO:EN_LATEST_WEEKLY_START -->` 区块；并运行 `python3 tools/sync_readme_metadata.py` 刷新 `README.md` 与 `README-EN.md` 中的动态期号徽标、总条目数及模块计数。
 5. 仅把具备长期价值的内容同步到最接近的专题页，并保留 `ai-compass-weekly-highlight-sync` 标记、原始期数和来源。
+6. GitHub Issue 采纳收录写入长期专题后，在提交前同样运行 `python3 tools/sync_readme_metadata.py` 同步刷新 README 模块计数。
 
 处理聚焦任务时，不要全量阅读周报：最新问题先读 `latest.md`，历史问题先读 `INDEX.md`，再打开相关期数。
 
-## 5. README、英文版与本地 Skill
+## 5. 三端 README、自动化元数据同步与本地 Skill
 
-`README.md` 是信息架构基线，`README-EN.md` 是面向国际开发者的自然英文对应页，不做逐句硬译。
+仓库维护三份互通的根入口：`README.md`（新版中文信息架构基线）、`README-CLASSIC.md`（保留经典九大模块图文排版的中文旧版）与 `README-EN.md`（面向国际开发者的自然英文对应页，不做逐句硬译），三端顶部均保留版本与语言切换链接。
 
-- 中文 README 的安装方式、投稿流程、模块结构、周报首屏、历史列表、公开链接、社区链接、入口改名或删除，必须同步英文版。
+- 中文新版 README 的安装方式、投稿流程、模块结构、周报首屏、历史列表、公开链接、社区链接、入口改名或删除，必须同步 `README-EN.md`；周报首屏与历史列表同时由同步脚本自动维护到 `README-CLASSIC.md`。
+- `README.md` 与 `README-EN.md` 内的动态期号、总条目数与高频增长模块计数通过成对 HTML 注释锚点（`<!-- AUTO:... -->`）由 `tools/sync_readme_metadata.py` 幂等刷新；编辑文档时须保留锚点完整闭合，不要手工拆除或改名。
+- `picture/banners/` 下的双语 Banner 采用常青量级表述，常规周更与 Issue 收录**无需**重绘图片；五大模块表格的「代表项目 / 前沿精选」采用「经典基石 + 近期前沿」滚动窗口策略，仅出现重量级新代表项时局部替换 1–2 个旧案例。
 - 模块说明、学习路径和项目展示发生实质变化时同步英文版；中文专属推广文案可保留核心含义和目标链接，无需机械翻译。
 - 英文标题、徽章和社交标签保持英文；项目名、模型名、URL、锚点和相对路径必须原样保留。
 - `SKILL.md` 在知识层级、路由、回答契约或周报规则变化时同步更新。
@@ -99,10 +105,10 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 
 | 变更 | 最低验证 |
 | --- | --- |
-| 单个 Markdown 资源 | `git diff --check`、排重、验证新增官方链接、检查目录与页脚位置 |
-| 模块或 README 导航 | `git diff --check`、验证修改的相对链接、检查标题和锚点 |
-| 英文 README 同步 | 对照变化的中英文区块，验证公开链接、周报文件和 `item-*` 锚点 |
-| 新周报 | 核对 front matter 与正文，验证 `latest.md`、`INDEX.md`、两份 README、锚点及长期专题同步 |
+| 单个 Markdown 资源 | `git diff --check`、排重、验证新增官方链接、检查目录与页脚位置；收录至专题后运行 `python3 tools/sync_readme_metadata.py` |
+| 模块或 README 导航 | `git diff --check`、验证三端 README 相对链接与跨文件锚点、运行 `python3 tools/sync_readme_metadata.py --check` |
+| 英文 README 同步 | 对照变化的中英文区块，验证公开链接、周报文件、`<!-- AUTO:... -->` 锚点与 `item-*` 锚点 |
+| 新周报 | 核对 front matter 与正文，验证 `latest.md`、`INDEX.md`、三端 README（`README.md` / `README-CLASSIC.md` / `README-EN.md`）、元数据同步与长期专题同步 |
 | Python 示例 | `python3 -m py_compile 11.code/milvus/*.py`；具备本地配置时执行 `cd 11.code/milvus && python3 test.py --test <build|retrieval|rerank|query|full>` |
 | Skill 或安装变更 | 联读 `SKILL.md`、`Install.md`、`install.sh`，验证命令和软链接安全约束 |
 

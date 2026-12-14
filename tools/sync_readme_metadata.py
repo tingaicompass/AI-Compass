@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Synchronize dynamic badges, issue numbers, and module entry counts in README files.
+
+Counting calibration (verified against the AI-Compass repository v1 baseline):
+- Per-topic counts (`TOPIC_COUNT_PATHS`): exact count of Markdown level-2 headings
+  (`^##\\s+`) in each canonical topic file. This matches every v1 baseline metric
+  1-for-1:
+    1.4=622, 1.3=146, 2.1=17, 2.2=59, 2.3=60, 3.0=16, 3.1=22, 3.2=303,
+    3.7=28, 4.apps=136, 5.products=177, 7.projects=129, 11.skills=19.
+  Every new item inserted by `sync_weekly_highlight.py` or `ai-compass-issues-adopt`
+  adds exactly one `## <title>` section heading, so counts grow monotonically by +1
+  per curated entry without jumping or over-counting.
+- Repository total (`total_entries_raw` -> `total_entries_label`): sum of `^##\\s+`
+  headings across all `.md` files inside numbered top-level directories (`0.*`–`11.*`),
+  yielding 3,919 at Issue 70 and floored to the nearest hundred (`3,900+`) when >= 100.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import quote
+
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
+
+H2_HEADING_PATTERN = re.compile(r"^##\s+", re.MULTILINE)
+NUMBERED_DIR_PATTERN = re.compile(r"^\d+")
+
+# Canonical mapping from AUTO:COUNT_{ZH,EN}:<key> keys to repository-relative paths.
+TOPIC_COUNT_PATHS: dict[str, str] = {
+    "1.1": "1.1 Prompt工程/2.Prompt工程.md",
+    "1.2": "1.2 LLM测评榜/1.大模型测评榜.md",
+    "1.3": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+    "1.4": "1.4 LLM合集-多模态/多模态.md",
+    "2.0": "2.0 Embedding模型/2.Embedding模型.md",
+    "2.1": "2.1 LLM训练框架/2.大模型训练框架.md",
+    "2.2": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+    "2.3": "2.3 LLM评估框架/2.LLM模型评估.md",
+    "2.4": "2.4 RLHF/2.RLHF.md",
+    "3.0": "3.0 MCP+A2A/3.MCP+A2A.md",
+    "3.1": "3.1 RAG+workflow/3.RAG+workflow.md",
+    "3.2": "3.2 Agent/3.Agent.md",
+    "3.3": "3.3 DeepSearch/3.DeepSearch.md",
+    "3.4": "3.4 GraphRAG/3.GraphRAG.md",
+    "3.5": "3.5 NLP2SQL/3.NL2SQL.md",
+    "3.6": "3.6 AI Popular Framework/3.AI Popular Framework.md",
+    "3.7": "3.7 AI Robot/3.AIRobot.md",
+    "4.apps": "4.AI 应用/4.AI应用.md",
+    "5.products": "5.AI产品/5.AI产品.md",
+    "7.projects": "7.AI项目推荐/7.AI项目推荐.md",
+    "11.skills": "11.Skills/11.skills.md",
+}
+
+SIMPLE_MARKER_PATTERN = re.compile(
+    r"(<!-- AUTO:(?P<name>[A-Z0-9_]+) -->)(.*?)(<!-- /AUTO:(?P=name) -->)",
+    re.DOTALL,
+)
+COUNT_MARKER_PATTERN = re.compile(
+    r"(<!-- AUTO:COUNT_(?P<lang>ZH|EN):(?P<key>[A-Za-z0-9._-]+) -->)"
+    r"(.*?)"
+    r"(<!-- /AUTO:COUNT_(?P=lang):(?P=key) -->)",
+    re.DOTALL,
+)
+
+
+@dataclass(frozen=True)
+class RepoMetadata:
+    latest_issue: int
+    prev_issue: int
+    total_entries_raw: int
+    total_entries_label: str
+    topic_counts: dict[str, int]
+
+
+def parse_frontmatter(text: str) -> dict[str, str]:
+    """Parse flat key: value frontmatter from weeklyHighlights/latest.md."""
+    if not text.startswith("---\n"):
+        return {}
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        return {}
+    meta: dict[str, str] = {}
+    for line in text[4:end].splitlines():
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        meta[key.strip()] = value.strip()
+    return meta
+
+
+def parse_latest_issue(repo_root: Path) -> int:
+    """Read `latest_issue` from `weeklyHighlights/latest.md` frontmatter."""
+    latest_path = repo_root / "weeklyHighlights" / "latest.md"
+    if not latest_path.exists():
+        raise FileNotFoundError(f"Latest weekly pointer does not exist: {latest_path}")
+    meta = parse_frontmatter(latest_path.read_text(encoding="utf-8"))
+    raw_issue = meta.get("latest_issue")
+    if raw_issue is None or not raw_issue.isdigit():
+        raise ValueError(f"Unable to parse integer latest_issue from {latest_path}")
+    return int(raw_issue)
+
+
+def count_markdown_h2(path: Path) -> int:
+    """Count Markdown level-2 headings (`^##\\s+`) in a topic file."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    return len(H2_HEADING_PATTERN.findall(text))
+
+
+def format_total_entries_label(total_raw: int) -> str:
+    """Floor totals >= 100 to the nearest hundred with comma grouping and `+` suffix."""
+    if total_raw >= 100:
+        floored = (total_raw // 100) * 100
+        return f"{floored:,}+"
+    return f"{max(0, total_raw)}+"
+
+
+def collect_repo_metadata(
+    repo_root: Path,
+    *,
+    issue_override: int | None = None,
+) -> RepoMetadata:
+    """Scan repository topics and latest weekly metadata deterministically."""
+    resolved_root = repo_root.expanduser().resolve()
+    latest_issue = issue_override if issue_override is not None else parse_latest_issue(resolved_root)
+    prev_issue = max(0, latest_issue - 1)
+
+    topic_counts: dict[str, int] = {}
+    for key, rel_path in TOPIC_COUNT_PATHS.items():
+        target = resolved_root / rel_path
+        if target.is_file():
+            topic_counts[key] = count_markdown_h2(target)
+
+    total_raw = 0
+    for child in sorted(resolved_root.iterdir()):
+        if not child.is_dir() or not NUMBERED_DIR_PATTERN.match(child.name):
+            continue
+        for md_file in sorted(child.rglob("*.md")):
+            if md_file.is_file():
+                total_raw += count_markdown_h2(md_file)
+
+    total_label = format_total_entries_label(total_raw)
+    return RepoMetadata(
+        latest_issue=latest_issue,
+        prev_issue=prev_issue,
+        total_entries_raw=total_raw,
+        total_entries_label=total_label,
+        topic_counts=topic_counts,
+    )
+
+
+def build_simple_replacements(metadata: RepoMetadata) -> dict[str, str]:
+    """Build exact replacement strings for non-parameterized AUTO markers."""
+    issue = metadata.latest_issue
+    prev_issue = metadata.prev_issue
+    total_label = metadata.total_entries_label
+    total_urlencoded = quote(total_label, safe="")
+
+    weekly_badge = (
+        '<a href="./weeklyHighlights/latest.md">'
+        f'<img src="https://img.shields.io/badge/Weekly-Issue%20{issue}-0EA5E9'
+        f'?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue {issue}" />'
+        "</a>"
+    )
+    entries_badge_zh = (
+        '<a href="#-五大模块全景导航">'
+        f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
+        f'?style=flat-square&logo=bookstack&logoColor=white" '
+        f'alt="{total_label} Curated Entries" />'
+        "</a>"
+    )
+    entries_badge_en = (
+        '<a href="#-five-pillar-atlas">'
+        f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
+        f'?style=flat-square&logo=bookstack&logoColor=white" '
+        f'alt="{total_label} Curated Entries" />'
+        "</a>"
+    )
+
+    return {
+        "WEEKLY_BADGE_ZH": weekly_badge,
+        "WEEKLY_BADGE_EN": weekly_badge,
+        "ENTRIES_BADGE_ZH": entries_badge_zh,
+        "ENTRIES_BADGE_EN": entries_badge_en,
+        "LATEST_NAV_ZH": f'<a href="./weeklyHighlights/latest.md">最新周报（第 {issue} 期）</a>',
+        "LATEST_NAV_EN": f'<a href="./weeklyHighlights/latest.md">Latest Weekly (Issue {issue})</a>',
+        "ISSUE_NUM": str(issue),
+        "PREV_ISSUE_NUM": str(prev_issue),
+        "TOTAL_ENTRIES": total_label,
+    }
+
+
+def apply_readme_metadata(text: str, metadata: RepoMetadata) -> tuple[str, int]:
+    """Idempotently replace all known paired AUTO markers in a README document."""
+    simple_map = build_simple_replacements(metadata)
+    replacements = 0
+
+    def replace_simple(match: re.Match[str]) -> str:
+        nonlocal replacements
+        name = match.group("name")
+        if name not in simple_map:
+            return match.group(0)
+        new_value = simple_map[name]
+        if match.group(3) != new_value:
+            replacements += 1
+        return f"{match.group(1)}{new_value}{match.group(4)}"
+
+    def replace_count(match: re.Match[str]) -> str:
+        nonlocal replacements
+        lang = match.group("lang")
+        key = match.group("key")
+        if key not in metadata.topic_counts:
+            return match.group(0)
+        count = metadata.topic_counts[key]
+        new_value = f"{count} 条" if lang == "ZH" else f"{count} entries"
+        if match.group(4) != new_value:
+            replacements += 1
+        return f"{match.group(1)}{new_value}{match.group(5)}"
+
+    updated = SIMPLE_MARKER_PATTERN.sub(replace_simple, text)
+    updated = COUNT_MARKER_PATTERN.sub(replace_count, updated)
+    return updated, replacements
+
+
+def sync_readme_metadata(
+    repo_root: Path = DEFAULT_REPO_ROOT,
+    *,
+    issue_override: int | None = None,
+    dry_run: bool = False,
+    check: bool = False,
+    target_files: tuple[str, ...] = DEFAULT_TARGET_FILES,
+) -> dict[str, object]:
+    """Refresh paired AUTO markers in README files and return a structured report."""
+    resolved_root = repo_root.expanduser().resolve()
+    metadata = collect_repo_metadata(resolved_root, issue_override=issue_override)
+
+    file_reports: dict[str, dict[str, object]] = {}
+    changed_files: list[str] = []
+
+    for rel_name in target_files:
+        path = resolved_root / rel_name
+        if not path.is_file():
+            file_reports[rel_name] = {
+                "exists": False,
+                "changed": False,
+                "replacements": 0,
+            }
+            continue
+
+        original = path.read_text(encoding="utf-8")
+        updated, replacement_count = apply_readme_metadata(original, metadata)
+        changed = updated != original
+        if changed:
+            changed_files.append(rel_name)
+            if not dry_run and not check:
+                path.write_text(updated, encoding="utf-8")
+
+        file_reports[rel_name] = {
+            "exists": True,
+            "changed": changed,
+            "replacements": replacement_count,
+        }
+
+    return {
+        "repo_root": str(resolved_root),
+        "latest_issue": metadata.latest_issue,
+        "prev_issue": metadata.prev_issue,
+        "total_entries_raw": metadata.total_entries_raw,
+        "total_entries_label": metadata.total_entries_label,
+        "topic_counts": dict(sorted(metadata.topic_counts.items())),
+        "files": file_reports,
+        "changed_files": changed_files,
+        "needs_update": bool(changed_files),
+        "dry_run": dry_run,
+        "check": check,
+    }
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Synchronize AUTO-marked weekly badges, issue numbers, total entries, "
+            "and per-topic counts in README.md and README-EN.md."
+        )
+    )
+    parser.add_argument(
+        "--repo-root",
+        default=str(DEFAULT_REPO_ROOT),
+        help="Path to the AI-Compass repository root (default: auto-detected).",
+    )
+    parser.add_argument(
+        "--issue",
+        type=int,
+        default=None,
+        help="Override latest_issue instead of reading weeklyHighlights/latest.md.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Check whether README files are out of sync without writing; exit 1 if updates are needed.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print JSON summary without writing files.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    try:
+        report = sync_readme_metadata(
+            Path(args.repo_root),
+            issue_override=args.issue,
+            dry_run=args.dry_run,
+            check=args.check,
+        )
+    except Exception as exc:  # pragma: no cover - CLI entrypoint
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.check and report["needs_update"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
