@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，累计 56 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），累计 67 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条已完成专题与台账归档，待发布与回执关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -66,6 +66,431 @@
 | [62](https://github.com/tingaicompass/AI-Compass/issues/62) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/62#issuecomment-7541916603) | `lmdk321321` | 2026-12-07T02:10:59Z | [GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62) |
 | [63](https://github.com/tingaicompass/AI-Compass/issues/63) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/63#issuecomment-7541917845) | `fangnster` | 2026-12-07T17:11:41Z | [千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63) |
 | [64](https://github.com/tingaicompass/AI-Compass/issues/64) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/64#issuecomment-7541919100) | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
+| [65](https://github.com/tingaicompass/AI-Compass/issues/65) | open | `zhangxingmao` | 2026-12-09T18:04:26Z | [BeardStyles · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-65) |
+| [66](https://github.com/tingaicompass/AI-Compass/issues/66) | open | `piano505` | 2026-12-10T08:14:29Z | [NiceAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-66) |
+| [67](https://github.com/tingaicompass/AI-Compass/issues/67) | open | `EthanYoQ` | 2026-12-10T14:16:45Z | [书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e) |
+| [68](https://github.com/tingaicompass/AI-Compass/issues/68) | open | `io-oi-ai` | 2026-12-11T02:22:19Z | [Inplain · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-68) |
+| [69](https://github.com/tingaicompass/AI-Compass/issues/69) | open | `morningstar-code` | 2026-12-11T02:48:26Z | [Unbound AI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-69) |
+| [70](https://github.com/tingaicompass/AI-Compass/issues/70) | open | `Pzalms` | 2026-12-11T12:45:48Z | [AX Engine SGLang · LLM 推理框架+部署](../2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md#github-issue-70) |
+| [72](https://github.com/tingaicompass/AI-Compass/issues/72) | open | `La-fe` | 2026-12-12T04:22:28Z | [VeeGen · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-72) |
+| [73](https://github.com/tingaicompass/AI-Compass/issues/73) | open | `cscxigua` | 2026-12-12T05:26:51Z | [水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73) |
+| [74](https://github.com/tingaicompass/AI-Compass/issues/74) | open | `setro1403` | 2026-12-12T19:22:52Z | [Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74) |
+| [75](https://github.com/tingaicompass/AI-Compass/issues/75) | open | `weiweiwang` | 2026-12-14T01:01:16Z | [Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75) |
+| [76](https://github.com/tingaicompass/AI-Compass/issues/76) | open | `io-oi-ai` | 2026-12-14T02:16:47Z | [SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76) |
+
+## 增量收录（2026-12-14）
+
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 11 条开放资源收录申请（新增 10 条、复用 1 条），已完成专题与台账归档。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #65 BeardStyles
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`zhangxingmao`
+- 创建时间：2026-12-09T18:04:26Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/65
+- 项目处理：[BeardStyles · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-65)
+
+按 AI 应用收录。已核对中文官网与定价页；保留闭源商业、注册试戴及未上传自拍付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：BeardStyles
+
+官网链接：https://beardstyles.org/zh
+
+所属分类：AI 应用 · 图像编辑与虚拟试戴
+
+一句话简介：上传自拍预览指定的胡须或髭须造型，帮助用户在修剪前比较效果。
+
+核心特性：
+- 从图鉴选定具名胡须造型，用上传的自拍生成试戴预览。
+- 使用免费问答按脸型、长度和生长情况筛选造型，无需上传照片。
+- 通过公开图鉴了解各造型，并分享参考效果用于理发沟通。
+
+适用人群/场景：想先比较日常胡须造型再修剪的用户，或需要与理发师沟通目标效果的人。
+
+是否开源/免费/付费：闭源，采用免费功能加可选付费方式。图鉴和问答免费。AI 预览需注册，新账号有一次性免费额度，后续可选择购买点数或订阅。
+
+相关补充链接：[造型问答](https://beardstyles.org/zh/beard-style-finder) · [官方定价](https://beardstyles.org/pricing)
+
+提交人备注：代表 BeardStyles 团队投稿。图像预览基于用户自行提供的自拍。
+
+</details>
+
+### #66 NiceAI
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`piano505`
+- 创建时间：2026-12-10T08:14:29Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/66
+- 项目处理：[NiceAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-66)
+
+按 AI 产品收录。已核对官网、接入 Wiki 与无 Key 请求 `/v1/models` 返回 401；保留闭源按量计费、无赠送额度及未付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：NiceAI
+官网链接：https://niceai.dev
+所属分类：产品与工具模块 / AI 产品（模型 API 中转入口）
+一句话简介：基于 sub2api 的 AI API 中转站，一个 Key 可以用 OpenAI、Claude、Gemini 三种原生协议调用模型。
+核心特性：
+- OpenAI 兼容客户端填 `https://api.niceai.dev/v1`；Claude Code 等 Claude 客户端填 `https://api.niceai.dev`（不加 /v1）；Gemini 原生协议走 `/v1beta`
+- 邮箱注册，控制台自建 API Key，Key 按分组绑定
+- wiki 里有 Cherry Studio、CC Switch、Claude Code 等常用客户端的接入说明和最小验证方法
+适用人群/场景：用 Claude Code / Codex / Cherry Studio 等工具、需要一个入口接多家模型的开发者
+是否开源/免费/付费：闭源商业服务，按量计费（按分组倍率），没有订阅，也没有注册赠送额度。各分组倍率会调整，以控制台和 wiki 说明为准。
+相关补充链接：
+- 接入文档：https://wiki.niceai.dev
+- 无 Key 调用 https://api.niceai.dev/v1/models 返回 HTTP 401
+提交人备注：站方自投（affiliated）。链接没有邀请或推广参数。不符合收录标准的话直接关掉就行，谢谢！
+
+</details>
+
+### #67 书童 Pagekin（长篇小说写作与修稿）
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`EthanYoQ`
+- 创建时间：2026-12-10T14:16:45Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/67
+- 项目处理：[书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e)
+
+复用第 62 期已归档的 AI 项目推荐条目与稳定锚点，并在 `4.AI 应用` 补充关联目录入口，方便从写作应用场景直达。已核对维护者更新后的官网（`https://www.orz.md/ai-novel-writer/`）与开源仓库（`https://github.com/EthanYoQ/Pagekin`）。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：书童 Pagekin
+官网链接：https://www.orz.md/ai-novel-writer/?utm_source=ai_compass&utm_medium=directory&utm_campaign=fiction_writing
+所属分类：4. AI 应用 → 1. AI写作。该栏目已有 OiaWrite 和白梦写作，建议补充一个可在桌面整理旧稿、使用本地模型的选择。
+
+一句话简介：Pagekin 是面向长篇小说作者的开源桌面写作软件，支持导入已有稿件、规划章节，并在修稿时检查前后设定。
+
+核心特性：
+- 导入旧稿时先预览分章，作者可以核对章节边界，再决定如何导入。
+- 章节蓝图、正文与审稿在同一项目内，方便返回原文核对人物掌握的信息和故事时间线。
+- 可连接本地模型，也可自行配置外部模型服务。
+
+适用人群/场景：手头已有长篇初稿、正在整理旧章节或检查连续性的小说作者。
+是否开源/免费/付费：桌面软件免费开源；使用外部模型服务可能产生服务商费用。
+相关补充链接：[GitHub 源码与下载](https://github.com/EthanYoQ/Pagekin) · [中文审稿演示](https://www.orz.md/ai-novel-writer/demo/)
+提交人备注：我是项目维护者，按贵仓库的资源申请流程自荐。可先用公开样稿或演示核对适用场景。
+
+</details>
+
+### #68 Inplain
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`io-oi-ai`
+- 创建时间：2026-12-11T02:22:19Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/68
+- 项目处理：[Inplain · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-68)
+
+按 AI 应用收录，并在 `3.0 MCP+A2A` 建立关联。已核对官网与 MIT 开源 CLI/MCP 仓库；保留托管服务积分/订阅及未执行付费导出实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Inplain
+官网链接：https://inplain.app
+所属分类：AI 工具 / 演示文稿与文档
+一句话简介：把 ChatGPT、Claude、Codex、Cursor 的输出做成可编辑的演示文稿、报告和仪表盘，并用在线链接分享。
+核心特性：
+- 可编辑的演示文稿、报告、表格和仪表盘，在线链接随修改更新
+- 可导出 PPTX、DOCX、XLSX、PDF
+- 开源（MIT）CLI 和 MCP server，供 Claude Code、Cursor、Codex 使用
+适用人群/场景：需要把 AI 输出整理成可分享文档的人，以及使用编程代理的开发者
+是否开源/免费/付费：CLI 与 MCP 开源（https://github.com/io-oi-ai/inplain）；免费版每月 50 积分，Pro $20/月
+相关补充链接：与 plain.com 无关
+提交人备注：我是该产品的维护者。
+
+</details>
+
+### #69 Unbound AI
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`morningstar-code`
+- 创建时间：2026-12-11T02:48:26Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/69
+- 项目处理：[Unbound AI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-69)
+
+按 AI 产品收录，并在 `4.AI 应用` 建立关联。已核对官网、API 文档与 OpenAPI 3.1.0 定义；保留商业积分计费与未执行付费 API 实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+## Tool or project name
+
+Unbound AI
+
+## Official website
+
+https://useunbound.ai
+
+## Suggested category
+
+AI model services and developer tools
+
+## One-sentence summary
+
+Unbound AI provides a multi-model workspace and an OpenAI-compatible API for developers building with AI.
+
+## Key features
+
+- Discover models from multiple providers in the model catalog.
+- Chat with AI models and generate images and videos in the web app.
+- Use documented endpoints for chat, embeddings, image generation, and video generation.
+
+## Target users / use cases
+
+Developers evaluating models for chat and media workflows, and teams integrating supported model capabilities into their applications.
+
+## Open source / free / paid
+
+Commercial service. The web app has a free plan. Developer API usage is credit-based.
+
+## Additional links
+
+- [API documentation](https://useunbound.ai/docs/api)
+- [OpenAPI specification](https://useunbound.ai/openapi.json)
+- [Official logo](https://useunbound.ai/icon.svg)
+
+## Submitter notes
+
+Submitted on behalf of the Unbound AI team for editorial review.
+
+</details>
+
+### #70 AX Engine SGLang
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`Pzalms`
+- 创建时间：2026-12-11T12:45:48Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/70
+- 项目处理：[AX Engine SGLang · LLM 推理框架+部署](../2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md#github-issue-70)
+
+按 LLM 推理框架+部署收录，并在 `7.AI项目推荐` 建立关联。已核对 Apache-2.0 开源仓库、v1.0.0 Release 与 Jetson Thor 基准报告；保留硬件要求与未本地独立复测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**Tool or project name**
+AX Engine SGLang
+
+**Official website**
+https://github.com/defai-digital/ax-engine-sglang
+
+**Suggested category**
+Products and Tools, with a link from Development Resources for local inference.
+
+**One-sentence summary**
+AX Engine adds hardware- and model-specific speculative decoding to SGLang 1.0.0 for local NVIDIA inference.
+
+**Key features**
+
+- Accepted-prefix recurrent-state replay for DFlash2.
+- Tree, batched-tree and chain verification paths for supported workloads.
+- Reproducible comparisons with stock SGLang, including measured serving throughput, p95 latency and exact-output checks.
+
+**Target users / use cases**
+Engineers serving open-weight models on NVIDIA Hopper, Blackwell or Jetson Thor. The report shows how to compare serving throughput when different speculative paths can affect output agreement.
+
+**Open source / free / paid**
+Apache-2.0 source with local deployment. A supported GPU is required. Model checkpoints are obtained separately under their own terms.
+
+**Additional links**
+[Release and installation files](https://github.com/defai-digital/ax-engine-sglang/releases/tag/v1.0.0) · [Jetson Thor benchmark and reproduction notes](https://github.com/defai-digital/ax-engine-sglang/blob/16bc3411c3932c6b273f9ec220913659056cd0cd/results/sglang_v1_stock_vs_ax_thor_2026-12-10/REPORT.md)
+
+**Submitter notes**
+I work on AX Engine. One Jetson Thor serving Qwen3.8-27B NVFP4 at eight clients produced 114.76 aggregate output tokens/s on stock SGLang DFlash2 block 8, 139.96 with AX replay at the same block size, and 150.51 with the AX 32-node tree. The reported exact-token checks use repeated prompts. Feedback on the classification or an independent rerun is welcome.
+
+![Jetson Thor benchmark from one to eight concurrent clients](https://global.discourse-cdn.com/nvidia/original/4X/4/d/7/4d726afc4fcc12fda3dfb3aa0b5595c0dd140a2d.jpeg)
+
+</details>
+
+### #72 VeeGen
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`La-fe`
+- 创建时间：2026-12-12T04:22:28Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/72
+- 项目处理：[VeeGen · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-72)
+
+按 AI 应用收录，并在 `1.4 LLM合集-多模态` 建立关联。已核对官网首页定位；保留闭源 Freemium 收费及未执行视频生成实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**Tool or project name**
+VeeGen
+
+**Official website**
+https://veegen.ai/
+
+**Suggested category**
+AI video generation / image to video
+
+**One-sentence summary**
+VeeGen turns a still illustration into a video from a motion prompt and can use a second image to specify the ending frame.
+
+**Key features**
+
+- Direct motion in a selected area of the image.
+- Generate a transition between two supplied images.
+- Export the result as an MP4.
+
+**Target users and use case**
+For a storyboard exercise, an animation student can draw two keyframes and compare several prompts for the movement between them. The source drawings stay the same while the direction changes.
+
+**Pricing**
+Freemium, with paid generation options.
+
+**Submitter notes**
+Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
+
+</details>
+
+### #73 水果 AI 中转站
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`cscxigua`
+- 创建时间：2026-12-12T05:26:51Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/73
+- 项目处理：[水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73)
+
+按 AI 产品收录。已核对官网、免登录 JSON 模型目录与 Claude Code 接入教程；保留运营方自投披露、按量计费、并发队列上限与未执行付费调用实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+标题：资源收录申请：水果 AI 中转站
+
+工具名称：水果 AI 中转站
+官网链接：https://www.cscxigua.com
+所属分类：产品与工具模块 / AI 产品（多模型中转 API 入口）
+一句话简介：一个 Base URL 同时提供 Anthropic 与 OpenAI 兼容协议，可调 Claude、GPT、Gemini、DeepSeek，按量计费，DeepSeek 超省版不限量免费。
+核心特性：
+- 双协议入口：Anthropic 协议 `https://api.cscxigua.com`（Claude Code / Anthropic SDK，末尾不加 /v1），OpenAI 兼容协议 `https://api.cscxigua.com/v1`（Codex CLI / OpenAI SDK），同一把 Key 换模型不用换地址
+- 免登录可查的公开目录与价格：https://www.cscxigua.com/hub-api/catalog ，每条含输入价、输出价、缓存读写价与相对官方价的节省比例
+- 主力模型实付价（USD / 1M tokens，输入 / 输出，以目录当前页为准）：claude-sonnet-5-5 $0.36 / $1.80（约 0.18x）、claude-opus-5-5 $0.47952 / $2.39784（约 0.12x）、gpt-6.2-astra $0.912 / $4.56（约 0.11x）、gpt-6.2-sol $0.228 / $1.14（约 0.11x）、gemini-4-carbon $1.92 / $9.60（约 0.48x）、gemini-4-hydrogen $0.48 / $2.40（约 0.32x）
+- 免费型号：`deepseek-v4.1-flash-eco` 不限量免费、不扣余额、不需要先充值；余额为负时该免费型号也会被 403 拦下
+- 注册门槛：邮箱注册，无邀请码、无注册天数限制；注册与发验证码前有一次浏览器端校验挑战，纯脚本直调注册接口会返回「浏览器校验缺失」
+- 有并发排队上限：超高并发会返回 429 `gateway_queue_full`，批量任务需自行控并发重试
+- 附公开接入教程：Claude Code 接入 https://www.cscxigua.com/guides/claude-code.html ，免费 DeepSeek 接入 https://www.cscxigua.com/guides/free-deepseek.html
+适用人群/场景：需要统一模型入口的开发者；Claude Code / Codex / Cursor 等客户端用户；想用零成本型号做模型对比和成本核算的人
+是否开源/免费/付费：闭源商业服务。按量计费，余额全站通用；注册赠送人民币 ¥1 体验额度，可用于全站所有模型；另有上述不限量免费的 DeepSeek 超省版。无邀请返利，也没有 aff 链接。
+相关补充链接：
+- 价格页：https://www.cscxigua.com/#api/prices
+- 公开模型目录（JSON）：https://www.cscxigua.com/hub-api/catalog
+- 客户工作台：https://www.cscxigua.com/workbench.html
+提交人备注：我是水果 AI 中转站的运营方（GitHub 账号 cscxigua），本条为运营方自投，如实披露身份。价格、模型可用性以官网目录当前页为准，未请维护者做付费排名。如需限额测试 Key 做实测可以提供。
+
+</details>
+
+### #74 Kismets AI 紫微排盘与单题解读
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`setro1403`
+- 创建时间：2026-12-12T19:22:52Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/74
+- 项目处理：[Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74)
+
+按 AI 应用收录。已核对中文体验页；保留面向成年人文化娱乐定位、单题积分计费与未执行付费解读实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　Kismets AI 紫微
+**官网链接**　[中文体验页](https://ziwei.fatehash.com/zh?utm_source=aicompass&utm_medium=directory&utm_campaign=ml2026&utm_content=fivemin)
+**所属分类**　AI 应用 · 传统文化
+**一句话简介**　把排盘时的时间校正展示出来，方便在读 AI 解读前先核对输入。
+
+**核心特性**
+- 选出生城市后，可以核对真太阳时偏差和时辰是否变化。
+- 登录后可免费查看命盘和性格速览。
+- 选一个具体问题，也可以自拟题目，按次获取 AI 解读。
+
+**适用场景**　只记得出生时间前后差五分钟，这个误差要紧吗？用虚构日期 2000 年 2 月 10 日、北京、UTC+8 做两组对照。该例校正约为减 28.5 分钟。
+
+| 记录时间 | 用两端分别试算 | 校正后约为 | 跨时辰吗 |
+| --- | --- | --- | --- |
+| 15:15 前后五分钟 | 15:10、15:20 | 14:41、14:51 | 都在未时 |
+| 15:30 前后五分钟 | 15:25、15:35 | 14:56、15:06 | 未时和申时 |
+
+第二组要保留两种可能，不能靠哪段解读更像自己来确定出生时间。换日期或城市要重新算偏差。
+
+**费用**　上表可以用免费排盘核对。可选的单题解读每题 15 积分，美元基础包 US$3.99 含 20 积分，用一次余 5 积分。
+
+**提交人备注**　项目方自荐。面向成年人，供文化体验和娱乐。请勿在公开评论中贴真实生辰。
+
+</details>
+
+### #75 Telo Health by BlynkAI
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`weiweiwang`
+- 创建时间：2026-12-14T01:01:16Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/75
+- 项目处理：[Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75)
+
+按 MCP+A2A 收录，并在 `4.AI 应用` 建立关联。已核对中文官网与 Apple Health MCP 指南页；保留 App Store 免费含内购及未在实机联调 OAuth MCP 的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**：Telo Health by BlynkAI
+
+**官网链接**：https://telo.blynkai.app/zh/
+
+**所属分类**：应用实践 / MCP，Apple健康数据连接
+
+**一句话简介**：在iPhone上同步Apple健康的睡眠、HRV和运动记录，并授权兼容的AI助手查询支持的数据。
+
+**核心特性**
+
+- 将已同步的Apple健康记录与每日状态和健康日志放在一起查看。
+- 提供只读MCP连接，通过OAuth授权，可在Telo内撤销访问。
+- 中文指南列出数据覆盖范围、缺少记录时的排查步骤，以及如何核对一次运动的开始时间和时长。
+
+**适用人群 / 场景**：想了解如何用Claude Desktop或Codex查询个人Apple健康记录的iPhone用户，以及需要参考只读OAuth流程的MCP开发者。
+
+**定价**：App Store免费下载，提供可选内购。外部助手的连接条件以对应平台及官网指南为准。
+
+**相关补充链接**：[中文MCP指南](https://telo.blynkai.app/zh/apple-health-mcp/) · [App Store](https://apps.apple.com/app/id6761092493)
+
+**备注**：由Telo开发方BlynkAI提交。指南示例使用演示数据。
+
+</details>
+
+### #76 SkillHubs
+
+- 状态：`open`（核验日期：2026-12-14）
+- 作者：`io-oi-ai`
+- 创建时间：2026-12-14T02:16:47Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/76
+- 项目处理：[SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76)
+
+按 Skills 收录，并在 `3.2 Agent` 建立关联。已核对官网、使用指南与开源仓库；保留免费浏览加 Pro 订阅及使用社区 Skill 前需审阅内容的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：SkillHubs
+官网链接：https://skillhubs.cc
+所属分类：AI 工具 / AI Agent Skills
+一句话简介：发现和分享精选 AI Agent Skills 的集合站。
+核心特性：
+- Skill 是结构化的 Markdown 文件，包含背景、步骤和输出格式，教 AI Agent 完成写 PRD、数据分析、周报等具体任务
+- 可按角色、场景和精选集浏览和搜索
+- 下载 .md 文件放进 Claude Code 的 .claude/skills/ 目录，或粘贴到 Cursor、ChatGPT 的自定义指令里
+- 任何人都可以创建和分享 Skill；支持中英文
+适用人群/场景：使用 Claude Code、Cursor、ChatGPT 等 AI Agent 的开发者和各岗位用户
+是否开源/免费/付费：源码在 GitHub（https://github.com/io-oi-ai/Skillhub）；免费浏览，Pro 每月 9.99 美元
+相关补充链接：使用指南 https://skillhubs.cc/guide
+提交人备注：我是该产品的维护者。
+
+</details>
 
 ## 增量收录（2026-12-09）
 
