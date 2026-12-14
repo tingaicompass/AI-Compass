@@ -1,0 +1,241 @@
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+import sync_readme_metadata as mod  # noqa: E402
+
+
+def _make_h2_doc(count: int) -> str:
+    return "# Title\n\n" + "\n\n".join(f"## Item {idx}\n\nBody {idx}." for idx in range(1, count + 1)) + "\n"
+
+
+def _create_fixture_repo(tmp_path: Path, issue: int = 71) -> Path:
+    weekly_dir = tmp_path / "weeklyHighlights"
+    weekly_dir.mkdir(parents=True)
+    (weekly_dir / "latest.md").write_text(
+        "---\n"
+        "id: weekly-highlights-latest\n"
+        "type: pointer\n"
+        f"latest_issue: {issue}\n"
+        f"latest_file: ./{issue}.md\n"
+        "latest_title: Test Weekly\n"
+        "published_at: 2026-12-21\n"
+        "last_updated: 2026-12-21\n"
+        "---\n",
+        encoding="utf-8",
+    )
+
+    topic_specs = {
+        "1.4 LLM合集-多模态/多模态.md": 630,
+        "1.3 LLM合集-语言/1.LLM合集-语言.md": 150,
+        "2.1 LLM训练框架/2.大模型训练框架.md": 18,
+        "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md": 61,
+        "2.3 LLM评估框架/2.LLM模型评估.md": 62,
+        "3.0 MCP+A2A/3.MCP+A2A.md": 17,
+        "3.1 RAG+workflow/3.RAG+workflow.md": 23,
+        "3.2 Agent/3.Agent.md": 310,
+        "3.7 AI Robot/3.AIRobot.md": 29,
+        "4.AI 应用/4.AI应用.md": 140,
+        "5.AI产品/5.AI产品.md": 180,
+        "7.AI项目推荐/7.AI项目推荐.md": 135,
+        "11.Skills/11.skills.md": 21,
+        "11.blog/1.coding/sample.md": 2250,
+    }
+    for rel_path, count in topic_specs.items():
+        target = tmp_path / rel_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(_make_h2_doc(count), encoding="utf-8")
+
+    # Total H2 across numbered dirs = 4026 -> 4,000+
+    (tmp_path / "README.md").write_text(
+        "Header untouched.\n"
+        "<!-- AUTO:WEEKLY_BADGE_ZH -->old<!-- /AUTO:WEEKLY_BADGE_ZH -->\n"
+        "<!-- AUTO:ENTRIES_BADGE_ZH -->old<!-- /AUTO:ENTRIES_BADGE_ZH -->\n"
+        "<!-- AUTO:LATEST_NAV_ZH -->old<!-- /AUTO:LATEST_NAV_ZH -->\n"
+        "第 <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM --> 期 / "
+        "上期 <!-- AUTO:PREV_ISSUE_NUM -->69<!-- /AUTO:PREV_ISSUE_NUM --> / "
+        "又一处 <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->\n"
+        "总条目 <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES -->\n"
+        "多模态 <!-- AUTO:COUNT_ZH:1.4 -->622 条<!-- /AUTO:COUNT_ZH:1.4 -->\n"
+        "智能体 <!-- AUTO:COUNT_ZH:3.2 -->303 条<!-- /AUTO:COUNT_ZH:3.2 -->\n"
+        "Skills <!-- AUTO:COUNT_ZH:11.skills -->19 条<!-- /AUTO:COUNT_ZH:11.skills -->\n"
+        "未知标记 <!-- AUTO:UNKNOWN_TAG -->keep-me<!-- /AUTO:UNKNOWN_TAG -->\n"
+        "缺失专题 <!-- AUTO:COUNT_ZH:1.1 -->keep-1.1<!-- /AUTO:COUNT_ZH:1.1 -->\n"
+        "Footer untouched.\n",
+        encoding="utf-8",
+    )
+
+    (tmp_path / "README-EN.md").write_text(
+        "EN Header untouched.\n"
+        "<!-- AUTO:WEEKLY_BADGE_EN -->old<!-- /AUTO:WEEKLY_BADGE_EN -->\n"
+        "<!-- AUTO:ENTRIES_BADGE_EN -->old<!-- /AUTO:ENTRIES_BADGE_EN -->\n"
+        "<!-- AUTO:LATEST_NAV_EN -->old<!-- /AUTO:LATEST_NAV_EN -->\n"
+        "Issues 1–<!-- AUTO:PREV_ISSUE_NUM -->69<!-- /AUTO:PREV_ISSUE_NUM -->\n"
+        "Current Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->\n"
+        "Total <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES -->\n"
+        "Apps <!-- AUTO:COUNT_EN:4.apps -->136 entries<!-- /AUTO:COUNT_EN:4.apps -->\n"
+        "Products <!-- AUTO:COUNT_EN:5.products -->177 entries<!-- /AUTO:COUNT_EN:5.products -->\n"
+        "Projects <!-- AUTO:COUNT_EN:7.projects -->129 entries<!-- /AUTO:COUNT_EN:7.projects -->\n"
+        "EN Footer untouched.\n",
+        encoding="utf-8",
+    )
+    return tmp_path
+
+
+def test_format_total_entries_label_rounding() -> None:
+    assert mod.format_total_entries_label(3919) == "3,900+"
+    assert mod.format_total_entries_label(4000) == "4,000+"
+    assert mod.format_total_entries_label(105) == "100+"
+    assert mod.format_total_entries_label(42) == "42+"
+    assert mod.format_total_entries_label(0) == "0+"
+
+
+def test_sync_replaces_all_contract_markers_and_is_idempotent(tmp_path: Path) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=71)
+
+    report = mod.sync_readme_metadata(repo)
+
+    assert report["latest_issue"] == 71
+    assert report["prev_issue"] == 70
+    assert report["total_entries_raw"] == 4026
+    assert report["total_entries_label"] == "4,000+"
+    assert report["needs_update"] is True
+    assert report["changed_files"] == ["README.md", "README-EN.md"]
+
+    zh = (repo / "README.md").read_text(encoding="utf-8")
+    assert (
+        '<!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md">'
+        '<img src="https://img.shields.io/badge/Weekly-Issue%2071-0EA5E9'
+        '?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 71" /></a>'
+        "<!-- /AUTO:WEEKLY_BADGE_ZH -->"
+    ) in zh
+    assert (
+        '<!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航">'
+        '<img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5'
+        '?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a>'
+        "<!-- /AUTO:ENTRIES_BADGE_ZH -->"
+    ) in zh
+    assert (
+        '<!-- AUTO:LATEST_NAV_ZH --><a href="./weeklyHighlights/latest.md">'
+        "最新周报（第 71 期）</a><!-- /AUTO:LATEST_NAV_ZH -->"
+    ) in zh
+    assert zh.count("<!-- AUTO:ISSUE_NUM -->71<!-- /AUTO:ISSUE_NUM -->") == 2
+    assert "<!-- AUTO:PREV_ISSUE_NUM -->70<!-- /AUTO:PREV_ISSUE_NUM -->" in zh
+    assert "<!-- AUTO:TOTAL_ENTRIES -->4,000+<!-- /AUTO:TOTAL_ENTRIES -->" in zh
+    assert "<!-- AUTO:COUNT_ZH:1.4 -->630 条<!-- /AUTO:COUNT_ZH:1.4 -->" in zh
+    assert "<!-- AUTO:COUNT_ZH:3.2 -->310 条<!-- /AUTO:COUNT_ZH:3.2 -->" in zh
+    assert "<!-- AUTO:COUNT_ZH:11.skills -->21 条<!-- /AUTO:COUNT_ZH:11.skills -->" in zh
+    assert "<!-- AUTO:UNKNOWN_TAG -->keep-me<!-- /AUTO:UNKNOWN_TAG -->" in zh
+    assert "<!-- AUTO:COUNT_ZH:1.1 -->keep-1.1<!-- /AUTO:COUNT_ZH:1.1 -->" in zh
+    assert zh.startswith("Header untouched.\n")
+    assert zh.endswith("Footer untouched.\n")
+
+    en = (repo / "README-EN.md").read_text(encoding="utf-8")
+    assert (
+        '<!-- AUTO:WEEKLY_BADGE_EN --><a href="./weeklyHighlights/latest.md">'
+        '<img src="https://img.shields.io/badge/Weekly-Issue%2071-0EA5E9'
+        '?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 71" /></a>'
+        "<!-- /AUTO:WEEKLY_BADGE_EN -->"
+    ) in en
+    assert (
+        '<!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas">'
+        '<img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5'
+        '?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a>'
+        "<!-- /AUTO:ENTRIES_BADGE_EN -->"
+    ) in en
+    assert (
+        '<!-- AUTO:LATEST_NAV_EN --><a href="./weeklyHighlights/latest.md">'
+        "Latest Weekly (Issue 71)</a><!-- /AUTO:LATEST_NAV_EN -->"
+    ) in en
+    assert "<!-- AUTO:COUNT_EN:4.apps -->140 entries<!-- /AUTO:COUNT_EN:4.apps -->" in en
+    assert "<!-- AUTO:COUNT_EN:5.products -->180 entries<!-- /AUTO:COUNT_EN:5.products -->" in en
+    assert "<!-- AUTO:COUNT_EN:7.projects -->135 entries<!-- /AUTO:COUNT_EN:7.projects -->" in en
+    assert en.startswith("EN Header untouched.\n")
+    assert en.endswith("EN Footer untouched.\n")
+
+    # Second run must be a complete no-op.
+    second_report = mod.sync_readme_metadata(repo)
+    assert second_report["needs_update"] is False
+    assert second_report["changed_files"] == []
+    assert second_report["files"]["README.md"]["replacements"] == 0
+    assert second_report["files"]["README-EN.md"]["replacements"] == 0
+
+
+def test_cli_check_and_dry_run_do_not_write(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=71)
+    before_zh = (repo / "README.md").read_text(encoding="utf-8")
+    before_en = (repo / "README-EN.md").read_text(encoding="utf-8")
+
+    # --dry-run exits 0 and writes nothing
+    exit_code = mod.main(["--repo-root", str(repo), "--dry-run"])
+    assert exit_code == 0
+    dry_payload = json.loads(capsys.readouterr().out)
+    assert dry_payload["dry_run"] is True
+    assert dry_payload["needs_update"] is True
+    assert (repo / "README.md").read_text(encoding="utf-8") == before_zh
+    assert (repo / "README-EN.md").read_text(encoding="utf-8") == before_en
+
+    # --check exits 1 when out of sync and writes nothing
+    exit_code = mod.main(["--repo-root", str(repo), "--check"])
+    assert exit_code == 1
+    check_payload = json.loads(capsys.readouterr().out)
+    assert check_payload["check"] is True
+    assert check_payload["needs_update"] is True
+    assert (repo / "README.md").read_text(encoding="utf-8") == before_zh
+
+    # Real run writes changes and subsequent --check exits 0
+    assert mod.main(["--repo-root", str(repo)]) == 0
+    capsys.readouterr()
+    assert mod.main(["--repo-root", str(repo), "--check"]) == 0
+    clean_payload = json.loads(capsys.readouterr().out)
+    assert clean_payload["needs_update"] is False
+
+
+def test_issue_override_works_without_modifying_latest_md(tmp_path: Path) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=70)
+    report = mod.sync_readme_metadata(repo, issue_override=72, dry_run=True)
+
+    assert report["latest_issue"] == 72
+    assert report["prev_issue"] == 71
+    assert report["needs_update"] is True
+
+
+def test_missing_latest_md_raises(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        mod.parse_latest_issue(tmp_path)
+
+
+def test_real_repo_calibration_read_only() -> None:
+    """Verify deterministic counts against the live AI-Compass repo (read-only)."""
+    repo_root = TOOLS_DIR.parent
+    metadata = mod.collect_repo_metadata(repo_root)
+
+    assert metadata.latest_issue >= 70
+    assert metadata.prev_issue == metadata.latest_issue - 1
+    assert metadata.total_entries_raw >= 3900
+    assert metadata.total_entries_label.endswith("+")
+    for required_key in (
+        "1.4",
+        "1.3",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3.0",
+        "3.1",
+        "3.2",
+        "3.7",
+        "4.apps",
+        "5.products",
+        "7.projects",
+        "11.skills",
+    ):
+        assert required_key in metadata.topic_counts
+        assert metadata.topic_counts[required_key] > 0

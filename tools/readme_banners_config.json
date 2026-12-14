@@ -1,0 +1,617 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 540,
+    "device_scale_factor": 2,
+    "border_radius": 22
+  },
+  "banners": [
+    {
+      "id": "hero",
+      "layout": "hero",
+      "raw_bg": "hero_compass.jpg",
+      "bg_size": "1240px auto",
+      "bg_position": "right -10px center",
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.94) 47%, rgba(255,255,255,0.45) 60%, rgba(255,255,255,0.00) 70%)",
+      "zh": {
+        "output": "hero-zh.png",
+        "eyebrow": "AI-NATIVE KNOWLEDGE COMPASS · WEEKLY UPDATED",
+        "title_prefix": "AI-",
+        "title_accent": "Compass",
+        "subtitle": "全栈 AI 技术导航与知识生态系统 · 可一键接入 Coding Agent",
+        "subtitle_size": 17,
+        "pillars": [
+          {
+            "color": "#2563EB",
+            "title": "全栈 AI 知识图谱",
+            "desc": "多模态 600+ · Agent 300+ · 应用产品 440+"
+          },
+          {
+            "color": "#0891B2",
+            "title": "每周精选持续周更",
+            "desc": "每周主线研判，自动沉淀长期专题"
+          },
+          {
+            "color": "#7C3AED",
+            "title": "Coding Agent Skill",
+            "desc": "一句话挂载 Claude Code / Codex / Antigravity / WorkBuddy"
+          },
+          {
+            "color": "#059669",
+            "title": "入门与求职成长",
+            "desc": "AI 导航、课程、学术工具、面试与大厂开源"
+          }
+        ],
+        "footer_items": [
+          "数千条持续沉淀",
+          "持续周更前沿速览",
+          "中英双语同步",
+          "开源社区共建"
+        ]
+      },
+      "en": {
+        "output": "hero-en.png",
+        "eyebrow": "AI-NATIVE KNOWLEDGE COMPASS · UPDATED WEEKLY",
+        "title_prefix": "AI-",
+        "title_accent": "Compass",
+        "subtitle": "Full-Stack AI Navigation & Knowledge Ecosystem · Ready for Coding Agents",
+        "subtitle_size": 16,
+        "pillars": [
+          {
+            "color": "#2563EB",
+            "title": "Full-Stack AI Atlas",
+            "desc": "Multimodal 600+ · Agents 300+ · Apps 440+"
+          },
+          {
+            "color": "#0891B2",
+            "title": "Weekly Frontier Briefs",
+            "desc": "Weekly trend analysis synced to topic guides"
+          },
+          {
+            "color": "#7C3AED",
+            "title": "Coding Agent Skill",
+            "desc": "One-line Skill for Claude Code, Codex, Antigravity & WorkBuddy"
+          },
+          {
+            "color": "#059669",
+            "title": "Learning & Career",
+            "desc": "AI directories, courses, research, interviews & OSS"
+          }
+        ],
+        "footer_items": [
+          "Thousands of Entries",
+          "Updated Weekly",
+          "EN / ZH Bilingual",
+          "Open Source"
+        ]
+      }
+    },
+    {
+      "id": "agent-skill",
+      "layout": "workflow",
+      "raw_bg": "agent_skill_workflow.jpg",
+      "bg_size": "1040px auto",
+      "bg_position": "right 0px center",
+      "content_width": 768,
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,1.00) 0%, rgba(255,255,255,0.97) 44%, rgba(255,255,255,0.72) 54%, rgba(255,255,255,0.28) 62%, rgba(255,255,255,0.00) 70%)",
+      "zh": {
+        "output": "agent-skill-zh.png",
+        "eyebrow": "AI-NATIVE WORKFLOW · CODING AGENT SKILL",
+        "title": "一键挂载 Coding Agent 本地知识库",
+        "title_size": 31,
+        "subtitle": "将全仓精选专题与持续周更前沿转化为本地可检索 Skill，三层路由直出可验证答案",
+        "steps": [
+          {
+            "num": "01",
+            "color": "#2563EB",
+            "title": "一句话安装挂载",
+            "badge": "1-Line Setup",
+            "desc": "按 Install.md / install.sh 一键接入，无需云端依赖",
+            "chips": ["Claude Code", "Codex", "Antigravity", "WorkBuddy"]
+          },
+          {
+            "num": "02",
+            "color": "#0891B2",
+            "title": "三层本地知识路由检索",
+            "badge": "3-Layer Retrieval",
+            "desc": "最新周报增量 → SKILL.md 主题路由 → 0.*–11.* 长期沉淀专题",
+            "chips": ["latest.md", "topicRoutes", "0.*–11.*"]
+          },
+          {
+            "num": "03",
+            "color": "#059669",
+            "title": "可验证带溯源精准回答",
+            "badge": "Cited Output",
+            "desc": "直接返回仓库文件路径、周报锚点与真实选型对比，告别过时幻觉",
+            "chips": ["#item-*", "仓库路径", "零幻觉溯源"]
+          }
+        ],
+        "footer_left": "100% 本地只读检索 · 兼容主流 Coding Agent",
+        "footer_pill": "SKILL.md + AGENTS.md 驱动"
+      },
+      "en": {
+        "output": "agent-skill-en.png",
+        "eyebrow": "AI-NATIVE WORKFLOW · CODING AGENT SKILL",
+        "title": "Local AI Knowledge Base for Coding Agents",
+        "title_size": 29,
+        "subtitle": "Mount curated guides & weekly briefs as a local Skill with verifiable citations",
+        "steps": [
+          {
+            "num": "01",
+            "color": "#2563EB",
+            "title": "One-Line Skill Install",
+            "badge": "Zero Config",
+            "desc": "Auto-register local Skill via Install.md & install.sh",
+            "chips": ["Claude Code", "Codex", "Antigravity", "WorkBuddy"]
+          },
+          {
+            "num": "02",
+            "color": "#0891B2",
+            "title": "3-Layer Local Retrieval",
+            "badge": "Deterministic",
+            "desc": "latest.md delta → SKILL.md routes → 0.*–11.* guides",
+            "chips": ["latest.md", "topicRoutes", "0.*–11.*"]
+          },
+          {
+            "num": "03",
+            "color": "#059669",
+            "title": "Verifiable Cited Answers",
+            "badge": "Grounded",
+            "desc": "Exact repo paths, #item-* anchors & cited trade-offs",
+            "chips": ["#item-*", "Repo Paths", "Cited Facts"]
+          }
+        ],
+        "footer_left": "100% Local Read-Only Retrieval · Works Across Major Agents",
+        "footer_pill": "Powered by SKILL.md"
+      }
+    },
+    {
+      "id": "pillar-01-models",
+      "layout": "pillar",
+      "raw_bg": "pillar_01_models_infra.jpg",
+      "bg_size": "1220px auto",
+      "bg_position": "right -15px center",
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.95) 54%, rgba(255,255,255,0.40) 64%, rgba(255,255,255,0.00) 73%)",
+      "zh": {
+        "output": "pillar-01-models-zh.png",
+        "eyebrow": "01 / FULL-STACK MODELS & INFRASTRUCTURE",
+        "title": "基础模型、多模态与工程基建",
+        "title_size": 32,
+        "subtitle": "全仓体量最大的硬核主干——从大模型与多模态选型、评测榜单，到训练、推理与对齐落地",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "1.4 多模态",
+            "count": "600+",
+            "desc": "图像 / 视频 / 语音 / 3D / 世界模型",
+            "chips": ["Qwen-Image", "Wan", "Veo", "SenseNova"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "1.3 语言模型",
+            "count": "140+",
+            "desc": "开源 / 闭源 / 端侧长上下文模型索引",
+            "chips": ["DeepSeek-V4", "Qwen4", "Gemini 4", "GLM-5"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "2.* 训推与评测",
+            "count": "150+",
+            "desc": "Embedding · 训练 · 推理部署 · 评估 · RLHF",
+            "chips": ["vLLM", "SGLang", "ms-swift", "veRL"]
+          },
+          {
+            "color": "#059669",
+            "tag": "1.1–1.2 入口选型",
+            "count": "指南+榜单",
+            "desc": "Prompt 工程工作流与按任务选型测评榜",
+            "chips": ["LMArena", "LiveCodeBench", "OpenCompass"]
+          }
+        ],
+        "footer_left": "全栈模型与训推基建 · 持续同步前沿周报",
+        "footer_pill": "Coding Agent 可直接检索"
+      },
+      "en": {
+        "output": "pillar-01-models-en.png",
+        "eyebrow": "01 / FULL-STACK MODELS & INFRASTRUCTURE",
+        "title": "Foundation Models, Multimodal & Infra",
+        "title_size": 29,
+        "subtitle": "The core backbone of AI-Compass — from language & multimodal models to training, serving, and evals",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "1.4 Multimodal",
+            "count": "600+",
+            "desc": "Image, video, speech, OCR, 3D & world models",
+            "chips": ["Qwen-Image", "Wan", "Veo", "SenseNova"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "1.3 Language LLMs",
+            "count": "140+",
+            "desc": "Open, frontier & edge models index",
+            "chips": ["DeepSeek-V4", "Qwen4", "Gemini 4", "GLM-5"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "2.* Infra Stack",
+            "count": "150+",
+            "desc": "Embeddings, training, inference, evals & RLHF",
+            "chips": ["vLLM", "SGLang", "ms-swift", "veRL"]
+          },
+          {
+            "color": "#059669",
+            "tag": "1.1–1.2 Entry",
+            "count": "Guides + Evals",
+            "desc": "Prompt workflows & task-driven leaderboards",
+            "chips": ["LMArena", "LiveCodeBench", "OpenCompass"]
+          }
+        ],
+        "footer_left": "Full-Stack Models & Infra · Synced Weekly",
+        "footer_pill": "Queryable via Coding Agent Skill"
+      }
+    },
+    {
+      "id": "pillar-02-agent-rag",
+      "layout": "pillar",
+      "raw_bg": "pillar_02_agent_rag.jpg",
+      "bg_size": "1000px auto",
+      "bg_position": "right 0px center",
+      "content_width": 750,
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,1.00) 0%, rgba(255,255,255,0.97) 44%, rgba(255,255,255,0.70) 53%, rgba(255,255,255,0.26) 61%, rgba(255,255,255,0.00) 68%)",
+      "zh": {
+        "output": "pillar-02-agent-rag-zh.png",
+        "eyebrow": "02 / AGENTS, RAG, PROTOCOLS & FRONTIER",
+        "title": "智能体、RAG、协议与前沿工程实践",
+        "title_size": 31,
+        "subtitle": "覆盖 300+ 智能体项目与 MCP / A2A / Skills / 具身智能等前沿工程主线",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "3.2 Agent",
+            "count": "300+",
+            "desc": "多智能体编排、自主规划、工具调用与评测",
+            "chips": ["LangGraph", "CrewAI", "AutoGen", "AgentScope"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "3.1 RAG+workflow",
+            "count": "核心编排",
+            "desc": "模块化 RAG 检索增强与可视化工作流引擎",
+            "chips": ["Dify", "FastGPT", "LlamaIndex", "AnythingLLM"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "3.0 MCP+A2A · 11.Skills",
+            "count": "协议+技能",
+            "desc": "上下文协议、智能体通信与可复用技能生态",
+            "chips": ["MCP", "A2A", "Claude Skills", "OpenMemory"]
+          },
+          {
+            "color": "#059669",
+            "tag": "3.3–3.7 检索与具身",
+            "count": "前沿专项",
+            "desc": "DeepSearch · GraphRAG · NL2SQL · AI Robot",
+            "chips": ["DeerFlow", "GraphRAG", "DB-GPT", "InternVLA"]
+          }
+        ],
+        "footer_left": "380+ 工程实践条目 · 涵盖 11.Skills 与 3.7 具身智能",
+        "footer_pill": "直达 3.* 与 11.Skills 专题"
+      },
+      "en": {
+        "output": "pillar-02-agent-rag-en.png",
+        "eyebrow": "02 / AGENTS, RAG, PROTOCOLS & FRONTIER",
+        "title": "Agents, RAG, Protocols & Frontier Stacks",
+        "title_size": 29,
+        "subtitle": "300+ agent projects plus MCP, A2A, Skills, DeepSearch, GraphRAG & embodied robotics",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "3.2 Agents",
+            "count": "300+",
+            "desc": "Multi-agent orchestration, planning, tool use & evals",
+            "chips": ["LangGraph", "CrewAI", "AutoGen", "AgentScope"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "3.1 RAG + Workflow",
+            "count": "Core Stack",
+            "desc": "Modular RAG pipelines, indexing & visual workflows",
+            "chips": ["Dify", "FastGPT", "LlamaIndex", "AnythingLLM"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "3.0 MCP+A2A · 11.Skills",
+            "count": "Protocols",
+            "desc": "Context protocols, agent interop & reusable skill packs",
+            "chips": ["MCP", "A2A", "Claude Skills", "OpenMemory"]
+          },
+          {
+            "color": "#059669",
+            "tag": "3.3–3.7 Search & Robot",
+            "count": "Frontier",
+            "desc": "DeepSearch, GraphRAG, NL2SQL, Frameworks & Robotics",
+            "chips": ["DeerFlow", "GraphRAG", "DB-GPT", "InternVLA"]
+          }
+        ],
+        "footer_left": "380+ Engineering Entries · Includes Skills & Robotics",
+        "footer_pill": "Direct to 3.* & 11.Skills"
+      }
+    },
+    {
+      "id": "pillar-03-apps",
+      "layout": "pillar",
+      "raw_bg": "pillar_03_apps_projects.jpg",
+      "bg_size": "1040px auto",
+      "bg_position": "right 0px center",
+      "content_width": 740,
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.24) 56%, rgba(255,255,255,0.00) 61%)",
+      "zh": {
+        "output": "pillar-03-apps-zh.png",
+        "eyebrow": "03 / AI APPS, PRODUCTS & OPEN-SOURCE PROJECTS",
+        "title": "AI 应用、产品与开源项目推荐",
+        "title_size": 32,
+        "subtitle": "440+ 精选落地应用、商业平台与高星开源项目，覆盖研发提效到垂直场景实战",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "4.AI 应用 · 编程与办公",
+            "count": "效率提效",
+            "desc": "AI 编程、文档解析 ETL、PPT、爬虫与表格分析",
+            "chips": ["TRAE", "MinerU", "Firecrawl", "Slidev"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "4.AI 应用 · 音视频创作",
+            "count": "内容生产",
+            "desc": "图像生成、视频创作、TTS 语音合成与字幕识别",
+            "chips": ["可灵 AI", "即梦 AI", "ChatTTS", "FunASR"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "5.AI 产品 · 平台与垂直应用",
+            "count": "170+",
+            "desc": "MaaS 研发平台、AI 搜索、UI 设计、数字人与知识库",
+            "chips": ["百炼/方舟", "AI-MaaS", "Lovart", "数字人"]
+          },
+          {
+            "color": "#059669",
+            "tag": "7.AI 开源项目推荐",
+            "count": "120+",
+            "desc": "手写大模型、数字分身、垂直 Agent 与高星工具",
+            "chips": ["MiniMind", "WeClone", "OpenBB", "BluePixel"]
+          }
+        ],
+        "footer_left": "440+ 精选应用、平台与开源项目 · 持续滚动收录",
+        "footer_pill": "产品调研与项目灵感库"
+      },
+      "en": {
+        "output": "pillar-03-apps-en.png",
+        "eyebrow": "03 / AI APPS, PRODUCTS & OPEN-SOURCE PROJECTS",
+        "title": "AI Apps, Products & Open-Source Projects",
+        "title_size": 29,
+        "subtitle": "440+ curated apps, enterprise platforms & high-star open-source builds across verticals",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "4.AI Apps · Coding & Office",
+            "count": "Productivity",
+            "desc": "AI coding, PDF/ETL parsing, slides, scraping & tables",
+            "chips": ["TRAE", "MinerU", "Firecrawl", "Slidev"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "4.AI Apps · Media & Audio",
+            "count": "Creation",
+            "desc": "Image gen, video creation, TTS synthesis & ASR",
+            "chips": ["Kling AI", "Jimeng AI", "ChatTTS", "FunASR"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "5.AI Products · Platforms",
+            "count": "170+",
+            "desc": "MaaS platforms, AI search, UI & digital humans",
+            "chips": ["Bailian/Ark", "AI-MaaS", "Lovart", "Digital Human"]
+          },
+          {
+            "color": "#059669",
+            "tag": "7.AI OSS Projects",
+            "count": "120+",
+            "desc": "From-scratch LLMs, digital twins, agents & tools",
+            "chips": ["MiniMind", "WeClone", "OpenBB", "BluePixel"]
+          }
+        ],
+        "footer_left": "440+ Curated Apps, Platforms & OSS Projects",
+        "footer_pill": "Product & Build Inspiration"
+      }
+    },
+    {
+      "id": "pillar-04-learning",
+      "layout": "pillar",
+      "raw_bg": "pillar_04_learning_code.jpg",
+      "bg_size": "970px auto",
+      "bg_position": "right 0px center",
+      "content_width": 760,
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,1.00) 0%, rgba(255,255,255,0.97) 44%, rgba(255,255,255,0.68) 53%, rgba(255,255,255,0.24) 60%, rgba(255,255,255,0.00) 66%)",
+      "zh": {
+        "output": "pillar-04-learning-zh.png",
+        "eyebrow": "04 / LEARNING PATHS, BLOG, CODE & CAREER",
+        "title": "编程博客、实战代码与学习求职生态",
+        "title_size": 31,
+        "subtitle": "从 AI 导航与系统课程，到 140+ 篇原创专栏、可运行 Milvus RAG 代码与面试全链路",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "11.blog 原创专栏",
+            "count": "140+ 篇",
+            "desc": "Python 基础 + 高频力扣题解 + LLM 面试原理",
+            "chips": ["Python", "LeetCode", "LLM Interview"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "11.code 实战代码",
+            "count": "可运行",
+            "desc": "Milvus RAG 完整流水线：检索、改写、重排与评测",
+            "chips": ["Milvus", "RAG Pipeline", "Reranker"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "0.* 导航 & 6.* 课程竞赛",
+            "count": "入门直达",
+            "desc": "AI 常用导航站、系统公开课与大模型实战赛事",
+            "chips": ["AI Dir", "Courses", "Competitions"]
+          },
+          {
+            "color": "#059669",
+            "tag": "8.* 核心基础 & 9.* 社区求职",
+            "count": "全栈成长",
+            "desc": "ML/CV/RL/图谱 + 学术工具、云算力与面试题库",
+            "chips": ["ML / CV / RL", "Academic", "Interviews"]
+          }
+        ],
+        "footer_left": "零基础入门到求职进阶一站配齐 · 原创专栏持续更新",
+        "footer_pill": "含 11.blog + 11.code 原创资产"
+      },
+      "en": {
+        "output": "pillar-04-learning-en.png",
+        "eyebrow": "04 / LEARNING PATHS, BLOG, CODE & CAREER",
+        "title": "Learning Paths, Blog, Code & Career",
+        "title_size": 29,
+        "subtitle": "AI directory, 140+ original posts, runnable Milvus RAG code, core ML tracks & interview prep",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "11.blog Original Posts",
+            "count": "140+ posts",
+            "desc": "Python foundations, LeetCode solutions & LLM interview guides",
+            "chips": ["Python", "LeetCode", "LLM Interview"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "11.code Runnable Code",
+            "count": "Hands-on",
+            "desc": "End-to-end Milvus RAG: embeddings, rewriter & reranker",
+            "chips": ["Milvus", "RAG Pipeline", "Reranker"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "0.* Dir & 6.* Courses",
+            "count": "Starter",
+            "desc": "Curated AI portals, structured courses & AI competitions",
+            "chips": ["AI Dir", "Courses", "Competitions"]
+          },
+          {
+            "color": "#059669",
+            "tag": "8.* Core & 9.* Career",
+            "count": "Growth",
+            "desc": "ML/CV/RL/KG plus research tools, GPU clouds & interviews",
+            "chips": ["ML / CV / RL", "Academic", "Interviews"]
+          }
+        ],
+        "footer_left": "Complete Path from Beginner to AI Engineer",
+        "footer_pill": "Includes Original Blog & Code"
+      }
+    },
+    {
+      "id": "pillar-05-enterprise",
+      "layout": "pillar",
+      "raw_bg": "pillar_05_enterprise_oss.jpg",
+      "bg_size": "1060px auto",
+      "bg_position": "right 0px center",
+      "content_width": 760,
+      "scrim": "linear-gradient(90deg, rgba(255,255,255,1.00) 0%, rgba(255,255,255,0.97) 42%, rgba(255,255,255,0.68) 51%, rgba(255,255,255,0.24) 58%, rgba(255,255,255,0.00) 64%)",
+      "zh": {
+        "output": "pillar-05-enterprise-zh.png",
+        "eyebrow": "05 / ENTERPRISE OPEN-SOURCE ECOSYSTEMS",
+        "title": "企业级 AI 开源生态",
+        "title_size": 31,
+        "subtitle": "汇聚五大主流开源学习社区与云厂商全栈模型、开发平台及产业级框架",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "10.Datawhale",
+            "count": "开源社区",
+            "desc": "LLM / Agent / RL 组队学习教材与数据竞赛基线",
+            "chips": ["Team Learning", "LLM", "Baselines"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "10.华为开源",
+            "count": "全栈生态",
+            "desc": "MindSpore 框架、ModelArts 平台与盘古开源",
+            "chips": ["MindSpore", "ModelArts", "PanGu"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "10.腾讯开源",
+            "count": "产业实践",
+            "desc": "混元大模型、Cube Studio 云原生平台与 TI-ONE",
+            "chips": ["Hunyuan", "Cube Studio", "TI-ONE"]
+          },
+          {
+            "color": "#059669",
+            "tag": "10.阿里开源",
+            "count": "模型工具链",
+            "desc": "百炼大模型平台、魔搭社区与 Easy* 开源框架",
+            "chips": ["Bailian", "ModelScope", "Easy*"]
+          },
+          {
+            "color": "#D97706",
+            "tag": "10.百度飞桨",
+            "count": "产业级",
+            "desc": "文心 ERNIE、千帆 AppBuilder 与 PaddleNLP 套件",
+            "chips": ["ERNIE", "PaddlePaddle", "PaddleNLP"]
+          }
+        ],
+        "footer_left": "五大主流社区与云厂商开源生态直达索引",
+        "footer_pill": "10.* 企业级生态专区"
+      },
+      "en": {
+        "output": "pillar-05-enterprise-en.png",
+        "eyebrow": "05 / ENTERPRISE OPEN-SOURCE ECOSYSTEMS",
+        "title": "Enterprise AI Open-Source Ecosystems",
+        "title_size": 29,
+        "subtitle": "Five major open-source AI communities, cloud model hubs & industrial frameworks",
+        "rows": [
+          {
+            "color": "#2563EB",
+            "tag": "10.Datawhale",
+            "count": "Community",
+            "desc": "Open-source LLM/Agent/RL curricula & competition baselines",
+            "chips": ["Team Learning", "LLM", "Baselines"]
+          },
+          {
+            "color": "#0891B2",
+            "tag": "10.Huawei OSS",
+            "count": "Full-Stack",
+            "desc": "MindSpore framework, ModelArts platform & PanGu models",
+            "chips": ["MindSpore", "ModelArts", "PanGu"]
+          },
+          {
+            "color": "#7C3AED",
+            "tag": "10.Tencent OSS",
+            "count": "Industrial",
+            "desc": "Hunyuan models, Cube Studio cloud-native AI & TI-ONE",
+            "chips": ["Hunyuan", "Cube Studio", "TI-ONE"]
+          },
+          {
+            "color": "#059669",
+            "tag": "10.Alibaba OSS",
+            "count": "Hub & Tools",
+            "desc": "Bailian platform, ModelScope hub & Easy* open toolchains",
+            "chips": ["Bailian", "ModelScope", "Easy*"]
+          },
+          {
+            "color": "#D97706",
+            "tag": "10.PaddlePaddle",
+            "count": "Production",
+            "desc": "ERNIE models, Qianfan AppBuilder & PaddleNLP toolkit",
+            "chips": ["ERNIE", "PaddlePaddle", "PaddleNLP"]
+          }
+        ],
+        "footer_left": "Direct Index to 5 Major Enterprise AI Ecosystems",
+        "footer_pill": "10.* Enterprise OSS Hub"
+      }
+    }
+  ]
+}

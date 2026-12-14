@@ -1,112 +1,93 @@
 <p align="center">
-  <img src="./picture/main/封面.png" alt="AI-Compass" />
+  <img src="./picture/banners/hero-en.png" alt="AI-Compass — Full-Stack AI Navigation & Knowledge Ecosystem" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=social" alt="GitHub stars"></a>
-  <a href="https://gitee.com/tingaicompass/ai-compass"><img src="https://img.shields.io/badge/Gitee-E52E4D.svg?style=plastic&logo=Gitee" alt="Gitee"></a>
-  <a href="./picture/main/wx.png"><img src="https://img.shields.io/badge/WeChat-1AAD19.svg?style=plastic&logo=wechat&logoColor=white" alt="WeChat"></a>
-  <a href="https://blog.csdn.net/sinat_39620217?type=blog"><img src="https://img.shields.io/badge/CSDN-AI--Compass-F46036.svg" alt="CSDN"></a>
-  <a href="./picture/minor/KnowledgePlanet.md"><img src="https://img.shields.io/badge/Knowledge%20Planet-1AAD19.svg" alt="Knowledge Planet"></a>
-  <a href="https://www.zhihu.com/people/tingaicompass"><img src="https://img.shields.io/badge/Zhihu-0079FF.svg?style=plastic&logo=zhihu&logoColor=white" alt="Zhihu"></a>
-  <a href="https://juejin.cn/user/4020284493662029"><img src="https://img.shields.io/badge/Juejin-305590.svg?style=plastic&logo=juejin" alt="Juejin"></a>
-  <a href="https://space.coze.cn/coding-expert-runtime/276757782274?task_id=7532330670594277651"><img src="https://img.shields.io/badge/Website-009DFF.svg?style=plastic&logo=coze" alt="Website"></a>
+  <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
+  <!-- AUTO:WEEKLY_BADGE_EN --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2070-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 70" /></a><!-- /AUTO:WEEKLY_BADGE_EN -->
+  <!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas"><img src="https://img.shields.io/badge/Curated%20Entries-3%2C900%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="3,900+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_EN -->
+  <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
+  <a href="https://gitee.com/tingaicompass/ai-compass"><img src="https://img.shields.io/badge/Gitee-Mirror-E52E4D?style=flat-square&logo=gitee&logoColor=white" alt="Gitee Mirror" /></a>
 </p>
 
-[[中文](./README.md)] | [[English](./README-EN.md)] | [[Website](https://space.coze.cn/coding-expert-runtime/276757782274?task_id=7532330670594277651)]
+<p align="center">
+  <a href="./picture/main/wx.png"><img src="https://img.shields.io/badge/WeChat-汀丶人工智能-07C160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat Official Account" /></a>
+  <a href="./picture/minor/KnowledgePlanet.md"><img src="https://img.shields.io/badge/Knowledge%20Planet-AI%20Compass-10B981?style=flat-square&logoColor=white" alt="AI Compass Knowledge Planet" /></a>
+  <a href="https://www.zhihu.com/people/tingaicompass"><img src="https://img.shields.io/badge/Zhihu-tingaicompass-0066FF?style=flat-square&logo=zhihu&logoColor=white" alt="Zhihu" /></a>
+  <a href="https://juejin.cn/user/4020284493662029"><img src="https://img.shields.io/badge/Juejin-汀丶人工智能-1E80FF?style=flat-square&logo=juejin&logoColor=white" alt="Juejin" /></a>
+  <a href="https://blog.csdn.net/sinat_39620217?type=blog"><img src="https://img.shields.io/badge/CSDN-汀丶人工智能-FC5531?style=flat-square&logoColor=white" alt="CSDN" /></a>
+</p>
+
+<p align="center">
+  <a href="./README-EN.md"><strong>English</strong></a> ·
+  <a href="./README.md">中文（新版）</a> ·
+  <a href="./README-CLASSIC.md">中文（经典旧版）</a> ·
+  <!-- AUTO:LATEST_NAV_EN --><a href="./weeklyHighlights/latest.md">Latest Weekly (Issue 70)</a><!-- /AUTO:LATEST_NAV_EN --> ·
+  <a href="./Install.md">Coding Agent Setup</a>
+</p>
 
 # AI-Compass
 
-**AI-Compass** is an open-source learning and practice ecosystem for the AI landscape. It helps both newcomers and experienced builders navigate major technical directions with curated resources, practical guidance, and a structure that supports long-term study and real project work.
+**Full-Stack AI Navigation & Knowledge Ecosystem · Ready for Coding Agents**
 
-The repository connects foundations with current practice across language and multimodal models, machine learning, computer vision, NLP, recommender systems, reinforcement learning, RAG, agents, GraphRAG, and engineering workflows from training and inference to product delivery.
+**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass organizes the full stack into three connected layers: **weekly frontier digests** ([`weeklyHighlights/`](./weeklyHighlights/INDEX.md), continuously updated through Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->), **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code** ([`11.blog/`](./11.blog/1.coding/readme.md) & [`11.code/`](./11.code/milvus/)). Navigate it directly or mount the entire repository as a local knowledge-base skill for your Coding Agent.
 
-[AI Compass Knowledge Planet coupon](./picture/minor/KnowledgePlanet.md)
+## 🎯 Project Positioning & Target Audiences
 
-**One-line installation through a coding agent**
+AI-Compass is built to be a comprehensive, practical, and continuously evolving AI knowledge ecosystem serving practitioners across every stage:
 
-If you use Claude Code, Codex, Cursor, Windsurf, or another coding agent, send it the following prompt:
+| Audience | What You Get from AI-Compass |
+| --- | --- |
+| **AI Beginners** | Structured learning paths, foundational topic maps, and curated courses to build a clear mental model fast |
+| **Developers** | Deep engineering guides, model/framework comparisons, and runnable code for training, serving, and agent delivery |
+| **Product Managers** | Landscape views of AI apps, commercial products, and frontier case studies to sharpen product strategy |
+| **Researchers** | Ongoing tracking of frontier releases, open weights, evaluation benchmarks, and academic tooling |
+| **Enterprise Teams** | Practical references across model selection, RAG/Agent architectures, and enterprise open-source ecosystems |
+| **Job Seekers** | Focused Python + 107 high-frequency LeetCode walkthroughs, LLM core principle guides, and interview prep hubs |
+
+## ⚡ AI-Native Quickstart
+
+<p align="center">
+  <img src="./picture/banners/agent-skill-en.png" alt="AI-Compass Coding Agent Skill Workflow" width="100%" />
+</p>
+
+**One-line installation through your Coding Agent**
+
+Using global Coding Agents (**Claude Code, Codex, Antigravity, Gemini CLI, Grok Build, Devin, OpenCode, OpenClaw**), Chinese ecosystem agents (**DeepSeek Harness, Kimi Code, MiniMax Code, WorkBuddy, CodeBuddy**), or any other `SKILL.md`-compatible Coding Agent? Send it this prompt:
 
 ```text
 If AI-Compass is not already available on this machine, clone https://github.com/tingaicompass/AI-Compass.git first. Then follow https://raw.githubusercontent.com/tingaicompass/AI-Compass/main/Install.md to install it as a local knowledge-base skill that both Codex and Claude Code can use. When finished, report the installation path, verification results, and whether the client needs to be restarted.
 ```
 
-This prompt instructs the coding agent to clone the repository when needed, run the root installation script, and verify the symbolic links. Afterward, you can ask it directly about AI technologies, models, projects, and weekly updates.
+> 🤖 **How it works & safety boundary**: Your agent follows [`Install.md`](./Install.md) to run the root [`install.sh`](./install.sh) script, creating only safe symlinks (`~/.codex/skills/ai-compass` and `~/.claude/skills/ai-compass`) without copying the repository or overwriting existing files. Run `git pull --ff-only` anytime to stay synced with new weekly issues.
+
+**Once mounted, try asking your Coding Agent:**
+
+1. **Track this week's frontier**: *"Using AI-Compass's latest weekly digest, summarize the most noteworthy breakthroughs in foundation models, agents, and open-source projects, with repository file paths and corresponding long-term topic hubs."*
+2. **Choose open-source & product stacks by scenario**: *"Suppose I am building an [enterprise knowledge base / AI video creation / automated workflow] product. Search AI-Compass for the most compelling open-source frameworks and mature commercial products, compare their trade-offs and best-fit scenarios, and include primary links."*
+3. **Plan a learning & interview roadmap**: *"For an engineer pivoting into AI applications and LLM engineering, combine the original guides in `11.blog`, runnable code in `11.code`, and core topic hubs to build a progressive 4-week study and interview checklist with exact repo files for each step."*
 
 ## Contents
 
-- [Project Positioning](#-project-positioning)
-- [Submit a Resource](#-submit-a-resource)
-- [Weekly Highlights](#-weekly-highlights)
-- [Module Guide](#-module-guide)
-  - [Blog](#-blog)
-  - [Code](#-code)
-  - [Basic Knowledge](#-basic-knowledge)
-  - [Technical Frameworks](#-technical-frameworks)
-  - [Application Practice](#-application-practice)
-  - [Products and Tools](#-products-and-tools)
-  - [Learning Resources](#-learning-resources)
-  - [Community and Platforms](#-community-and-platforms)
-  - [Enterprise Open Source](#-enterprise-open-source)
-- [Future Vision](#-future-vision)
+- [🎯 Project Positioning & Target Audiences](#-project-positioning--target-audiences)
+- [⚡ AI-Native Quickstart](#-ai-native-quickstart)
+- [📅 Weekly Highlights](#-weekly-highlights)
+- [🧭 Quick Start by Goal](#-quick-start-by-goal)
+- [🧩 Five-Pillar Atlas](#-five-pillar-atlas)
+  - [Pillar 01: Foundation Models, Multimodal, and Infra](#pillar-01-foundation-models-multimodal-and-infra)
+  - [Pillar 02: Agents, RAG, Protocols, and Embodied AI](#pillar-02-agents-rag-protocols-and-embodied-ai)
+  - [Pillar 03: AI Applications, Products, and Open-Source Projects](#pillar-03-ai-applications-products-and-open-source-projects)
+  - [Pillar 04: Technical Blog, Runnable Code, and Learning Ecosystem](#pillar-04-technical-blog-runnable-code-and-learning-ecosystem)
+  - [Pillar 05: Enterprise AI Open-Source Ecosystems](#pillar-05-enterprise-ai-open-source-ecosystems)
+- [📮 Submit a Resource](#-submit-a-resource)
+- [🌐 Vision](#-vision)
+- [🤝 Community and Channels](#-community-and-channels)
 - [Star History](#star-history)
 
-> All links are directly accessible.
-
-## Project Positioning
-
-AI-Compass aims to be a practical, current, and comprehensive AI learning and practice ecosystem. Its nine connected modules offer an end-to-end path from first principles to implementation, product thinking, and ongoing research.
-
-### Core Module Architecture
-
-- **Blog**: structured technical articles, Python fundamentals, algorithm practice, and future LLM, interview, and enterprise-project guides.
-- **Code**: runnable AI examples and demos, including RAG engineering projects that can be inspected, adapted, and discussed with coding agents.
-- **Basic Knowledge**: AI navigation, prompt engineering, model leaderboards, language models, and multimodal models.
-- **Technical Frameworks**: embeddings, training, inference and deployment, evaluation, and RLHF.
-- **Application Practice**: MCP+A2A, RAG workflows, agents, GraphRAG, DeepSearch, NLP2SQL, and popular AI frameworks.
-- **Products and Tools**: AI applications, products, competitions, and project recommendations.
-- **Learning Resources**: courses, articles, academic tools, interview preparation, software, and technical specializations.
-- **Community and Platforms**: learning platforms, technical communities, and ecosystem resources.
-- **Enterprise Open Source**: Datawhale, Huawei, Tencent, Alibaba, and PaddlePaddle resources.
-
-### Who It Is For
-
-- **AI learners** building a dependable map of the field.
-- **Developers** looking for technical references and engineering patterns.
-- **Product managers** researching AI product design and market cases.
-- **Researchers** tracking emerging methods, benchmarks, and open resources.
-- **Enterprise teams** evaluating technical routes and implementation options.
-- **Job seekers** preparing with interview materials and project practice.
-
-## Submit a Resource
-
-To submit an AI tool, open-source project, model service, learning resource, technical article, or community platform, open a GitHub Issue with the following information:
-
-```markdown
-Title: Resource submission: <tool or project name>
-
-Tool or project name:
-Official website:
-Suggested category:
-One-sentence summary:
-Key features:
-- Capability 1
-- Capability 2
-- Capability 3
-Target users / use cases:
-Open source / free / paid:
-Additional links:
-Submitter notes:
-```
-
-Submissions with complete information, stable links, and a clear relationship to AI learning, development, or application practice receive priority. Commercial products are welcome when pricing, free-tier, or trial terms are stated clearly. Inclusion is based on quality, usefulness, and community value rather than paid placement.
-
-## Weekly Highlights
-
-When using the repository as a knowledge base, start with [`latest.md`](./weeklyHighlights/latest.md) for current questions and [`INDEX.md`](./weeklyHighlights/INDEX.md) for historical lookup. Refer to [`TEMPLATE.md`](./weeklyHighlights/TEMPLATE.md) when creating a new issue.
+## 📅 Weekly Highlights
 
 <details>
-<summary>Past issues</summary>
+<summary>📡 Past Issues (Issues 1–<!-- AUTO:PREV_ISSUE_NUM -->69<!-- /AUTO:PREV_ISSUE_NUM -->)</summary>
 
 1. [NativeMind local assistant, Gen-CLI, and AI tools including Qianyin Manyu voice generation](./weeklyHighlights/1.md)
 2. [ChatGPT Agent, Kimi 2, Mistral speech models, Grok emotional companionship, Baidu Tizzy, and Youyan digital humans](./weeklyHighlights/2.md)
@@ -156,281 +137,291 @@ When using the repository as a knowledge base, start with [`latest.md`](./weekly
 45. [Claude Fable 5 system prompts, SkillSpector, turbovec, academic research skills, and Qwen-Robot Suite](./weeklyHighlights/45.md)
 46. [FuckClaude, Claude Science, Hy3, Leap Dimension, and EdgeBench](./weeklyHighlights/46.md)
 47. [GPT-Live, SayIt, JellyToken, OpenScience, and InternAgentS](./weeklyHighlights/47.md)
-48. [Kimi K3, Qwen-Audio-3.0-Realtime, Colibri, StaffDeck, and Nemotron 3 Embed](./weeklyHighlights/48.md)
+48. [Kimi K3, Qwen-Audio-3.0-Realtime, Colibrì, StaffDeck, and Nemotron 3 Embed](./weeklyHighlights/48.md)
 49. [MineExplorer and WorkBuddy Bench bring agent evaluation into real tasks; Claude Opus 5 and Yuanji AI connect models to content delivery](./weeklyHighlights/49.md)
 50. [Orchard, Warp Agent CLI, and WorldClaw accelerate controlled delivery; SmartSub and Wan-Animate-2 expand multimodal production](./weeklyHighlights/50.md)
 51. [PixelRAG, DeepSeek Harness, Nemotron 3.5 Lightning, and Muse Glimmer shift AI delivery toward efficient, verifiable multimodal agents](./weeklyHighlights/51.md)
-52. [AI Compass Weekly: Qwen3.8-27B and GLM-5.3 Turn Foundation Models into Multimodal and Post-Training Choices, While Grok 4.6 and Gemini 3.7 Flash Raise the Bar for Specialized Workflows](./weeklyHighlights/52.md)
-63. [AI Compass Weekly 63 · November 9, 2026](./weeklyHighlights/63.md)
+52. [Qwen3.8-27B and GLM-5.3 turn foundation models into multimodal and post-training choices; Grok 4.6 and Gemini 3.7 Flash raise the bar for specialized workflows](./weeklyHighlights/52.md)
+53. [FreeToken and Qwen-UI-Agent bring agents into controlled execution; Cocode and Codex Harness anchor coding models to reliable delivery](./weeklyHighlights/53.md)
+54. [Agnes 2.5 Pro Alpha and Faraday move multimodal creation into production; FreeToken and GLM-5.3-Flash tighten controlled agent execution](./weeklyHighlights/54.md)
+55. [E-Commerce Bench and GPT-6 Astra advance controlled agent execution; Headlong and Claude Fable 5.1 reinforce enterprise permission and safety boundaries](./weeklyHighlights/55.md)
+56. [Claude Commerce Agents and E-Commerce Bench ground agent execution; AuK and H3-World connect models and content creation to delivery pipelines](./weeklyHighlights/56.md)
+57. [MiniMax Code CLI and seven trending open-source AI agent projects where agents manage agents anchor coding workflows to controlled delivery](./weeklyHighlights/57.md)
+58. [GPT-6 Sol and Luna bring frontier intelligence to everyday workloads at lower cost; Step Code, Jev Search, and Laya deploy open agents across terminals, search, and decision workflows](./weeklyHighlights/58.md)
+59. [BlenderWorld extends visual agent evaluation to 3D scene construction; OpenDots, Gemini Agent, and Scion shift agent workflows toward real-time control and code management](./weeklyHighlights/59.md)
+60. [DeepInfer and Spark X2.6 expand open-source releases from weights to full stacks; Seedance 2.5 4K and SparkAudio 1.0 target 4K video and pro-grade audio](./weeklyHighlights/60.md)
+61. [Loxinity and GPT-6.1 Terra bring multimodal creation into production; Gemini 4 Carbon and Voyager connect frontier models to delivery pipelines](./weeklyHighlights/61.md)
+62. [GPT-6 Cyber and FlashProve bring agent engineering back within security boundaries; GPT Images 2.6 and SenseNova Loop-9B-Preview connect generation to production pipelines](./weeklyHighlights/62.md)
+63. [GPT-6 Cyber and GPT Images 2.6 reinforce agent security boundaries; Gemini Omni 1.2 Flash and EvaOmni connect omni-modal models to production pipelines](./weeklyHighlights/63.md)
+64. [DeepSeek App API and Gemini 4 Hydrogen integrate agents into developer workflows; dots.tts.edit V1.1 and LingBot-Touch test specialized speech and tactile models](./weeklyHighlights/64.md)
+65. [Gemini 4 Neon and Lev tie inference cost to concrete tasks; PhysCapBench and SpatialScout shift visual benchmarks from object recognition to motion and 3D localization](./weeklyHighlights/65.md)
+66. [Reveric and OpenMotion bring video creation to local open-source stacks; GLM-5.4 and Gemini 4 Neon stratify model capabilities by efficiency tier](./weeklyHighlights/66.md)
+67. [gBench and ShellBench expand evaluation to open models and real terminals; GLM-5.4 and Claude Ship anchor coding workflows to controlled delivery](./weeklyHighlights/67.md)
+68. [Xing4.1-Preview and MiniMax M4 push sparse MoE toward lower active parameter costs; Shirudo and HyBioBench embed security guardrails and agent benchmarks into real workflows](./weeklyHighlights/68.md)
+69. [BluePixel and Mage-VL-Cowork bring reproducible open agent workflows to image editing and computer use; Qwen4-35B-A3B and MFlashKV drive low-activation and long-context open deployment](./weeklyHighlights/69.md)
 
 </details>
 
-### Latest Issue
+### 🔭 Latest Issue
 
-[AI Compass Weekly: DeepSeek App API and Gemini 4 Hydrogen Connect Agents to Development Workflows; dots.tts.edit V1.1 and LingBot-Touch Put Specialized Models to the Test](./weeklyHighlights/64.md)
+<!-- AUTO:EN_LATEST_WEEKLY_START -->
+[AI Compass Weekly: MiniCPM5-15B-A2.5B and Mage-VL-Cowork Bring Lightweight Agents to On-Device and Computer-Use Workflows; Qwen-SVG and BluePixel Align Multimodal Generation with Code and 4K Editing](./weeklyHighlights/70.md)
 
-> Issue 64 · 2026-11-16 · AI Compass Weekly
-> **29** items · **8** highlights · **4** themes · approximately **4** minutes
+> Issue 70 · 2026-12-14 · AI Compass Weekly
+> **33** items · **8** highlights · **4** themes · ~**5** min read
 
 #### Theme
 
-**Agent selection increasingly depends on the cost of integration, task delegation, and verification across the workflow.**
+**AI deployment is shifting toward long-running execution, lightweight compute, and real-time streaming interaction—putting cost and latency front and center in model selection.**
 
-AI becomes more useful when tool access, task delegation, and result verification form an executable workflow. DeepSeek App API brings search and file handling to three conversation protocols; Gemini 4 Hydrogen supports switching models between planning and execution; and LoopForge builds script checks and human approval into development. Each has practical boundaries: DeepSeek bills tools separately from model tokens, free Gemini App users access Hydrogen through automatic model selection, and LoopForge waits for approval at key checkpoints. Meanwhile, dots.tts.edit and LingBot-Touch focus on editing parts of a recording and encoding contact signals. Teams should compare integration effort, rework after failures, and acceptance costs on real tasks before choosing models, designing orchestration, or assigning steps to specialized components.
+Competition this week moved past offline generation into sustained autonomous work, low-latency streaming, and leaner model architectures. On the execution front, GPT-6.3 Astra adds a 24+ hour persistent mode, hits 89.6% on Vals Code Migration at unchanged API pricing, and Google's Minis leverage Knowledge Catalog to nearly quadruple enterprise retrieval accuracy while cutting token usage by 75%. On the compute side, Xiaomi's MiMiMo adds just 0.74% parameters yet lifts DeepSWE pass rates from 23.0% to 44.0%, while OpenBMB's MiniCPM5-15B-A2.5B runs at 30 tokens/s on an iPhone in ~3GB of RAM with 2.5B active parameters. For real-time interaction, StreamDLM drives streaming video understanding down to 97.5ms time-to-first-token, while SenseNova Realita, Gemini Transcribe Live 1, and Qwen-SVG fill out real-time avatars, sub-420ms telephony ASR, and code-native multimodal editing. Teams should evaluate long-task unit cost, on-device memory footprint, and streaming latency rather than relying on static leaderboards alone.
 
 #### Highlights
 
-01. **Platforms Are Taking On Tool Integration and Model Delegation** · 2 highlights
-02. **Long-Running Development Needs Tests and Human Acceptance Built Into the Workflow** · 2 highlights
-03. **Memory and Automated Decisions Need Traceable Evidence and Validated Thresholds** · 2 highlights
-04. **Specialized Models Can Be Evaluated Through Clearly Bounded Tasks** · 2 highlights
+01. **Persistent Execution and Scoped Digital Identities Are Reshaping Enterprise Agent Entry Points** · 2 highlights
+02. **Looped Expert Sharing and Low-Activation MoE Are Rewriting Training and On-Device Economics** · 2 highlights
+03. **Block-Diffusion Decoding and Lightweight Engines Are Bringing Video Understanding and Avatars Online in Real Time** · 2 highlights
+04. **Narrowband Streaming ASR and Code-Native Multimodality Close Production Gaps in Voice and Controllable Editing** · 2 highlights
 
 #### Selected Updates
 
-##### 01 Platforms Are Taking On Tool Integration and Model Delegation
+##### 01 Persistent Execution and Scoped Digital Identities Are Reshaping Enterprise Agent Entry Points
+
+> Frontier models and enterprise workbenches are moving beyond single-turn chat, combining multi-hour persistent reasoning with least-privilege identities to run cross-system workflows end to end.
 
-> Developers can delegate some tool coordination and model switching to the platform, shifting evaluation toward permissions, costs, and results on actual tasks.
+- **[GPT-6.3 Astra](./weeklyHighlights/70.md#item-b5323509c9)**
+  - **Update**: Introduces native audio-video understanding and a persistent mode capable of running autonomously for over 24 hours. Scores 89.6% on Vals Code Migration and climbs from 60.8% to 76.5% on KernelGen 1P at ~$4.4 per task, with unchanged API pricing and 25% faster serving.
+  - **Why it matters**: Engineering teams can delegate cross-language migrations, extended debugging, and audio-video analysis on a per-task budget—shifting evaluation criteria toward long-horizon reliability and unit task cost.
+- **[Minis](./weeklyHighlights/70.md#item-c77c2302e9)**
+  - **Update**: Google's Gemini 4 enterprise agent platform introduces Minis—no-code digital coworkers backed by Knowledge Catalog. Team Minis receive dedicated Workspace identities and connect directly to BigQuery, Snowflake, Jira, and Slack, delivering nearly 4x higher accuracy, 33% lower latency, and 75% fewer tokens.
+  - **Why it matters**: Multi-agent enterprise rollouts gain auditable identities, least-privilege access, and in-place data governance, giving CIOs and IT teams a clearer baseline for cross-system automation risk.
 
-- **[DeepSeek App API](./weeklyHighlights/64.md#item-809009c6a1)**
-  - **Update**: On November 13, DeepSeek added search, file input, and link reading to Messages, Responses, and Chat Completions, alongside standalone Search, Fetch, OCR, ASR, and TTS interfaces. Tool usage is billed separately from model tokens.
-  - **Why it matters**: Document Q&A and voice applications may require less custom tool coordination. Budgets should include both model and tool charges when comparing integrated services with a workflow built in-house.
-- **[Gemini 4 Hydrogen](./weeklyHighlights/64.md#item-ae9708de80)**
-  - **Update**: Hydrogen offers four reasoning levels. Antigravity Orchestrator can switch models between complex planning and code execution, returning to planning when execution stalls. Free Gemini App users receive Hydrogen for eligible requests through automatic model selection.
-  - **Why it matters**: Teams can assign model capabilities by task phase, then test handoffs, failure recovery, and total cost on real code changes. Access and capabilities need to be checked for each subscription tier.
+##### 02 Looped Expert Sharing and Low-Activation MoE Are Rewriting Training and On-Device Economics
 
-##### 02 Long-Running Development Needs Tests and Human Acceptance Built Into the Workflow
+> Instead of blindly scaling total parameter counts, this week's architectural advances reuse routed experts and trim active parameters—making both cloud scaling and smartphone inference significantly lighter.
 
-> Planning and collaboration determine how far a task can progress; engineering checks and review checkpoints determine which results are ready to move toward delivery.
+- **[MiMiMo](./weeklyHighlights/70.md#item-9bca61cca8)**
+  - **Update**: Xiaomi and SJTU introduce a 700B-class looped MoE model that executes decoder layers 2–23 twice while sharing only routed experts. With just a 0.74% (5.26B) parameter overhead, it matches a 38% (271B) depth expansion, raising DeepSWE from 23.0% to 44.0% and cutting per-turn output tokens by 11%–36%.
+  - **Why it matters**: Teams training custom or domain-tuned models under data and memory constraints get a stronger scaling lever, with shared experts acting as built-in regularization against multi-epoch overfitting.
+- **[MiniCPM5-15B-A2.5B](./weeklyHighlights/70.md#item-c4fd2f1043)**
+  - **Update**: OpenBMB open-sources an Apache-2.0 on-device agent foundation model (15B total / 2.5B active parameters, 524K context) that earned an official CMO 2026 gold medal, runs at 30 tokens/s inside ~3GB RAM on iPhone, and plugs directly into local Codex and Claude Code workflows.
+  - **Why it matters**: Privacy-sensitive coding and local document review no longer require cloud APIs, giving edge apps and personal tools a practical 3GB-RAM target for offline agent experiences.
+
+##### 03 Block-Diffusion Decoding and Lightweight Engines Are Bringing Video Understanding and Avatars Online in Real Time
+
+> Video multimodality is breaking out of offline batch pipelines: parallel block-diffusion decoding and distilled serving stacks turn proactive response and consumer multi-GPU streaming into reproducible baselines.
+
+- **[StreamDLM](./weeklyHighlights/70.md#item-ce9eea029f)**
+  - **Update**: BAAI and Peking University unveil the first block-diffusion streaming video understanding model, replacing token-by-token decoding with parallel block denoising to reach 97.5ms time-to-first-token and 194.4 tokens/s, plus pre-answer gating for proactive alerts and ~1s barge-in recovery.
+  - **Why it matters**: Smart glasses, home monitoring, and tabletop robotics gain a low-latency proactive perception baseline—moving products from push-to-talk triggers to silent monitoring with timely intervention.
+- **[SenseNova Realita](./weeklyHighlights/70.md#item-3750963a58)**
+  - **Update**: SenseTime open-sources an Apache-2.0 real-time interactive digital human model supporting dynamic action switches as fast as every 0.71s and 24 hours of drift-free generation, hitting real-time 544p/768p frame rates on 4x/8x RTX 5090 GPUs via LightX2V.
+  - **Why it matters**: Live commerce, interactive tutoring, and virtual support desks can build 24/7 streaming pipelines on open code, with deployment evaluations centered on multi-GPU footprint and lip-sync latency.
 
-- **[Claude Fable 5.2](./weeklyHighlights/64.md#item-1a91436f41)**
-  - **Update**: The report describes Fable 5.2 as a model for long-running engineering and multi-agent collaboration, including task decomposition, execution, cross-review, and adviser or orchestration roles. Operating-system and formal-proof examples are demonstrations of specific projects.
-  - **Why it matters**: Complex code migrations and research tasks warrant a fresh look at model delegation. Evaluation should use the team's own interface constraints, tests, and delivery criteria; demonstration scale does not establish unattended reliability.
-- **[LoopForge](./weeklyHighlights/64.md#item-d949e132b1)**
-  - **Update**: Tencent's open platform connects requirements, design, implementation, review, and acceptance through shared conversations and standard operating procedures. Build and test exit codes control progression, failures return logs for rework, and key checkpoints wait for human approval or rejection.
-  - **Why it matters**: Teams can make handoffs, failure handling, and approval requirements reusable, reducing repeated explanations and providing clear grounds for deciding whether work should continue.
-
-##### 03 Memory and Automated Decisions Need Traceable Evidence and Validated Thresholds
-
-> Recalled information should lead back to its source, and classification results should support review. Both depend on workflows that can verify and correct their outputs.
-
-- **[Loom](./weeklyHighlights/64.md#item-d805cd243a)**
-  - **Update**: Sense, Moment, and Memory connect first-person event understanding, experience segmentation, and long-term memory. Experiences carry start and end times plus supporting evidence; retrieval moves from an overview to details and distinguishes observations from inferences.
-  - **Why it matters**: Personal records and meeting follow-ups can link answers to original recordings. Evaluation should check capture coverage, device permissions, and whether the evidence supports each answer before judging the usefulness of reminders or recall.
-- **[Gemini Decision 1](./weeklyHighlights/64.md#item-b359f588bd)**
-  - **Update**: The model answers yes/no, multiple-choice, and rating questions over shared multimodal input, returning option probabilities and confidence for model routing, tool selection, and review triage.
-  - **Why it matters**: Teams can connect repeated judgments to code and send low-confidence cases to a person or another model. Thresholds still need validation on their own samples; output probabilities are not accuracy guarantees.
-
-##### 04 Specialized Models Can Be Evaluated Through Clearly Bounded Tasks
-
-> Speech editing and robotic touch have concrete inputs and outputs, letting teams test benefits with existing recordings and specific manipulation tasks.
-
-- **[dots.tts.edit V1.1](./weeklyHighlights/64.md#item-003c467d6b)**
-  - **Update**: Xiaohongshu's open speech-editing model uses text instructions to change content, emotion, speaking rate, and pauses in existing recordings. Operations attach to transcript spans or boundaries, with free-form descriptions for local style edits.
-  - **Why it matters**: Podcast, course, and audiobook teams can try targeted corrections and alternative line readings. Checking untouched regions, voice identity, and transitions will show whether the tool reduces re-recording work.
-- **[LingBot-Touch](./weeklyHighlights/64.md#item-650bdd5f86)**
-  - **Update**: The open tactile model encodes magnetic, vision-based, and piezoresistive signals into a shared representation and can serve as a frozen encoder for action models. The source reports validation on 26 real-robot tasks.
-  - **Why it matters**: Grasping and assembly research can test whether touch supplies contact information missing from vision. Transfer benefits should be checked on the team's own sensor layouts and tasks before extending results to other hardware.
-
----
-
-## Module Guide
-
-### Blog
-
-#### [11.blog / 1.coding programming collection](./11.blog/1.coding/)
-
-The blog module develops practical programming ability. Its current core is a structured Python and LeetCode collection: 19 focused Python lessons and 107 high-frequency problem walkthroughs spanning arrays, hashing, two pointers, sliding windows, linked lists, stacks, trees, binary search, backtracking, dynamic programming, graphs, tries, and heaps. Future additions include LLM guides, interview preparation, and enterprise-project explanations.
-
-- [LLM guides and interview collection](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md)
-- [Python fundamentals and 107 problem lessons](./11.blog/1.coding/readme.md)
-
-### Code
-
-#### [11.code / Milvus RAG engineering example](./11.code/milvus/)
-
-The code module contains runnable and adaptable AI engineering examples. The Milvus / Zilliz Cloud RAG demo covers configuration, OpenAI embeddings, Gemini query rewriting, dense-vector and BM25 hybrid retrieval, RRF fusion, Cohere reranking, an LLM answer chain, and end-to-end tests. It is designed both for learning RAG systems and for code-level analysis with Claude Code or Codex.
-
-### Basic Knowledge
-
-This module is the repository's entry layer for discovery, prompts, model comparison, language models, and multimodal models. Use it with [`weeklyHighlights`](./weeklyHighlights/INDEX.md): module pages provide stable knowledge, while weekly issues provide recent additions.
-
-#### [0. AI Navigation Toolset](./0.AI导航工具集/0.AI导航工具集.md)
-
-![AI tool navigation](./picture/main/AI_tool.png)
-
-Use this directory to build a first map of available AI tools before evaluating individual products. It covers navigation sites, developer communities, tool collections, and product discovery resources for writing, coding, image, video, audio, search, and automation workflows.
-
-#### [1.1 Prompt Engineering](./1.1%20Prompt工程/2.Prompt工程.md)
-
-![Prompt Engineering](./picture/main/Prompt.jpeg)
-
-This directory moves from asking better questions to reusable, testable, and iterative prompt workflows. It covers role design, context, objectives, constraints, output formats, few-shot examples, reasoning patterns, prompt testing, optimization, safety boundaries, and project rules for AI coding environments.
-
-#### [1.2 LLM Evaluation Leaderboards](./1.2%20LLM测评榜/1.大模型测评榜.md)
-
-![LLM evaluation](./picture/main/llm_bench.png)
-
-Use the leaderboards to compare models by task rather than by a single overall rank. The collection includes general dialogue, coding, mathematics, Chinese-language ability, RAG, multimodal, and agent benchmarks such as LMArena, LiveCodeBench, OpenCompass, SuperCLUE, MMBench, and GAIA.
-
-#### [1.3 Language Model Collection](./1.3%20LLM合集-语言/1.LLM合集-语言.md)
-
-![Language-model timeline](./picture/main/llm_timeline.png)
-
-This index links official sites, APIs, repositories, model hubs, demos, and technical notes for domestic and international language-model ecosystems. It is a starting point for assessing openness, local deployment, context length, reasoning, coding, agent abilities, multilingual support, and API availability.
-
-#### [1.4 Multimodal Model Collection](./1.4%20LLM合集-多模态/多模态.md)
-
-This directory follows multimodal models for image and video generation, vision understanding, OCR, speech, 3D, digital humans, world models, and device-side deployment. It is useful for comparing capability boundaries and choosing models for creative, document, and interactive applications.
-
-### Technical Frameworks
-
-#### [2.0 Embedding Models](./2.0%20Embedding模型/2.Embedding模型.md)
-
-Resources for semantic retrieval, vectorization, reranking, and embedding-model selection in RAG and search systems.
-
-#### [2.1 LLM Training Frameworks](./2.1%20LLM训练框架/2.大模型训练框架.md)
-
-Frameworks and practical references for pretraining, fine-tuning, distributed training, data processing, and training-system engineering.
-
-#### [2.2 LLM Inference Frameworks and Deployment](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md)
-
-Tools and practices for efficient serving, quantization, acceleration, local deployment, and production inference.
-
-#### [2.3 LLM Evaluation Frameworks](./2.3%20LLM评估框架/2.LLM模型评估.md)
-
-Evaluation systems for quality, safety, task performance, and application-level model validation.
-
-#### [2.4 RLHF](./2.4%20RLHF/2.RLHF.md)
-
-References for preference alignment, reward modeling, reinforcement learning, and post-training methods.
-
-### Application Practice
-
-#### [3.0 MCP+A2A](./3.0%20MCP+A2A/3.MCP+A2A.md)
-
-Protocols and practices for connecting AI systems to tools, data, and other agents through MCP and agent-to-agent collaboration.
-
-#### [3.1 RAG + Workflow](./3.1%20RAG+workflow/3.RAG+workflow.md)
-
-Architectures and tooling for retrieval-augmented generation, knowledge workflows, and production RAG applications.
-
-#### [3.2 Agents](./3.2%20Agent/3.Agent.md)
-
-Agent frameworks, coding agents, multi-agent collaboration, planning, memory, tool use, evaluation, and real-world automation practices.
-
-#### [3.3 DeepSearch](./3.3%20DeepSearch/3.DeepSearch.md)
-
-Resources for deep research, multi-step search, evidence synthesis, and research-oriented agent workflows.
-
-#### [3.4 GraphRAG](./3.4%20GraphRAG/3.GraphRAG.md)
-
-Knowledge-graph-enhanced retrieval and reasoning patterns for complex enterprise and research questions.
-
-#### [3.5 NLP2SQL](./3.5%20NLP2SQL/3.NL2SQL.md)
-
-Methods and products that turn natural-language questions into reliable database queries and data-analysis workflows.
-
-#### [3.6 AI Popular Frameworks](./3.6%20AI%20Popular%20Framework/3.AI%20Popular%20Framework.md)
-
-A curated set of commonly used AI development frameworks and engineering references.
-
-### Products and Tools
-
-#### [4. AI Applications](./4.AI%20应用/4.AI应用.md)
-
-Practical AI applications across coding, content creation, productivity, design, research, and vertical domains.
-
-#### [5. AI Products](./5.AI产品/5.AI产品.md)
-
-Product-oriented resources spanning AI MaaS, search, agent products, design, knowledge management, marketing, and digital-human systems.
-
-### Learning Resources
-
-#### [6. AI-LLM Competitions](./6.AI-LLM比赛/6.AI-LLM比赛.md)
-
-Competition resources for model research, engineering practice, datasets, and community challenges.
-
-#### [6. AI Courses](./6.AI课程/6.AI课程.md)
-
-Structured courses and learning paths for AI fundamentals, large models, and hands-on development.
-
-#### [7. AI Project Recommendations](./7.AI项目推荐/7.AI项目推荐.md)
-
-Curated open-source projects for study, technical investigation, and implementation inspiration.
-
-#### [8.0 Python](./8.0%20Python/PY.md) · [8.1 AI Databases](./8.1%20AI数据库/8.AI数据库.md) · [8.2 AI Visualization](./8.2%20AI可视化/8.AI可视.md)
-
-Core implementation resources for Python, vector and AI databases, visualization, and data-oriented engineering work.
-
-#### [8.3 Machine Learning](./8.3%20ML/ML.md) · [8.4 Computer Vision](./8.4%20CV/8.CV.md) · [8.5 Recommender Systems](./8.5%20RecommenderSystem/推荐系统.md)
-
-Technical foundations and project references for machine learning, visual intelligence, and recommender systems.
-
-#### [8.6 Reinforcement Learning](./8.6%20RL/RL.md) · [8.7 Knowledge Graphs](./8.7%20KnowledgeGraph/图谱.md)
-
-Advanced learning resources for decision-making systems, graph computation, knowledge engineering, and graph-based AI applications.
-
-### Community and Platforms
-
-#### [9. Learning Platforms](./9.学习平台/学习平台.md) · [Article Collections](./9.文章集/文章集.md) · [Community Forums](./9.社区论坛/社区论坛.md)
-
-Platforms and communities for continuous learning, technical reading, discussions, open-source participation, and AI ecosystem discovery.
-
-#### [Academic Tools](./9.学术工具/学术工具.md) · [Interviews](./9.面试/面试.md) · [Software](./9.软件/软件.md)
-
-Resources for research, academic productivity, interview preparation, and useful development software.
-
-### Enterprise Open Source
-
-#### [10. Datawhale](./10.Datawhale/Datawhale.md)
-
-Community-driven tutorials, open-source projects, and practical learning initiatives.
-
-#### [10. Huawei Open Source](./10.华为开源/华为.md) · [Tencent](./10.腾讯/腾讯.md) · [Alibaba Open Source](./10.阿里开源/阿里.md)
-
-Enterprise open-source ecosystems, including model platforms, agent frameworks, cloud tools, and engineering projects.
-
-#### [10. PaddlePaddle](./10.paddle/paddle1.md)
-
-The PaddlePaddle ecosystem spans deep-learning frameworks, NLP, computer vision, speech, recommendation, model services, and industrial AI practice.
-
-- [PaddlePaddle supplementary resources](./10.paddle/paddle2.md)
-
-## Future Vision
-
-AI-Compass will continue to follow AI research, products, and engineering practice, while improving the quality and reuse value of its long-term topic pages and weekly highlights.
-
-### Follow AI Compass on WeChat
-
-Curated AI updates, practical technical analysis, and implementation cases are published through the project's WeChat channel.
-
-### Join AI Compass Knowledge Planet
-
-The Knowledge Planet community provides deeper tutorials, project practice, higher-frequency updates, expert Q&A, and technical discussion.
-
-- [AI Compass Knowledge Planet](https://t.zsxq.com/Tj1eS)
-- [AI Compass Knowledge Planet coupon](https://github.com/tingaicompass/AI-Compass/blob/main/picture/minor/KnowledgePlanet.md)
+##### 04 Narrowband Streaming ASR and Code-Native Multimodality Close Production Gaps in Voice and Controllable Editing
+
+> Speech and visual tooling are converging on noisy-environment robustness and object-level editability, making upstream models far easier to wire into call centers and design pipelines.
+
+- **[Gemini Transcribe Live 1](./weeklyHighlights/70.md#item-b5a3b62736)**
+  - **Update**: Google's streaming ASR model supports 88 languages and up to 1,000 custom vocabulary terms per request, achieves sub-420ms latency on 8kHz telephony audio, ranks #1 on Voice Arena Streaming for both WER and entity accuracy, and integrates with Pipecat, Agora, and LiveKit.
+  - **Why it matters**: Call centers and cascaded voice agents get a high-accuracy, low-latency front end over noisy narrowband lines, with contextual biasing directly cutting domain-term misrecognition.
+- **[Qwen-SVG](./weeklyHighlights/70.md#item-e7825f01bc)**
+  - **Update**: The Qwen team open-sources a unified multimodal generation framework that encodes static graphics, keyframe animations, multilingual typography, and C-DCT audio as pure SVG code—playing synced audio-visual output directly in a browser with object-level editability.
+  - **Why it matters**: Multimodal output shifts from opaque pixel sampling to readable, diffable, version-controlled code—opening a clean foundation for dynamic ads, interactive explainers, and precise agent edits.
+<!-- AUTO:EN_LATEST_WEEKLY_END -->
+
+-----------------------
+
+## 🧭 Quick Start by Goal
+
+Pick your entry point based on what you want to accomplish today:
+
+| Goal | Best For | Direct Entry Points |
+| --- | --- | --- |
+| **Frontier Tracking** | Staying ahead of weekly model, agent, and multimodal releases (Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->) | [`latest.md`](./weeklyHighlights/latest.md) · [`INDEX.md`](./weeklyHighlights/INDEX.md) |
+| **Engineering & Model Selection** | Comparing open/closed models, serving stacks, agents, and protocols | [Pillar 01: Models & Infra](#pillar-01-foundation-models-multimodal-and-infra) · [Pillar 02: Agents & RAG](#pillar-02-agents-rag-protocols-and-embodied-ai) |
+| **Learning & Interview Prep** | Building foundations, grinding algorithms, and preparing for LLM roles | [Pillar 04: Blog, Code & Learning](#pillar-04-technical-blog-runnable-code-and-learning-ecosystem) |
+| **Products & Open-Source Inspiration** | Researching AI apps, commercial platforms, and runnable reference code | [Pillar 03: Apps, Products & Projects](#pillar-03-ai-applications-products-and-open-source-projects) · [`11.code/milvus/`](./11.code/milvus/) |
+
+## 🧩 Five-Pillar Atlas
+
+> Every topic hub preserves primary official, GitHub, and paper links, continuously synced with [`weeklyHighlights/`](./weeklyHighlights/INDEX.md) and navigable directly on GitHub, Gitee, or in your local IDE.
+
+### Pillar 01: Foundation Models, Multimodal, and Infra
+
+<p align="center">
+  <img src="./picture/banners/pillar-01-models-en.png" alt="Pillar 01: Foundation Models, Multimodal, and Infra" width="100%" />
+</p>
+
+| Module | Scale | Core Coverage | Featured & Frontier Picks |
+| --- | --- | --- | --- |
+| [**1.4 Multimodal Models**](./1.4%20LLM合集-多模态/多模态.md) | <!-- AUTO:COUNT_EN:1.4 -->622 entries<!-- /AUTO:COUNT_EN:1.4 --> | Image/video/audio generation, streaming video understanding, real-time ASR/TTS, OCR, 3D & world models | Qwen-Image, Veo 3.1, Seedream 5.0 Pro, DeepSeek-OCR, Qwen-SVG, StreamDLM, Gemini Transcribe Live 1 |
+| [**1.3 Language Models**](./1.3%20LLM合集-语言/1.LLM合集-语言.md) | <!-- AUTO:COUNT_EN:1.3 -->146 entries<!-- /AUTO:COUNT_EN:1.3 --> | Global & Chinese flagship closed/open LLMs, reasoning models, sparse/looped MoE, long-context & on-device models | DeepSeek-V4, Qwen3/4, GLM-5, Claude, Gemini 4, GPT-6.3 Astra, MiMiMo, MiniMax M4, MiniCPM |
+| [**1.2 LLM Leaderboards**](./1.2%20LLM测评榜/1.大模型测评榜.md) | 17+ leaderboards | Multi-dimensional rankings across chat, coding, math, Chinese, multimodal understanding, and agent tasks | LMArena, Artificial Analysis, LiveCodeBench, OpenCompass, SuperCLUE, GAIA |
+| [**1.1 Prompt Engineering**](./1.1%20Prompt工程/2.Prompt工程.md) | 16+ guides & tools | Structured prompting frameworks, system prompt design, multi-model evaluation, and automated optimization | Prompt Engineering Guide, CO-STAR, LangGPT, ChainForge, PromptWizard |
+| [**2.0 Embedding Models**](./2.0%20Embedding模型/2.Embedding模型.md) | 11+ families | Text/multilingual/multimodal embeddings, rerankers, Meta/Late-Chunking strategies, and MTEB benchmarks | BGE, GTE, Qwen3-Embedding, Jina Reranker, Mixedbread, GritLM |
+| [**2.1 LLM Training Frameworks**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_EN:2.1 -->17 entries<!-- /AUTO:COUNT_EN:2.1 --> | Pretraining, SFT/PEFT, large-scale distributed training, memory optimizers, data synthesis, and tracking | LLaMA-Factory, ms-swift, Unsloth, Megatron-LM, DeepSpeed, VeOmni, SwanLab |
+| [**2.2 Inference & Deployment**](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) | <!-- AUTO:COUNT_EN:2.2 -->59 entries<!-- /AUTO:COUNT_EN:2.2 --> | High-throughput serving, KV/speculative decoding acceleration, local edge runtimes, cluster schedulers, API gateways | vLLM, SGLang, LMDeploy, Ollama, LiteLLM, GPUStack, DeepInfer, MFlashKV |
+| [**2.3 LLM Evaluation**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_EN:2.3 -->60 entries<!-- /AUTO:COUNT_EN:2.3 --> | General, RAG, agent, terminal, and 3D physical multimodal benchmarks, observability, and PII safety compliance | OpenCompass, EvalScope, RAGas, DeepEval, Presidio, PhysCapBench, gBench |
+| [**2.4 RLHF & Post-Training**](./2.4%20RLHF/2.RLHF.md) | 6+ alignment stacks | Human preference alignment, PPO/DPO/GRPO post-training pipelines, reward modeling, and world preference models | TRL, OpenRLHF, veRL, EasyR1, WorldPM |
+
+[⬆ Back to Contents](#contents)
+
+### Pillar 02: Agents, RAG, Protocols, and Embodied AI
+
+<p align="center">
+  <img src="./picture/banners/pillar-02-agent-rag-en.png" alt="Pillar 02: Agents, RAG, Protocols, and Embodied AI" width="100%" />
+</p>
+
+| Module | Scale | Core Coverage | Featured & Frontier Picks |
+| --- | --- | --- | --- |
+| [**3.2 Agents**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_EN:3.2 -->303 entries<!-- /AUTO:COUNT_EN:3.2 --> | Multi-agent orchestration, coding agents, GUI/computer use, on-device offline agents, memory, enterprise workspaces | AutoGen, CrewAI, AgentScope, OpenHands, SWE-agent, Open-AutoGLM, Minis, MiniCPM5-15B-A2.5B, Mage-VL-Cowork |
+| [**3.0 MCP + A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_EN:3.0 -->16 entries<!-- /AUTO:COUNT_EN:3.0 --> | Model Context Protocol server ecosystem, Google A2A agent-to-agent specs, desktop & business data MCP bridges | Google A2A, FastAPI-MCP, OpenMemory, GitMCP, Excel MCP Server, Runway MCP, OpenWorker, QuickDesk |
+| [**11.Skills (Agent Skills)**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_EN:11.skills -->19 entries<!-- /AUTO:COUNT_EN:11.skills --> | `SKILL.md` authoring specs, cross-agent skill portability, open skill hubs, and domain-specific skill packs | Anthropic Skills Guide, Superpowers, Hugging Face Skills, ReelCue, SkillHubs |
+| [**3.1 RAG + Workflow**](./3.1%20RAG+workflow/3.RAG+workflow.md) | <!-- AUTO:COUNT_EN:3.1 -->22 entries<!-- /AUTO:COUNT_EN:3.1 --> | Enterprise knowledge-base QA, visual workflow orchestration, document parsing, and end-to-end observability | Dify, RAGFlow, FastGPT, MaxKB, AnythingLLM, n8n, Langfuse |
+| [**3.3 DeepSearch**](./3.3%20DeepSearch/3.DeepSearch.md) | 9+ engines & stacks | Deep research agents, autonomous scientific experimentation, multi-hop web evidence synthesis, private workbenches | DeerFlow, Tongyi DeepResearch, MindSearch, autoresearch, ROMA |
+| [**3.4 GraphRAG**](./3.4%20GraphRAG/3.GraphRAG.md) | 7+ frameworks | Knowledge-graph-enhanced retrieval, entity/relation extraction, multi-hop structured reasoning, lightweight serving | Microsoft GraphRAG, Ant KAG, LightRAG, Fast-GraphRAG, OpenSPG |
+| [**3.5 NLP2SQL**](./3.5%20NLP2SQL/3.NL2SQL.md) | 8+ tools & suites | Natural-language database querying, Text2SQL agents, conversational BI analytics, and schema-aware benchmarks | DB-GPT, Chat2DB, Vanna, WrenAI, SuperSonic, BIRD-bench |
+| [**3.6 Popular AI Frameworks**](./3.6%20AI%20Popular%20Framework/3.AI%20Popular%20Framework.md) | 4 core ecosystems | Production LLM orchestration frameworks, stateful workflow graphs, enterprise data connectors, multi-language SDKs | LangChain, LangGraph, LlamaIndex, ByteDance Eino |
+| [**3.7 AI Robot & Embodied AI**](./3.7%20AI%20Robot/3.AIRobot.md) | <!-- AUTO:COUNT_EN:3.7 -->28 entries<!-- /AUTO:COUNT_EN:3.7 --> | Embodied VLA foundation models, robotic world-action models, tactile perception, and general manipulation stacks | UnifoLM, RoboBrain 2.0, LingBot-VLA 2.0, MiniCPM-Robot, Xiaomi-Robotics-U0 |
+
+[⬆ Back to Contents](#contents)
+
+### Pillar 03: AI Applications, Products, and Open-Source Projects
+
+<p align="center">
+  <img src="./picture/banners/pillar-03-apps-en.png" alt="Pillar 03: AI Applications, Products, and Open-Source Projects" width="100%" />
+</p>
+
+> Covers **4. AI Applications** (<!-- AUTO:COUNT_EN:4.apps -->136 entries<!-- /AUTO:COUNT_EN:4.apps -->), **5. AI Products** (<!-- AUTO:COUNT_EN:5.products -->177 entries<!-- /AUTO:COUNT_EN:5.products -->), and **7. AI Project Recommendations** (<!-- AUTO:COUNT_EN:7.projects -->129 entries<!-- /AUTO:COUNT_EN:7.projects -->), broken down by real-world tracks with direct jump links:
+
+| Sub-Track & Direct Links | Topic Hub | Core Coverage | Featured & Frontier Picks |
+| --- | --- | --- | --- |
+| [**AI Coding & Office Productivity**](./4.AI%20应用/4.AI应用.md#1ai-编程) ([Writing](./4.AI%20应用/4.AI应用.md#1ai写作) · [Office](./4.AI%20应用/4.AI应用.md#办公小浣熊-商汤)) | [4. AI Applications](./4.AI%20应用/4.AI应用.md) | AI coding IDEs/CLIs, open code models, assisted writing, and everyday office productivity tools | TRAE, Void, aider, Cline, Continue, Qwen3-Coder-Flash, Raccoon Office, gen-cli |
+| [**Image, Video, Audio & Subtitle Creation**](./4.AI%20应用/4.AI应用.md#1图像创作) ([Video](./4.AI%20应用/4.AI应用.md#1视频创作) · [TTS](./4.AI%20应用/4.AI应用.md#1ai音频tts转换) · [ASR/Subtitles](./4.AI%20应用/4.AI应用.md#1语音识别-生成字幕)) | [4. AI Applications](./4.AI%20应用/4.AI应用.md) | Image and video generation/editing, expressive TTS speech synthesis, speech recognition, and captioning | FLUX.1 Krea, Kling AI, Jimeng AI, GPT-SoVITS, ChatTTS, FunASR, IndexTTS2, FireRedTTS-2, VoxCPM 1.5 |
+| [**Document ETL, AI Crawlers, PPT & Sheet/PDF QA**](./4.AI%20应用/4.AI应用.md#2ai-etl) ([Crawlers](./4.AI%20应用/4.AI应用.md#2ai爬虫) · [PPT](./4.AI%20应用/4.AI应用.md#2ai-ppt) · [PDF/Sheets](./4.AI%20应用/4.AI应用.md#2chatpdf-doc)) | [4. AI Applications](./4.AI%20应用/4.AI应用.md) | Complex PDF/multi-format parsing, intelligent web crawling, AI slide decks, spreadsheet & document QA | MinerU, Firecrawl, EasySpider, Slidev, flashdocs, ChatExcel, ChatPDF |
+| [**AI-MaaS & Enterprise Dev Platforms**](./5.AI产品/5.AI产品.md#1ai-maas) ([Open App Builder](./5.AI产品/5.AI产品.md#dyad开源-ai-应用构建器)) | [5. AI Products](./5.AI产品/5.AI产品.md) | Cloud Model-as-a-Service (MaaS), multi-model API gateways, and end-to-end AI application builders | Alibaba Bailian, Volcengine Ark, Baidu Qianfan, OpenRouter, Dyad, Yuanzhiqi AI |
+| [**AI Search, Knowledge Bases & Agent Products**](./5.AI产品/5.AI产品.md#1ai搜索) ([Knowledge Bases](./5.AI产品/5.AI产品.md#3ai知识库) · [Agent Products](./5.AI产品/5.AI产品.md#1agent产品)) | [5. AI Products](./5.AI产品/5.AI产品.md) | Real-time web AI search, personal/team knowledge workbenches, and turnkey commercial agent suites | Perplexity, Metaso AI Search, NotebookLM, ima, flowith, Coze, proactor-Agent |
+| [**UI Design, Digital Humans, Marketing & Creative Suites**](./5.AI产品/5.AI产品.md#1ai设计图-ui) ([Avatars](./5.AI产品/5.AI产品.md#1数字人项目) · [Canvas](./5.AI产品/5.AI产品.md#3创意画布) · [Marketing](./5.AI产品/5.AI产品.md#3ai营销)) | [5. AI Products](./5.AI产品/5.AI产品.md) | AI visual & UI design, interactive digital humans, infinite creative canvases, e-commerce marketing, and music | Lovart, Xingliu Agent, Fay, Chanmama AI, Qianyin Manyu |
+| [**Build-Your-Own LLM & Foundation Stacks**](./7.AI项目推荐/7.AI项目推荐.md#2minimind-小型大模型) ([Full Index](./7.AI项目推荐/7.AI项目推荐.md#目录)) | [7. AI Projects](./7.AI项目推荐/7.AI项目推荐.md) | From-scratch miniature LLM tutorials, on-device lightweight models, and open multimodal/world-model repos | MiniMind, MiniCPM5-2B, GLM-5.3, SenseNova U1.5 Lite, H3-World |
+| [**Vertical Agents, Digital Clones & Industry Repos**](./7.AI项目推荐/7.AI项目推荐.md#2weclone) ([Quant](./7.AI项目推荐/7.AI项目推荐.md#tradingagents-cn-量化交易) · [Finance](./7.AI项目推荐/7.AI项目推荐.md#openbb--开源ai金融分析平台) · [Computer Use](./7.AI项目推荐/7.AI项目推荐.md#mage-vl-cowork--微软开源的电脑操作智能体)) | [7. AI Projects](./7.AI项目推荐/7.AI项目推荐.md) | Digital clones, financial research & quant multi-agents, computer-use agents, long-term memory, live avatars | WeClone, TradingAgents-CN, OpenBB, Mage-VL-Cowork, SenseNova Realita, FunGPT, Hindsight |
+| [**Frontend, Retrieval, Research & High-Star Tools**](./7.AI项目推荐/7.AI项目推荐.md#bluepixel--vivo-联合南大等开源的图像编辑-agent) ([Frontend](./7.AI项目推荐/7.AI项目推荐.md#pretext--开源-ai-前端开发工具解决中文字布局性能瓶颈) · [Streaming UI](./7.AI项目推荐/7.AI项目推荐.md#markstream--面向-ai-对话的开源流式-markdown-渲染器) · [Research](./7.AI项目推荐/7.AI项目推荐.md#nature-skills--开源的-ai-科研技能库聚焦论文全流程)) | [7. AI Projects](./7.AI项目推荐/7.AI项目推荐.md) | Open image-editing agents, streaming Markdown & CJK layout engines, research skill suites, team collab CLIs | BluePixel, Pretext, Markstream, Nature Skills, teamai-cli, Reveric, OpenMotion, Shirudo |
+
+[⬆ Back to Contents](#contents)
+
+### Pillar 04: Technical Blog, Runnable Code, and Learning Ecosystem
+
+<p align="center">
+  <img src="./picture/banners/pillar-04-learning-en.png" alt="Pillar 04: Technical Blog, Runnable Code, and Learning Ecosystem" width="100%" />
+</p>
+
+| Module | Scale | Core Coverage | Featured & Frontier Picks |
+| --- | --- | --- | --- |
+| [**0. AI Navigation Toolset**](./0.AI导航工具集/0.AI导航工具集.md) | 20+ directories | Curated AI directories, free-token trackers, developer portals, and categorized tool maps | WaytoAGI, OpenI, Juejin LLM Hub, AIHOT, HuntAGI |
+| [**11.blog · Python & 107 Problems**](./11.blog/1.coding/readme.md) ([dir](./11.blog/1.coding/)) | 126 lessons | 19 focused Python tutorials + 107 high-frequency LeetCode walkthroughs for coding interviews | Arrays, hashing, two pointers, sliding windows, trees, backtracking, DP, graphs, tries, heaps |
+| [**11.blog · LLM Interview Series**](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md) | 10 deep dives | Systematic guides built around clear theory, runnable intuition, and concise interview explanations | Tokenizers & embeddings, positional encoding, Encoder-Decoder, Scaling Laws, CPT, SFT data curation |
+| [**11.code · Milvus RAG Pipeline**](./11.code/milvus/) | Runnable project | End-to-end Milvus / Zilliz Cloud hybrid RAG pipeline ready to run and inspect locally | OpenAI Embeddings + Gemini rewrite + dense/BM25 hybrid search + RRF + Cohere rerank + eval set |
+| [**6. AI Courses**](./6.AI课程/6.AI课程.md) · [**6. AI-LLM Competitions**](./6.AI-LLM比赛/6.AI-LLM比赛.md) | 75+ courses & contests | Structured AI curricula, cloud certifications, and global/domestic LLM & data-science competitions | GeekTime, Alibaba Cloud ACP, Kaggle, Tianchi, DataFountain, Biendata |
+| [**8.0 Python**](./8.0%20Python/PY.md) · [**8.1 AI Databases**](./8.1%20AI数据库/8.AI数据库.md) · [**8.2 AI Visualization**](./8.2%20AI可视化/8.AI可视.md) | 74+ resources | Python engineering stack, vector/graph/time-series/HTAP AI databases, and rapid ML prototyping UIs | NumPy/Pandas, Infinity, PolarDB, TiDB, Gradio, Streamlit, NNI |
+| [**8.3 ML**](./8.3%20ML/ML.md) · [**8.4 CV**](./8.4%20CV/8.CV.md) | Core ML & vision | Classical machine learning, gradient boosting, foundational NLP, object detection, and segmentation toolchains | XGBoost, LightGBM, CatBoost, HanLP, spaCy, YOLO11, MMDetection, Ultralytics |
+| [**8.5 RecSys**](./8.5%20RecommenderSystem/推荐系统.md) · [**8.6 RL**](./8.6%20RL/RL.md) | Search, RecSys & RL | Vector recall & ranking, 10+ vector database comparisons, single- and multi-agent reinforcement learning | Milvus, Qdrant, Faiss, DeepFM, SparrowRecSys, Stable Baselines3, Ray |
+| [**8.7 Knowledge Graphs**](./8.7%20KnowledgeGraph/图谱.md) ([Tools](./8.7%20KnowledgeGraph/图谱2.md) · [Platforms](./8.7%20KnowledgeGraph/图谱3.md)) | 3-part hub | KG methodology, graph neural networks (GNNs), open-source KG toolkits, and enterprise graph databases | PyG, DGL, OpenSPG, Protégé, KGTK, Neo4j, NebulaGraph |
+| [**9. Learning Platforms**](./9.学习平台/学习平台.md) · [**9. Curated Articles**](./9.文章集/文章集.md) | Books & deep dives | Open textbooks, systematic learning portals, high-signal engineering blogs, and technical essays | CS-Books, happy-llm / self-llm, AI-For-Beginners, LLM-action, Papers With Code, bestblogs.dev |
+| [**9. Communities**](./9.社区论坛/社区论坛.md) ([Cloud GPU](./9.社区论坛/云算力.md) · [Docker Mirrors](./9.社区论坛/Docker%20hub镜像加速.md)) | Hubs & compute | Global & Chinese AI communities, model hubs, affordable cloud GPU platforms, and Docker Hub mirrors | Hugging Face, ModelScope, OpenBayes, AutoDL, Colab, Docker Hub mirrors |
+| [**9. Academic Tools**](./9.学术工具/学术工具.md) · [**9. Software**](./9.软件/软件.md) | Research & utilities | Paper search & citation graphs, patent tools, charting libraries, translation, and developer utilities | arXiv, Semantic Scholar, Connected Papers, ECharts, DeepL |
+| [**9. Interviews**](./9.面试/面试.md) | Career prep hub | AI & LLM engineering interview banks, core fundamentals, resume tips, and system-design prep | LeetCode, algorithm question banks, LLM interview guides, and project review notes |
+
+<details>
+<summary>🧭 Quick-Access AI Navigation Portals (click to expand)</summary>
+
+- [AIHOT · Free Token Deals](https://aihot.news/free-tokens)
+- [YLSAP AI Directory (伊莉丝)](https://agi.ylsap.com/)
+- [OpenI AI Era](https://openi.cn/#term-8151)
+- [WaytoAGI](https://www.waytoagi.com/zh)
+- [Heima Nebula AI Assistant](http://nebula.itcast.cn/#/home)
+- [Juejin LLM Hub](https://llm.juejin.cn/)
+- [Lenovo Browser AI Navigation](https://browser.lenovo.com.cn/ai/?f=push)
+- [HuntAGI Encyclopedia](https://www.huntagi.com/)
+- [Wenwu Tech Cabinet](https://www.wangdu.site/)
+- [Border AI (边界AI)](https://ai1foo.com/)
+- [AI-Nav Directory](https://ai-nav.net/)
+
+</details>
+
+[⬆ Back to Contents](#contents)
+
+### Pillar 05: Enterprise AI Open-Source Ecosystems
+
+<p align="center">
+  <img src="./picture/banners/pillar-05-enterprise-en.png" alt="Pillar 05: Enterprise AI Open-Source Ecosystems" width="100%" />
+</p>
+
+| Module | Scale | Core Coverage | Featured & Frontier Picks |
+| --- | --- | --- | --- |
+| [**10. Datawhale**](./10.Datawhale/Datawhale.md) | 44+ open courses | Leading Chinese open-source learning community: textbooks, notebooks, cohorts, and interview prep | LLM Series, Multi-Agent, NLP, RL Mushroom Book, Graph DL, RecSys, YOLO |
+| [**10. Huawei Open Source**](./10.华为开源/华为.md) | 44+ resources | Ascend compute + MindSpore full-scenario framework + Pangu models and HarmonyOS AI learning tracks | MindSpore, ModelArts, AI Gallery, MindStudio, HarmonyOS AI |
+| [**10. Tencent**](./10.腾讯/腾讯.md) | 16+ platforms | Hunyuan foundation models, AI Lab / Youtu Lab open source, and cloud-native ML platform | Tencent Hunyuan, Cube Studio, TI-ONE, Tencent AI Lab, Youtu Lab |
+| [**10. Alibaba Open Source**](./10.阿里开源/阿里.md) | 106+ projects | Alibaba Cloud PAI / Bailian / ModelScope, Easy-series libraries, large-scale graph computing & scheduling | PAI & Bailian, EasyNLP / EasyRec / EasyCV / EasyRL, GraphScope, TuGraph, AntV-G6 |
+| [**10. PaddlePaddle (1)**](./10.paddle/paddle1.md) · [**(2)**](./10.paddle/paddle2.md) | 640+ entries | Full-stack Baidu PaddlePaddle framework, ERNIE model kits, industrial case studies, and interview guides | PaddlePaddle, PaddleNLP, ERNIEKit, UIE, Baidu Qianfan, AI Studio |
+
+[⬆ Back to Contents](#contents)
+
+## 📮 Submit a Resource
+
+Have an AI tool, open-source project, model service, course, technical guide, or community platform worth sharing? Open a **GitHub Issue** to propose it for inclusion.
+
+- **Priority criteria**: Complete metadata, stable official links, and clear relevance to AI learning, engineering, or real-world application.
+- **Commercial products**: Welcome when pricing, free-tier quotas, or trial terms are stated transparently. Inclusion is strictly based on quality, utility, and community value—never paid placement.
+- **Submission ledger**: Track pulled GitHub Issue submissions and editorial outcomes in [`docs/github-issue-resource-submissions.md`](./docs/github-issue-resource-submissions.md).
+- **Repository guidelines**: See [`AGENTS.md`](./AGENTS.md) for contribution and weekly-sync conventions.
+
+<details>
+<summary>📋 GitHub Issue submission template (click to expand and copy)</summary>
+
+```markdown
+Title: Resource submission: <tool or project name>
+
+Tool or project name:
+Official website:
+Suggested category:
+One-sentence summary:
+Key features:
+- Capability 1
+- Capability 2
+- Capability 3
+Target users / use cases:
+Open source / free / paid:
+Additional links:
+Submitter notes:
+```
+
+</details>
+
+## 🌐 Vision
+
+Our vision is for **AI-Compass** to serve as a long-term compass for every AI learner and practitioner—helping you stay oriented, keep growing, and move forward with confidence in a rapidly shifting landscape. We are building an open, collaborative, and continuously evolving AI knowledge ecosystem: grounded in community-curated, verifiable primary sources, and ready for the AI-Native era where developers and Coding Agents explore the frontier side by side so everyone can chart their own path in AI.
+
+## 🤝 Community and Channels
+
+Follow **AI-Compass** for weekly frontier briefings, hands-on engineering guides, and community Q&A:
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-## Technical Blogs
+### 📱 Official Channels & Technical Blogs
 
-- [CSDN](https://blog.csdn.net/sinat_39620217?type=blog)
-- [Juejin](https://juejin.cn/user/4020284493662029)
-- [Zhihu](https://www.zhihu.com/people/tingaicompass)
-- [WeChat Official Account](https://github.com/tingaicompass/AI-Compass/blob/main/picture/main/wx.png)
-- [Knowledge Planet](https://github.com/tingaicompass/AI-Compass/blob/main/picture/minor/KnowledgePlanet.md)
+- **WeChat Official Account (`汀丶人工智能`)**: [Scan QR / View Channel](./picture/main/wx.png) — curated AI updates, technical deep dives, and case studies
+- **AI Compass Knowledge Planet**: [Join Community](https://t.zsxq.com/Tj1eS) · [Discount Coupon](./picture/minor/KnowledgePlanet.md) *(3-day free refund supported)*
+- [CSDN](https://blog.csdn.net/sinat_39620217?type=blog) · [Juejin](https://juejin.cn/user/4020284493662029) · [Zhihu](https://www.zhihu.com/people/tingaicompass)
 
 </td>
 <td width="50%" valign="top">
 
-## Social Media
+### 💬 Social Media & Mirrors
 
-- [Toutiao](https://profile.zjurl.cn/rogue/ugc/profile/?active_tab=dongtai&app_name=news_article&device_id=65&media_id=1719833587832835&request_source=1&share_token=b744b824-20ff-420e-b4f7-6080ad127720&tt_from=copy_link&user_id=3287673762&utm_campaign=client_share&utm_medium=toutiao_android&utm_source=copy_link&version_code=120900&version_name=0)
-- [Douyin](https://v.douyin.com/ZbvqNyHo61I/)
-- [Xiaohongshu](https://www.xiaohongshu.com/user/profile/605c395e000000000100108b?xsec_token=YBq0UxPBd23DZ-rGp87wTY2qVctMuK7wWKQU9LsMEaGnw%3D&xsec_source=app_share&xhsshare=CopyLink&appuid=605c395e000000000100108b&apptime=1752306657&share_id=38c139d8155e4692b37a6316559ae8b3&share_channel=copy_link)
+- [Toutiao](https://profile.zjurl.cn/rogue/ugc/profile/?active_tab=dongtai&app_name=news_article&device_id=65&media_id=1719833587832835&request_source=1&share_token=b744b824-20ff-420e-b4f7-6080ad127720&tt_from=copy_link&user_id=3287673762&utm_campaign=client_share&utm_medium=toutiao_android&utm_source=copy_link&version_code=120900&version_name=0) · [Douyin](https://v.douyin.com/ZbvqNyHo61I/) · [Xiaohongshu](https://www.xiaohongshu.com/user/profile/605c395e000000000100108b?xsec_token=YBq0UxPBd23DZ-rGp87wTY2qVctMuK7wWKQU9LsMEaGnw%3D&xsec_source=app_share&xhsshare=CopyLink&appuid=605c395e000000000100108b&apptime=1752306657&share_id=38c139d8155e4692b37a6316559ae8b3&share_channel=copy_link)
+- [Gitee Mirror](https://gitee.com/tingaicompass/ai-compass)
 
 </td>
 </tr>
@@ -441,7 +432,6 @@ The Knowledge Planet community provides deeper tutorials, project practice, high
 [![Star History Chart](https://star-history.dera.page/svg?repos=tingaicompass/AI-Compass&type=Date)](https://star-history.dera.page/#tingaicompass/AI-Compass&Date)
 
 <div align="center">
-  <p><strong>AI-Compass - Your AI Navigation Compass</strong></p>
-  <p>Explore the infinite possibilities of artificial intelligence.</p>
-  <p>If this project helps you, please give it a star.</p>
+  <p><strong>🧭 AI-Compass — Full-Stack AI Navigation & Knowledge Ecosystem</strong></p>
+  <p>🌟 If this repository saves you time or helps your team ship faster, please give it a <strong>Star</strong>! 🌟</p>
 </div>

@@ -47,6 +47,7 @@ Search the most likely topic home before using a repository-wide search. These a
 | MCP and A2A | `3.0 MCP+A2A/3.MCP+A2A.md` |
 | RAG, workflow, knowledge bases | `3.1 RAG+workflow/3.RAG+workflow.md` |
 | Agents and tool use | `3.2 Agent/3.Agent.md` |
+| Agent skills and reusable skill packs | `11.Skills/11.skills.md` |
 | Deep research, GraphRAG, NL2SQL | `3.3 DeepSearch/3.DeepSearch.md`, `3.4 GraphRAG/3.GraphRAG.md`, `3.5 NLP2SQL/3.NL2SQL.md` |
 | Robotics and embodied AI | `3.7 AI Robot/3.AIRobot.md` |
 | AI products and recommended projects | `5.AI产品/5.AI产品.md`, `7.AI项目推荐/7.AI项目推荐.md` |
