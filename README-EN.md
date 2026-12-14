@@ -19,18 +19,14 @@
 </p>
 
 <p align="center">
-  <a href="./README-EN.md"><strong>English</strong></a> ·
-  <a href="./README.md">中文（新版）</a> ·
-  <a href="./README-CLASSIC.md">中文（经典旧版）</a> ·
-  <!-- AUTO:LATEST_NAV_EN --><a href="./weeklyHighlights/latest.md">Latest Weekly (Issue 70)</a><!-- /AUTO:LATEST_NAV_EN --> ·
-  <a href="./Install.md">Coding Agent Setup</a>
+  🌐 <strong>English</strong> (Current) ｜ <a href="./README.md">简体中文</a> ｜ <a href="./README-CLASSIC.md">经典旧版</a>
 </p>
 
 # AI-Compass
 
 **Full-Stack AI Navigation & Knowledge Ecosystem · Ready for Coding Agents**
 
-**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass organizes the full stack into three connected layers: **weekly frontier digests** ([`weeklyHighlights/`](./weeklyHighlights/INDEX.md), continuously updated through Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->), **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code** ([`11.blog/`](./11.blog/1.coding/readme.md) & [`11.code/`](./11.code/milvus/)). Navigate it directly or mount the entire repository as a local knowledge-base skill for your Coding Agent.
+**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass gives you a clear path from fundamentals to real-world delivery. The repository evolves across three connected layers—**weekly frontier digests**, **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code**—equally effortless for humans to navigate and ready to mount as a local knowledge-base skill for your Coding Agent.
 
 ## 🎯 Project Positioning & Target Audiences
 
