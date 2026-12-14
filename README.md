@@ -19,18 +19,14 @@
 </p>
 
 <p align="center">
-  <a href="./README.md"><strong>中文（新版）</strong></a> ·
-  <a href="./README-CLASSIC.md">经典旧版</a> ·
-  <a href="./README-EN.md">English</a> ·
-  <!-- AUTO:LATEST_NAV_ZH --><a href="./weeklyHighlights/latest.md">最新周报（第 70 期）</a><!-- /AUTO:LATEST_NAV_ZH --> ·
-  <a href="./Install.md">Coding Agent 安装指南</a>
+  🌐 <strong>简体中文</strong>（当前） ｜ <a href="./README-CLASSIC.md">经典旧版</a> ｜ <a href="./README-EN.md">English</a>
 </p>
 
 # AI-Compass
 
 **全栈 AI 技术导航与知识生态系统 · 可一键接入 Coding Agent 本地知识库**
 
-**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**（[`weeklyHighlights/`](./weeklyHighlights/INDEX.md)，已持续更新至第 <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM --> 期）、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**（[`11.blog/`](./11.blog/1.coding/readme.md) 与 [`11.code/`](./11.code/milvus/)），既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
+**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
 
 ## 🎯 项目定位与适用人群
 

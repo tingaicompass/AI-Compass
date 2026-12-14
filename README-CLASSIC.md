@@ -29,10 +29,7 @@
 
 
 <p align="center">
-  <a href="./README.md"><strong>🆕 切换新版（AI-Native 中文）</strong></a> ·
-  <a href="./README-CLASSIC.md"><strong>经典旧版（当前）</strong></a> ·
-  <a href="./README-EN.md">English</a> ·
-  <a href="./weeklyHighlights/latest.md">最新周报</a>
+  🌐 <a href="./README.md">切换新版</a> ｜ <strong>经典旧版</strong>（当前） ｜ <a href="./README-EN.md">English</a>
 </p>
 
 > 💡 **版本说明**：当前页面保留经典九大模块图文排版。如需体验五大模块全景导航、AI-Native 快捷入口与动态统计，欢迎切换至 [**新版中文首页 (`README.md`)**](./README.md)；本页「📅 每周精选」仍随仓库周报自动同步。
