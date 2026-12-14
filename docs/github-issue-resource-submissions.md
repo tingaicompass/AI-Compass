@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），累计 67 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条已完成专题与台账归档，待发布与回执关闭。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），累计 67 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -66,25 +66,25 @@
 | [62](https://github.com/tingaicompass/AI-Compass/issues/62) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/62#issuecomment-7541916603) | `lmdk321321` | 2026-12-07T02:10:59Z | [GPT-Rankings · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-62) |
 | [63](https://github.com/tingaicompass/AI-Compass/issues/63) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/63#issuecomment-7541917845) | `fangnster` | 2026-12-07T17:11:41Z | [千里策 ApplyMentor · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-63) |
 | [64](https://github.com/tingaicompass/AI-Compass/issues/64) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/64#issuecomment-7541919100) | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
-| [65](https://github.com/tingaicompass/AI-Compass/issues/65) | open | `zhangxingmao` | 2026-12-09T18:04:26Z | [BeardStyles · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-65) |
-| [66](https://github.com/tingaicompass/AI-Compass/issues/66) | open | `piano505` | 2026-12-10T08:14:29Z | [NiceAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-66) |
-| [67](https://github.com/tingaicompass/AI-Compass/issues/67) | open | `EthanYoQ` | 2026-12-10T14:16:45Z | [书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e) |
-| [68](https://github.com/tingaicompass/AI-Compass/issues/68) | open | `io-oi-ai` | 2026-12-11T02:22:19Z | [Inplain · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-68) |
-| [69](https://github.com/tingaicompass/AI-Compass/issues/69) | open | `morningstar-code` | 2026-12-11T02:48:26Z | [Unbound AI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-69) |
-| [70](https://github.com/tingaicompass/AI-Compass/issues/70) | open | `Pzalms` | 2026-12-11T12:45:48Z | [AX Engine SGLang · LLM 推理框架+部署](../2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md#github-issue-70) |
-| [72](https://github.com/tingaicompass/AI-Compass/issues/72) | open | `La-fe` | 2026-12-12T04:22:28Z | [VeeGen · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-72) |
-| [73](https://github.com/tingaicompass/AI-Compass/issues/73) | open | `cscxigua` | 2026-12-12T05:26:51Z | [水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73) |
-| [74](https://github.com/tingaicompass/AI-Compass/issues/74) | open | `setro1403` | 2026-12-12T19:22:52Z | [Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74) |
-| [75](https://github.com/tingaicompass/AI-Compass/issues/75) | open | `weiweiwang` | 2026-12-14T01:01:16Z | [Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75) |
-| [76](https://github.com/tingaicompass/AI-Compass/issues/76) | open | `io-oi-ai` | 2026-12-14T02:16:47Z | [SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76) |
+| [65](https://github.com/tingaicompass/AI-Compass/issues/65) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/65#issuecomment-7685774375) | `zhangxingmao` | 2026-12-09T18:04:26Z | [BeardStyles · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-65) |
+| [66](https://github.com/tingaicompass/AI-Compass/issues/66) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/66#issuecomment-7685775497) | `piano505` | 2026-12-10T08:14:29Z | [NiceAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-66) |
+| [67](https://github.com/tingaicompass/AI-Compass/issues/67) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/67#issuecomment-7685776547) | `EthanYoQ` | 2026-12-10T14:16:45Z | [书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e) |
+| [68](https://github.com/tingaicompass/AI-Compass/issues/68) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/68#issuecomment-7685777584) | `io-oi-ai` | 2026-12-11T02:22:19Z | [Inplain · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-68) |
+| [69](https://github.com/tingaicompass/AI-Compass/issues/69) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/69#issuecomment-7685778619) | `morningstar-code` | 2026-12-11T02:48:26Z | [Unbound AI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-69) |
+| [70](https://github.com/tingaicompass/AI-Compass/issues/70) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/70#issuecomment-7685779727) | `Pzalms` | 2026-12-11T12:45:48Z | [AX Engine SGLang · LLM 推理框架+部署](../2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md#github-issue-70) |
+| [72](https://github.com/tingaicompass/AI-Compass/issues/72) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/72#issuecomment-7685780729) | `La-fe` | 2026-12-12T04:22:28Z | [VeeGen · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-72) |
+| [73](https://github.com/tingaicompass/AI-Compass/issues/73) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/73#issuecomment-7685781798) | `cscxigua` | 2026-12-12T05:26:51Z | [水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73) |
+| [74](https://github.com/tingaicompass/AI-Compass/issues/74) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/74#issuecomment-7685782848) | `setro1403` | 2026-12-12T19:22:52Z | [Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74) |
+| [75](https://github.com/tingaicompass/AI-Compass/issues/75) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/75#issuecomment-7685783906) | `weiweiwang` | 2026-12-14T01:01:16Z | [Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75) |
+| [76](https://github.com/tingaicompass/AI-Compass/issues/76) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/76#issuecomment-7685785081) | `io-oi-ai` | 2026-12-14T02:16:47Z | [SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76) |
 
 ## 增量收录（2026-12-14）
 
-以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 11 条开放资源收录申请（新增 10 条、复用 1 条），已完成专题与台账归档。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 11 条开放资源收录申请（新增 10 条、复用 1 条），已完成专题与台账收录，11 条均已发布收录回执并按完成关闭。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #65 BeardStyles
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/65#issuecomment-7685774375)（核验日期：2026-12-14）
 - 作者：`zhangxingmao`
 - 创建时间：2026-12-09T18:04:26Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/65
@@ -120,7 +120,7 @@
 
 ### #66 NiceAI
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/66#issuecomment-7685775497)（核验日期：2026-12-14）
 - 作者：`piano505`
 - 创建时间：2026-12-10T08:14:29Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/66
@@ -150,7 +150,7 @@
 
 ### #67 书童 Pagekin（长篇小说写作与修稿）
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/67#issuecomment-7685776547)（核验日期：2026-12-14）
 - 作者：`EthanYoQ`
 - 创建时间：2026-12-10T14:16:45Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/67
@@ -181,7 +181,7 @@
 
 ### #68 Inplain
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/68#issuecomment-7685777584)（核验日期：2026-12-14）
 - 作者：`io-oi-ai`
 - 创建时间：2026-12-11T02:22:19Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/68
@@ -209,7 +209,7 @@
 
 ### #69 Unbound AI
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/69#issuecomment-7685778619)（核验日期：2026-12-14）
 - 作者：`morningstar-code`
 - 创建时间：2026-12-11T02:48:26Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/69
@@ -264,7 +264,7 @@ Submitted on behalf of the Unbound AI team for editorial review.
 
 ### #70 AX Engine SGLang
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/70#issuecomment-7685779727)（核验日期：2026-12-14）
 - 作者：`Pzalms`
 - 创建时间：2026-12-11T12:45:48Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/70
@@ -311,7 +311,7 @@ I work on AX Engine. One Jetson Thor serving Qwen3.8-27B NVFP4 at eight clients 
 
 ### #72 VeeGen
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/72#issuecomment-7685780729)（核验日期：2026-12-14）
 - 作者：`La-fe`
 - 创建时间：2026-12-12T04:22:28Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/72
@@ -353,7 +353,7 @@ Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
 
 ### #73 水果 AI 中转站
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/73#issuecomment-7685781798)（核验日期：2026-12-14）
 - 作者：`cscxigua`
 - 创建时间：2026-12-12T05:26:51Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/73
@@ -390,7 +390,7 @@ Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
 
 ### #74 Kismets AI 紫微排盘与单题解读
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/74#issuecomment-7685782848)（核验日期：2026-12-14）
 - 作者：`setro1403`
 - 创建时间：2026-12-12T19:22:52Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/74
@@ -428,7 +428,7 @@ Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
 
 ### #75 Telo Health by BlynkAI
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/75#issuecomment-7685783906)（核验日期：2026-12-14）
 - 作者：`weiweiwang`
 - 创建时间：2026-12-14T01:01:16Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/75
@@ -465,7 +465,7 @@ Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
 
 ### #76 SkillHubs
 
-- 状态：`open`（核验日期：2026-12-14）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/76#issuecomment-7685785081)（核验日期：2026-12-14）
 - 作者：`io-oi-ai`
 - 创建时间：2026-12-14T02:16:47Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/76
