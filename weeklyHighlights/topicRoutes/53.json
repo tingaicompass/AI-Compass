@@ -227,14 +227,10 @@
       "title": "SenseNova U1.5 Lite – 商汤科技开源的原生统一多模态大模型",
       "weekly_anchor": "item-cbd0cf0eea",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-53-item-cbd0cf0eea"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-fb7fc7cd3e",
@@ -341,7 +337,7 @@
       "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
       "weekly_anchor": "item-185915a5fb",
       "primary": {
-        "topic_path": "5.AI产品/5.AI产品.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-53-item-185915a5fb"
       },
       "related_topics": []
@@ -351,7 +347,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-53-item-eda5f8939d"
       },
       "related_topics": []
@@ -361,14 +357,10 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-53-item-9e4d52734f"
       },
-      "related_topics": [
-        {
-          "topic_path": "4.AI 应用/4.AI应用.md"
-        }
-      ]
+      "related_topics": []
     }
   ]
 }

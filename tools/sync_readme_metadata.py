@@ -12,7 +12,9 @@ Counting calibration (verified against the AI-Compass repository v1 baseline):
   per curated entry without jumping or over-counting.
 - Repository total (`total_entries_raw` -> `total_entries_label`): sum of `^##\\s+`
   headings across all `.md` files inside numbered top-level directories (`0.*`–`11.*`),
-  yielding 3,919 at Issue 70 and floored to the nearest hundred (`3,900+`) when >= 100.
+  excluding the repeated page chrome (`目录` / `💬技术博客` / `📍社交媒体`) on the split
+  sub-topic pages of 1.4 / 3.2. After the weekly-section pseudo-H2 cleanup it is 3,890 at
+  Issue 70, floored to the nearest hundred (`3,800+`) when >= 100.
 """
 from __future__ import annotations
 
@@ -121,6 +123,12 @@ def count_markdown_h2(path: Path) -> int:
     return len(H2_HEADING_PATTERN.findall(text))
 
 
+def count_subpage_h2(path: Path) -> int:
+    """Count entry H2s of a sub-topic page, excluding repeated page chrome headings."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    return sum(1 for title in H2_TITLE_PATTERN.findall(text) if title not in PAGE_CHROME_H2)
+
+
 def count_topic_h2(index_path: Path, *, aggregate_dir: bool = False) -> int:
     """Count topic entries; optionally aggregate all sibling sub-topic pages of `index_path`."""
     total = count_markdown_h2(index_path)
@@ -129,8 +137,7 @@ def count_topic_h2(index_path: Path, *, aggregate_dir: bool = False) -> int:
     for sibling in sorted(index_path.parent.glob("*.md")):
         if sibling == index_path or not sibling.is_file():
             continue
-        text = sibling.read_text(encoding="utf-8", errors="ignore")
-        total += sum(1 for title in H2_TITLE_PATTERN.findall(text) if title not in PAGE_CHROME_H2)
+        total += count_subpage_h2(sibling)
     return total
 
 
@@ -158,12 +165,28 @@ def collect_repo_metadata(
         if target.is_file():
             topic_counts[key] = count_topic_h2(target, aggregate_dir=key in DIRECTORY_AGGREGATED_TOPICS)
 
+    # Sub-topic pages of directory-aggregated topics are counted without their page chrome
+    # (`目录` / `💬技术博客` / `📍社交媒体`), consistent with the per-topic counts above.
+    subpages: set[Path] = set()
+    for key in DIRECTORY_AGGREGATED_TOPICS:
+        index_path = (resolved_root / TOPIC_COUNT_PATHS[key]).resolve() if key in TOPIC_COUNT_PATHS else None
+        if index_path is not None and index_path.is_file():
+            subpages.update(
+                sibling.resolve()
+                for sibling in index_path.parent.glob("*.md")
+                if sibling.resolve() != index_path
+            )
+
     total_raw = 0
     for child in sorted(resolved_root.iterdir()):
         if not child.is_dir() or not NUMBERED_DIR_PATTERN.match(child.name):
             continue
         for md_file in sorted(child.rglob("*.md")):
-            if md_file.is_file():
+            if not md_file.is_file():
+                continue
+            if md_file.resolve() in subpages:
+                total_raw += count_subpage_h2(md_file)
+            else:
                 total_raw += count_markdown_h2(md_file)
 
     total_label = format_total_entries_label(total_raw)
