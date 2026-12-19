@@ -271,7 +271,7 @@
       "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
       "weekly_anchor": "item-185915a5fb",
       "primary": {
-        "topic_path": "5.AI产品/5.AI产品.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-67-item-185915a5fb"
       },
       "related_topics": []
@@ -281,7 +281,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-67-item-eda5f8939d"
       },
       "related_topics": []
@@ -321,14 +321,10 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-67-item-9e4d52734f"
       },
-      "related_topics": [
-        {
-          "topic_path": "4.AI 应用/4.AI应用.md"
-        }
-      ]
+      "related_topics": []
     }
   ]
 }

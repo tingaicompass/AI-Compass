@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "issue": 70,
   "content_sha256": "c08f6bd0186453a95cf7fba2ddf27b876d5310bf0abba71fc68531773e1c672d",
   "items": [
@@ -7,6 +7,7 @@
       "section_id": "item-ce9eea029f",
       "title": "StreamDLM – 智源联合北大推出的实时流式视频理解模型",
       "weekly_anchor": "item-ce9eea029f",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-70-item-ce9eea029f"
@@ -21,6 +22,7 @@
       "section_id": "item-b5323509c9",
       "title": "GPT-6.3 Astra – OpenAI 推出的最新旗舰大模型",
       "weekly_anchor": "item-b5323509c9",
+      "action": "include",
       "primary": {
         "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-70-item-b5323509c9"
@@ -31,6 +33,7 @@
       "section_id": "item-ba10a57927",
       "title": "Gemini Transcribe 1 – 谷歌推出的批量语音转文字模型",
       "weekly_anchor": "item-ba10a57927",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-70-item-ba10a57927"
@@ -41,6 +44,7 @@
       "section_id": "item-b5a3b62736",
       "title": "Gemini Transcribe Live 1 – 谷歌推出的实时语音转文字模型",
       "weekly_anchor": "item-b5a3b62736",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-70-item-b5a3b62736"
@@ -51,6 +55,7 @@
       "section_id": "item-26680ff13c",
       "title": "Midjourney V9 – Midjourney 推出的下一代图像基座模型",
       "weekly_anchor": "item-26680ff13c",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-70-item-26680ff13c"
@@ -61,6 +66,7 @@
       "section_id": "item-c88f783943",
       "title": "FLUX 3.1 Video – 黑森林推出的参考生视频模型",
       "weekly_anchor": "item-c88f783943",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-70-item-c88f783943"
@@ -71,6 +77,7 @@
       "section_id": "item-970b99396a",
       "title": "Hy3D PolyGen 3.0 – 腾讯混元3D推出的智能拓扑模型",
       "weekly_anchor": "item-970b99396a",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-70-item-970b99396a"
@@ -81,6 +88,7 @@
       "section_id": "item-9bca61cca8",
       "title": "MiMiMo – 小米推出的 MoE 循环大模型",
       "weekly_anchor": "item-9bca61cca8",
+      "action": "include",
       "primary": {
         "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-70-item-9bca61cca8"
@@ -91,6 +99,7 @@
       "section_id": "item-0bbe164793",
       "title": "Nano Banana 3 – 谷歌推出的最新图像生成模型",
       "weekly_anchor": "item-0bbe164793",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-70-item-0bbe164793"
@@ -101,6 +110,7 @@
       "section_id": "item-5d40d0e488",
       "title": "Dessa – 支付公司 Block 旗下推出的全双工语音转语音模型",
       "weekly_anchor": "item-5d40d0e488",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-70-item-5d40d0e488"
@@ -111,6 +121,7 @@
       "section_id": "item-ef6b3c1874",
       "title": "Fovea – AI Agent 交互应用，人用眼神给 AI 派活",
       "weekly_anchor": "item-ef6b3c1874",
+      "action": "include",
       "primary": {
         "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-70-item-ef6b3c1874"
@@ -121,6 +132,7 @@
       "section_id": "item-f3dd04730a",
       "title": "千问办公内置TapNow实测 – 3D片场+无限画布，一站式生成AI短片",
       "weekly_anchor": "item-f3dd04730a",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-70-item-f3dd04730a"
@@ -131,6 +143,7 @@
       "section_id": "item-c77c2302e9",
       "title": "Minis – 谷歌推出的企业级 AI 同事智能体",
       "weekly_anchor": "item-c77c2302e9",
+      "action": "include",
       "primary": {
         "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-70-item-c77c2302e9"
@@ -141,6 +154,7 @@
       "section_id": "item-c4f874b4cb",
       "title": "Cora – Canva 推出的新一代 AI 创意智能体",
       "weekly_anchor": "item-c4f874b4cb",
+      "action": "include",
       "primary": {
         "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-70-item-c4f874b4cb"
@@ -151,6 +165,7 @@
       "section_id": "item-382f881317",
       "title": "HappyWan 实测 – 70 个全模态参考，多角色一致性全程在线",
       "weekly_anchor": "item-382f881317",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-70-item-382f881317"
@@ -161,6 +176,7 @@
       "section_id": "item-5dfd08556f",
       "title": "MiniMax M4 实测 – 一句话生成 3D 世界，成本仅 Opus 5.5 的 1/6",
       "weekly_anchor": "item-5dfd08556f",
+      "action": "include",
       "primary": {
         "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-70-item-5dfd08556f"
@@ -171,6 +187,7 @@
       "section_id": "item-4b43e09c9d",
       "title": "AI开源项目周刊 – 阿里 Qwen4-35B 开源、浏览器 10MB 跑 Linux",
       "weekly_anchor": "item-4b43e09c9d",
+      "action": "include",
       "primary": {
         "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
         "anchor": "weekly-item-70-item-4b43e09c9d"
@@ -188,6 +205,7 @@
       "section_id": "item-4754784e73",
       "title": "DefakerOne2 – 蚂蚁AI等推出的统一视觉防伪大模型",
       "weekly_anchor": "item-4754784e73",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-70-item-4754784e73"
@@ -202,8 +220,9 @@
       "section_id": "item-3750963a58",
       "title": "SenseNova Realita – 商汤开源的实时交互数字人生成模型",
       "weekly_anchor": "item-3750963a58",
+      "action": "include",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.3 数字人与角色动画.md",
         "anchor": "weekly-item-70-item-3750963a58"
       },
       "related_topics": []
@@ -212,20 +231,18 @@
       "section_id": "item-d68535a0b0",
       "title": "Ideogram 4.6 Dev – Ideogram 开源的图像生成与编辑模型",
       "weekly_anchor": "item-d68535a0b0",
+      "action": "include",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-70-item-d68535a0b0"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-e7825f01bc",
       "title": "Qwen-SVG – 通义千问推出的统一多模态生成框架",
       "weekly_anchor": "item-e7825f01bc",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-70-item-e7825f01bc"
@@ -236,6 +253,7 @@
       "section_id": "item-c4fd2f1043",
       "title": "MiniCPM5-15B-A2.5B – 面壁智能开源的原生端侧智能体基座",
       "weekly_anchor": "item-c4fd2f1043",
+      "action": "include",
       "primary": {
         "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-70-item-c4fd2f1043"
@@ -246,9 +264,10 @@
       "section_id": "item-5745b3bfe5",
       "title": "LingDT-Decision-Fast-1.0 – 蚂蚁数科开源的轻量模型",
       "weekly_anchor": "item-5745b3bfe5",
-      "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
-        "anchor": "weekly-item-70-item-5745b3bfe5"
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-69-item-5745b3bfe5"
       },
       "related_topics": []
     },
@@ -256,6 +275,7 @@
       "section_id": "item-890aa6ac7d",
       "title": "MFlashKV – MiniMax 开源的高性能推理加速组件",
       "weekly_anchor": "item-890aa6ac7d",
+      "action": "include",
       "primary": {
         "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
         "anchor": "weekly-item-70-item-890aa6ac7d"
@@ -270,6 +290,7 @@
       "section_id": "item-4c14e8c9ec",
       "title": "Vidu S3 – 生数科技开源的实时视频生成模型",
       "weekly_anchor": "item-4c14e8c9ec",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-70-item-4c14e8c9ec"
@@ -287,56 +308,42 @@
       "section_id": "item-3c6d7ade98",
       "title": "BluePixel – vivo 联合南大等开源的图像编辑 Agent",
       "weekly_anchor": "item-3c6d7ade98",
-      "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
-        "anchor": "weekly-item-70-item-3c6d7ade98"
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
+        "anchor": "weekly-item-69-item-3c6d7ade98"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md"
-        },
-        {
-          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-4cfd9fbcf4",
       "title": "Mage-VL-Cowork – 微软开源的电脑操作智能体",
       "weekly_anchor": "item-4cfd9fbcf4",
-      "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
-        "anchor": "weekly-item-70-item-4cfd9fbcf4"
+      "action": "reused",
+      "reused_ref": {
+        "path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-69-item-4cfd9fbcf4"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
-        },
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-185915a5fb",
       "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
       "weekly_anchor": "item-185915a5fb",
+      "action": "include",
       "primary": {
-        "topic_path": "5.AI产品/5.AI产品.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-70-item-185915a5fb"
       },
-      "related_topics": [
-        {
-          "topic_path": "4.AI 应用/4.AI应用.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-eda5f8939d",
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
+      "action": "include",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-70-item-eda5f8939d"
       },
       "related_topics": []
@@ -345,6 +352,7 @@
       "section_id": "item-774e917766",
       "title": "SkyAudio – 昆仑万维推出的全音频一体化模型",
       "weekly_anchor": "item-774e917766",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-70-item-774e917766"
@@ -355,8 +363,9 @@
       "section_id": "item-79f8a31448",
       "title": "Loxi-Edit – Soul团队开源的实时视频角色替换模型",
       "weekly_anchor": "item-79f8a31448",
+      "action": "include",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-70-item-79f8a31448"
       },
       "related_topics": [
@@ -372,6 +381,7 @@
       "section_id": "item-08fc39ec06",
       "title": "Transcribe 2 – Cohere 开源的自动语音识别模型",
       "weekly_anchor": "item-08fc39ec06",
+      "action": "include",
       "primary": {
         "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-70-item-08fc39ec06"
@@ -389,6 +399,7 @@
       "section_id": "item-9e4d52734f",
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
+      "action": "include",
       "primary": {
         "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-70-item-9e4d52734f"

@@ -220,7 +220,7 @@ def test_real_repo_calibration_read_only() -> None:
 
     assert metadata.latest_issue >= 70
     assert metadata.prev_issue == metadata.latest_issue - 1
-    assert metadata.total_entries_raw >= 3900
+    assert metadata.total_entries_raw >= 3800
     assert metadata.total_entries_label.endswith("+")
     for required_key in (
         "1.4",
@@ -259,3 +259,20 @@ def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
     assert metadata.topic_counts["3.2"] == 3 + 4
     # Non-split topics keep the literal H2 count.
     assert metadata.topic_counts["1.3"] == 150
+
+
+def test_total_entries_excludes_sub_page_chrome(tmp_path: Path) -> None:
+    """The repository total must not count the repeated page chrome H2s on sub-topic pages."""
+    repo = _create_fixture_repo(tmp_path, issue=71)
+    chrome = "## 目录\n\n1. x\n\n## 💬技术博客\n\n## 📍社交媒体\n"
+    index = repo / "1.4 LLM合集-多模态" / "多模态.md"
+    index.write_text(chrome, encoding="utf-8")
+    (index.parent / "1.4.1 图像生成与编辑.md").write_text(_make_h2_doc(5) + chrome, encoding="utf-8")
+    (index.parent / "1.4.2 视频生成.md").write_text(_make_h2_doc(7) + chrome, encoding="utf-8")
+
+    with_subpages = mod.collect_repo_metadata(repo).total_entries_raw
+    (index.parent / "1.4.1 图像生成与编辑.md").unlink()
+    (index.parent / "1.4.2 视频生成.md").unlink()
+    without_subpages = mod.collect_repo_metadata(repo).total_entries_raw
+
+    assert with_subpages - without_subpages == 5 + 7
