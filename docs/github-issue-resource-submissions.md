@@ -87,7 +87,7 @@
 | [85](https://github.com/tingaicompass/AI-Compass/issues/85) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/85#issuecomment-7864358503) | `Answer159` | 2026-12-17T05:10:39Z | [MixAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-85) |
 | [86](https://github.com/tingaicompass/AI-Compass/issues/86) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/86#issuecomment-7864359419) | `HaopengZhang96` | 2026-12-17T06:01:04Z | [ECOS · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-86) |
 | [87](https://github.com/tingaicompass/AI-Compass/issues/87) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/87#issuecomment-7864360360) | `hesay77-cmyk` | 2026-12-17T08:00:47Z | [白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87) |
-| [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89) |
+| [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-89) |
 | [90](https://github.com/tingaicompass/AI-Compass/issues/90) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268) | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
 | [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-91) |
 
@@ -467,9 +467,9 @@
 - 作者：`zhexusun10`
 - 创建时间：2026-12-17T10:33:48Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/89
-- 项目处理：[Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89)
+- 项目处理：[Piⁿ · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-89)
 
-按 AI 项目推荐收录，并在 `4.AI 应用` 与 `3.2 Agent` 建立关联。已核对 GitHub 仓库、中英文 README、MIT 许可证与最新 Release 页；保留需自配模型服务、未安装执行多任务并行实测的边界。
+按 `3.2.1 编程Agent` 收录（原归入 `7.AI 项目推荐`，现统一至同源 `Pi` 所在的编程 Agent 子专题），并在 `4.AI 应用` 建立关联。已核对 GitHub 仓库、中英文 README、MIT 许可证与最新 Release 页；保留需自配模型服务、未安装执行多任务并行实测的边界。
 
 <details>
 <summary>查看原始 issue 正文</summary>

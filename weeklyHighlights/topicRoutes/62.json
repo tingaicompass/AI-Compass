@@ -395,14 +395,10 @@
       "weekly_anchor": "item-3bd8c809be",
       "action": "include",
       "primary": {
-        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
         "anchor": "weekly-item-62-item-3bd8c809be"
       },
-      "related_topics": [
-        {
-          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-2a84c3328f",
