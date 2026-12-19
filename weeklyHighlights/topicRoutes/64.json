@@ -8,12 +8,12 @@
       "title": "Hy Realtime – 面向自然通话的语音理解与工具调用",
       "weekly_anchor": "item-323ac652cd",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-64-item-323ac652cd"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
         }
       ]
     },
@@ -27,7 +27,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
         }
       ]
     },
@@ -60,7 +60,7 @@
       "title": "Seedance 2.5 Flash – 面向多版本试作的视频生成档位",
       "weekly_anchor": "item-b0279ffa1c",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-64-item-b0279ffa1c"
       },
       "related_topics": []
@@ -85,7 +85,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -99,7 +99,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "title": "Muse Ember – 面向高频重复任务的轻量执行模型",
       "weekly_anchor": "item-c6391bec91",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-64-item-c6391bec91"
       },
       "related_topics": []
@@ -133,7 +133,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
         }
       ]
     },
@@ -210,7 +210,7 @@
           "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -253,7 +253,7 @@
       "title": "dots.tts.edit V1.1 – 用文本指令局部修改录音",
       "weekly_anchor": "item-003c467d6b",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-64-item-003c467d6b"
       },
       "related_topics": [
@@ -272,7 +272,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         },
         {
           "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
@@ -284,7 +284,7 @@
       "title": "MiniMax H3-Image – 支持多图参考与编辑的图像模型",
       "weekly_anchor": "item-bb3818cd59",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-64-item-bb3818cd59"
       },
       "related_topics": []
@@ -294,7 +294,7 @@
       "title": "Sophon-Realtime v1 – 支持打断与语气表达的全双工语音模型",
       "weekly_anchor": "item-68f5d20f80",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-64-item-68f5d20f80"
       },
       "related_topics": []
@@ -304,7 +304,7 @@
       "title": "GPT Image 2.6 GIF 工具链 – 从静态精灵图到动画表情包",
       "weekly_anchor": "item-764ab2e669",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-64-item-764ab2e669"
       },
       "related_topics": []
@@ -343,7 +343,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     }

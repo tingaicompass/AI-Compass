@@ -239,3 +239,23 @@ def test_real_repo_calibration_read_only() -> None:
     ):
         assert required_key in metadata.topic_counts
         assert metadata.topic_counts[required_key] > 0
+
+
+def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
+    """1.4 / 3.2 counts aggregate sibling sub-topic pages without counting their page chrome."""
+    repo = _create_fixture_repo(tmp_path, issue=71)
+    chrome = "## 目录\n\n1. x\n\n## 💬技术博客\n\n## 📍社交媒体\n"
+    index = repo / "1.4 LLM合集-多模态" / "多模态.md"
+    index.write_text(chrome, encoding="utf-8")  # index keeps the historical literal count: 3
+    (index.parent / "1.4.1 图像生成与编辑.md").write_text(_make_h2_doc(5) + chrome, encoding="utf-8")
+    (index.parent / "1.4.2 视频生成.md").write_text(_make_h2_doc(7) + chrome, encoding="utf-8")
+    agent_index = repo / "3.2 Agent" / "3.Agent.md"
+    agent_index.write_text(chrome, encoding="utf-8")
+    (agent_index.parent / "3.2.1 编程Agent.md").write_text(_make_h2_doc(4) + chrome, encoding="utf-8")
+
+    metadata = mod.collect_repo_metadata(repo)
+
+    assert metadata.topic_counts["1.4"] == 3 + 5 + 7
+    assert metadata.topic_counts["3.2"] == 3 + 4
+    # Non-split topics keep the literal H2 count.
+    assert metadata.topic_counts["1.3"] == 150

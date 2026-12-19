@@ -8,7 +8,7 @@
       "title": "Nano Banana 3 – 谷歌推出的最新图像生成模型",
       "weekly_anchor": "item-0bbe164793",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-69-item-0bbe164793"
       },
       "related_topics": []
@@ -18,7 +18,7 @@
       "title": "Dessa – 支付公司 Block 旗下推出的全双工语音转语音模型",
       "weekly_anchor": "item-5d40d0e488",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-69-item-5d40d0e488"
       },
       "related_topics": [
@@ -32,7 +32,7 @@
       "title": "MAI Transcribe 2.5 – 微软推出的语音识别模型",
       "weekly_anchor": "item-ff873335ad",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-69-item-ff873335ad"
       },
       "related_topics": []
@@ -42,7 +42,7 @@
       "title": "FLUX 3.1 Image – 黑森林推出的图像生成与编辑模型",
       "weekly_anchor": "item-44a4056bdd",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-69-item-44a4056bdd"
       },
       "related_topics": []
@@ -52,7 +52,7 @@
       "title": "Gemini 4 Live – 谷歌推出的实时语音模型",
       "weekly_anchor": "item-9ccf7fc298",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-69-item-9ccf7fc298"
       },
       "related_topics": [
@@ -60,7 +60,7 @@
           "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
         }
       ]
     },
@@ -74,7 +74,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -83,7 +83,7 @@
       "title": "HappyWan 实测 – 70 个全模态参考，多角色一致性全程在线",
       "weekly_anchor": "item-382f881317",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-69-item-382f881317"
       },
       "related_topics": []
@@ -93,7 +93,7 @@
       "title": "豆包工作 AI 同事 – 豆包工作推出的团队智能体",
       "weekly_anchor": "item-9a30792de4",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-69-item-9a30792de4"
       },
       "related_topics": [
@@ -121,12 +121,12 @@
       "title": "BluePixel – vivo 联合南大等开源的图像编辑 Agent",
       "weekly_anchor": "item-3c6d7ade98",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-69-item-3c6d7ade98"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         },
         {
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
@@ -138,7 +138,7 @@
       "title": "Mage-VL-Cowork – 微软开源的电脑操作智能体",
       "weekly_anchor": "item-4cfd9fbcf4",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-69-item-4cfd9fbcf4"
       },
       "related_topics": [
@@ -146,7 +146,7 @@
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
         },
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md"
         }
       ]
     },
@@ -184,7 +184,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -193,7 +193,7 @@
       "title": "Vidu S3 – 生数科技开源的实时视频生成模型",
       "weekly_anchor": "item-4c14e8c9ec",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-69-item-4c14e8c9ec"
       },
       "related_topics": [
@@ -221,7 +221,7 @@
       "title": "DefakerOne2 – 蚂蚁AI等推出的统一视觉防伪大模型",
       "weekly_anchor": "item-4754784e73",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-69-item-4754784e73"
       },
       "related_topics": [
@@ -249,7 +249,7 @@
       "title": "PaddleOCR-VL-1.8 – 百度飞桨开源的轻量级文档解析模型",
       "weekly_anchor": "item-c9b1657e4d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-69-item-c9b1657e4d"
       },
       "related_topics": [
@@ -294,7 +294,7 @@
       "title": "Qwen4-35B-A3B – 阿里千问开源的多模态模型",
       "weekly_anchor": "item-09386f96e4",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-69-item-09386f96e4"
       },
       "related_topics": [

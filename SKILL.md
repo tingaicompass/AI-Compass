@@ -41,12 +41,12 @@ Search the most likely topic home before using a repository-wide search. These a
 | --- | --- |
 | Prompt engineering | `1.1 Prompt工程/2.Prompt工程.md` |
 | Models, capabilities, and model selection | `1.3 LLM合集-语言/1.LLM合集-语言.md` |
-| Multimodal, image, video, audio, and OCR | `1.4 LLM合集-多模态/多模态.md` |
+| Multimodal (index page; pick a sub-topic) | `1.4 LLM合集-多模态/多模态.md` → `1.4.1 图像生成与编辑.md`, `1.4.2 视频生成.md`, `1.4.3 数字人与角色动画.md`, `1.4.4 3D与世界模型.md`, `1.4.5 语音合成与声音克隆.md`, `1.4.6 语音识别与实时语音对话.md`, `1.4.7 音乐与音效生成.md`, `1.4.8 视觉理解与OCR.md`, `1.4.9 全模态基座.md` |
 | Embeddings, training, inference, deployment, RLHF | `2.0 Embedding模型/2.Embedding模型.md`, `2.1 LLM训练框架/2.大模型训练框架.md`, `2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md`, `2.4 RLHF/2.RLHF.md` |
 | Evaluation and benchmarks | `2.3 LLM评估框架/2.LLM模型评估.md` |
 | MCP and A2A | `3.0 MCP+A2A/3.MCP+A2A.md` |
 | RAG, workflow, knowledge bases | `3.1 RAG+workflow/3.RAG+workflow.md` |
-| Agents and tool use | `3.2 Agent/3.Agent.md` |
+| Agents and tool use (index page; pick a sub-topic) | `3.2 Agent/3.Agent.md` → `3.2.1 编程Agent.md`, `3.2.2 GUI与浏览器操作Agent.md`, `3.2.3 多智能体协作.md`, `3.2.4 Agent开发框架与平台.md`, `3.2.5 记忆工具与基础设施.md`, `3.2.6 研究与数据分析Agent.md`, `3.2.7 企业办公垂直Agent.md`, `3.2.8 通用自主与个人助理Agent.md` |
 | Agent skills and reusable skill packs | `11.Skills/11.skills.md` |
 | Deep research, GraphRAG, NL2SQL | `3.3 DeepSearch/3.DeepSearch.md`, `3.4 GraphRAG/3.GraphRAG.md`, `3.5 NLP2SQL/3.NL2SQL.md` |
 | Robotics and embodied AI | `3.7 AI Robot/3.AIRobot.md` |
@@ -104,7 +104,7 @@ Read the relevant module overview before source files. Describe purpose, main co
 
 - Answer in the user's language; preserve technical names and file paths exactly.
 - Label time-sensitive findings as `周度增量` and stable explanations as `长期沉淀` whenever both are used.
-- Cite repository-relative paths next to factual claims, for example `weeklyHighlights/49.md` or `3.2 Agent/3.Agent.md`.
+- Cite repository-relative paths next to factual claims, for example `weeklyHighlights/49.md` or `3.2 Agent/3.2.1 编程Agent.md`.
 - Prefer concise synthesis over link dumping. Include the fewest sources that make the answer auditable.
 - Clearly distinguish direct repository facts, source-linked claims, and your own synthesis or recommendation.
 - Never claim that a topic, model, or feature is current beyond the latest issue date recorded in `weeklyHighlights/latest.md`.

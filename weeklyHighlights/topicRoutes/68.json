@@ -8,7 +8,7 @@
       "title": "Gemini 4 Live – 谷歌推出的实时语音模型",
       "weekly_anchor": "item-9ccf7fc298",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-68-item-9ccf7fc298"
       },
       "related_topics": [
@@ -32,7 +32,7 @@
       "title": "SANA-Video 2.5 – 英伟达推出的音画联合扩散模型",
       "weekly_anchor": "item-a6e9c389bf",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-68-item-a6e9c389bf"
       },
       "related_topics": []
@@ -56,7 +56,7 @@
       "title": "Seed TTS 3.0 – 火山引擎推出的新一代豆包语音合成模型",
       "weekly_anchor": "item-f0957ca018",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-68-item-f0957ca018"
       },
       "related_topics": []
@@ -66,7 +66,7 @@
       "title": "Step 5 – 阶跃星辰推出的最新旗舰大模型",
       "weekly_anchor": "item-b6fb687150",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-68-item-b6fb687150"
       },
       "related_topics": [
@@ -80,7 +80,7 @@
       "title": "Seed Audio 1.5 – 字节跳动推出的新一代音频生成模型",
       "weekly_anchor": "item-9604ebbc03",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-68-item-9604ebbc03"
       },
       "related_topics": []
@@ -90,7 +90,7 @@
       "title": "Qwen-Audio-3.1-Live – 阿里千问推出的全双工实时语音模型",
       "weekly_anchor": "item-35ccc1448d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-68-item-35ccc1448d"
       },
       "related_topics": []
@@ -100,7 +100,7 @@
       "title": "豆包工作 AI 同事 – 豆包工作推出的团队智能体",
       "weekly_anchor": "item-9a30792de4",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-68-item-9a30792de4"
       },
       "related_topics": []
@@ -110,7 +110,7 @@
       "title": "Seedream 5.5 vs GPT Image 2.6 多轮改图实测对比",
       "weekly_anchor": "item-8a507a6d64",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-68-item-8a507a6d64"
       },
       "related_topics": []
@@ -144,7 +144,7 @@
       "title": "平行变量 – AI 事前社会推演平台，多智能体协作推理",
       "weekly_anchor": "item-0de05c1dee",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
         "anchor": "weekly-item-68-item-0de05c1dee"
       },
       "related_topics": [
@@ -158,7 +158,7 @@
       "title": "QBot – Qoder 推出的 7×24 小时在线 AI 团队",
       "weekly_anchor": "item-e93e69b82d",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-68-item-e93e69b82d"
       },
       "related_topics": [
@@ -172,7 +172,7 @@
       "title": "MiniMax Code 实测 – 一键完成图文、视频、PPT等多模态任务",
       "weekly_anchor": "item-83363dabee",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-68-item-83363dabee"
       },
       "related_topics": []
@@ -196,7 +196,7 @@
       "title": "Qwen4-35B-A3B – 阿里千问开源的多模态模型",
       "weekly_anchor": "item-09386f96e4",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-68-item-09386f96e4"
       },
       "related_topics": []
@@ -250,7 +250,7 @@
       "title": "SteerSound – 人大联合腾讯等推出的指令式音频编辑模型",
       "weekly_anchor": "item-8f12b25472",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-68-item-8f12b25472"
       },
       "related_topics": [
@@ -324,7 +324,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-68-item-eda5f8939d"
       },
       "related_topics": []
@@ -334,7 +334,7 @@
       "title": "WePM – 微信 AI 开源的端侧统一多模态模型系列",
       "weekly_anchor": "item-2f1cc066bf",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-68-item-2f1cc066bf"
       },
       "related_topics": []
@@ -354,7 +354,7 @@
       "title": "Xiaomi-Lens-0 – 小米开源的 4B 多模态模型",
       "weekly_anchor": "item-ef98afb7e1",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-68-item-ef98afb7e1"
       },
       "related_topics": []
@@ -374,7 +374,7 @@
       "title": "WeMM-Ecom – 腾讯开源的电商多模态基础模型家族",
       "weekly_anchor": "item-2d7dbf2be3",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-68-item-2d7dbf2be3"
       },
       "related_topics": [

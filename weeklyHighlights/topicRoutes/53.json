@@ -8,7 +8,7 @@
       "title": "DeepSeek-V4-Flash-Vision-Exp – DeepSeek 推出的多模态视觉理解模型",
       "weekly_anchor": "item-856800f8c3",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-53-item-856800f8c3"
       },
       "related_topics": [
@@ -32,7 +32,7 @@
       "title": "TeleAgent – 中国电信天翼 AI 推出的桌面级通用智能体助手",
       "weekly_anchor": "item-adeaa75fa2",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-53-item-adeaa75fa2"
       },
       "related_topics": []
@@ -42,7 +42,7 @@
       "title": "Tap8 – AI 原生互动视频平台，支持实时双向交互",
       "weekly_anchor": "item-1064d1047a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-1064d1047a"
       },
       "related_topics": []
@@ -52,7 +52,7 @@
       "title": "FLUX Upscale – Black Forest Labs 推出的 AI 视频放大工具",
       "weekly_anchor": "item-62914511f7",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-62914511f7"
       },
       "related_topics": []
@@ -62,7 +62,7 @@
       "title": "Qwen-UI-Agent – 阿里通义推出的 GUI 智能体基座模型",
       "weekly_anchor": "item-13bb9c0e42",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-53-item-13bb9c0e42"
       },
       "related_topics": []
@@ -72,7 +72,7 @@
       "title": "Alta – AI 穿搭应用，能生成专属 Avatar 虚拟试衣",
       "weekly_anchor": "item-b9beaf11a5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-53-item-b9beaf11a5"
       },
       "related_topics": []
@@ -82,7 +82,7 @@
       "title": "updream 3D 预演台使用教程 – 零基础控制 AI 镜头与运镜",
       "weekly_anchor": "item-38a88ac035",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-38a88ac035"
       },
       "related_topics": []
@@ -92,7 +92,7 @@
       "title": "MiniMax Design – MiniMax推出的AI Agent商业内容生产平台",
       "weekly_anchor": "item-c8d45cc873",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-53-item-c8d45cc873"
       },
       "related_topics": []
@@ -122,7 +122,7 @@
       "title": "ManClaw – 阿里旗下书旗团队推出的 AI 漫剧创作 Agent",
       "weekly_anchor": "item-4450e97c26",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-53-item-4450e97c26"
       },
       "related_topics": []
@@ -132,14 +132,10 @@
       "title": "GLM-5.3 实测 – 编程、网络安全与 3D 创作能力全面解析",
       "weekly_anchor": "item-8528a34f70",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-53-item-8528a34f70"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-a6da3e985b",
@@ -181,7 +177,7 @@
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
         }
       ]
     },
@@ -200,7 +196,7 @@
       "title": "CoinVE-200K – 腾讯开源的大规模组合指令视频编辑数据集",
       "weekly_anchor": "item-71790d4480",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-71790d4480"
       },
       "related_topics": [
@@ -219,7 +215,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         },
         {
           "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
@@ -236,7 +232,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -245,7 +241,7 @@
       "title": "Codex Harness – OpenAI 开源的 AI Agent 底层执行框架",
       "weekly_anchor": "item-fb7fc7cd3e",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
         "anchor": "weekly-item-53-item-fb7fc7cd3e"
       },
       "related_topics": []
@@ -293,7 +289,7 @@
       "title": "Mage – 微软开源的 4B 参数多模态模型家族",
       "weekly_anchor": "item-d7c5946533",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-53-item-d7c5946533"
       },
       "related_topics": [
@@ -331,7 +327,7 @@
       "title": "Academic Research Skills – 开源的 A I Agent 学术科研技能",
       "weekly_anchor": "item-3477f8609b",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-53-item-3477f8609b"
       },
       "related_topics": [
@@ -355,7 +351,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-eda5f8939d"
       },
       "related_topics": []
@@ -365,7 +361,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-53-item-9e4d52734f"
       },
       "related_topics": [

@@ -8,7 +8,7 @@
       "title": "Niji V8 – Midjourney 等推出的动漫图像生成模型",
       "weekly_anchor": "item-b70ed10c1a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-67-item-b70ed10c1a"
       },
       "related_topics": []
@@ -18,7 +18,7 @@
       "title": "Hy3D 3.6 – 腾讯混元推出的新一代 3D 生成大模型",
       "weekly_anchor": "item-d85d43454d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-67-item-d85d43454d"
       },
       "related_topics": []
@@ -28,7 +28,7 @@
       "title": "Tripo H3.5 Preview – VAST 推出的高精度 AI 3D 基座模型",
       "weekly_anchor": "item-2f749d7c1b",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-67-item-2f749d7c1b"
       },
       "related_topics": []
@@ -58,7 +58,7 @@
       "title": "Motubrain 2.0 – 生数科技推出的 Agentic 物理世界通用模型",
       "weekly_anchor": "item-7e3f59e34e",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.7 AI Robot/3.AIRobot.md",
         "anchor": "weekly-item-67-item-7e3f59e34e"
       },
       "related_topics": []
@@ -78,7 +78,7 @@
       "title": "MAGI-2实测 – 30秒视频不串脸，价格仅为Seedance十分之一",
       "weekly_anchor": "item-459a5cb689",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-67-item-459a5cb689"
       },
       "related_topics": []
@@ -118,7 +118,7 @@
       "title": "Ming-Image-0.2-Design – 蚂蚁百灵开源的图像生成模型",
       "weekly_anchor": "item-a4513651a4",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-67-item-a4513651a4"
       },
       "related_topics": [
@@ -157,7 +157,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
         },
         {
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
@@ -214,7 +214,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
         }
       ]
     },
@@ -223,7 +223,7 @@
       "title": "3DCodeFactory – 小红书开源的全自动 3D 数据合成框架",
       "weekly_anchor": "item-e9ab7fee4a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-67-item-e9ab7fee4a"
       },
       "related_topics": [
@@ -237,7 +237,7 @@
       "title": "Ling-3.2-air – 蚂蚁百灵开源的原生多模态大模型",
       "weekly_anchor": "item-f4fda570c7",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-67-item-f4fda570c7"
       },
       "related_topics": [
@@ -281,7 +281,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-67-item-eda5f8939d"
       },
       "related_topics": []
@@ -291,7 +291,7 @@
       "title": "MAGI-2 视频模型上手体验 – 复杂指令精准执行，AI 视频生成成本降至 1/10",
       "weekly_anchor": "item-1c725f16f0",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-67-item-1c725f16f0"
       },
       "related_topics": []
@@ -301,7 +301,7 @@
       "title": "SenseNova U1.6 – 商汤科技推出的图像生成与理解模型",
       "weekly_anchor": "item-7dfd531bd5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-67-item-7dfd531bd5"
       },
       "related_topics": []
@@ -321,7 +321,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-67-item-9e4d52734f"
       },
       "related_topics": [

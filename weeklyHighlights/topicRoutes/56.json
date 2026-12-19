@@ -8,7 +8,7 @@
       "title": "Suno v6 – Suno 推出的新一代 AI 音乐生成模型系列",
       "weekly_anchor": "item-97077e8d4f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-56-item-97077e8d4f"
       },
       "related_topics": [
@@ -22,7 +22,7 @@
       "title": "PixRestore – 香港理工联合OPPO推出的统一图像修复模型",
       "weekly_anchor": "item-7effabed3e",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-56-item-7effabed3e"
       },
       "related_topics": []
@@ -42,7 +42,7 @@
       "title": "MAI-Image-2.6-Flash – 微软推出的高速图像生成模型",
       "weekly_anchor": "item-61b5edd982",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-56-item-61b5edd982"
       },
       "related_topics": []
@@ -52,7 +52,7 @@
       "title": "Orbis – Visko推出的实时世界模型，让AI视频像直播一样",
       "weekly_anchor": "item-1d2a6dc5bf",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-56-item-1d2a6dc5bf"
       },
       "related_topics": []
@@ -72,7 +72,7 @@
       "title": "Muse – Meta 推出的个人 Agent，支持跨应用推进日常事务",
       "weekly_anchor": "item-153498560a",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-56-item-153498560a"
       },
       "related_topics": []
@@ -92,7 +92,7 @@
       "title": "XiaoMi MiMo Desktop – 小米推出的桌面端通用 AI Agent",
       "weekly_anchor": "item-f65236e5ef",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-56-item-f65236e5ef"
       },
       "related_topics": []
@@ -112,7 +112,7 @@
       "title": "实测小云雀 AI 短剧工具 – 一句话搞定剧本创作",
       "weekly_anchor": "item-64b0a30e73",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-56-item-64b0a30e73"
       },
       "related_topics": [
@@ -126,7 +126,7 @@
       "title": "问卷派 – AI 调研智能体，AI 对话生成定制化报告",
       "weekly_anchor": "item-aeb22c69ce",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-56-item-aeb22c69ce"
       },
       "related_topics": []
@@ -166,7 +166,7 @@
       "title": "豆包工作实测 – Agent 进入真实工作环境，本地云端免费用",
       "weekly_anchor": "item-6ba232bf0d",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-56-item-6ba232bf0d"
       },
       "related_topics": []
@@ -210,15 +210,12 @@
       "title": "星火X2.5 – 科大讯飞推出的旗舰通用大模型系列",
       "weekly_anchor": "item-a61f4a16eb",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-56-item-a61f4a16eb"
       },
       "related_topics": [
         {
           "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
-        },
-        {
-          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
         }
       ]
     },
@@ -237,12 +234,12 @@
       "title": "ffmpeg-skill – 开源的本地化视频剪辑与处理 Agent Skill",
       "weekly_anchor": "item-277242ee31",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-56-item-277242ee31"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
         },
         {
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
@@ -254,7 +251,7 @@
       "title": "Ling-3.0-flash-VL – 蚂蚁开源的原生多模态大模型",
       "weekly_anchor": "item-ab6b60ae44",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-56-item-ab6b60ae44"
       },
       "related_topics": [
@@ -278,7 +275,7 @@
       "title": "Claude Commerce Agents – Anthropic 开源的电商 Agent",
       "weekly_anchor": "item-6b3c478026",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-56-item-6b3c478026"
       },
       "related_topics": [
@@ -295,7 +292,7 @@
       "title": "WikiSkill – 谷歌推出的 Agent 技能进化框架",
       "weekly_anchor": "item-c4bb9671bd",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
         "anchor": "weekly-item-56-item-c4bb9671bd"
       },
       "related_topics": [
@@ -324,7 +321,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
         }
       ]
     },
@@ -343,7 +340,7 @@
       "title": "Kage – 开源的沉浸式 3D 交互体验项目，实时构建动态场景",
       "weekly_anchor": "item-dae0fb0953",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-56-item-dae0fb0953"
       },
       "related_topics": [
@@ -382,7 +379,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -401,7 +398,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-56-item-eda5f8939d"
       },
       "related_topics": []
@@ -421,7 +418,7 @@
       "title": "VDN-MiniMax-H3 – OpenVDN 开源的视频生成加速方案",
       "weekly_anchor": "item-0e44c84dce",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-56-item-0e44c84dce"
       },
       "related_topics": [
@@ -435,7 +432,7 @@
       "title": "AuK – 腾讯混元开源的语音生成与编辑基础模型",
       "weekly_anchor": "item-f8ab86d1f2",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-56-item-f8ab86d1f2"
       },
       "related_topics": [
@@ -449,7 +446,7 @@
       "title": "LLaDA-Image – 蚂蚁集团开源的统一图像生成与编辑模型",
       "weekly_anchor": "item-89a12711ff",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-56-item-89a12711ff"
       },
       "related_topics": [
@@ -463,7 +460,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-56-item-9e4d52734f"
       },
       "related_topics": [
