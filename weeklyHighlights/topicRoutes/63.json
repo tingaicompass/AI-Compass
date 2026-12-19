@@ -82,7 +82,7 @@
       "title": "文心5.5 Flash Base – 百度开源的最新基座模型",
       "weekly_anchor": "item-a850963a9b",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-63-item-a850963a9b"
       },
       "related_topics": []
@@ -133,7 +133,7 @@
       "title": "baoyu-design – 开源 AI 设计工具，Claude Design 本地平替",
       "weekly_anchor": "item-0440fc14b1",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-63-item-0440fc14b1"
       },
       "related_topics": [
@@ -147,7 +147,7 @@
       "title": "OXR – SoMark 开源的文档解析模型",
       "weekly_anchor": "item-5b59295dcf",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-63-item-5b59295dcf"
       },
       "related_topics": []
@@ -211,7 +211,7 @@
       "title": "WeVisOne-VL – 微信视觉团队开源的视觉-语言基础模型",
       "weekly_anchor": "item-44946fd97d",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-63-item-44946fd97d"
       },
       "related_topics": []

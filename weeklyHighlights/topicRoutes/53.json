@@ -186,7 +186,7 @@
       "title": "LLM-as-a-Verifier – 斯坦福联合英伟达等开源的通用验证框架",
       "weekly_anchor": "item-c3ca0d5fc5",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
         "anchor": "weekly-item-53-item-c3ca0d5fc5"
       },
       "related_topics": []
@@ -210,7 +210,7 @@
       "title": "Cocode – 开源DeepSeek Harness发行版，提供GUI与TUI双入口",
       "weekly_anchor": "item-cecd681109",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-53-item-cecd681109"
       },
       "related_topics": [
@@ -313,7 +313,7 @@
       "title": "Nature Skills – 开源的 AI 科研技能库，聚焦论文全流程",
       "weekly_anchor": "item-f9341e0310",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "11.Skills/11.skills.md",
         "anchor": "weekly-item-53-item-f9341e0310"
       },
       "related_topics": []

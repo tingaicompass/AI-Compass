@@ -68,7 +68,7 @@
 | [64](https://github.com/tingaicompass/AI-Compass/issues/64) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/64#issuecomment-7541919100) | `io-oi-ai` | 2026-12-08T02:18:44Z | [Hearl · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-64) |
 | [65](https://github.com/tingaicompass/AI-Compass/issues/65) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/65#issuecomment-7685774375) | `zhangxingmao` | 2026-12-09T18:04:26Z | [BeardStyles · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-65) |
 | [66](https://github.com/tingaicompass/AI-Compass/issues/66) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/66#issuecomment-7685775497) | `piano505` | 2026-12-10T08:14:29Z | [NiceAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-66) |
-| [67](https://github.com/tingaicompass/AI-Compass/issues/67) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/67#issuecomment-7685776547) | `EthanYoQ` | 2026-12-10T14:16:45Z | [书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e) |
+| [67](https://github.com/tingaicompass/AI-Compass/issues/67) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/67#issuecomment-7685776547) | `EthanYoQ` | 2026-12-10T14:16:45Z | [书童 Pagekin · AI 项目推荐](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#weekly-item-62-item-393784bc8e) |
 | [68](https://github.com/tingaicompass/AI-Compass/issues/68) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/68#issuecomment-7685777584) | `io-oi-ai` | 2026-12-11T02:22:19Z | [Inplain · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-68) |
 | [69](https://github.com/tingaicompass/AI-Compass/issues/69) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/69#issuecomment-7685778619) | `morningstar-code` | 2026-12-11T02:48:26Z | [Unbound AI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-69) |
 | [70](https://github.com/tingaicompass/AI-Compass/issues/70) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/70#issuecomment-7685779727) | `Pzalms` | 2026-12-11T12:45:48Z | [AX Engine SGLang · LLM 推理框架+部署](../2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md#github-issue-70) |
@@ -655,7 +655,7 @@
 - 作者：`EthanYoQ`
 - 创建时间：2026-12-10T14:16:45Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/67
-- 项目处理：[书童 Pagekin · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#weekly-item-62-item-393784bc8e)
+- 项目处理：[书童 Pagekin · AI 项目推荐](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#weekly-item-62-item-393784bc8e)
 
 复用第 62 期已归档的 AI 项目推荐条目与稳定锚点，并在 `4.AI 应用` 补充关联目录入口，方便从写作应用场景直达。已核对维护者更新后的官网（`https://www.orz.md/ai-novel-writer/`）与开源仓库（`https://github.com/EthanYoQ/Pagekin`）。
 

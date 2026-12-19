@@ -325,14 +325,10 @@
       "title": "Hy Memory 2.0 – 腾讯混元开源的智能体记忆框架",
       "weekly_anchor": "item-ead34f0285",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
         "anchor": "weekly-item-59-item-ead34f0285"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-daabd68651",
@@ -384,21 +380,17 @@
       "title": "Doory – 开源的在线设计编辑器，Canva 开源平替",
       "weekly_anchor": "item-e5dba94213",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-59-item-e5dba94213"
       },
-      "related_topics": [
-        {
-          "topic_path": "4.AI 应用/4.AI应用.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-c6b06059d7",
       "title": "DMAD – 字节联合德州农工开源的扩散模型少步蒸馏技术",
       "weekly_anchor": "item-c6b06059d7",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-59-item-c6b06059d7"
       },
       "related_topics": []
@@ -408,14 +400,10 @@
       "title": "Matrix-Game 4.0 – 昆仑万维开源显卡运行的视频大模型游戏",
       "weekly_anchor": "item-9b2865902d",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-59-item-9b2865902d"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-00db4be543",
@@ -446,7 +434,7 @@
       "title": "ip-as-logo-skill – 开源的 Agent Skill，能生成 IP 吉祥物头像",
       "weekly_anchor": "item-df6a5bf3d6",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "11.Skills/11.skills.md",
         "anchor": "weekly-item-59-item-df6a5bf3d6"
       },
       "related_topics": [
@@ -460,7 +448,7 @@
       "title": "OpenDots – CopilotKit 推出的 AI 同事，OpenAI Dots 开源版",
       "weekly_anchor": "item-8929e98c9f",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-59-item-8929e98c9f"
       },
       "related_topics": [
@@ -518,7 +506,7 @@
       "title": "Clef – Cloudflare 开源的决策模型家族",
       "weekly_anchor": "item-d6eca8cd88",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-59-item-d6eca8cd88"
       },
       "related_topics": []
@@ -542,21 +530,17 @@
       "title": "Naive-N0.5-Flash – NaiveAI 开源的首个 MoE 大模型",
       "weekly_anchor": "item-103847f310",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-59-item-103847f310"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-0c8ff1dea0",
       "title": "Startlux-Decision – StartLux Labs 开源的决策模型家族",
       "weekly_anchor": "item-0c8ff1dea0",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-59-item-0c8ff1dea0"
       },
       "related_topics": []
@@ -606,7 +590,7 @@
       "title": "HelixWorld – Noiz AI 联合港科大开源的实时交互世界模型",
       "weekly_anchor": "item-4de69a6121",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-59-item-4de69a6121"
       },
       "related_topics": []
@@ -644,7 +628,7 @@
       "title": "TalkLikeYou – 中科院自动化所开源的实时数字人框架",
       "weekly_anchor": "item-89838f27ce",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.3 数字人与角色动画.md",
         "anchor": "weekly-item-59-item-89838f27ce"
       },
       "related_topics": []
@@ -668,13 +652,10 @@
       "title": "VoxMem – 墨尔本大学等开源的音频大模型记忆基准",
       "weekly_anchor": "item-bb113d7972",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-59-item-bb113d7972"
       },
       "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
-        },
         {
           "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
         }

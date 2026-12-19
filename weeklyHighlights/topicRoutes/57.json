@@ -188,7 +188,7 @@
       "title": "MiniMax Code CLI – MiniMax 开源的命令行 AI 编程工具",
       "weekly_anchor": "item-a3c4ed63f4",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-57-item-a3c4ed63f4"
       },
       "related_topics": []
@@ -236,7 +236,7 @@
       "title": "Octop – 腾讯开源的自托管 AI 智能助手",
       "weekly_anchor": "item-9141666dd1",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-57-item-9141666dd1"
       },
       "related_topics": [
@@ -295,7 +295,7 @@
       "title": "YuE2 – 港科技大联合 M-A-P 团队开源的音乐生成模型",
       "weekly_anchor": "item-09cd711f9f",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-57-item-09cd711f9f"
       },
       "related_topics": []

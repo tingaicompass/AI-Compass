@@ -132,7 +132,7 @@
       "title": "DFly2 – 腾讯混元开源的新一代草稿模型",
       "weekly_anchor": "item-546ea9ebe0",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
         "anchor": "weekly-item-67-item-546ea9ebe0"
       },
       "related_topics": []
@@ -179,7 +179,7 @@
       "title": "PoseWear – 开源的 AI 虚拟试衣工具，开箱即用",
       "weekly_anchor": "item-3a50fe4320",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-67-item-3a50fe4320"
       },
       "related_topics": []
@@ -189,7 +189,7 @@
       "title": "OpenGame – OpenDesign 团队开源的全栈 AI 游戏工作室",
       "weekly_anchor": "item-622b87602e",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-67-item-622b87602e"
       },
       "related_topics": []
@@ -209,14 +209,10 @@
       "title": "Sage-Interaction – 上海 AI Lab 开源的全双工多模态模型",
       "weekly_anchor": "item-ba12864e51",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-67-item-ba12864e51"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-e9ab7fee4a",
@@ -261,7 +257,7 @@
       "title": "Hy MT3 – 腾讯混元开源的第三代翻译模型",
       "weekly_anchor": "item-bbdcf3eb5e",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-67-item-bbdcf3eb5e"
       },
       "related_topics": []
@@ -311,7 +307,7 @@
       "title": "Uni3Sim – 无问芯穹联合清华开源的系统级仿真平台",
       "weekly_anchor": "item-2c2cb97ed6",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
         "anchor": "weekly-item-67-item-2c2cb97ed6"
       },
       "related_topics": []
