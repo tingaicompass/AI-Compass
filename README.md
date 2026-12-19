@@ -322,7 +322,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 | [**1.2 LLM测评榜**](./1.2%20LLM测评榜/1.大模型测评榜.md) | 17+ 权威榜 | 通用对话、代码生成、数学推理、中文能力、多模态理解与智能体任务多维选型榜单 | LMArena、Artificial Analysis、LiveCodeBench、OpenCompass、SuperCLUE、GAIA |
 | [**1.1 Prompt工程**](./1.1%20Prompt工程/2.Prompt工程.md) | 16+ 指南/工具 | 结构化提示词框架、系统提示词设计、多模型对比评测与自动化提示词优化 | Prompt Engineering Guide、CO-STAR、LangGPT、ChainForge、PromptWizard |
 | [**2.0 Embedding模型**](./2.0%20Embedding模型/2.Embedding模型.md) | 11+ 系列 | 文本/多语言/多模态向量表示、Reranker 重排序、Meta/Late-Chunking 分块与 MTEB 评测 | BGE、GTE、Qwen3-Embedding、Jina Reranker、Mixedbread、GritLM |
-| [**2.1 LLM训练框架**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_ZH:2.1 -->17 条<!-- /AUTO:COUNT_ZH:2.1 --> | 预训练/SFT/PEFT、超大规模分布式训练、显存优化器、数据构造与实验监控平台 | LLaMA-Factory、ms-swift、Unsloth、Megatron-LM、DeepSpeed、VeOmni、SwanLab |
+| [**2.1 LLM训练框架**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_ZH:2.1 -->18 条<!-- /AUTO:COUNT_ZH:2.1 --> | 预训练/SFT/PEFT、超大规模分布式训练、显存优化器、数据构造与实验监控平台 | LLaMA-Factory、ms-swift、Unsloth、Megatron-LM、DeepSpeed、VeOmni、SwanLab |
 | [**2.2 LLM推理框架+部署**](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) | <!-- AUTO:COUNT_ZH:2.2 -->59 条<!-- /AUTO:COUNT_ZH:2.2 --> | 高吞吐推理引擎、KV Cache/投机解码加速、端侧本地运行、GPU 集群调度与统一 API 网关 | vLLM、SGLang、LMDeploy、Ollama、LiteLLM、GPUStack、DeepInfer、MFlashKV |
 | [**2.3 LLM评估框架**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_ZH:2.3 -->60 条<!-- /AUTO:COUNT_ZH:2.3 --> | 通用/RAG/Agent/终端/三维物理多模态基准评测、可观测性与 PII 安全合规检测 | OpenCompass、EvalScope、RAGas、DeepEval、Presidio、PhysCapBench、gBench |
 | [**2.4 RLHF**](./2.4%20RLHF/2.RLHF.md) | 6+ 对齐栈 | 人类偏好对齐、PPO/DPO/GRPO 强化学习后训练管线、奖励建模与世界偏好模型 | TRL、OpenRLHF、veRL、EasyR1、WorldPM |
@@ -337,8 +337,8 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 | 模块入口 | 规模 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
-| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->303 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台 | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
-| [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->16 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
+| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->304 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台 | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
+| [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->17 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
 | [**11.Skills**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_ZH:11.skills -->19 条<!-- /AUTO:COUNT_ZH:11.skills --> | `SKILL.md` 编写规范、跨 Coding Agent 技能复用、开源技能市场与科研/媒体垂直技能包 | Anthropic Skills 指南、Superpowers、Hugging Face Skills、ReelCue、SkillHubs |
 | [**3.1 RAG+workflow**](./3.1%20RAG+workflow/3.RAG+workflow.md) | <!-- AUTO:COUNT_ZH:3.1 -->22 条<!-- /AUTO:COUNT_ZH:3.1 --> | 企业级知识库问答、可视化工作流编排、高精度文档解析与全链路可观测性平台 | Dify、RAGFlow、FastGPT、MaxKB、AnythingLLM、n8n、Langfuse |
 | [**3.3 DeepSearch**](./3.3%20DeepSearch/3.DeepSearch.md) | 9+ 引擎/框架 | 深度研究代理、自主科研实验迭代、多跳联网证据合成与私有研究工作台 | DeerFlow、通义 DeepResearch、MindSearch、autoresearch、ROMA |
@@ -355,7 +355,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
   <img src="./picture/banners/pillar-03-apps-zh.png" alt="模块 03：AI 应用、产品与开源项目推荐" width="100%" />
 </p>
 
-> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->136 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->177 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->129 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
+> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->138 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->181 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->131 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
 
 | 细分赛道与直达入口 | 所属专题 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
