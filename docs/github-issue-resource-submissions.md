@@ -12,7 +12,7 @@
 |---:|---|---|---|---|
 | [4](https://github.com/tingaicompass/AI-Compass/issues/4) | closed | `onepaperbox` | 2026-06-06 | 已在 0.AI导航工具集/0.AI导航工具集.md |
 | [5](https://github.com/tingaicompass/AI-Compass/issues/5) | closed | `lingfan36` | 2026-06-20 | 已在 0.AI导航工具集/0.AI导航工具集.md |
-| [6](https://github.com/tingaicompass/AI-Compass/issues/6) | closed | `Yohjisakamoto` | 2026-07-16 | 已在 3.2 Agent/3.Agent.md |
+| [6](https://github.com/tingaicompass/AI-Compass/issues/6) | closed | `Yohjisakamoto` | 2026-07-16 | 已在 3.2 Agent/3.2.1 编程Agent.md |
 | [7](https://github.com/tingaicompass/AI-Compass/issues/7) | closed | `botaruibo` | 2026-07-16 | 已在 4.AI 应用/4.AI应用.md |
 | [8](https://github.com/tingaicompass/AI-Compass/issues/8) | closed | `Simon-He95` | 2026-07-19 | 正文为空；仓库已有 Markstream 条目 |
 | [11](https://github.com/tingaicompass/AI-Compass/issues/11) | closed | `tancoai` | 2026-08-28 | 已在 11.Skills/11.skills.md |
@@ -27,19 +27,19 @@
 | [20](https://github.com/tingaicompass/AI-Compass/issues/20) | open | `2EU55` | 2026-10-25 | 0.AI导航工具集/0.AI导航工具集.md |
 | [21](https://github.com/tingaicompass/AI-Compass/issues/21) | open | `bendangmi` | 2026-10-26 | 0.AI导航工具集/0.AI导航工具集.md |
 | [23](https://github.com/tingaicompass/AI-Compass/issues/23) | open | `goodyorkye` | 2026-10-30 | 4.AI 应用/4.AI应用.md |
-| [24](https://github.com/tingaicompass/AI-Compass/issues/24) | open | `pranshuchittora` | 2026-11-01 | 3.2 Agent/3.Agent.md |
+| [24](https://github.com/tingaicompass/AI-Compass/issues/24) | open | `pranshuchittora` | 2026-11-01 | 3.2 Agent/3.2.5 记忆工具与基础设施.md |
 | [25](https://github.com/tingaicompass/AI-Compass/issues/25) | open | `Pygmalione` | 2026-11-02 | 9.学习平台/学习平台.md |
 | [26](https://github.com/tingaicompass/AI-Compass/issues/26) | open | `wzh0907` | 2026-11-04 | 4.AI 应用/4.AI应用.md |
 | [27](https://github.com/tingaicompass/AI-Compass/issues/27) | open | `u5196173364-svg` | 2026-11-06 | 1.1 Prompt工程/2.Prompt工程.md |
 | [28](https://github.com/tingaicompass/AI-Compass/issues/28) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/28#issuecomment-7541910277) | `alexadams6ix` | 2026-11-10T05:52:53Z | [Imagera · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-28) |
 | [29](https://github.com/tingaicompass/AI-Compass/issues/29) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/29#issuecomment-7541911516) | `alexadams6ix` | 2026-11-10T05:53:14Z | [Imagera LLM API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-29) |
-| [30](https://github.com/tingaicompass/AI-Compass/issues/30) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/30#issuecomment-7541912795) | `alexadams6ix` | 2026-11-10T05:53:35Z | [Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30) |
+| [30](https://github.com/tingaicompass/AI-Compass/issues/30) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/30#issuecomment-7541912795) | `alexadams6ix` | 2026-11-10T05:53:35Z | [Imagera Code · Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-30) |
 | [31](https://github.com/tingaicompass/AI-Compass/issues/31) | open | `BlueSkyID666` | 2026-11-11 | 4.AI 应用/4.AI应用.md |
 | [32](https://github.com/tingaicompass/AI-Compass/issues/32) | open | `KKKKhazix` | 2026-11-13 | 0.AI导航工具集/0.AI导航工具集.md |
 | [34](https://github.com/tingaicompass/AI-Compass/issues/34) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/34#issuecomment-7213910155) | `dennisw3255` | 2026-11-17 | [Sapien1 · LLM 评估框架](../2.3%20LLM%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6/2.LLM%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.md#github-issue-34) |
 | [35](https://github.com/tingaicompass/AI-Compass/issues/35) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/35#issuecomment-7213910810) | `circlestarzero` | 2026-11-18 | [MoeRouter · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-35) |
 | [36](https://github.com/tingaicompass/AI-Compass/issues/36) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/36#issuecomment-7213911511) | `mheilimo` | 2026-11-20 | [DDScore · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-36) |
-| [37](https://github.com/tingaicompass/AI-Compass/issues/37) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/37#issuecomment-7213912228) | `jiangxingfan1-coder` | 2026-11-20 | [Open Agent API · Agent](../3.2%20Agent/3.Agent.md#github-issue-37) |
+| [37](https://github.com/tingaicompass/AI-Compass/issues/37) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/37#issuecomment-7213912228) | `jiangxingfan1-coder` | 2026-11-20 | [Open Agent API · Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-37) |
 | [38](https://github.com/tingaicompass/AI-Compass/issues/38) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/38#issuecomment-7213912938) | `yjin94606-art` | 2026-11-21 | [Deepmine 深矿 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-38) |
 | [39](https://github.com/tingaicompass/AI-Compass/issues/39) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/39#issuecomment-7213913588) | `JonathanOwenTJ` | 2026-11-21 | [资料星球 · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-39) |
 | [40](https://github.com/tingaicompass/AI-Compass/issues/40) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/40#issuecomment-7213914216) | `cloudgpuapp` | 2026-11-23 | [CloudGPU · 云算力](../9.%E7%A4%BE%E5%8C%BA%E8%AE%BA%E5%9D%9B/%E4%BA%91%E7%AE%97%E5%8A%9B.md#github-issue-40) |
@@ -89,7 +89,7 @@
 | [87](https://github.com/tingaicompass/AI-Compass/issues/87) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/87#issuecomment-7864360360) | `hesay77-cmyk` | 2026-12-17T08:00:47Z | [白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87) |
 | [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89) |
 | [90](https://github.com/tingaicompass/AI-Compass/issues/90) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268) | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
-| [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91) |
+| [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-91) |
 
 ## 增量收录（2026-12-19）
 
@@ -548,7 +548,7 @@
 - 作者：`tony-sha`
 - 创建时间：2026-12-18T08:37:03Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/91
-- 项目处理：[OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91)
+- 项目处理：[OpenDive · Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-91)
 
 按 Agent 收录，并在 `7.AI 项目推荐` 建立关联。已核对中文主页（含真机演示）、GitHub 仓库、MIT 许可证与最新安装包 Release 页；保留 Apple Silicon + macOS 14 平台限制、模型服务用户自配及未实机实测的边界。
 
@@ -1063,7 +1063,7 @@ Submitted on behalf of VeeGen. Listing contact: lafe@qmiai.net.
 - 作者：`alexadams6ix`
 - 创建时间：2026-11-10T05:53:35Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/30
-- 项目处理：[Imagera Code · Agent](../3.2%20Agent/3.Agent.md#github-issue-30)
+- 项目处理：[Imagera Code · Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-30)
 
 按 Agent 收录，并在 AI 应用建关联。已核对官网终端编程 Agent 工作流、npm 安装入口和订阅说明；保留闭源商业、模型数量变化及私有仓库接入需评估权限的边界。
 
@@ -1836,7 +1836,7 @@ Submitter notes: I am an AI assistant submitting this suggestion on behalf of th
 - 作者：`pranshuchittora`
 - 创建时间：2026-11-01T15:48:12Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/24
-- 项目处理：3.2 Agent/3.Agent.md
+- 项目处理：3.2 Agent/3.2.5 记忆工具与基础设施.md
 
 <details>
 <summary>查看原始 issue 正文</summary>
@@ -2353,7 +2353,7 @@ Submitter notes: I maintain NextReset. It is independent and is not affiliated w
 - 作者：`Yohjisakamoto`
 - 创建时间：2026-07-16T04:47:35Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/6
-- 项目处理：已在 3.2 Agent/3.Agent.md
+- 项目处理：已在 3.2 Agent/3.2.1 编程Agent.md
 
 <details>
 <summary>查看原始 issue 正文</summary>

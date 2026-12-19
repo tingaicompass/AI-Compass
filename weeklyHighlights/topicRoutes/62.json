@@ -8,7 +8,7 @@
       "title": "Gemini Omni 1.2 Flash – 谷歌推出的最新视频生成模型",
       "weekly_anchor": "item-53b07be632",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-62-item-53b07be632"
       },
       "related_topics": [
@@ -42,12 +42,12 @@
       "title": "SenseNova 6.8 Flash – 商汤日日新推出的多模态智能体模型",
       "weekly_anchor": "item-452c6ad49b",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-62-item-452c6ad49b"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "title": "LongCat-2.5 – 美团 LongCat 推出的原生多模态模型",
       "weekly_anchor": "item-ed994b7be7",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-62-item-ed994b7be7"
       },
       "related_topics": []
@@ -86,7 +86,7 @@
       "title": "Kimi Hosted Agents – 月之暗面推出的企业托管智能体服务",
       "weekly_anchor": "item-9d239e0afb",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-62-item-9d239e0afb"
       },
       "related_topics": []
@@ -126,7 +126,7 @@
       "title": "Hyra 2.0 – 腾讯混元推出的 AI 科研智能体",
       "weekly_anchor": "item-f5a256056b",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-62-item-f5a256056b"
       },
       "related_topics": []
@@ -195,7 +195,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
         }
       ]
     },
@@ -209,7 +209,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
         }
       ]
     },
@@ -248,7 +248,7 @@
       "title": "Super-agent – DeepSeek 开源的超级 Agent 系统架构",
       "weekly_anchor": "item-72c7fe3fe0",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-62-item-72c7fe3fe0"
       },
       "related_topics": [
@@ -273,7 +273,7 @@
           "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
         },
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -287,7 +287,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
         }
       ]
     },
@@ -301,7 +301,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -334,7 +334,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-62-item-eda5f8939d"
       },
       "related_topics": []
@@ -344,7 +344,7 @@
       "title": "Nemotron 3.5 Transcribe – 英伟达开源的语音大模型",
       "weekly_anchor": "item-4af064c6fa",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-62-item-4af064c6fa"
       },
       "related_topics": []
@@ -359,7 +359,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -405,7 +405,7 @@
       "title": "Xiaomi-OCR-0 – 小米开源的轻量级多模态文档理解模型",
       "weekly_anchor": "item-5c46306517",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-62-item-5c46306517"
       },
       "related_topics": []

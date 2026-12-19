@@ -18,7 +18,7 @@
       "title": "MAI-Transcribe-2 – 微软推出的最强 AI 语音转文字模型",
       "weekly_anchor": "item-561ea25f3a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-55-item-561ea25f3a"
       },
       "related_topics": []
@@ -58,7 +58,7 @@
       "title": "Atlas – World Labs 推出的全球首个多模态世界模型",
       "weekly_anchor": "item-b76325baee",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-55-item-b76325baee"
       },
       "related_topics": []
@@ -68,7 +68,7 @@
       "title": "Muse Voice Transcribe – Meta 推出的首个实时音频感知模型",
       "weekly_anchor": "item-c8cf3ed1c1",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-55-item-c8cf3ed1c1"
       },
       "related_topics": []
@@ -98,7 +98,7 @@
       "title": "Seedance 2.0 fast vs MiniMax H3 AI视频模型实测对比",
       "weekly_anchor": "item-831c83582e",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-55-item-831c83582e"
       },
       "related_topics": []
@@ -108,7 +108,7 @@
       "title": "FireRedAudio – 小红书 FireRed 推出的通用音频语言模型",
       "weekly_anchor": "item-12586fd1f8",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-55-item-12586fd1f8"
       },
       "related_topics": []
@@ -118,7 +118,7 @@
       "title": "MiniMax H3 Max – MiniMax 推出的实时视频生成模型",
       "weekly_anchor": "item-fa0d8078ba",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-55-item-fa0d8078ba"
       },
       "related_topics": []
@@ -148,7 +148,7 @@
       "title": "Cheso – 腾讯推出的 AI PPT Agent 制作工具",
       "weekly_anchor": "item-3728197039",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-55-item-3728197039"
       },
       "related_topics": []
@@ -163,7 +163,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -177,7 +177,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -251,7 +251,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md"
         },
         {
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
@@ -268,7 +268,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -282,7 +282,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -301,7 +301,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-55-item-eda5f8939d"
       },
       "related_topics": []

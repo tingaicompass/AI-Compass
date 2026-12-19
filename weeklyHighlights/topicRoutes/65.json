@@ -18,7 +18,7 @@
       "title": "Kling Image 4.0 – 可灵的组图与长图创作模型",
       "weekly_anchor": "item-85bdc99137",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-65-item-85bdc99137"
       },
       "related_topics": []
@@ -53,7 +53,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -132,7 +132,7 @@
       "title": "Hindsight – 可检索事实、回溯来源的智能体长期记忆系统",
       "weekly_anchor": "item-67b75856ff",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
         "anchor": "weekly-item-65-item-67b75856ff"
       },
       "related_topics": []
@@ -152,7 +152,7 @@
       "title": "nanoMuse – 在手机与电脑之间接力的个人智能体",
       "weekly_anchor": "item-824c321b12",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-65-item-824c321b12"
       },
       "related_topics": []
@@ -162,7 +162,7 @@
       "title": "Hy4 flash – 腾讯混元开放权重的长上下文多模态模型",
       "weekly_anchor": "item-b786888a28",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-65-item-b786888a28"
       },
       "related_topics": []
@@ -182,7 +182,7 @@
       "title": "Duo v1 – 在持续接收音视频时决定何时开口的全双工模型",
       "weekly_anchor": "item-d853c7a21b",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-65-item-d853c7a21b"
       },
       "related_topics": []
@@ -202,7 +202,7 @@
       "title": "Nex-N2.6 – 面向电脑操作、编程和长程工具调用的模型",
       "weekly_anchor": "item-d6b0e66e0a",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-65-item-d6b0e66e0a"
       },
       "related_topics": []
@@ -212,7 +212,7 @@
       "title": "书生 S2.1 Flash – 能结合专用软件核验结果的科学多模态模型",
       "weekly_anchor": "item-32b252a953",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-65-item-32b252a953"
       },
       "related_topics": []
@@ -232,7 +232,7 @@
       "title": "OpenMotion – 把参考视频的镜头节奏写成可编辑工程",
       "weekly_anchor": "item-cf620b15b5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-65-item-cf620b15b5"
       },
       "related_topics": []
@@ -266,7 +266,7 @@
       "title": "VoiceStudio – 本地运行的音色设计与视频配音工作台",
       "weekly_anchor": "item-f688ada425",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-65-item-f688ada425"
       },
       "related_topics": []
@@ -296,7 +296,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-65-item-eda5f8939d"
       },
       "related_topics": []

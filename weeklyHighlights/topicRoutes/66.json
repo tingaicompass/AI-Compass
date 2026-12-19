@@ -33,7 +33,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "title": "做个小工具 – 微信推出的桌面端 AI 应用生成 Agent",
       "weekly_anchor": "item-66beb36dd1",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-66-item-66beb36dd1"
       },
       "related_topics": []
@@ -87,7 +87,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -101,7 +101,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md"
         }
       ]
     },
@@ -125,7 +125,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
         }
       ]
     },
@@ -179,10 +179,10 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -210,7 +210,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
         }
       ]
     },
@@ -254,7 +254,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
         }
       ]
     },
@@ -268,7 +268,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -291,7 +291,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-66-item-eda5f8939d"
       },
       "related_topics": []
@@ -301,7 +301,7 @@
       "title": "WeMM-Video – 腾讯开源的中英双语全模态大模型系列",
       "weekly_anchor": "item-c358c8f44a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-66-item-c358c8f44a"
       },
       "related_topics": [

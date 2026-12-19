@@ -18,7 +18,7 @@
       "title": "Gemini Omni 1.2 Flash – 谷歌推出的最新视频生成模型",
       "weekly_anchor": "item-53b07be632",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-63-item-53b07be632"
       },
       "related_topics": [
@@ -62,7 +62,7 @@
       "title": "Kimi Hosted Agents – 月之暗面推出的企业托管智能体服务",
       "weekly_anchor": "item-9d239e0afb",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-63-item-9d239e0afb"
       },
       "related_topics": []
@@ -72,7 +72,7 @@
       "title": "Ling-3.2-flash – 蚂蚁百灵推出的最新原生多模态大模型",
       "weekly_anchor": "item-8b3311e527",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-63-item-8b3311e527"
       },
       "related_topics": []
@@ -102,7 +102,7 @@
       "title": "Piccolo – 阿里 AgentScope 团队开源的决策模型系列",
       "weekly_anchor": "item-5fea936ab1",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-63-item-5fea936ab1"
       },
       "related_topics": [
@@ -116,7 +116,7 @@
       "title": "WeVisCut – 腾讯微信视觉开源的长视频自动剪辑 Agent",
       "weekly_anchor": "item-d8d9a02597",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-63-item-d8d9a02597"
       },
       "related_topics": [
@@ -124,7 +124,7 @@
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -157,7 +157,7 @@
       "title": "OmniEdu – 北大联合国科大等开源的教育多模态模型系列",
       "weekly_anchor": "item-2ef35fc591",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-63-item-2ef35fc591"
       },
       "related_topics": [
@@ -191,7 +191,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-63-item-eda5f8939d"
       },
       "related_topics": []
@@ -201,7 +201,7 @@
       "title": "rea-video – 开源 AI 视频逆向工具，反推镜头复刻视频",
       "weekly_anchor": "item-5b0597a351",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-63-item-5b0597a351"
       },
       "related_topics": []
@@ -221,7 +221,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-63-item-9e4d52734f"
       },
       "related_topics": [

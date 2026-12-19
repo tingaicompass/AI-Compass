@@ -38,7 +38,7 @@
       "title": "WorkSwarm – openJiuwen 推出的蜂群办公智能体",
       "weekly_anchor": "item-66912d8e85",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
         "anchor": "weekly-item-52-item-66912d8e85"
       },
       "related_topics": []
@@ -48,7 +48,7 @@
       "title": "img2threejs 实测 – 电商产品图一键生成 3D 模型",
       "weekly_anchor": "item-3faa81383c",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-52-item-3faa81383c"
       },
       "related_topics": []
@@ -68,7 +68,7 @@
       "title": "Loomy 深度体验 – 让桌面 Agent “看懂”本地文件",
       "weekly_anchor": "item-4559211c4a",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-52-item-4559211c4a"
       },
       "related_topics": []
@@ -78,7 +78,7 @@
       "title": "Sonilo – AI 视频配乐与音效生成平台，自动分析画面节奏",
       "weekly_anchor": "item-063f75ffe5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-52-item-063f75ffe5"
       },
       "related_topics": []
@@ -150,7 +150,7 @@
       "title": "DeepSeek Harness 安装教程，全新Agent模式一文看懂",
       "weekly_anchor": "item-4d43464d3f",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
         "anchor": "weekly-item-52-item-4d43464d3f"
       },
       "related_topics": []
@@ -160,7 +160,7 @@
       "title": "dots3-note preview – 小红书开源的多模态 MoE 模型",
       "weekly_anchor": "item-25be452953",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-52-item-25be452953"
       },
       "related_topics": [
@@ -182,7 +182,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -191,7 +191,7 @@
       "title": "Loomy 教程玩法 – 多智能体协作实现桌面自动化",
       "weekly_anchor": "item-6522f588e1",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-52-item-6522f588e1"
       },
       "related_topics": []
@@ -211,7 +211,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-52-item-eda5f8939d"
       },
       "related_topics": []
@@ -231,7 +231,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-52-item-9e4d52734f"
       },
       "related_topics": [

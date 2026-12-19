@@ -8,7 +8,7 @@
       "title": "Seedance 2.5 4K – 火山引擎推出的高端版视频生成模型",
       "weekly_anchor": "item-5d05029a56",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-60-item-5d05029a56"
       },
       "related_topics": []
@@ -23,7 +23,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "title": "SparkAudio 1.0 – 科大讯飞推出的星火语音基座大模型",
       "weekly_anchor": "item-dbd06f6e27",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-60-item-dbd06f6e27"
       },
       "related_topics": []
@@ -42,7 +42,7 @@
       "title": "Claude Duet – Anthropic 推出的个人 AI 智能体",
       "weekly_anchor": "item-8376a67158",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-60-item-8376a67158"
       },
       "related_topics": []
@@ -52,12 +52,12 @@
       "title": "Eleven Realtime – ElevenLabs 推出的语音Agent模型系列",
       "weekly_anchor": "item-30e4a896e3",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-60-item-30e4a896e3"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
         }
       ]
     },
@@ -96,7 +96,7 @@
       "title": "Hy-Nomas – 腾讯混元团队开源的交互式视频世界生成模型",
       "weekly_anchor": "item-88326e77c4",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-60-item-88326e77c4"
       },
       "related_topics": [
@@ -110,7 +110,7 @@
       "title": "WorkForge – 腾讯联合复旦推出的智能体训练环境构建框架",
       "weekly_anchor": "item-4599e3e481",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
         "anchor": "weekly-item-60-item-4599e3e481"
       },
       "related_topics": [
@@ -124,7 +124,7 @@
       "title": "书生-A1.5 – 上海 AI Lab 开源的通专融合科学智能体",
       "weekly_anchor": "item-8786ff5dad",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-60-item-8786ff5dad"
       },
       "related_topics": [
@@ -143,7 +143,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
         }
       ]
     },
@@ -162,7 +162,7 @@
       "title": "Agensh – 微软研究院推出的多智能体协作框架",
       "weekly_anchor": "item-d89af1b775",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
         "anchor": "weekly-item-60-item-d89af1b775"
       },
       "related_topics": []
@@ -191,7 +191,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
         }
       ]
     },
@@ -200,7 +200,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-60-item-eda5f8939d"
       },
       "related_topics": []
@@ -225,7 +225,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
         }
       ]
     },

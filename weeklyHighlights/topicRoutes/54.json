@@ -8,7 +8,7 @@
       "title": "Gemini 3.5 Transcribe – 谷歌推出的最新语音转文本模型",
       "weekly_anchor": "item-61940ff702",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-54-item-61940ff702"
       },
       "related_topics": [
@@ -49,7 +49,7 @@
       "title": "PixVerse R2 – 爱诗科技推出的实时全模态世界模型",
       "weekly_anchor": "item-37b36bf310",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-54-item-37b36bf310"
       },
       "related_topics": [
@@ -66,7 +66,7 @@
       "title": "Breeze TTS 2 – BreezeBlue 推出的新一代语音合成模型",
       "weekly_anchor": "item-d3c3548903",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-54-item-d3c3548903"
       },
       "related_topics": []
@@ -86,7 +86,7 @@
       "title": "Newtake – LiblibAI 推出的海外 AI 视频创作平台",
       "weekly_anchor": "item-9bfcb15f49",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-9bfcb15f49"
       },
       "related_topics": [
@@ -100,7 +100,7 @@
       "title": "ScienceClaw – 中科紫东太初推出的科研原生智能体平台",
       "weekly_anchor": "item-376c93b6a1",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-54-item-376c93b6a1"
       },
       "related_topics": []
@@ -110,7 +110,7 @@
       "title": "豆包工作 – 字节跳动推出的 AI Agent 办公产品",
       "weekly_anchor": "item-6ba232bf0d",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-54-item-6ba232bf0d"
       },
       "related_topics": []
@@ -120,7 +120,7 @@
       "title": "MiniMax Design 实测 – 一句话批量生成商业级AI视频",
       "weekly_anchor": "item-c8d45cc873",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-c8d45cc873"
       },
       "related_topics": []
@@ -140,7 +140,7 @@
       "title": "Faraday – Inherent 推出的 AI 科学家智能体",
       "weekly_anchor": "item-6be22b45de",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-54-item-6be22b45de"
       },
       "related_topics": []
@@ -150,7 +150,7 @@
       "title": "HyCreator – 腾讯混元团队推出的 AI 长视频生成平台",
       "weekly_anchor": "item-3db17a6c5d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-3db17a6c5d"
       },
       "related_topics": []
@@ -170,7 +170,7 @@
       "title": "GLM-5.3-Flash – 智谱开源的原生多模态模型，即Ox Alpha",
       "weekly_anchor": "item-6cfde90a52",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-54-item-6cfde90a52"
       },
       "related_topics": [
@@ -197,12 +197,12 @@
       "title": "AZ8 – AI 视频创作工作台，Agent 实时读取素材与状态",
       "weekly_anchor": "item-d052bbbbd5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-d052bbbbd5"
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -211,7 +211,7 @@
       "title": "Tutti · VM – 多人多 Agent 并行协作空间，零延迟并行协作",
       "weekly_anchor": "item-0c2534947d",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
         "anchor": "weekly-item-54-item-0c2534947d"
       },
       "related_topics": []
@@ -245,7 +245,7 @@
       "title": "AlphaVow – 一站式 AI 批量图像处理工具",
       "weekly_anchor": "item-e629d699e7",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-54-item-e629d699e7"
       },
       "related_topics": []
@@ -255,7 +255,7 @@
       "title": "Agnes 2.5 Pro Alpha – Agnes AI 开源的多模态推理模型",
       "weekly_anchor": "item-df71ba79e8",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-54-item-df71ba79e8"
       },
       "related_topics": [
@@ -272,7 +272,7 @@
       "title": "FireRedTTS3 – 小红书开源的统一语音生成与编辑模型",
       "weekly_anchor": "item-18aeb5a05c",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
         "anchor": "weekly-item-54-item-18aeb5a05c"
       },
       "related_topics": []
@@ -300,7 +300,7 @@
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
         }
       ]
     },
@@ -317,7 +317,7 @@
           "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
         },
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
         }
       ]
     },
@@ -353,7 +353,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-eda5f8939d"
       },
       "related_topics": []
@@ -363,7 +363,7 @@
       "title": "怎么用 MetaDig 做 AI 短视频，附教程实测案例",
       "weekly_anchor": "item-6fa13bae7a",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-6fa13bae7a"
       },
       "related_topics": []
@@ -373,7 +373,7 @@
       "title": "OpenStory – 开源 AI 视频制作平台，一键生成短剧视频",
       "weekly_anchor": "item-12b6d508b7",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-12b6d508b7"
       },
       "related_topics": [
@@ -387,7 +387,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-54-item-9e4d52734f"
       },
       "related_topics": [

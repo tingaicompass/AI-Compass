@@ -38,7 +38,7 @@
       "title": "Hy Image3.5 preview – 腾讯混元推出的专业级生图模型",
       "weekly_anchor": "item-b1e3509e0e",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-58-item-b1e3509e0e"
       },
       "related_topics": [
@@ -92,7 +92,7 @@
       "title": "Kimi Code Desktop – Kimi 推出的 Kimi Code 桌面客户端",
       "weekly_anchor": "item-5d50e092e8",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-58-item-5d50e092e8"
       },
       "related_topics": [
@@ -116,7 +116,7 @@
       "title": "剪映Hub – 剪映推出的一站式 AI 视频创作入口",
       "weekly_anchor": "item-a3c6e6e4d1",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-58-item-a3c6e6e4d1"
       },
       "related_topics": []
@@ -136,7 +136,7 @@
       "title": "Hypit 实测 – 一句话让 AI Agent 复刻爆款视频",
       "weekly_anchor": "item-ae0eefdbd3",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-58-item-ae0eefdbd3"
       },
       "related_topics": [
@@ -155,7 +155,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
         }
       ]
     },
@@ -164,7 +164,7 @@
       "title": "Xiaomi MiMo-V2.6 – 小米开源的全模态模型系列",
       "weekly_anchor": "item-803180817b",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
         "anchor": "weekly-item-58-item-803180817b"
       },
       "related_topics": [
@@ -218,7 +218,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-58-item-eda5f8939d"
       },
       "related_topics": []

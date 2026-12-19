@@ -18,7 +18,7 @@
       "title": "MAI-Image-2.7-Preview – 微软推出的图像编辑模型",
       "weekly_anchor": "item-6077c149f5",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
         "anchor": "weekly-item-61-item-6077c149f5"
       },
       "related_topics": []
@@ -28,7 +28,7 @@
       "title": "Genie 4 – Google DeepMind 推出的新一代世界模型",
       "weekly_anchor": "item-5836110c08",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-61-item-5836110c08"
       },
       "related_topics": [
@@ -52,7 +52,7 @@
       "title": "Seedance 2.5 4K – 火山引擎推出的高端版视频生成模型",
       "weekly_anchor": "item-5d05029a56",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-5d05029a56"
       },
       "related_topics": []
@@ -62,7 +62,7 @@
       "title": "SparkAudio 1.0 – 科大讯飞推出的星火语音基座大模型",
       "weekly_anchor": "item-dbd06f6e27",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-61-item-dbd06f6e27"
       },
       "related_topics": []
@@ -96,7 +96,7 @@
       "title": "Genspark Media Studio – Genspark 推出的 AI 视频创作工具",
       "weekly_anchor": "item-ee6cba8922",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-ee6cba8922"
       },
       "related_topics": [
@@ -115,7 +115,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
         }
       ]
     },
@@ -129,7 +129,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
         }
       ]
     },
@@ -148,7 +148,7 @@
       "title": "MiniCPM-OCR – 面壁智能开源的 OCR 系列模型",
       "weekly_anchor": "item-3b9ce9fa44",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-61-item-3b9ce9fa44"
       },
       "related_topics": [
@@ -167,7 +167,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "3.2 Agent/3.Agent.md"
+          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
         }
       ]
     },
@@ -181,7 +181,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
         }
       ]
     },
@@ -190,7 +190,7 @@
       "title": "Sealos Desktop – AI 桌面 Agent，自然语言代码上线与运维",
       "weekly_anchor": "item-f3a2508a88",
       "primary": {
-        "topic_path": "3.2 Agent/3.Agent.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-61-item-f3a2508a88"
       },
       "related_topics": []
@@ -220,7 +220,7 @@
       "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
       "weekly_anchor": "item-eda5f8939d",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-eda5f8939d"
       },
       "related_topics": []
@@ -230,7 +230,7 @@
       "title": "Unlimited OCR 2 – 百度文心开源的端到端文档解析模型",
       "weekly_anchor": "item-e820f7578f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
         "anchor": "weekly-item-61-item-e820f7578f"
       },
       "related_topics": [
@@ -249,7 +249,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
         }
       ]
     },
@@ -263,7 +263,7 @@
       },
       "related_topics": [
         {
-          "topic_path": "1.4 LLM合集-多模态/多模态.md"
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
         }
       ]
     },
@@ -272,7 +272,7 @@
       "title": "Hy-Nomas – 腾讯混元团队开源的交互式视频世界生成模型",
       "weekly_anchor": "item-88326e77c4",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-88326e77c4"
       },
       "related_topics": [
@@ -286,7 +286,7 @@
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
       "primary": {
-        "topic_path": "1.4 LLM合集-多模态/多模态.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-9e4d52734f"
       },
       "related_topics": [

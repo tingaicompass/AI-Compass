@@ -28,6 +28,9 @@ DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
 
 H2_HEADING_PATTERN = re.compile(r"^##\s+", re.MULTILINE)
+H2_TITLE_PATTERN = re.compile(r"^##\s+(.*?)\s*$", re.MULTILINE)
+# Standard page chrome (table of contents + shared footer) carried by every topic page.
+PAGE_CHROME_H2 = frozenset({"目录", "💬技术博客", "📍社交媒体"})
 NUMBERED_DIR_PATTERN = re.compile(r"^\d+")
 
 # Canonical mapping from AUTO:COUNT_{ZH,EN}:<key> keys to repository-relative paths.
@@ -54,6 +57,14 @@ TOPIC_COUNT_PATHS: dict[str, str] = {
     "7.projects": "7.AI项目推荐/7.AI项目推荐.md",
     "11.skills": "11.Skills/11.skills.md",
 }
+
+# Topics split into sub-topic files: the key's count aggregates the H2 entries of every
+# `.md` file sitting next to the index file listed in `TOPIC_COUNT_PATHS`.
+# - The index page keeps the historical literal `^##\\s+` count (its own `## 目录` and footer
+#   headings), so the old baseline is preserved and the README count never drops because of the split.
+# - Sub-topic pages are counted by entries only: the standard chrome headings
+#   (`PAGE_CHROME_H2`) repeated on every sub page are excluded to avoid inflating the metric.
+DIRECTORY_AGGREGATED_TOPICS = frozenset({"1.4", "3.2"})
 
 SIMPLE_MARKER_PATTERN = re.compile(
     r"(<!-- AUTO:(?P<name>[A-Z0-9_]+) -->)(.*?)(<!-- /AUTO:(?P=name) -->)",
@@ -110,6 +121,19 @@ def count_markdown_h2(path: Path) -> int:
     return len(H2_HEADING_PATTERN.findall(text))
 
 
+def count_topic_h2(index_path: Path, *, aggregate_dir: bool = False) -> int:
+    """Count topic entries; optionally aggregate all sibling sub-topic pages of `index_path`."""
+    total = count_markdown_h2(index_path)
+    if not aggregate_dir:
+        return total
+    for sibling in sorted(index_path.parent.glob("*.md")):
+        if sibling == index_path or not sibling.is_file():
+            continue
+        text = sibling.read_text(encoding="utf-8", errors="ignore")
+        total += sum(1 for title in H2_TITLE_PATTERN.findall(text) if title not in PAGE_CHROME_H2)
+    return total
+
+
 def format_total_entries_label(total_raw: int) -> str:
     """Floor totals >= 100 to the nearest hundred with comma grouping and `+` suffix."""
     if total_raw >= 100:
@@ -132,7 +156,7 @@ def collect_repo_metadata(
     for key, rel_path in TOPIC_COUNT_PATHS.items():
         target = resolved_root / rel_path
         if target.is_file():
-            topic_counts[key] = count_markdown_h2(target)
+            topic_counts[key] = count_topic_h2(target, aggregate_dir=key in DIRECTORY_AGGREGATED_TOPICS)
 
     total_raw = 0
     for child in sorted(resolved_root.iterdir()):
