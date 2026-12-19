@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），累计 80 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条完成收录时的状态见汇总表。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），累计 80 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -77,27 +77,27 @@
 | [74](https://github.com/tingaicompass/AI-Compass/issues/74) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/74#issuecomment-7685782848) | `setro1403` | 2026-12-12T19:22:52Z | [Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74) |
 | [75](https://github.com/tingaicompass/AI-Compass/issues/75) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/75#issuecomment-7685783906) | `weiweiwang` | 2026-12-14T01:01:16Z | [Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75) |
 | [76](https://github.com/tingaicompass/AI-Compass/issues/76) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/76#issuecomment-7685785081) | `io-oi-ai` | 2026-12-14T02:16:47Z | [SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76) |
-| [77](https://github.com/tingaicompass/AI-Compass/issues/77) | open | `duyunzhoudyz` | 2026-12-14T06:37:53Z | [云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77) |
-| [78](https://github.com/tingaicompass/AI-Compass/issues/78) | open | `cotrimvanda180-dot` | 2026-12-14T13:26:21Z | [YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78) |
-| [79](https://github.com/tingaicompass/AI-Compass/issues/79) | open | `jiangqizheng` | 2026-12-15T05:50:20Z | [MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79) |
-| [81](https://github.com/tingaicompass/AI-Compass/issues/81) | open | `DrHuiDengfeng` | 2026-12-16T11:12:05Z | [AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81) |
-| [82](https://github.com/tingaicompass/AI-Compass/issues/82) | open | `madebyzan` | 2026-12-16T14:47:35Z | [Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82) |
-| [83](https://github.com/tingaicompass/AI-Compass/issues/83) | open | `nbb2025` | 2026-12-16T15:41:21Z | [iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83) |
-| [84](https://github.com/tingaicompass/AI-Compass/issues/84) | open | `pluginmd` | 2026-12-17T04:17:28Z | [Health Vietnam · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-84) |
-| [85](https://github.com/tingaicompass/AI-Compass/issues/85) | open | `Answer159` | 2026-12-17T05:10:39Z | [MixAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-85) |
-| [86](https://github.com/tingaicompass/AI-Compass/issues/86) | open | `HaopengZhang96` | 2026-12-17T06:01:04Z | [ECOS · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-86) |
-| [87](https://github.com/tingaicompass/AI-Compass/issues/87) | open | `hesay77-cmyk` | 2026-12-17T08:00:47Z | [白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87) |
-| [89](https://github.com/tingaicompass/AI-Compass/issues/89) | open | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89) |
-| [90](https://github.com/tingaicompass/AI-Compass/issues/90) | open | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
-| [91](https://github.com/tingaicompass/AI-Compass/issues/91) | open | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91) |
+| [77](https://github.com/tingaicompass/AI-Compass/issues/77) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/77#issuecomment-7864351634) | `duyunzhoudyz` | 2026-12-14T06:37:53Z | [云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77) |
+| [78](https://github.com/tingaicompass/AI-Compass/issues/78) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/78#issuecomment-7864352564) | `cotrimvanda180-dot` | 2026-12-14T13:26:21Z | [YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78) |
+| [79](https://github.com/tingaicompass/AI-Compass/issues/79) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/79#issuecomment-7864353549) | `jiangqizheng` | 2026-12-15T05:50:20Z | [MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79) |
+| [81](https://github.com/tingaicompass/AI-Compass/issues/81) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/81#issuecomment-7864354571) | `DrHuiDengfeng` | 2026-12-16T11:12:05Z | [AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81) |
+| [82](https://github.com/tingaicompass/AI-Compass/issues/82) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/82#issuecomment-7864355595) | `madebyzan` | 2026-12-16T14:47:35Z | [Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82) |
+| [83](https://github.com/tingaicompass/AI-Compass/issues/83) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/83#issuecomment-7864356535) | `nbb2025` | 2026-12-16T15:41:21Z | [iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83) |
+| [84](https://github.com/tingaicompass/AI-Compass/issues/84) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/84#issuecomment-7864357523) | `pluginmd` | 2026-12-17T04:17:28Z | [Health Vietnam · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-84) |
+| [85](https://github.com/tingaicompass/AI-Compass/issues/85) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/85#issuecomment-7864358503) | `Answer159` | 2026-12-17T05:10:39Z | [MixAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-85) |
+| [86](https://github.com/tingaicompass/AI-Compass/issues/86) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/86#issuecomment-7864359419) | `HaopengZhang96` | 2026-12-17T06:01:04Z | [ECOS · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-86) |
+| [87](https://github.com/tingaicompass/AI-Compass/issues/87) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/87#issuecomment-7864360360) | `hesay77-cmyk` | 2026-12-17T08:00:47Z | [白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87) |
+| [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89) |
+| [90](https://github.com/tingaicompass/AI-Compass/issues/90) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268) | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
+| [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91) |
 
 ## 增量收录（2026-12-19）
 
-以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 13 条开放资源收录申请（均为新增），已完成专题与台账收录。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 13 条开放资源收录申请（均为新增），已完成专题与台账收录，13 条均已发布收录回执并按完成关闭。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #77 云舟API（yzapi.dev）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/77#issuecomment-7864351634)（核验日期：2026-12-19）
 - 作者：`duyunzhoudyz`
 - 创建时间：2026-12-14T06:37:53Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/77
@@ -121,7 +121,7 @@
 
 ### #78 YisamaAPI
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/78#issuecomment-7864352564)（核验日期：2026-12-19）
 - 作者：`cotrimvanda180-dot`
 - 创建时间：2026-12-14T13:26:21Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/78
@@ -150,7 +150,7 @@
 
 ### #79 MeetNewAI 大模型跑分与价格榜
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/79#issuecomment-7864353549)（核验日期：2026-12-19）
 - 作者：`jiangqizheng`
 - 创建时间：2026-12-15T05:50:20Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/79
@@ -193,7 +193,7 @@
 
 ### #81 AI CHINA Academy 免费 AI 通识课（中英各 8 讲，含信源核验练习）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/81#issuecomment-7864354571)（核验日期：2026-12-19）
 - 作者：`DrHuiDengfeng`
 - 创建时间：2026-12-16T11:12:05Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/81
@@ -230,7 +230,7 @@
 
 ### #82 Knovum 本地优先桌面知识工作台
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/82#issuecomment-7864355595)（核验日期：2026-12-19）
 - 作者：`madebyzan`
 - 创建时间：2026-12-16T14:47:35Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/82
@@ -283,7 +283,7 @@
 
 ### #83 iAgent（Codex 与 Claude Code 的 API 接入及用量查询）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/83#issuecomment-7864356535)（核验日期：2026-12-19）
 - 作者：`nbb2025`
 - 创建时间：2026-12-16T15:41:21Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/83
@@ -320,7 +320,7 @@
 
 ### #84 Health Vietnam（开源多语言医疗健康知识库、5 套 Agent Skills 与免鉴权 Remote MCP）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/84#issuecomment-7864357523)（核验日期：2026-12-19）
 - 作者：`pluginmd`
 - 创建时间：2026-12-17T04:17:28Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/84
@@ -358,7 +358,7 @@
 
 ### #85 MixAI
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/85#issuecomment-7864358503)（核验日期：2026-12-19）
 - 作者：`Answer159`
 - 创建时间：2026-12-17T05:10:39Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/85
@@ -394,7 +394,7 @@
 
 ### #86 ECOS（AAAI 2027）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/86#issuecomment-7864359419)（核验日期：2026-12-19）
 - 作者：`HaopengZhang96`
 - 创建时间：2026-12-17T06:01:04Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/86
@@ -430,7 +430,7 @@
 
 ### #87 白日梦想家 Story（中文互动小说与角色设定）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/87#issuecomment-7864360360)（核验日期：2026-12-19）
 - 作者：`hesay77-cmyk`
 - 创建时间：2026-12-17T08:00:47Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/87
@@ -463,7 +463,7 @@
 
 ### #89 Piⁿ
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290)（核验日期：2026-12-19）
 - 作者：`zhexusun10`
 - 创建时间：2026-12-17T10:33:48Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/89
@@ -505,7 +505,7 @@
 
 ### #90 ai-panel（开源自托管 AI API 网关 / Token 中转站系统）
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268)（核验日期：2026-12-19）
 - 作者：`charliewwdev`
 - 创建时间：2026-12-17T16:35:26Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/90
@@ -544,7 +544,7 @@
 
 ### #91 OpenDive
 
-- 状态：`open`（核验日期：2026-12-19）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164)（核验日期：2026-12-19）
 - 作者：`tony-sha`
 - 创建时间：2026-12-18T08:37:03Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/91
