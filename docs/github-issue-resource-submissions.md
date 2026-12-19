@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），累计 67 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），累计 80 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条完成收录时的状态见汇总表。创建日期使用 UTC。
 
 ## 汇总
 
@@ -77,6 +77,507 @@
 | [74](https://github.com/tingaicompass/AI-Compass/issues/74) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/74#issuecomment-7685782848) | `setro1403` | 2026-12-12T19:22:52Z | [Kismets AI 紫微 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-74) |
 | [75](https://github.com/tingaicompass/AI-Compass/issues/75) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/75#issuecomment-7685783906) | `weiweiwang` | 2026-12-14T01:01:16Z | [Telo Health by BlynkAI · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-75) |
 | [76](https://github.com/tingaicompass/AI-Compass/issues/76) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/76#issuecomment-7685785081) | `io-oi-ai` | 2026-12-14T02:16:47Z | [SkillHubs · Skills](../11.Skills/11.skills.md#github-issue-76) |
+| [77](https://github.com/tingaicompass/AI-Compass/issues/77) | open | `duyunzhoudyz` | 2026-12-14T06:37:53Z | [云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77) |
+| [78](https://github.com/tingaicompass/AI-Compass/issues/78) | open | `cotrimvanda180-dot` | 2026-12-14T13:26:21Z | [YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78) |
+| [79](https://github.com/tingaicompass/AI-Compass/issues/79) | open | `jiangqizheng` | 2026-12-15T05:50:20Z | [MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79) |
+| [81](https://github.com/tingaicompass/AI-Compass/issues/81) | open | `DrHuiDengfeng` | 2026-12-16T11:12:05Z | [AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81) |
+| [82](https://github.com/tingaicompass/AI-Compass/issues/82) | open | `madebyzan` | 2026-12-16T14:47:35Z | [Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82) |
+| [83](https://github.com/tingaicompass/AI-Compass/issues/83) | open | `nbb2025` | 2026-12-16T15:41:21Z | [iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83) |
+| [84](https://github.com/tingaicompass/AI-Compass/issues/84) | open | `pluginmd` | 2026-12-17T04:17:28Z | [Health Vietnam · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-84) |
+| [85](https://github.com/tingaicompass/AI-Compass/issues/85) | open | `Answer159` | 2026-12-17T05:10:39Z | [MixAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-85) |
+| [86](https://github.com/tingaicompass/AI-Compass/issues/86) | open | `HaopengZhang96` | 2026-12-17T06:01:04Z | [ECOS · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-86) |
+| [87](https://github.com/tingaicompass/AI-Compass/issues/87) | open | `hesay77-cmyk` | 2026-12-17T08:00:47Z | [白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87) |
+| [89](https://github.com/tingaicompass/AI-Compass/issues/89) | open | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89) |
+| [90](https://github.com/tingaicompass/AI-Compass/issues/90) | open | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
+| [91](https://github.com/tingaicompass/AI-Compass/issues/91) | open | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91) |
+
+## 增量收录（2026-12-19）
+
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 13 条开放资源收录申请（均为新增），已完成专题与台账收录。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #77 云舟API（yzapi.dev）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`duyunzhoudyz`
+- 创建时间：2026-12-14T06:37:53Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/77
+- 项目处理：[云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77)
+
+按 AI 产品收录。已核对官网、免登录模型广场（2026-12-19 页面显示 53 个公开分组、62 个可调度模型）、实时状态页与接入文档；保留闭源商业按量计费及未注册付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+您好，申请将 **云舟API（yzapi.dev）** 收录至 AI 模型 API 服务 / 开发者工具分类。
+
+**核心简介**：面向开发者与研发团队的多模型 API 聚合分发网关，覆盖 OpenAI（Chat / Responses / Codex）、Anthropic Messages（Claude Code）、Gemini 原生、Grok、主流国模（DeepSeek/Kimi/GLM/MiniMax）与批量生图共 60 个活跃分组、48 个核心近 2 代模型，全协议接口均支持。坚持严选上游、实测上线、来源明标、明码标价；纯余额按量计费（**¥1 起充**，1 元 = $1），累计实付满 ¥300 可开票。
+
+- 官网：https://yzapi.dev
+- 免登录模型广场与价目：https://yzapi.dev/model-plaza
+- 免登录实时服务状态：https://yzapi.dev/status
+- 接入文档与 5 步验真指南：https://yzapi.dev/docs · https://yzapi.dev/guides/verify-api-gateway
+
+</details>
+
+### #78 YisamaAPI
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`cotrimvanda180-dot`
+- 创建时间：2026-12-14T13:26:21Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/78
+- 项目处理：[YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78)
+
+按 AI 产品收录。已核对官网与模型广场定价页；保留闭源商业、注册赠送额度规则以站内为准及未付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+资源名称：YisamaAPI
+资源链接：https://api.yisama.asia/
+所属分类：模型服务 / API 网关
+一句话简介：通过统一接口接入多家模型，便于开发者对比同一任务的输出和费用。
+核心特性：
+- 支持 OpenAI 兼容接口和 Anthropic 消息格式
+- 支持文本、图像和视频生成
+- 可按模型和分组查询价格
+
+适用人群/场景：开发者做多模型对比与应用原型验证。
+是否开源/免费/付费：商业服务。QQ 注册一次性赠送 1 美元站内额度，长期有效，用完为止。支持每日签到。每日共享分组每天全站共用 1000 万 Token，用完即止，其他分组按模型和用量收费。
+相关补充链接：https://api.yisama.asia/pricing
+提交人备注：我是运营方，按站方自荐提交。
+
+</details>
+
+### #79 MeetNewAI 大模型跑分与价格榜
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`jiangqizheng`
+- 创建时间：2026-12-15T05:50:20Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/79
+- 项目处理：[MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79)
+
+按 LLM 测评榜收录，并为该页新建 `## 目录`。已核对中文榜单页与公开 JSON 接口（正常返回来源与价格字段）；第三方评测分数以接口 `sources` 标注为准。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：MeetNewAI 大模型跑分与价格榜
+
+官网链接：https://meetnewai.com/zh/models
+
+所属分类：1.2 LLM 测评榜，模型选型与成本比较
+
+一句话简介：把综合评测、编程成绩和输入、输出单价放在同一张表里，方便读者按自己的实际用量重算成本。
+
+核心特性：
+- 可并排比较最多三个模型，切换到「编程最强」会筛出有编程评测的模型。
+- 分列每百万 token 的输入价和输出价，混合价按 3 份输入、1 份输出计算，订阅折算价另列。
+- 公开 JSON 提供来源和抓取时间，缺少的指标用 `null` 表示。12 月 15 日核对的 94 个模型中，46 个同时有输入价和输出价，24 个有编程分数。
+
+适用人群/场景：做文档摘要的开发者可以用这个例子比较两种输入长度。按 12 月 15 日读到的标价，MiMo V2.6 Flash 每百万输入、输出 token 分别为 0.14 和 0.28 美元，Claude Haiku 5.5 分别为 0.10 和 0.50 美元。固定总量为一百万 token，假设全部按普通 API 标价计费，排除缓存和批处理折扣。
+
+| 输入 / 输出 | MiMo V2.6 Flash | Claude Haiku 5.5 |
+| --- | ---: | ---: |
+| 75 万 / 25 万 | $0.175 | $0.200 |
+| 90 万 / 10 万 | $0.154 | $0.140 |
+
+两组用量下，费用更低的模型正好互换。可用 `(输入量 × 输入价 + 输出量 × 输出价) / 1,000,000` 复算。例子只比较给定用量的标价，实际选型还需要用同一批文档测摘要质量和各模型的 token 用量。
+
+是否开源/免费/付费：榜单、并排比较和 JSON 查询免费，无需登录。网站另有面向工具开发者的付费推广位。API 调用由各模型提供方计费。
+
+相关补充链接：https://meetnewai.com/api/v1/models （按 `slug` 查 `mimo-v2.6-flash` 与 `claude-haiku-5.5` 的 `listInput` 和 `listOutput`）
+
+提交人备注：我是 MeetNewAI 的维护者 Kai Jiang，本次为项目自荐，使用了 AI 辅助核验和整理。综合和编程分数来自第三方评测，数据来源见接口 `sources`。
+
+</details>
+
+### #81 AI CHINA Academy 免费 AI 通识课（中英各 8 讲，含信源核验练习）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`DrHuiDengfeng`
+- 创建时间：2026-12-16T11:12:05Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/81
+- 项目处理：[AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81)
+
+按学习平台收录。已核对中英两个 YouTube 播放列表公开可访问；保留课程未声明开源授权、付费职业测评与免费课程分开的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**资源名称**　AI CHINA Academy · AI 通识课
+
+**官方入口**　[中文 8 讲](https://www.youtube.com/playlist?list=PLOr-DUZcOLig) · [English lessons](https://www.youtube.com/playlist?list=PLRYUCK4SyIAg)
+
+**建议分类**　9. 学习平台 / AI 基础与应用入门
+
+**一句话简介**　通过日常情境，练习判断 AI 理解了什么、引用了什么、实际完成了什么。
+
+**可以从这三讲开始**
+
+- [第四讲](https://www.youtube.com/watch?v=sG1jsXxobhE)　同一句话放进不同上下文，意思为什么会变？
+- [第七讲](https://www.youtube.com/watch?v=sLrYK9DdOAA)　对照搜索摘要、原始网页和发布时间，判断证据能支持哪一句话。
+- [第八讲](https://www.youtube.com/watch?v=Nr4Ssu1rT5U)　核对工具返回结果，区分拟好方案、已经执行和仍需本人确认的操作。
+
+**适合谁**　刚开始使用 AI 的学生、职场学习者，以及需要中英文对照材料的教师。
+
+**一段可以直接试教的练习**　假设搜索摘要写“图书馆周日开放”，点开原文却发现标题是“考试周临时开放安排”。AI 据此回答“每个周日都开放”。请学习者删掉没有证据的词，再说出下一步要查什么。参考答案是删去“每个”，保留“考试周”这个条件，再查准备到访当天的分馆公告。
+
+**费用与使用**　中英正课均可在 YouTube 免费观看，无需报考。另有自愿参加的付费职业测评，和本次推荐的免费课程分开。课程没有声明开源授权，建议引用原视频链接。
+
+**提交人备注**　由 AI CHINA Academy 课程提供方自荐。如适合贵站学习路线，欢迎选用上面的信源练习或课程链接。若已收录，烦请告知所在章节，以便后续核对链接。
+
+</details>
+
+### #82 Knovum 本地优先桌面知识工作台
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`madebyzan`
+- 创建时间：2026-12-16T14:47:35Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/82
+- 项目处理：[Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82)
+
+按 AI 应用收录，并在 `3.0 MCP+A2A` 建立关联。已核对官网、GitHub 仓库、MIT 许可证与 v0.6.1 发布页；保留平台覆盖、非全程离线、默认使用统计、未公证签名等投稿方主动披露的边界，未重新安装实测。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Knovum
+
+官网链接：https://knovum.app
+
+所属分类：4.AI 应用（桌面知识工作台）。内置 MCP 服务器这一面也贴合 3.0 MCP+A2A，放哪边由维护者判断。
+
+一句话简介：本地优先的桌面知识工作台，把笔记、PDF、扫描件和录音收进同一块画布，转写与 OCR 在本机跑，检索结果带可回跳的出处。
+
+核心特性：
+- 本机转写与说话人分离，whisper.cpp 加 Silero VAD，分离用 pyannote，也接了 audio.cpp 的 Qwen3-ASR；扫描件取字用 PP-OCRv6 的 ONNX 模型；向量索引落在本机嵌入式 LanceDB，笔记与录音是普通文件加一个 SQLite 索引
+- 语义加关键词的混合检索，每段命中带 cite id，能点回原文那一页、那一段或录音的那一秒，源文件改动后旧命中会被标为过期，避免答案引用一份已经改过的文档
+- 内置只监听 127.0.0.1 的 MCP 服务器（Streamable HTTP，默认端口 47821），支持 MCP OAuth 的客户端只填地址，应用弹原生授权框选访问级别（Read-only、Capture、Read & write）与可访问的 Space；只接受静态 header 的客户端用一次性显示的 per-client token。写入走应用自己的校验变更集，被拒的写入不留半成品
+
+适用人群/场景：手上攒了会议纪要、扫描合同、访谈录音、项目笔记和架构决策记录，希望 AI 的回答从这些材料里长出来而不是凭模型记忆编的人。对开发者来说，实用场景是让编码助手通过 MCP 读自己的项目笔记，而不是每开一个会话都重新解释一遍背景。
+
+是否开源/免费/付费：MIT 开源，免费，没有付费档，不需要账号，也没有 Knovum 云服务。问答要用户自己配模型，接本地 Ollama 不额外花钱，接云端提供器按各家计费，模型侧成本与本项目无关。
+
+相关补充链接：
+- GitHub https://github.com/madebyzan/knovum
+- 下载 https://github.com/madebyzan/knovum/releases
+- 当前版本 https://github.com/madebyzan/knovum/releases/tag/v0.6.1
+- MCP 说明 https://knovum.app/mcp
+- 界面截图 https://raw.githubusercontent.com/madebyzan/knovum/main/static/showcase.png
+- 许可证 https://github.com/madebyzan/knovum/blob/main/LICENSE
+
+提交人备注：
+
+我是 Knovum 的作者，属于自荐。按台账的口径把边界先写清楚，免得收录文案跑在软件前面。
+
+- 平台只有 macOS 14+（Apple Silicon 与 Intel）和 Windows 10 2004+ x64，没有 Linux、移动端、网页版或云服务端。
+- 不能称作全程离线。转写、OCR、索引在本机跑，但问答需要用户配置的模型，选云端提供器时那道问题所需的段落会发过去，这些段落可能是笔记原文。选本地 Ollama 则资料留在设备上。
+- 正式构建默认开启使用统计，每个安装每天最多一次启动事件，内容只有随机安装 ID、应用版本、操作系统平台和事件名，不含 Space、文件、笔记、搜索或 AI 内容，可在 设置 → About 关掉且跨重启保持。服务端只存安装 ID 的 HMAC-SHA-256 摘要，不存 IP 与请求头，90 天后删行。另有应用自身的更新检查。
+- 安装文件尚未做 Apple 公证与 Authenticode 签名，首次打开需要手动确认。
+- 没有多设备同步，备份是写到用户选定位置的本地归档。
+- 内置 MCP 服务器从 v0.6.0（2026-12-11）起随正式版发布，当前 v0.6.1（2026-12-15），不是只存在于默认分支的能力。仓库 2026-09-09 建立，现在 220 star、17 fork，仍在密集更新。
+
+本次提交由我这边的助手按官网、README、v0.6.1 发布页与源码整理，端口、授权方式、访问级别、统计字段与默认值都对着源码核过（`src/shared/contracts/generated/settings/contract-values.ts`、`analytics-preferences.ts`、`desktop/analytics.rs`），未在这一轮重新安装运行，转写与 OCR 的实际效果未实测。链接均为直链，无跟踪参数。
+
+</details>
+
+### #83 iAgent（Codex 与 Claude Code 的 API 接入及用量查询）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`nbb2025`
+- 创建时间：2026-12-16T15:41:21Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/83
+- 项目处理：[iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83)
+
+按 AI 产品收录。已核对官网与 Codex、Claude Code、API 示例、充值与用量等中文文档；保留闭源按量计费及未注册付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　iAgent
+
+**官网链接**　https://ai.iagent.dev/
+
+**所属分类**　AI 产品 / 模型服务与开发者工具
+
+**一句话简介**　为使用 Codex、Claude Code 的开发者提供模型 API 接入、令牌分组和逐次调用费用查询。
+
+**核心特性**
+
+- 可用 CC Switch 导入配置，也可以按客户端文档手动设置。Codex 使用 OpenAI Responses，Claude Code 使用 Anthropic Messages。
+- 按令牌分组查看可用的模型和计费规则，避免把不同客户端的接口地址混用。
+- 在用量页按模型、分组、令牌筛选请求，核对输入、输出、缓存和实际扣费。
+
+**适用人群/场景**　需要同时配置两类编程客户端、排查模型权限或核对调用成本的开发者。
+
+**是否开源/免费/付费**　商业服务，按模型、分组和用量付费。可免费注册，登录后在站内查看进群入口，进群可领人民币 3 元体验额度，无需先充值。
+
+**相关补充链接**　[Codex](https://ai.iagent.dev/docs/codex) · [Claude Code](https://ai.iagent.dev/docs/claude-code) · [API 示例](https://ai.iagent.dev/docs/api) · [用量与计费](https://ai.iagent.dev/docs/billing)
+
+**提交人备注**　我是 iAgent 运营方。若目录只保留长期信息，建议标注按量付费，并保留两份客户端配置指南。
+
+</details>
+
+### #84 Health Vietnam（开源多语言医疗健康知识库、5 套 Agent Skills 与免鉴权 Remote MCP）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`pluginmd`
+- 创建时间：2026-12-17T04:17:28Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/84
+- 项目处理：[Health Vietnam · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-84)
+
+按 MCP+A2A 收录，并在 `11.Skills` 与 `4.AI 应用` 建立关联。已核对 GitHub 仓库、mcp 与 skills 目录、llms.txt 与 openapi.json；保留医疗内容仅供科普、站点明示反爬策略（官网首页对自动请求返回 403）及未执行 MCP 联调的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**：Health Vietnam
+
+**官网 / 开源仓库链接**：https://github.com/healthvietnam/healthvietnam.com （站点：https://healthvietnam.com ）
+
+**所属分类**：`3.0 MCP+A2A` · `11.Skills` · `4.AI 应用`
+
+**一句话简介**：开源（CC BY 4.0）15 语言医疗健康知识目录与在线临床/营养计算器集合，提供 5 套 `SKILL.md` 智能体技能与免鉴权只读 Remote MCP 服务。
+
+**核心特性**
+
+- **免鉴权只读 Remote MCP**：连接 `https://healthvietnam.com/mcp`（无需 API Key 或 OAuth），开放 `6` 个只读工具：`search_medical_guides`、`get_medical_knowledge_graph`、`list_health_topics`、`recommend_clinical_tools`、`calculate_health_metric`、`get_clinical_methodology`。
+- **5 套可安装 Agent Skills（`SKILL.md`）**：位于仓库 `skills/` 目录（兼容 Claude Code / Cursor / Codex / OpenClaw），涵盖 `medical-qa-research`、`lab-result-interpreter`、`nutrition-and-diet-planner`、`maternal-and-family-wellness`、`sea-multilingual-health-navigator`。
+- **41 款隐私优先在线工具 & 循证计算器**：Web 端提供 `41` 款计算与筛查工具（核心 `16` 款，MCP/JSON API 可调用 `37` 款），覆盖 WHO 亚太 BMI/TDEE、CKD-EPI 2021 eGFR、ADAG HbA1c 等循证公式。
+- **15 语言知识图谱**：8 个在线语言站点（vi / en / zh / km / lo / my / th / id）+ 7 个全球入口语言，涵盖 28 个临床专科、961 个主题与 2,235+ 篇 Markdown 指南。
+
+**适用人群 / 场景**：需要为 AI Agent 接入循证健康参考与营养/临床计算能力的开发者、研究者，以及需要跨东南亚语言健康百科检索的开发者团队。
+
+**是否开源/免费/付费**：开源免费（CC BY 4.0 内容与知识图谱，Remote MCP `https://healthvietnam.com/mcp` 免费开放使用，无付费墙、无账号要求）。
+
+**相关补充链接**：[Remote MCP 说明](https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp) · [Skills 目录](https://github.com/healthvietnam/healthvietnam.com/tree/main/skills) · [llms.txt](https://healthvietnam.com/llms.txt) · [openapi.json](https://healthvietnam.com/openapi.json)
+
+**备注**：由 `@pluginmd` 代表 Health Vietnam 开源社区推广提交；所有医疗与健康内容仅供科普与信息参考，不替代执业医师诊疗。
+
+</details>
+
+### #85 MixAI
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`Answer159`
+- 创建时间：2026-12-17T05:10:39Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/85
+- 项目处理：[MixAI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-85)
+
+按 AI 产品收录。已核对官网、模型价格页与公开模型数据 JSON；保留闭源付费托管、价格随分组变化及未付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：MixAI
+
+官网链接：https://imixai.xyz/
+
+所属分类：AI 开发工具 / 模型 API 服务
+
+一句话简介：通过一个 OpenAI 兼容入口，对比同一段应用逻辑在不同模型上的输出。
+
+核心特性：
+- 接入 GPT、Claude、Gemini 系列模型。
+- 可查每个模型支持的接口类型，部分模型也列出 Anthropic 或 Gemini 接口。
+- 提供图像生成模型，公开列出计费分组和倍率。
+
+适用人群/场景：需要对比模型、验证客户端兼容性或联调图像生成功能的开发者。
+
+是否开源/免费/付费：付费托管服务。文本模型按用量、部分图像模型按次计费，价格随模型和分组变化。
+
+相关补充链接：[模型价格页](https://imixai.xyz/pricing) · [公开模型数据](https://imixai.xyz/api/pricing)
+
+提交人备注：运营方自荐，供模型接口测试、开发联调与学习研究使用。
+
+</details>
+
+### #86 ECOS（AAAI 2027）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`HaopengZhang96`
+- 创建时间：2026-12-17T06:01:04Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/86
+- 项目处理：[ECOS · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-86)
+
+按 LLM 训练框架收录，并在 `2.4 RLHF` 建立关联。已核对 GitHub 仓库 README、arXiv 摘要页（论文已被 AAAI 2027 录用）与 HuggingFace 演示空间；保留完整训练需自备 GPU、未执行训练复现的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　ECOS（Exploration-Calibrated On-Policy Self-Distillation）
+
+**官网链接**　https://github.com/AMAP-ML/ECOS
+
+**所属分类**　大模型后训练 / 知识蒸馏 / PyTorch
+
+**一句话简介**　学生模型跟着能看到参考答案的老师学，有时会过早认准一种答法。ECOS 在每次更新前检查整段回答，只调整那些预计会让探索空间缩小过快的训练目标。
+
+**核心特性**
+- 提供 ECOS 和两种基线的训练代码、评测脚本和论文配置。
+- 在浏览器中对照物理和化学各五组实验，看两种方法在相同随机种子下各自的表现。
+- 在 CPU 上运行 16 条合成样本，逐条看哪些目标被标记，哪些真的改了，无需下载模型权重。
+
+**适用人群和场景**　做大模型蒸馏的研究者和工程师，尤其适合排查训练中回答突然变短、内容重复的问题。
+
+**是否开源和收费**　MIT 开源，代码和演示免费。完整训练需要自行准备 GPU。
+
+**相关补充链接**　[交互演示](https://huggingface.co/spaces/espen123/ECOS) · [论文](https://arxiv.org/abs/2612.09310)
+
+**提交人备注**　我是论文作者之一，论文已被 AAAI 2027 录用。
+
+</details>
+
+### #87 白日梦想家 Story（中文互动小说与角色设定）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`hesay77-cmyk`
+- 创建时间：2026-12-17T08:00:47Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/87
+- 项目处理：[白日梦想家 Story · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-87)
+
+按 AI 应用收录。已核对官网、玩法说明与 FAQ 计费页；保留闭源在线服务、轮数计费以官网为准及未注册付费实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：白日梦想家 Story（Hi Daydream）
+官网链接：https://hidaydream.com/
+所属分类：AI 应用 / AI 写作
+一句话简介：创作者写下人物、世界背景和开场，再用主角的动作或对白试演一场戏，由 AI 续写其他人物的反应。
+
+核心特性：
+- 自创故事时，可以用设定助手把零散想法整理成人物和世界设定。
+- 写作时可以用括号补充情节要求，区分角色说的话和作者给出的方向。
+- 可以从现成故事试演角色，保存进度或导出故事正文。
+
+适用人群/场景：写中文小说、想试演角色关系的作者，以及喜欢文字冒险的读者。例如拿同一个开场，分别尝试让主角隐瞒线索或当面质问，比较两种写法如何影响对话。
+
+是否开源/免费/付费：在线服务，非开源。首页三本故事前 10 回可免注册免费点选，选项和回应已预写。自由输入让 AI 续写需要登录。当前注册赠送 50 轮，每日另有 5 轮当日免费额度。可选轮数包（300 轮 9.9 元、1200 轮 29.9 元）或月卡（每天 50 轮 19.99 元/月、每天 100 轮 39.9 元/月），以官网为准。
+
+相关补充链接：[自创故事和玩法](https://hidaydream.com/story/about) · [免费额度及计费说明](https://hidaydream.com/faq)
+
+提交人备注：由白日梦想家项目方自荐，使用 AI 助手整理并提交。
+
+</details>
+
+### #89 Piⁿ
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`zhexusun10`
+- 创建时间：2026-12-17T10:33:48Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/89
+- 项目处理：[Piⁿ · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-89)
+
+按 AI 项目推荐收录，并在 `4.AI 应用` 与 `3.2 Agent` 建立关联。已核对 GitHub 仓库、中英文 README、MIT 许可证与最新 Release 页；保留需自配模型服务、未安装执行多任务并行实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Piⁿ
+
+官网链接：https://github.com/zhexusun10/Pi-n
+
+所属分类：4.AI 应用 / AI 编程
+
+一句话简介：基于 Pi 的本地桌面端 AI 编程工作台，既能在对话旁审查代码和运行测试，也能让多个 Pi 按任务依赖并行开发。
+
+核心特性：
+
+- Direct 支持从已完成的回复创建对话分支。排查 OAuth 刷新竞态时，主对话可以继续实现进程内的 `single-flight`，分支单独推演多实例下的并发控制。
+- Compile 把需求编译成任务图，由 Rust 调度。下游任务通过 Git 工作区接手上游的代码改动，各自保留独立对话。
+- Ambient Hook（实验性）支持用脚本在本地监听和过滤事件。例如用 `oasdiff` 比对 OpenAPI 规范，兼容改动只记日志，遇到破坏性变更再让 Pi 检查前端和 SDK。
+
+适用人群/场景：需要排查并发问题、审查代码变更，或并行开发接口、前端和测试的开发者。
+
+是否开源/免费/付费：MIT 开源，工作台可免费下载。需自行连接模型服务，费用取决于所用服务。
+
+相关补充链接：[中文说明](https://github.com/zhexusun10/Pi-n/blob/main/README.zh-CN.md) · [macOS、Windows 桌面版及 Linux 浏览器版](https://github.com/zhexusun10/Pi-n/releases/latest)
+
+提交人备注：我是 Piⁿ 的开发者，附上 README 中的 Ambient Hook 配置示例。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhexusun10/Pi-n/eeb1c2e10f0b47e46629d7162883ea578fb16169/assets/macos/readme-ambient-hook-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/zhexusun10/Pi-n/eeb1c2e10f0b47e46629d7162883ea578fb16169/assets/macos/readme-ambient-hook-zh.webp" alt="监听 OpenAPI 规范变化，在出现破坏性变更时检查前端和 SDK">
+</picture>
+
+</details>
+
+### #90 ai-panel（开源自托管 AI API 网关 / Token 中转站系统）
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`charliewwdev`
+- 创建时间：2026-12-17T16:35:26Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/90
+- 项目处理：[ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90)
+
+按 AI 项目推荐收录，并在 `5.AI 产品` 建立关联。已核对 GitHub 仓库 README、MIT 许可证、官网与文档站可达性；保留自行部署、未执行部署与计费链路实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　ai-panel
+
+**官网链接**　https://github.com/ai-dashboad/ai-panel
+
+**所属分类**　AI 开发工具 / 模型网关与 API 管理
+
+**一句话简介**　开源自托管的 AI API 网关 / Token 中转站系统：一个兼容 OpenAI 和 Anthropic 的统一入口，后面接自己的多组上游密钥，按用户管理 key、余额、限流和用量。
+
+**核心特性**
+
+- OpenAI & Anthropic 兼容：`/v1/chat/completions`、`/v1/messages`、`/v1/responses`、embeddings 等接口，支持流式、工具调用和跨协议转换。
+- 多上游密钥池：优先级、权重、冷却、熔断和健康检查，在首字节之前自动故障转移，上游密钥加密存储。
+- 计费：按模型 / 分组 / 客户倍率定价；预付余额模式，请求前冻结额度，结束后按实际用量结算，同一请求只结算一次。
+- 限流：每把 key 单独设置 RPM、TPM 和并发上限。
+- 部署：Go + React，单 Docker 镜像，一键安装脚本，支持 Caddy 自动 HTTPS 和离线安装。
+
+**适用人群/场景**　需要给团队统一分发大模型 API、集中管理多组上游密钥的开发者和小团队，或想自行搭建 API 中转服务的人。
+
+**是否开源/免费/付费**　开源免费，MIT 协议，自行部署。
+
+**相关补充链接**　[官网](https://ai.dtok.io) · [在线只读 Demo](https://demo.ai.dtok.io) （账号 `demo` / `demo123`） · [文档](https://docs.ai.dtok.io)
+
+**提交人备注**　我是项目作者。
+
+</details>
+
+### #91 OpenDive
+
+- 状态：`open`（核验日期：2026-12-19）
+- 作者：`tony-sha`
+- 创建时间：2026-12-18T08:37:03Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/91
+- 项目处理：[OpenDive · Agent](../3.2%20Agent/3.Agent.md#github-issue-91)
+
+按 Agent 收录，并在 `7.AI 项目推荐` 建立关联。已核对中文主页（含真机演示）、GitHub 仓库、MIT 许可证与最新安装包 Release 页；保留 Apple Silicon + macOS 14 平台限制、模型服务用户自配及未实机实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　OpenDive
+
+**官网链接**　[OpenDive 中文主页与真机演示](https://tony-sha.github.io/opendive/?lang=zh#demo)
+
+**所属分类**　3.2 Agent / GUI 与桌面操控
+
+**一句话简介**　OpenDive 是一款 Mac 桌面智能体，可以读取屏幕回答问题，也可以根据指令操作应用和网页。
+
+**核心特性**
+
+- 打开应用、访问网址或重放已录制的操作时，可以直接在本机执行，省去逐步调用模型的等待。
+- 在 Chrome 或 Arc 里，可以通过浏览器调试协议（CDP）直接定位网页元素。需要操作桌面时，由原生 Swift 组件执行。
+- 高风险动作执行前，界面会在目标位置显示确认环，方便用户核对即将操作的对象。
+
+**适用人群与场景**　适合研究桌面自动化的开发者。在同一台 Mac 上，可以比较打开网页、定位网页元素和操作原生窗口分别走哪条执行路径。需要 Apple Silicon 和 macOS 14 或更高版本。
+
+**费用与源码**　应用可免费下载，源代码公开。模型服务由用户自行配置，调用费用取决于服务商。
+
+**相关补充链接**　[源代码](https://github.com/tony-sha/opendive) · [macOS 安装包](https://github.com/tony-sha/opendive/releases/latest)
+
+**提交人备注**　OpenDive 项目方自荐。
+
+</details>
 
 ## 增量收录（2026-12-14）
 
