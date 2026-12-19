@@ -150,14 +150,10 @@
       "title": "Step Code – 阶跃星辰开源的终端编程智能体",
       "weekly_anchor": "item-7f30e99f63",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-58-item-7f30e99f63"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-803180817b",
@@ -178,7 +174,7 @@
       "title": "Jev Search – 开源 AI 搜索引擎，调用 Jev 模型自动分析",
       "weekly_anchor": "item-acd73ba11c",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-58-item-acd73ba11c"
       },
       "related_topics": []
@@ -188,7 +184,7 @@
       "title": "Laya – 开源的非自回归 AI 决策模型，Jev 开源平替",
       "weekly_anchor": "item-1c9defb7fc",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-58-item-1c9defb7fc"
       },
       "related_topics": []
@@ -228,14 +224,10 @@
       "title": "Jev 聊天助手 – 开源 AI 聊天辅助应用，生成最得体的回复",
       "weekly_anchor": "item-6387bab665",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-58-item-6387bab665"
       },
-      "related_topics": [
-        {
-          "topic_path": "4.AI 应用/4.AI应用.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-9e4d52734f",

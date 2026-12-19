@@ -124,7 +124,7 @@
       "title": "Cindy – 开源 AI Agent 工作台，可使用浏览器登录态真干活",
       "weekly_anchor": "item-505e9b9164",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
         "anchor": "weekly-item-61-item-505e9b9164"
       },
       "related_topics": [
@@ -138,7 +138,7 @@
       "title": "新词雷达 – 开源 AI 新词监测工具，自动扫描全网新词信号",
       "weekly_anchor": "item-db65e6da52",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-61-item-db65e6da52"
       },
       "related_topics": []
@@ -162,21 +162,17 @@
       "title": "Voyager – 开源的桌面创作 Agent，覆盖完整制作流程",
       "weekly_anchor": "item-508100b739",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-61-item-508100b739"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-e513ad2844",
       "title": "WorldSonus – 港科大联合上海交大开源的流式视频配音框架",
       "weekly_anchor": "item-e513ad2844",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-e513ad2844"
       },
       "related_topics": [
@@ -200,7 +196,7 @@
       "title": "Hy-SimulMT – 腾讯混元开源的同声传译大模型",
       "weekly_anchor": "item-33a35311e4",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
         "anchor": "weekly-item-61-item-33a35311e4"
       },
       "related_topics": []
@@ -244,28 +240,20 @@
       "title": "DuoMatching – 港中文联合字节开源的视频生成蒸馏框架",
       "weekly_anchor": "item-d7dc9597b0",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
         "anchor": "weekly-item-61-item-d7dc9597b0"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-117463a79c",
       "title": "Hi3D 1.0 – Math Magic 开源的国产 AI 3D 生成模型",
       "weekly_anchor": "item-117463a79c",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-61-item-117463a79c"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-88326e77c4",

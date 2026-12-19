@@ -226,7 +226,7 @@
       "title": "Easel – 浙大联合北大开源的 AI 社交媒体内容工作台",
       "weekly_anchor": "item-697a552b2e",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-55-item-697a552b2e"
       },
       "related_topics": []
@@ -263,28 +263,20 @@
       "title": "Rome – 开源的智能体操作系统，自然语言生成完整应用",
       "weekly_anchor": "item-b1504b002d",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
         "anchor": "weekly-item-55-item-b1504b002d"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-f0f5dbbbc6",
       "title": "Headlong – Laude Institute 开源的 AI Agent 微框架",
       "weekly_anchor": "item-f0f5dbbbc6",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
         "anchor": "weekly-item-55-item-f0f5dbbbc6"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-185915a5fb",

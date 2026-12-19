@@ -152,7 +152,7 @@
       "title": "从账号诊断到内容落地：Tokera AI 多平台账号运营实测",
       "weekly_anchor": "item-085ae4fdce",
       "primary": {
-        "topic_path": "5.AI产品/5.AI产品.md",
+        "topic_path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-56-item-085ae4fdce"
       },
       "related_topics": []
@@ -196,7 +196,7 @@
       "title": "MiniCPM5-2B – 面壁智能联合清华开源的端侧语言基座模型",
       "weekly_anchor": "item-ecf74d784e",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-56-item-ecf74d784e"
       },
       "related_topics": []
@@ -261,7 +261,7 @@
       "title": "H3-World – 腾讯联合高校等开源的动作可控世界模型",
       "weekly_anchor": "item-79c2d09b42",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
         "anchor": "weekly-item-56-item-79c2d09b42"
       },
       "related_topics": []
@@ -302,7 +302,7 @@
       "title": "PatentClaw – 开源的科研专利自动生成与辅助审查工具",
       "weekly_anchor": "item-b05e471307",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
         "anchor": "weekly-item-56-item-b05e471307"
       },
       "related_topics": []
@@ -312,21 +312,17 @@
       "title": "Obscura – 开源 AI Agent 无头浏览器，自动操作网页与抓取",
       "weekly_anchor": "item-6b218fb8a0",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
         "anchor": "weekly-item-56-item-6b218fb8a0"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-5441335e14",
       "title": "WorkBuddy蓝皮书 – 开源的 WorkBuddy 真实工作实战案例",
       "weekly_anchor": "item-5441335e14",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
         "anchor": "weekly-item-56-item-5441335e14"
       },
       "related_topics": []
@@ -370,14 +366,10 @@
       "title": "Pi – 开源的终端编程 Agent，支持自定义工具与模型接入",
       "weekly_anchor": "item-2f9e9e6e42",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
         "anchor": "weekly-item-56-item-2f9e9e6e42"
       },
-      "related_topics": [
-        {
-          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-185915a5fb",

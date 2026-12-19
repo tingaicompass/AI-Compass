@@ -122,14 +122,10 @@
       "title": "GLM-5.3 – 智谱最新开源的基座大模型，编程能力提升50%",
       "weekly_anchor": "item-8528a34f70",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
         "anchor": "weekly-item-52-item-8528a34f70"
       },
-      "related_topics": [
-        {
-          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
-        }
-      ]
+      "related_topics": []
     },
     {
       "section_id": "item-a2b155c781",
@@ -221,7 +217,7 @@
       "title": "MiniMax Music 3.0 – MiniMax 开源的音乐生成模型",
       "weekly_anchor": "item-7d21490457",
       "primary": {
-        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-52-item-7d21490457"
       },
       "related_topics": []
