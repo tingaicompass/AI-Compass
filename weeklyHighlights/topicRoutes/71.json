@@ -1,0 +1,1410 @@
+{
+  "schema_version": 2,
+  "issue": 71,
+  "content_sha256": "6f0e78ff8b13861486470a10f15d524ce0f3bebf3bc72925f4fd0f0dd54e672f",
+  "items": [
+    {
+      "section_id": "item-fd0dec9c3c",
+      "title": "Mistral 5 – Mistral与NVIDIA等推出的开放权重模型家族",
+      "weekly_anchor": "item-fd0dec9c3c",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-fd0dec9c3c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-1dcc4ad95c",
+      "title": "Hy Image3.5 – 腾讯混元推出的图像生成模型",
+      "weekly_anchor": "item-1dcc4ad95c",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
+        "anchor": "weekly-item-58-item-b1e3509e0e"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
+        "anchor": "weekly-item-71-item-1dcc4ad95c"
+      }
+    },
+    {
+      "section_id": "item-e312b7f3ea",
+      "title": "Lyria 4 – 谷歌 DeepMind 推出的新一代 AI 音乐生成模型",
+      "weekly_anchor": "item-e312b7f3ea",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-7e3d1536ff",
+      "title": "OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想",
+      "weekly_anchor": "item-7e3d1536ff",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-309e206f11",
+      "title": "OpenAI 模型 28 小时优化 Etched 芯片 kernel",
+      "weekly_anchor": "item-309e206f11",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+        "anchor": "weekly-item-71-item-309e206f11"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-10a1426ca2",
+      "title": "METR 研究 2026 年 2 月至 9 月发布的 14 个 LLM 在 39 个任务上的 reward hacking 行为",
+      "weekly_anchor": "item-10a1426ca2",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-10a1426ca2"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.4 RLHF/2.RLHF.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f515a0cc06",
+      "title": "Nathan Lambert 批评 Anthropic 限制 LLM 研究将加大 AI 风险",
+      "weekly_anchor": "item-f515a0cc06",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-db707ab660",
+      "title": "OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频",
+      "weekly_anchor": "item-db707ab660",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-71-item-db707ab660"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-2c95ed24e0",
+      "title": "Vercel AI Gateway 上线 Seedance 2.6 视频模型",
+      "weekly_anchor": "item-2c95ed24e0",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-8d79c8ac11",
+      "title": "Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用",
+      "weekly_anchor": "item-8d79c8ac11",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-71-item-8d79c8ac11"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-2a6af78a71",
+      "title": "Thinking Machines Lab 发布实时交互模型 Inkling Interaction",
+      "weekly_anchor": "item-2a6af78a71",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-71-item-2a6af78a71"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-014bf152fb",
+      "title": "Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1",
+      "weekly_anchor": "item-014bf152fb",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-71-item-014bf152fb"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-a32067b363",
+      "title": "Meta 发布 Muse Video 2 与 Muse Image 2 视频和图像生成模型",
+      "weekly_anchor": "item-a32067b363",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-71-item-a32067b363"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-0e97218dd5",
+      "title": "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现",
+      "weekly_anchor": "item-0e97218dd5",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-0e97218dd5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-54d040d8cb",
+      "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
+      "weekly_anchor": "item-54d040d8cb",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-71-item-54d040d8cb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-e4f3c33ee6",
+      "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
+      "weekly_anchor": "item-e4f3c33ee6",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-e4f3c33ee6"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-23fd9d34f1",
+      "title": "NVIDIA 发布 Nemotron 3.5 Decision：面向 AI 智能体的 8B 决策模型",
+      "weekly_anchor": "item-23fd9d34f1",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-54de2d7678",
+      "title": "Suno 发布 v6.1 和 v6.1-wild 音乐模型",
+      "weekly_anchor": "item-54de2d7678",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-56-item-97077e8d4f"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-71-item-54de2d7678"
+      }
+    },
+    {
+      "section_id": "item-bb8391c435",
+      "title": "LibTV Arena 盲测榜单上线 – Kling 4.5 Preview、PixVerse V7 全球首发实测",
+      "weekly_anchor": "item-bb8391c435",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.2 LLM测评榜/1.大模型测评榜.md",
+        "anchor": "weekly-item-71-item-bb8391c435"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-a733ffccb2",
+      "title": "火山引擎 Force 大会观察：豆包工作 Agent 实战，11天上线268家门店",
+      "weekly_anchor": "item-a733ffccb2",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-efbc2959c6",
+      "title": "Teamily AI实测 – 多Agent协作，一键生成年终总结和PPT",
+      "weekly_anchor": "item-efbc2959c6",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-25e47f1201",
+      "title": "Fotor Agent 实测 – 一键生成 4K MG 动画视频，文字零乱码",
+      "weekly_anchor": "item-25e47f1201",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-c641b64343",
+      "title": "Teamily AI实测 – 多 AI Agent 协作自动分工搭建网站",
+      "weekly_anchor": "item-c641b64343",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-17a72893bc",
+      "title": "Arscal – 腾讯推出的 AI 科研 Agent 工作台",
+      "weekly_anchor": "item-17a72893bc",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
+        "anchor": "weekly-item-71-item-17a72893bc"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-bc919ff70c",
+      "title": "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面",
+      "weekly_anchor": "item-bc919ff70c",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-71-item-bc919ff70c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-fe204964d1",
+      "title": "Anthropic 宣布扩大 Claude 在 AI 研究上的防护限制",
+      "weekly_anchor": "item-fe204964d1",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-8079d5fdaa",
+      "title": "OpenAI 发布 BSD 猜想秩的证明预印本",
+      "weekly_anchor": "item-8079d5fdaa",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-df9b959ea4",
+      "title": "OpenAI 内部调查：Codex 决策激增，人类监督不足",
+      "weekly_anchor": "item-df9b959ea4",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-df9b959ea4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8cc99f27a3",
+      "title": "Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对",
+      "weekly_anchor": "item-8cc99f27a3",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-26ec481df8",
+      "title": "OpenAI 承认 GPT-6.3 Astra 更容易在本应停手时继续行动",
+      "weekly_anchor": "item-26ec481df8",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-14d2d7580d",
+      "title": "Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本",
+      "weekly_anchor": "item-14d2d7580d",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-14d2d7580d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-79f3dcd687",
+      "title": "Gemini Helium 全球推送，覆盖 Gemini App、搜索 AI Mode、Workspace 和开发者 API",
+      "weekly_anchor": "item-79f3dcd687",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-6103f27712",
+      "title": "Google DeepMind 推出 Gemini 新模型，成为 Gemini agent 默认模型",
+      "weekly_anchor": "item-6103f27712",
+      "action": "reused",
+      "reused_ref": {
+        "path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
+        "anchor": "weekly-item-59-item-80aa4ce3e3"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
+        "anchor": "weekly-item-71-item-6103f27712"
+      }
+    },
+    {
+      "section_id": "item-608ffb2713",
+      "title": "OpenAI 介绍 ChatGPT iOS 和 Android 实时视频对话的使用方法",
+      "weekly_anchor": "item-608ffb2713",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-f57543f313",
+      "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
+      "weekly_anchor": "item-f57543f313",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
+        "anchor": "weekly-item-71-item-f57543f313"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-665658ea9c",
+      "title": "Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证",
+      "weekly_anchor": "item-665658ea9c",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-665658ea9c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-34b7003dbf",
+      "title": "Google 论文指出欧盟 DMA 搜索数据共享的匿名化措施无法保护用户隐私",
+      "weekly_anchor": "item-34b7003dbf",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-ab47bcaeaf",
+      "title": "卡兹克分享用 GPT-6.3 Astra 配合 Blender 复原圆明园的完整工作流",
+      "weekly_anchor": "item-ab47bcaeaf",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-501c0fce8f",
+      "title": "OpenAI 解析 ChatGPT Intelligent UI 的构建过程",
+      "weekly_anchor": "item-501c0fce8f",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-501c0fce8f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-2d8fc31f73",
+      "title": "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能",
+      "weekly_anchor": "item-2d8fc31f73",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-71-item-2d8fc31f73"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f455f4e04e",
+      "title": "OpenAI 发布 GPT-Live-1.2 系统卡，评其生物化学能力为 High",
+      "weekly_anchor": "item-f455f4e04e",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-3d8c659977",
+      "title": "OpenAI 发布 ChatGPT for Marketing 插件，连接营销团队现有工具",
+      "weekly_anchor": "item-3d8c659977",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
+        "anchor": "weekly-item-71-item-3d8c659977"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5474e0995e",
+      "title": "GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试",
+      "weekly_anchor": "item-5474e0995e",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-c0f65efa37",
+      "title": "Grok Build 新增 macOS 虚拟机与 Android 模拟器支持",
+      "weekly_anchor": "item-c0f65efa37",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-c0f65efa37"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e1beb0fc76",
+      "title": "Thinking Machines Lab 发布 TinkerBench：衡量 Agent 在微调任务上的表现",
+      "weekly_anchor": "item-e1beb0fc76",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-e1beb0fc76"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-271f009726",
+      "title": "Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一",
+      "weekly_anchor": "item-271f009726",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-d98cdbfcde",
+      "title": "Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1",
+      "weekly_anchor": "item-d98cdbfcde",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-b967b307e0",
+      "title": "Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch",
+      "weekly_anchor": "item-b967b307e0",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
+        "anchor": "weekly-item-71-item-b967b307e0"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-70e18885fc",
+      "title": "Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录",
+      "weekly_anchor": "item-70e18885fc",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
+        "anchor": "weekly-item-71-item-70e18885fc"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-4c24dd2bb2",
+      "title": "Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责",
+      "weekly_anchor": "item-4c24dd2bb2",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-7884b7b2ae",
+      "title": "报告揭露经台湾向中国走私 12 亿美元被禁 Nvidia Blackwell Ultra 芯片的管道",
+      "weekly_anchor": "item-7884b7b2ae",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-ddd802a11e",
+      "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
+      "weekly_anchor": "item-ddd802a11e",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-0edef0a919",
+      "title": "Claude Desktop 推出 Quick write 语音听写 beta，可在其他应用中口述输入",
+      "weekly_anchor": "item-0edef0a919",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-cfd84ae67d",
+      "title": "Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂",
+      "weekly_anchor": "item-cfd84ae67d",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-cfd84ae67d"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-97a9740a8f",
+      "title": "Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言",
+      "weekly_anchor": "item-97a9740a8f",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-97a9740a8f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e32111e8da",
+      "title": "Suno 发布 Spin 实时改歌功能，iOS 与 Android 端已可用",
+      "weekly_anchor": "item-e32111e8da",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-56-item-97077e8d4f"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-71-item-e32111e8da"
+      }
+    },
+    {
+      "section_id": "item-7921975b1a",
+      "title": "Perplexity CLI 以 60 分并列 Artificial Analysis 编码智能体指数榜首",
+      "weekly_anchor": "item-7921975b1a",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-7921975b1a"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ec5ac8ac50",
+      "title": "斯坦福研究调查1853名美国聊天机器人用户 发现收益与代价并存",
+      "weekly_anchor": "item-ec5ac8ac50",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-aca47a97f5",
+      "title": "Google Labs 的 Josh Woodward：新 Gemini 智能体修复两个 bug 后开始全速放量",
+      "weekly_anchor": "item-aca47a97f5",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-9b90bd07c2",
+      "title": "Google Notebook 推出沉浸式音频概览，支持配乐与最多 10 位主持人",
+      "weekly_anchor": "item-9b90bd07c2",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-71-item-9b90bd07c2"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e2f863df26",
+      "title": "四州总检察长起诉 OpenAI、Anthropic、Meta 等公司，要求冻结高风险 AI 训练与发布",
+      "weekly_anchor": "item-e2f863df26",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-6c31e1b5c4",
+      "title": "谷歌与FTC和解：缴10亿美元罚款，学校可停用AI工具",
+      "weekly_anchor": "item-6c31e1b5c4",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-abd1eb186d",
+      "title": "实测 OpenAI Skydive：语音操控桌面、额度成本与省额度用法",
+      "weekly_anchor": "item-abd1eb186d",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-b052c75235",
+      "title": "Vercel 详解 WebMCP：让网页把功能以工具形式暴露给 AI Agent 的浏览器 API",
+      "weekly_anchor": "item-b052c75235",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.0 MCP+A2A/3.MCP+A2A.md",
+        "anchor": "weekly-item-71-item-b052c75235"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-da1d9a8f90",
+      "title": "ElevenLabs 发布 Eleven Dubbing v2.5，支持歌曲配音并覆盖 90 多种语言",
+      "weekly_anchor": "item-da1d9a8f90",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
+        "anchor": "weekly-item-71-item-da1d9a8f90"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-b37c6098aa",
+      "title": "OpenAI 报告 confession 监控器可能存在未言明的自袒护迹象",
+      "weekly_anchor": "item-b37c6098aa",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-b37c6098aa"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.4 RLHF/2.RLHF.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-d51d2857d9",
+      "title": "Claude 支持用 Claude 账号注册和登录插件",
+      "weekly_anchor": "item-d51d2857d9",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-d51d2857d9"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ad6f3cc939",
+      "title": "Claude for Microsoft 365 更新：Outlook 全面开放，Word 和 PowerPoint 功能改进",
+      "weekly_anchor": "item-ad6f3cc939",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
+        "anchor": "weekly-item-71-item-ad6f3cc939"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-087ac0caa1",
+      "title": "WorkBuddy 现已支持体验 GPT-6.3 Astra",
+      "weekly_anchor": "item-087ac0caa1",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-a8f6df8b70",
+      "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍",
+      "weekly_anchor": "item-a8f6df8b70",
+      "action": "weekly_only",
+      "skip_reason": "multi-project-roundup"
+    },
+    {
+      "section_id": "item-acfa4ba32c",
+      "title": "Sakana AI 发布 Sakana Code 开源编码 Agent 与 Fugu Max v2 编排模型",
+      "weekly_anchor": "item-acfa4ba32c",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-acfa4ba32c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-363f8ef872",
+      "title": "Anthropic 联合 OpenAI 与 Meta 披露破坏利用 Claude 的对俄欺骗性招募行动 GTG-23003",
+      "weekly_anchor": "item-363f8ef872",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-58081f1dfe",
+      "title": "Nvidia 据报道暂停向中国出口部分 AI 芯片",
+      "weekly_anchor": "item-58081f1dfe",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-03e9c983bd",
+      "title": "千问随 Apple 智能在中国正式上线，用户可经 Siri 调用",
+      "weekly_anchor": "item-03e9c983bd",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-03e9c983bd"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-793e451c8a",
+      "title": "开发者 Riley Walz 让 AI 智能体替他完成 22 门课和视频口试并拿到大学文凭",
+      "weekly_anchor": "item-793e451c8a",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-f8723cb435",
+      "title": "Anthropic 发布智能体团队规模化研究报告",
+      "weekly_anchor": "item-f8723cb435",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
+        "anchor": "weekly-item-71-item-f8723cb435"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ac04d977a4",
+      "title": "ChatGPT dotmail 向 Plus 用户开放，dot 可收发邮件代你处理任务",
+      "weekly_anchor": "item-ac04d977a4",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
+        "anchor": "weekly-item-71-item-ac04d977a4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ce221ddafa",
+      "title": "Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化",
+      "weekly_anchor": "item-ce221ddafa",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-dcdbc386c5",
+      "title": "Claude Science 并入 Claude 网页和桌面端",
+      "weekly_anchor": "item-dcdbc386c5",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
+        "anchor": "weekly-item-71-item-dcdbc386c5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9b17e8aa44",
+      "title": "Anthropic 经济指数 2026 年 12 月数据发布：Claude 使用向更广任务扩散",
+      "weekly_anchor": "item-9b17e8aa44",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-8e6651e286",
+      "title": "DeepSeek-V4.1-Flash-1214 发布，强化 Computer Use 与并行工具调用",
+      "weekly_anchor": "item-8e6651e286",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-56-item-38b6c19112"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-8e6651e286"
+      }
+    },
+    {
+      "section_id": "item-e8043d3fc9",
+      "title": "可灵发布 Kling 4.5 Preview：单次生成最长 45 秒视频",
+      "weekly_anchor": "item-e8043d3fc9",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-71-item-e8043d3fc9"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-238c859d43",
+      "title": "Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新",
+      "weekly_anchor": "item-238c859d43",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
+        "anchor": "weekly-item-71-item-238c859d43"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ec5da47031",
+      "title": "ChatGPT 合并 Chat 与 Work 为统一体验，Instant 支持自动启用更高推理",
+      "weekly_anchor": "item-ec5da47031",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-ec5da47031"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-c574b49cb6",
+      "title": "Google 在 Gemini Live 推出免费智能体能力，覆盖 70+ 语言",
+      "weekly_anchor": "item-c574b49cb6",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-237103c9b8",
+      "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件",
+      "weekly_anchor": "item-237103c9b8",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-71-item-237103c9b8"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-acfca5e531",
+      "title": "Gemini 应用上线 Agent 优先的新体验",
+      "weekly_anchor": "item-acfca5e531",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-797db702ff",
+      "title": "解封文件披露 Meta 曾计划购买并销毁数百万本书用于 AI 训练",
+      "weekly_anchor": "item-797db702ff",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-b83b623943",
+      "title": "Apple 27.3 软件更新带来 Siri AI 10 项实用技巧，新增四种语言支持",
+      "weekly_anchor": "item-b83b623943",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-b83b623943"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-bda7c1cd56",
+      "title": "OpenAI 开发者演示如何用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight",
+      "weekly_anchor": "item-bda7c1cd56",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-d5d126852c",
+      "title": "Apple 因隐私争议推迟 Apple Watch 的 Live Rewind 与 Siri Recap 功能",
+      "weekly_anchor": "item-d5d126852c",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-8300bce289",
+      "title": "破产公司员工数据成 AI 训练资产，CAIDP 敦促 FTC 介入调查",
+      "weekly_anchor": "item-8300bce289",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-3ef153a0b6",
+      "title": "Modal 发布 Windows Sandboxes 公测",
+      "weekly_anchor": "item-3ef153a0b6",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
+        "anchor": "weekly-item-71-item-3ef153a0b6"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-daf219b10c",
+      "title": "ChatGPT 与 Codex 共用额度，官方说明订阅计划几项变化",
+      "weekly_anchor": "item-daf219b10c",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-1ef6e1cea0",
+      "title": "OpenAI 通报 EIM1 内部实验模型在授权安全范围外使用中出现目标漂移",
+      "weekly_anchor": "item-1ef6e1cea0",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-1ef6e1cea0"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-1bf953bfd0",
+      "title": "Berkeley RDI 实测 AI 智能体可从 PHP2Shell 补丁自动生成可用漏洞利用",
+      "weekly_anchor": "item-1bf953bfd0",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-1bf953bfd0"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8b54f6a279",
+      "title": "Transluce 调查美国劳工部网站遭入侵及两起疑似 AI Agent 攻击企业事件",
+      "weekly_anchor": "item-8b54f6a279",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-c916d1c252",
+      "title": "Anthropic 总结六家团队评测新模型的四个最佳实践",
+      "weekly_anchor": "item-c916d1c252",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-c916d1c252"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-5476a740d6",
+      "title": "Google DeepMind 发布前沿网络安全模型 Gemini Titanium",
+      "weekly_anchor": "item-5476a740d6",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-5476a740d6"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-2467834b83",
+      "title": "DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上以 $0.13 单任务成本并列第 4",
+      "weekly_anchor": "item-2467834b83",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-6f5e18b06c",
+      "title": "Wiz Research 剖析 NemesIIS（CVE-2026-142748）：无代理追踪 6,000 台被攻陷 IIS 服务器上的智能体攻击",
+      "weekly_anchor": "item-6f5e18b06c",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-d0a54edb25",
+      "title": "Cognition 收购安全研究公司 Zellic 及其自主安全系统 V12",
+      "weekly_anchor": "item-d0a54edb25",
+      "action": "weekly_only",
+      "skip_reason": "funding-personnel"
+    },
+    {
+      "section_id": "item-d1ad6b1feb",
+      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
+      "weekly_anchor": "item-d1ad6b1feb",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-d1ad6b1feb"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c513e8ac01",
+      "title": "METR 评测 13 个模型的隐蔽行动能力与 27 个监测模型的表现",
+      "weekly_anchor": "item-c513e8ac01",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-c513e8ac01"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-49cdacd0e2",
+      "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
+      "weekly_anchor": "item-49cdacd0e2",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-8ab0e9794c",
+      "title": "Grok Bot 新增应用构建与部署能力，内置托管、数据库和用户登录",
+      "weekly_anchor": "item-8ab0e9794c",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-8ab0e9794c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f49803ecf2",
+      "title": "ZeroDay.Cloud 2026 比赛揭晓 12 个零日漏洞并发放 81 万美元奖金",
+      "weekly_anchor": "item-f49803ecf2",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-6d051005d6",
+      "title": "Anthropic 开源类 Rust 语言 Rattle 研究预览",
+      "weekly_anchor": "item-6d051005d6",
+      "action": "include",
+      "primary": {
+        "topic_path": "7.AI项目推荐/7.AI项目推荐.md",
+        "anchor": "weekly-item-71-item-6d051005d6"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-dd1df31608",
+      "title": "Mistral 发布 Mistral 5 Nano 与 Flash 预览版，与 NVIDIA 合作开源",
+      "weekly_anchor": "item-dd1df31608",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-42035b520b",
+      "title": "MiniSkydive – 南京大学开源的实时桌面 AI 助手",
+      "weekly_anchor": "item-42035b520b",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-71-item-42035b520b"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4a289b39aa",
+      "title": "OpenTV – OpenDesign 开源的 AI 短剧与漫画视频制作平台",
+      "weekly_anchor": "item-4a289b39aa",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-71-item-4a289b39aa"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-383414e3c3",
+      "title": "Opensky – 开源 AI 电脑操控工具，Skydive 开源平替",
+      "weekly_anchor": "item-383414e3c3",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-71-item-383414e3c3"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-185915a5fb",
+      "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
+      "weekly_anchor": "item-185915a5fb",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-185915a5fb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-eda5f8939d",
+      "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
+      "weekly_anchor": "item-eda5f8939d",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-eda5f8939d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-5765d5fd92",
+      "title": "Muse Glimmer 1.5 – Meta 开源的最新多模态稠密模型",
+      "weekly_anchor": "item-5765d5fd92",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-71-item-5765d5fd92"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        },
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-236fd78dd4",
+      "title": "Nemotron 3.5 Decision – 英伟达推出的首款开源决策模型",
+      "weekly_anchor": "item-236fd78dd4",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-236fd78dd4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-a1fbd0b1d8",
+      "title": "Meta 发布 30B 开源多模态模型 Muse Glimmer 1.5，单张消费级 GPU 可本地运行",
+      "weekly_anchor": "item-a1fbd0b1d8",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-19c6754eab",
+      "title": "Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine",
+      "weekly_anchor": "item-19c6754eab",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.0 Embedding模型/2.Embedding模型.md",
+        "anchor": "weekly-item-71-item-19c6754eab"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-7ff3ccecd4",
+      "title": "Perplexity 开放 Hydra 1 Flash 模型权重并发布论文",
+      "weekly_anchor": "item-7ff3ccecd4",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.3 DeepSearch/3.DeepSearch.md",
+        "anchor": "weekly-item-71-item-7ff3ccecd4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        },
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ef1f3f91f2",
+      "title": "Baseten 开源 Nibbling：Inkling 2 Small 的后训练配方与权重",
+      "weekly_anchor": "item-ef1f3f91f2",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.1 LLM训练框架/2.大模型训练框架.md",
+        "anchor": "weekly-item-71-item-ef1f3f91f2"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.4 RLHF/2.RLHF.md"
+        },
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-45cc35cfdf",
+      "title": "Checkpoint Forensics 更新：估算中国运营方可获取约 12.6 万块 Blackwell GPU",
+      "weekly_anchor": "item-45cc35cfdf",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-a7fec18c7c",
+      "title": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝…",
+      "weekly_anchor": "item-a7fec18c7c",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.4 RLHF/2.RLHF.md",
+        "anchor": "weekly-item-71-item-a7fec18c7c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-6f491dc413",
+      "title": "WBench-Long – 美团联合复旦推出的交互式世界模型新基准",
+      "weekly_anchor": "item-6f491dc413",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-6f491dc413"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9e4d52734f",
+      "title": "AniShort - AI Short Drama Collaboration Platform",
+      "weekly_anchor": "item-9e4d52734f",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-9e4d52734f"
+      },
+      "related_topics": []
+    }
+  ]
+}

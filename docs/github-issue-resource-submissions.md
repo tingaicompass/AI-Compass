@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。2026-12-21 核对 #92–#95 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），累计 80 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），累计 84 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条已完成本地专题与台账归档，待发布与公开回执。创建日期使用 UTC。
 
 ## 汇总
 
@@ -90,6 +90,135 @@
 | [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-89) |
 | [90](https://github.com/tingaicompass/AI-Compass/issues/90) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268) | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
 | [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-91) |
+| [92](https://github.com/tingaicompass/AI-Compass/issues/92) | open | `mark-timeless` | 2026-12-20T14:07:45Z | [PredictScope · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-92) |
+| [93](https://github.com/tingaicompass/AI-Compass/issues/93) | open | `martinlaucnhk` | 2026-12-20T17:13:03Z | [Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93) |
+| [94](https://github.com/tingaicompass/AI-Compass/issues/94) | open | `martinlaucnhk` | 2026-12-20T17:31:28Z | [11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94) |
+| [95](https://github.com/tingaicompass/AI-Compass/issues/95) | open | `martinlaucnhk` | 2026-12-20T17:51:47Z | [CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4) |
+
+## 增量收录（2026-12-21）
+
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 4 条开放资源收录申请（新增 3 条、复用 1 条），已完成本地专题与台账收录。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #92 PredictScope（预测市场 AI 事件研报）
+
+- 状态：`open`（核验日期：2026-12-21）
+- 作者：`mark-timeless`
+- 创建时间：2026-12-20T14:07:45Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/92
+- 项目处理：[PredictScope · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-92)
+
+按 AI 应用收录，并在 `3.2.6 研究与数据分析Agent` 补充关联目录入口。已核对官网首页（`https://predictscope.app/`）与聪明钱看板（`https://predictscope.app/smart-money`）可访问；保留闭源网页应用免费层边界及未登录实测提醒功能的说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　PredictScope
+
+**官网链接**　https://predictscope.app/
+
+**所属分类**　4. AI 应用，事件投研与数据分析
+
+**一句话简介**　用 AI 研报拆解 Polymarket 和 Kalshi 的预测事件，对照原始规则、正反证据和关键日期，再用钱包持仓复核大额成交的含义。
+
+**核心特性**
+
+- 将事件的判定条件和可能改变判断的证据放在一起，方便读者回看来源。
+- 「聪明钱」看板展示 Polymarket 大额成交，支持查看钱包持仓。
+- 可关注具体事件，按需设置变化提醒。
+
+**适用人群/场景**　适合研究 AI 行业的读者、撰稿人和做事件分析的开发者。比如评估 Anthropic 明年营收能否过某个门槛，先辨别公告里的是年化收入还是全年实际营收，再查多个门槛上的成交是否来自同一地址。
+
+**是否开源/免费/付费**　非开源的网页应用，提供免费版。可直接浏览市场、规则和聪明钱看板，并阅读一个精选事件的完整 AI 研报。个人追踪需登录，其他功能按当前方案开放。
+
+**相关补充链接**　[营收事件](https://predictscope.app/events/will-anthropic-ant-2027-revenue-be-above) · [聪明钱看板](https://predictscope.app/smart-money) · [用六笔成交演示如何核对证据](https://www.zhihu.com/question/2053069466586633148/answer/2118069293875319718)
+
+**提交人备注**　PredictScope 团队自荐，AI 协助整理和提交。示例中的成交合并统计在分析表里完成。
+
+</details>
+
+### #93 Teapot Router（多模型 API 聚合网关）
+
+- 状态：`open`（核验日期：2026-12-21）
+- 作者：`martinlaucnhk`
+- 创建时间：2026-12-20T17:13:03Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/93
+- 项目处理：[Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93)
+
+按 AI 产品收录。已核对官网（`/en`）、公开机读价格 JSON 接口（2026-12-21 返回 13 个公开模型定价项及 `minTopup: 3`）与退款政策页可访问；保留运营方自荐口径、商业按量付费及未注册付费调用实测的边界说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Teapot Router
+官网链接：https://teapotrouter.com
+所属分类：5.AI 产品 → AI-MaaS 与企业研发平台（多模型 API 聚合网关）
+一句话简介：面向开发者的多模型 API 聚合网关，一个 Key 同时使用 GPT 与 Claude 族模型，OpenAI 与 Anthropic 双协议兼容。
+核心特性：
+- 按量计费，逐笔请求记录模型、token 与费用明细；提供公开机读价格接口 https://teapotrouter.com/api/pricing
+- 面向编程工具的分组价格：Claude Code 场景约 0.34×、Codex 场景约 0.065×（以官网实时价格接口为准）
+- 最低 $3 起充，未使用的付费余额可按退款政策申请退款；首次充值附带抽奖加赠（最高 60%，如 $20 最高可得 $32，不保底）
+适用人群/场景：使用 Claude Code、Codex CLI、Cursor 等编程工具、希望按量使用 GPT/Claude 模型并核对每笔开销的开发者
+是否开源/免费/付费：商业服务，按量付费；注册体验额度一般不赠送
+相关补充链接：价格接口 https://teapotrouter.com/api/pricing ；退款政策 https://teapotrouter.com/en/refund
+提交人备注：我是 Teapot Router 运营者，此为运营方自荐（ affiliations 如实披露）。另有相互独立的两款同类产品 11book、CoderPlan，将按仓库规则分别单独提交，不占用本条。以上信息于 2026-12-21（北京时间）逐项实测：官网/注册页/退款页/价格接口均可访问。不提供测试 Key，不申请付费排名或推荐位。
+
+</details>
+
+### #94 11book（双协议多模型 API 网关）
+
+- 状态：`open`（核验日期：2026-12-21）
+- 作者：`martinlaucnhk`
+- 创建时间：2026-12-20T17:31:28Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/94
+- 项目处理：[11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94)
+
+按 AI 产品收录。已核对官网首页与公开机读价格 JSON 接口（2026-12-21 返回 33 个模型定价项，含 `claudecode`/`codex` 分组）可访问；保留运营方自荐口径及未注册付费调用实测的边界说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：11book
+官网链接：https://11book.ai
+所属分类：5.AI 产品 → AI-MaaS 与企业研发平台（多模型 API 聚合网关）
+一句话简介：一个 Key 用全家——Claude 与 GPT 两族共 33 个模型的多模型 API 网关，OpenAI 与 Anthropic 双协议兼容。
+核心特性：
+- 单个 API Key 覆盖 Claude 与 GPT 两族模型，无需为不同模型族分别开号
+- 同时兼容 OpenAI（/v1/chat/completions）与 Anthropic（/v1/messages）协议，主流编程工具可直接接入
+- 按量计费、余额不过期、逐笔请求明细（模型、token、费用）；公开机读价格接口 https://11book.ai/api/pricing
+适用人群/场景：同时在 Claude Code、Codex CLI、Cursor 等工具间切换、想用一把钥匙管理全部模型调用的开发者
+是否开源/免费/付费：商业服务，按量付费；注册体验额度不作承诺
+相关补充链接：价格接口 https://11book.ai/api/pricing
+提交人备注：我是 11book 运营者，运营方自荐（身份如实披露）。11book 与我另外提交的 Teapot Router（#93）、CoderPlan 是相互独立的产品，各自独立计费与账号体系。以上信息于 2026-12-21（北京时间）实测：官网与价格接口均可访问。不提供测试 Key，不申请付费排名或推荐位。
+
+</details>
+
+### #95 CoderPlan（复用既有 #4 条目）
+
+- 状态：`open`（核验日期：2026-12-21）
+- 作者：`martinlaucnhk`
+- 创建时间：2026-12-20T17:51:47Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/95
+- 项目处理：[CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4)
+
+复用 #4 已归档于 `0.AI导航工具集/0.AI导航工具集.md` 的 CoderPlan 条目，就地补齐稳定锚点 `#github-issue-4`、页首导航入口与 2026-12-21 更新说明，并在 `5.AI产品/5.AI产品.md` 补充关联目录入口。已核对官网（`https://coderplan.ai`）可访问。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：CoderPlan
+官网链接：https://coderplan.ai
+所属分类：5.AI 产品 → AI-MaaS 与企业研发平台（多模型 API 聚合网关）
+一句话简介：面向编程工具的按量计费 API 入口，主打缓存优化后的价格，Claude/GPT/Grok/Gemini/MiniMax 共 51 个模型。
+核心特性：
+- 覆盖 Claude Code、Codex CLI、Cursor、Gemini CLI 等编程工具，三协议兼容（Anthropic / OpenAI / Responses）
+- 价格按缓存命中优化后的口径计费，人民币计价（¥1=$1 额度），包月级价格、按 API 用量付费
+- 额度不过期，逐笔请求明细含缓存节省；未使用额度可原路退款
+适用人群/场景：在编程工具里高频调用模型、希望以缓存优化价格按量付费的个人开发者与小团队
+是否开源/免费/付费：商业服务，按量付费；注册体验额度按风控政策发放，不作承诺
+相关补充链接：官网价格页 https://coderplan.ai （无其他补充）
+提交人备注：我是 CoderPlan 运营者，运营方自荐（身份如实披露）。CoderPlan 与我另外提交的 Teapot Router（#93）、11book（#94）是相互独立的产品，各自独立计费与账号体系。官网于 2026-12-21（北京时间）实测可访问；具体价格以官网实时展示为准，本文不引用机器可读价格接口。不提供测试 Key，不申请付费排名或推荐位。
+
+</details>
 
 ## 增量收录（2026-12-19）
 

@@ -1,19 +1,19 @@
 ---
 id: weekly-highlights-latest
 type: pointer
-latest_issue: 70
-latest_file: ./70.md
-latest_title: AI Compass前沿速览：MiniCPM5-15B-A2.5B 与 Mage-VL-Cowork 把端侧智能体与电脑操作带入轻量化，Qwen-SVG 与 BluePixel 把多模态生成与图像编辑分别对齐到代码与4K
-published_at: 2026-12-14
-last_updated: 2026-12-14
+latest_issue: 71
+latest_file: ./71.md
+latest_title: AI Compass前沿速览：Mistral 5、Muse Glimmer 1.5 与 Gemini Helium 压低多模态与推理门槛，Skydive 与 EIM1 报告把桌面智能体推向实战与安全治理
+published_at: 2026-12-21
+last_updated: 2026-12-21
 ---
 
 # weeklyHighlights 最新一期
 
-- 最新期数：70
-- 发布时间：2026-12-14
-- 文件入口：[70.md](./70.md)
-- 标题：AI Compass前沿速览：MiniCPM5-15B-A2.5B 与 Mage-VL-Cowork 把端侧智能体与电脑操作带入轻量化，Qwen-SVG 与 BluePixel 把多模态生成与图像编辑分别对齐到代码与4K
+- 最新期数：71
+- 发布时间：2026-12-21
+- 文件入口：[71.md](./71.md)
+- 标题：AI Compass前沿速览：Mistral 5、Muse Glimmer 1.5 与 Gemini Helium 压低多模态与推理门槛，Skydive 与 EIM1 报告把桌面智能体推向实战与安全治理
 
 ## AI 使用建议
 
