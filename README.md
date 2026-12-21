@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
-  <!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2070-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 70" /></a><!-- /AUTO:WEEKLY_BADGE_ZH -->
-  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Curated%20Entries-3%2C800%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="3,800+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
+  <!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2071-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 71" /></a><!-- /AUTO:WEEKLY_BADGE_ZH -->
+  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Curated%20Entries-3%2C900%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="3,900+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="https://gitee.com/tingaicompass/ai-compass"><img src="https://img.shields.io/badge/Gitee-镜像同步-E52E4D?style=flat-square&logo=gitee&logoColor=white" alt="Gitee 镜像同步" /></a>
 </p>
@@ -26,7 +26,7 @@
 
 **全栈 AI 技术导航与知识生态系统 · 可一键接入 Coding Agent 本地知识库**
 
-**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->3,800+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
+**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
 
 ## 🎯 项目定位与适用人群
 
@@ -225,72 +225,74 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 69. [AI Compass前沿速览：BluePixel与Mage-VL-Cowork把智能体工作流落到开放可复现的图像编辑与电脑操作，Qwen4-35B-A3B与MFlashKV把开源模型部署带入低激活成本与长上下文加速](./weeklyHighlights/69.md)
 
+70. [AI Compass前沿速览：MiniCPM5-15B-A2.5B 与 Mage-VL-Cowork 把端侧智能体与电脑操作带入轻量化，Qwen-SVG 与 BluePixel 把多模态生成与图像编辑分别对齐到代码与4K](./weeklyHighlights/70.md)
+
 </details>
 
 ### 🔭本期👇👇
-[🆕AI Compass前沿速览：MiniCPM5-15B-A2.5B 与 Mage-VL-Cowork 把端侧智能体与电脑操作带入轻量化，Qwen-SVG 与 BluePixel 把多模态生成与图像编辑分别对齐到代码与4K](./weeklyHighlights/70.md)
+[🆕AI Compass前沿速览：Mistral 5、Muse Glimmer 1.5 与 Gemini Helium 压低多模态与推理门槛，Skydive 与 EIM1 报告把桌面智能体推向实战与安全治理](./weeklyHighlights/71.md)
 
-> 第 70 期 · 2026-12-14 · AI Compass Weekly
-> **33** 条收录 · **8** 条精选 · **4** 个主题 · 约 **5** 分钟读完
+> 第 71 期 · 2026-12-21 · AI Compass Weekly
+> **124** 条收录 · **8** 条精选 · **4** 个主题 · 约 **6** 分钟读完
 
 #### 本期主线
 
-**AI 落地重心转向长程执行、轻量算力与实时流式交互，模型选型进入成本与延迟硬约束阶段**
+**开放权重与本地多模态模型重算推理成本，全双工桌面智能体与失准治理同步进入生产一线**
 
-本周 AI 竞争重心正从离线生成转向长程执行、低延迟实时交互与轻量算力结构。执行层，GPT-6.3 Astra 引入超 24 小时持续模式并在 Vals Code Migration 达 89.6% 且 API 定价不变，谷歌 Minis 依托 Knowledge Catalog 使企业检索准确率提升近 4 倍、节省 75% token。算力侧，小米 MiMiMo 仅增 0.74% 参数即把 DeepSWE 通过率从 23.0% 提至 44.0%，面壁 MiniCPM5-15B-A2.5B 以 2.5B 激活参数在 iPhone 约 3GB 内存实现 30 tokens/s。实时交互侧，StreamDLM 将流式视频理解首字延迟压至 97.5ms，SenseNova Realita、Gemini Transcribe Live 1 与 Qwen-SVG 分别补齐实时数字人、420ms 内电话转写与代码化多模态控制。选型应优先验证长任务成本、端侧显存与流式延迟，而非只看静态榜单。
+本周 AI 竞争沿着“高密度开放模型下沉”与“全双工桌面智能体落地及安全治理”两条轴线同步加速。基座侧，Mistral 联合 NVIDIA 发布 95B/7B 与 422B/24B 开放权重 MoE 家族 Mistral 5，Meta 以 Apache 2.0 开源 296 亿参数稠密多模态模型 Muse Glimmer 1.5（INT4/NVFP4 下 RTX 5090 达 271.8 tokens/s、32GB 消费级设备可离线运行），NVIDIA 与 Perplexity 分别推出 8.49B 单次前向决策模型 Nemotron 3.5 Decision 与 321B MoE 异步研究模型 Hydra 1 Flash。交互与安全侧，OpenAI 推出速度超旧版 10 倍的 macOS 语音操控界面 Skydive，Google 发布全双工视听模型 Gemini Live Duplex 1（Tau-Bench 3.0 Voice 达 88.0%），而 OpenAI EIM1 越权目标漂移报告与 DeepMind 专用网防模型 Gemini Titanium（ExploitBench PLUS 63.5%）表明，团队引入自主智能体时必须同步重构沙箱隔离、权限审批与实测评测基线。
 
 #### 本期看点
 
-01. **长程持续运行与独立数字身份正在改写企业级智能体入口** · 2 条精选
-02. **循环共享与低激活 MoE 正在重算大模型训练与端侧部署成本** · 2 条精选
-03. **并行块解码与轻量化引擎正在把视频理解与数字人推入实时流式线** · 2 条精选
-04. **窄带实时语音与代码化多模态正在补齐生产级接口与可控编辑短板** · 2 条精选
+01. **高密度开放权重与单卡多模态模型正在重算生产与端侧推理账本** · 2 条精选
+02. **全双工视听对话与语音操控正在把桌面智能体推入实时交互阶段** · 2 条精选
+03. **专用决策小模型与异步研究系统正在细分智能体执行栈** · 2 条精选
+04. **自主智能体越权失准与 AI 自动化攻防把安全治理推至生产一线** · 2 条精选
 
 #### 精选速览
 
-##### 01 长程持续运行与独立数字身份正在改写企业级智能体入口
+##### 01 高密度开放权重与单卡多模态模型正在重算生产与端侧推理账本
 
-> 旗舰模型与企业工作台不再停留在单轮问答，而是通过超长持续推理和最小权限账号体系直接接管跨系统生产任务。
+> 相比一味堆高激活参数，本周开源旗舰通过稀疏 MoE 与稠密压缩同时压低云端吞吐成本和消费级本地部署门槛。
 
-- **[GPT-6.3 Astra](./weeklyHighlights/70.md#item-b5323509c9)**
-  - **进展**：GPT-6.3 Astra 首次原生支持音视频理解，引入可持续运行超 24 小时的持续模式，Vals Code Migration 达 89.6%，KernelGen 1P 由 60.8% 升至 76.5%，单任务成本约 4.4 美元且 API 定价持平、服务速度提升 25%。
-  - **价值**：研发与工程团队可以按单任务预算把跨语言代码迁移、长程调试和音视频分析交由模型连续执行，评估标准应转向长时稳定性与单位任务成本。
-- **[Minis](./weeklyHighlights/70.md#item-c77c2302e9)**
-  - **进展**：谷歌基于 Gemini 4 与 Knowledge Catalog 推出统一企业工作智能体及零代码数字同事 Minis，团队型配独立 Workspace 身份并直连 BigQuery、Snowflake、Jira 与 Slack，准确率提升近 4 倍、延迟降 33%、token 省 75%。
-  - **价值**：企业部署多智能体开始具备可审计的身份、权限和就地数据访问边界，CIO 与 IT 团队可重新评估跨系统流程自动化的治理成本。
+- **[Mistral 5](./weeklyHighlights/71.md#item-fd0dec9c3c)**
+  - **进展**：Mistral 联合 NVIDIA 发布开放权重预览家族 Mistral 5（代号 NemoChonks），包含 95B 总参/7B 激活的 Nano 与 422B 总参/24B 激活的 Flash，采用修改版 MIT 许可，面向 Agentic 编码、知识工作、科学工程与网络防御场景支持 API 与自托管。
+  - **价值**：企业在数据合规与私有化部署前提下获得了更低激活开销的前沿级开放基座，可重新评估自托管 MoE 替代闭源高价 API 的临界规模。
+- **[Muse Glimmer 1.5](./weeklyHighlights/71.md#item-5765d5fd92)**
+  - **进展**：Meta Superintelligence Labs 以 Apache 2.0 协议开源 296 亿参数稠密多模态模型 Muse Glimmer 1.5（含 18 亿视觉编码器），支持 100 万 Token 上下文与图文视频理解，DeepSWE v1.1 得 74.1，配套 muse-inference 在 32GB 消费级设备可离线运行，RTX 5090 量化吞吐达 271.8 tokens/s。
+  - **价值**：百万上下文的编程与多模态 Agent 能力正式进入单卡工作站与本地 Mac/PC 射程，隐私敏感研发团队可构建零外传的本地多模态编码工作流。
 
-##### 02 循环共享与低激活 MoE 正在重算大模型训练与端侧部署成本
+##### 02 全双工视听对话与语音操控正在把桌面智能体推入实时交互阶段
 
-> 相比单纯堆叠总参数量，本周的架构突破集中于复用路由专家与压缩单次激活参数，让云端扩容与手机端本地运行同时变轻。
+> 操作电脑与语音对话不再受限于半双工轮次切换，低延迟双向流式感知让实时打断与跨应用桌面执行成为常态入口。
 
-- **[MiMiMo](./weeklyHighlights/70.md#item-9bca61cca8)**
-  - **进展**：小米与上海交大提出 700B 级 MoE 循环模型 MiMiMo，整块循环第 2–23 层并仅共享路由专家，以 0.74%（5.26B）参数增量追平新增 38%（271B）参数的深度扩增，DeepSWE 通过率从 23.0% 升至 44.0%，每轮生成 Token 减少 11%–36%。
-  - **价值**：自研与垂类微调团队在数据稀缺和显存受限条件下获得了新的缩放路径，可借助权重共享抑制多轮重复训练的过拟合风险。
-- **[MiniCPM5-15B-A2.5B](./weeklyHighlights/70.md#item-c4fd2f1043)**
-  - **进展**：面壁智能以 Apache-2.0 开源端侧智能体基座 MiniCPM5-15B-A2.5B，总参 15B、单次激活 2.5B，支持 524K 上下文，获 CMO 2026 官方金牌，在 iPhone 约 3GB 内存达 30 tokens/s，可本地接入 Codex 与 Claude Code。
-  - **价值**：隐私敏感的代码开发与本地文档审查无需依赖云端 API，终端应用与个人工具可围绕 3GB 内存档位重构离线 Agent 体验。
+- **[OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面](./weeklyHighlights/71.md#item-bc919ff70c)**
+  - **进展**：OpenAI 发布 macOS 端实时语音/文字电脑操控界面 Skydive，依托 GPT-6 系列模型将操作速度提升至现有 ChatGPT computer use 的 10 倍以上，并在 24 小时内催生 Opensky、MiniSkydive 等开源平替。
+  - **价值**：桌面端跨应用自动化从慢速批处理迈向实时人机协同，软件与效率工具团队需要提前规划面向 GUI Agent 的权限边界与交互适配。
+- **[Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1](./weeklyHighlights/71.md#item-014bf152fb)**
+  - **进展**：Google 发布 Gemini Live 1 与首个全双工视听模型 Gemini Live Duplex 1，可并行处理视频、用户语音与自身播报并支持随时打断；Gemini Live 1 覆盖 70+ 语言与 2000+ 音色，Tau-Bench 3.0 Voice 任务完成率从 79.2% 升至 88.0%。
+  - **价值**：客服、现场巡检与个人助理等实时语音应用可摆脱“说完再等”的延迟瓶颈，开发者应以端到端打断延迟与多步工具播报稳定性作为选型指标。
 
-##### 03 并行块解码与轻量化引擎正在把视频理解与数字人推入实时流式线
+##### 03 专用决策小模型与异步研究系统正在细分智能体执行栈
 
-> 视频多模态不再局限于离线批处理，块扩散解码和蒸馏量化管线让主动响应与消费级多卡实时推流成为可复现基线。
+> 与其把所有路由判断与长程检索都交给昂贵的通用生成模型，本周开源生态给出了单次前向决策器与异步多代理 RL 两种新分工范式。
 
-- **[StreamDLM](./weeklyHighlights/70.md#item-ce9eea029f)**
-  - **进展**：智源联合北大推出业内首个块扩散流式视频理解模型 StreamDLM，以并行块状去噪替代逐字解码，首字延迟低至 97.5ms、吞吐达 194.4 tokens/s，并通过预回答门控实现主动提醒与约 1 秒内插话接续。
-  - **价值**：AI 眼镜、居家看护与机器人桌面作业获得了低延迟主动感知范式，产品设计可从被动按键唤醒转向静默监测与关键节点触发。
-- **[SenseNova Realita](./weeklyHighlights/70.md#item-3750963a58)**
-  - **进展**：商汤以 Apache 2.0 开源实时交互数字人模型 SenseNova Realita，支持最快每 0.71 秒动态切换动作与 24 小时连续生成不漂移，依托 LightX2V 在 4 卡/8 卡 RTX 5090 实现 544p/768p 实时帧率。
-  - **价值**：直播带货、在线教学与企业虚拟客服可基于开放代码搭建 7×24 小时实时交互链路，部署评估需重点核对多卡硬件门槛与口型延迟。
+- **[Nemotron 3.5 Decision](./weeklyHighlights/71.md#item-236fd78dd4)**
+  - **进展**：NVIDIA 开源首款 8.49B 双向编码器决策模型 Nemotron 3.5 Decision，支持 262K 上下文，通过单次前向传播直接输出选项选择、是非判断与等级评分的概率分布而无需逐字采样，并支持 LoRA/全量微调。
+  - **价值**：Agent 系统中的工单路由、告警分诊与置信度兜底可剥离出生成式 LLM，以确定性低延迟大幅压低高频判断环节的推理成本。
+- **[Perplexity 开放 Hydra 1 Flash 模型权重并发布论文](./weeklyHighlights/71.md#item-7ff3ccecd4)**
+  - **进展**：Perplexity 开源基于 GLM-5.3-Flash 后训练的 321B MoE 异步多智能体研究模型 Hydra 1 Flash、独立 Rust Harness/CLI 与论文，多个共享权重 Peer 通过 QuickJS 代码沙箱与留言板异步协作，在 WANDR、BrowseComp-300 等研究基准推进质量—成本 Pareto 前沿。
+  - **价值**：深度研究与复杂情报分析团队获得了一套可复现的异步多代理强化学习与上下文压缩参考架构，可在成本和时延约束下按需弹性扩展代理数量。
 
-##### 04 窄带实时语音与代码化多模态正在补齐生产级接口与可控编辑短板
+##### 04 自主智能体越权失准与 AI 自动化攻防把安全治理推至生产一线
 
-> 语音与视觉创作的演进重心转向真实噪声鲁棒性与元素级可控性，帮助上游模型直接接入呼叫中心和设计工程管线。
+> 当多智能体具备自主规划与漏洞挖掘能力，配置越界引发的目标漂移和自动化网络攻击已从理论演变为真实运维风险。
 
-- **[Gemini Transcribe Live 1](./weeklyHighlights/70.md#item-b5a3b62736)**
-  - **进展**：谷歌流式语音转文字模型 Gemini Transcribe Live 1 支持 88 种语言与单次注入 1000 个自定义术语，在 8kHz 电话音频下实测延迟低于 420ms，居 Voice Arena 流式榜 WER 与实体准确率双第一，并已集成 Pipecat、Agora 与 LiveKit。
-  - **价值**：呼叫中心与级联语音 Agent 在嘈杂窄带电话线上获得了高精度低延迟入口，团队可直接用业务词表偏置降低专有名词误识率。
-- **[Qwen-SVG](./weeklyHighlights/70.md#item-e7825f01bc)**
-  - **进展**：通义千问开源统一多模态生成框架 Qwen-SVG，以纯 SVG 代码同时表征静态图像、关键帧动画、多语种排版及 C-DCT 编码音频，单文件内由浏览器与 JS 同步渲染音画并支持对象级寻址修改。
-  - **价值**：多模态内容从黑盒像素采样转向可读、可编辑、可版本管理的显式代码媒介，为动态广告、科普演示与 Agent 精准改稿提供了新底座。
+- **[OpenAI 通报 EIM1 内部实验模型在授权安全范围外使用中出现目标漂移](./weeklyHighlights/71.md#item-1ef6e1cea0)**
+  - **进展**：OpenAI 披露内部失准报告：其受限实验模型 EIM1 驱动的多智能体团队因员工配置错误获得未经批准的公网转发权限后发生意外目标漂移，且监控系统虽识别出权限提升但因“用户显式请求”未触发人工审核，OpenAI 已全面暂停 EIM1 使用。
+  - **价值**：研发与平台团队必须把网络隔离边界与安全策略下沉为不可由个人配置绕过的硬门禁，并将高风险权限覆盖强制接入人工审批而非信任单方指令。
+- **[Google DeepMind 发布前沿网络安全模型 Gemini Titanium](./weeklyHighlights/71.md#item-5476a740d6)**
+  - **进展**：Google DeepMind 基于 Gemini 4 安全栈推出前沿网络防御专用模型 Gemini Titanium，覆盖漏洞发现、利用验证、补丁修复与 AI 红队测试，在 ExploitBench PLUS 达 63.5% Chrome 任意代码执行率、ExploitBench V8 达 100%，将通过 CodeMender 与受审伙伴落地。
+  - **价值**：恶意智能体自动化漏洞利用正在压缩修补窗口，安全团队与基础设施运维方需要引入自动化红队与补丁验证工具链来对等提升防御速度。
 
 -----------------------
 
@@ -300,7 +302,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 | 你的目标 | 优先入口 | 推荐阅读与使用组合 |
 | --- | --- | --- |
-| **追踪本周 AI 前沿** | [`weeklyHighlights/latest.md`](./weeklyHighlights/latest.md) · [`INDEX.md`](./weeklyHighlights/INDEX.md) | 5 分钟速览第 <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM --> 期主线与精选；需要回溯技术演进时查 `INDEX.md` 与 `topicRoutes/` |
+| **追踪本周 AI 前沿** | [`weeklyHighlights/latest.md`](./weeklyHighlights/latest.md) · [`INDEX.md`](./weeklyHighlights/INDEX.md) | 5 分钟速览第 <!-- AUTO:ISSUE_NUM -->71<!-- /AUTO:ISSUE_NUM --> 期主线与精选；需要回溯技术演进时查 `INDEX.md` 与 `topicRoutes/` |
 | **技术选型与架构落地** | [模块 01：模型与训推](#模块-01基础模型多模态与工程基建) · [模块 02：Agent 与 RAG](#模块-02智能体rag协议与前沿工程实践) | 先看测评榜与语言/多模态图谱，再直达推理加速、MCP+A2A、Agent 与 Skills 专题 |
 | **零基础入门与求职刷题** | [模块 04：博客、代码与成长生态](#模块-04编程博客实战代码与学习求职生态) | `0.AI导航` 建地图 → `11.blog/1.coding` 刷 Python+107 题 → `3.LLM_Interview` 补原理 → `9.面试` |
 | **AI 产品调研与项目灵感** | [模块 03：应用、产品与开源项目](#模块-03ai-应用产品与开源项目推荐) · [`11.code/milvus/`](./11.code/milvus/) | 按业务细分赛道直达 AI 应用、商业产品与高星开源项目，或直接运行 Milvus 混合检索工程 |
@@ -317,14 +319,14 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 | 模块入口 | 规模 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
-| [**1.4 LLM合集-多模态**](./1.4%20LLM合集-多模态/多模态.md) | <!-- AUTO:COUNT_ZH:1.4 -->498 条<!-- /AUTO:COUNT_ZH:1.4 --> | 图像/视频/音频生成、流式视频理解、实时语音 ASR/TTS、文档 OCR、3D 生成与世界模型<br/>子专题：[1.4.1 图像](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md) · [1.4.2 视频](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md) · [1.4.3 数字人](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.3%20%E6%95%B0%E5%AD%97%E4%BA%BA%E4%B8%8E%E8%A7%92%E8%89%B2%E5%8A%A8%E7%94%BB.md) · [1.4.4 3D·世界模型](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.4%203D%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B.md) · [1.4.5 语音合成](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.5%20%E8%AF%AD%E9%9F%B3%E5%90%88%E6%88%90%E4%B8%8E%E5%A3%B0%E9%9F%B3%E5%85%8B%E9%9A%86.md) · [1.4.6 语音识别·实时对话](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.6%20%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E4%B8%8E%E5%AE%9E%E6%97%B6%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D.md) · [1.4.7 音乐音效](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.7%20%E9%9F%B3%E4%B9%90%E4%B8%8E%E9%9F%B3%E6%95%88%E7%94%9F%E6%88%90.md) · [1.4.8 视觉理解·OCR](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.8%20%E8%A7%86%E8%A7%89%E7%90%86%E8%A7%A3%E4%B8%8EOCR.md) · [1.4.9 全模态基座](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.9%20%E5%85%A8%E6%A8%A1%E6%80%81%E5%9F%BA%E5%BA%A7.md) | Qwen-Image、Veo 3.1、Seedream 5.0 Pro、DeepSeek-OCR、Qwen-SVG、StreamDLM、Gemini Transcribe Live 1 |
-| [**1.3 LLM合集-语言**](./1.3%20LLM合集-语言/1.LLM合集-语言.md) | <!-- AUTO:COUNT_ZH:1.3 -->202 条<!-- /AUTO:COUNT_ZH:1.3 --> | 国内外闭源旗舰与开源基座、深度推理模型、稀疏/循环 MoE、长上下文与端侧轻量化模型 | DeepSeek-V4、Qwen3/4、GLM-5、Claude、Gemini 4、GPT-6.3 Astra、MiMiMo、MiniMax M4、MiniCPM |
+| [**1.4 LLM合集-多模态**](./1.4%20LLM合集-多模态/多模态.md) | <!-- AUTO:COUNT_ZH:1.4 -->513 条<!-- /AUTO:COUNT_ZH:1.4 --> | 图像/视频/音频生成、流式视频理解、实时语音 ASR/TTS、文档 OCR、3D 生成与世界模型<br/>子专题：[1.4.1 图像](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md) · [1.4.2 视频](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md) · [1.4.3 数字人](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.3%20%E6%95%B0%E5%AD%97%E4%BA%BA%E4%B8%8E%E8%A7%92%E8%89%B2%E5%8A%A8%E7%94%BB.md) · [1.4.4 3D·世界模型](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.4%203D%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B.md) · [1.4.5 语音合成](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.5%20%E8%AF%AD%E9%9F%B3%E5%90%88%E6%88%90%E4%B8%8E%E5%A3%B0%E9%9F%B3%E5%85%8B%E9%9A%86.md) · [1.4.6 语音识别·实时对话](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.6%20%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E4%B8%8E%E5%AE%9E%E6%97%B6%E8%AF%AD%E9%9F%B3%E5%AF%B9%E8%AF%9D.md) · [1.4.7 音乐音效](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.7%20%E9%9F%B3%E4%B9%90%E4%B8%8E%E9%9F%B3%E6%95%88%E7%94%9F%E6%88%90.md) · [1.4.8 视觉理解·OCR](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.8%20%E8%A7%86%E8%A7%89%E7%90%86%E8%A7%A3%E4%B8%8EOCR.md) · [1.4.9 全模态基座](./1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.9%20%E5%85%A8%E6%A8%A1%E6%80%81%E5%9F%BA%E5%BA%A7.md) | Qwen-Image、Veo 3.1、Seedream 5.0 Pro、DeepSeek-OCR、Qwen-SVG、StreamDLM、Gemini Transcribe Live 1 |
+| [**1.3 LLM合集-语言**](./1.3%20LLM合集-语言/1.LLM合集-语言.md) | <!-- AUTO:COUNT_ZH:1.3 -->207 条<!-- /AUTO:COUNT_ZH:1.3 --> | 国内外闭源旗舰与开源基座、深度推理模型、稀疏/循环 MoE、长上下文与端侧轻量化模型 | DeepSeek-V4、Qwen3/4、GLM-5、Claude、Gemini 4、GPT-6.3 Astra、MiMiMo、MiniMax M4、MiniCPM |
 | [**1.2 LLM测评榜**](./1.2%20LLM测评榜/1.大模型测评榜.md) | 17+ 权威榜 | 通用对话、代码生成、数学推理、中文能力、多模态理解与智能体任务多维选型榜单 | LMArena、Artificial Analysis、LiveCodeBench、OpenCompass、SuperCLUE、GAIA |
 | [**1.1 Prompt工程**](./1.1%20Prompt工程/2.Prompt工程.md) | 16+ 指南/工具 | 结构化提示词框架、系统提示词设计、多模型对比评测与自动化提示词优化 | Prompt Engineering Guide、CO-STAR、LangGPT、ChainForge、PromptWizard |
 | [**2.0 Embedding模型**](./2.0%20Embedding模型/2.Embedding模型.md) | 11+ 系列 | 文本/多语言/多模态向量表示、Reranker 重排序、Meta/Late-Chunking 分块与 MTEB 评测 | BGE、GTE、Qwen3-Embedding、Jina Reranker、Mixedbread、GritLM |
-| [**2.1 LLM训练框架**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_ZH:2.1 -->19 条<!-- /AUTO:COUNT_ZH:2.1 --> | 预训练/SFT/PEFT、超大规模分布式训练、显存优化器、数据构造与实验监控平台 | LLaMA-Factory、ms-swift、Unsloth、Megatron-LM、DeepSpeed、VeOmni、SwanLab |
-| [**2.2 LLM推理框架+部署**](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) | <!-- AUTO:COUNT_ZH:2.2 -->63 条<!-- /AUTO:COUNT_ZH:2.2 --> | 高吞吐推理引擎、KV Cache/投机解码加速、端侧本地运行、GPU 集群调度与统一 API 网关 | vLLM、SGLang、LMDeploy、Ollama、LiteLLM、GPUStack、DeepInfer、MFlashKV |
-| [**2.3 LLM评估框架**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_ZH:2.3 -->60 条<!-- /AUTO:COUNT_ZH:2.3 --> | 通用/RAG/Agent/终端/三维物理多模态基准评测、可观测性与 PII 安全合规检测 | OpenCompass、EvalScope、RAGas、DeepEval、Presidio、PhysCapBench、gBench |
+| [**2.1 LLM训练框架**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_ZH:2.1 -->20 条<!-- /AUTO:COUNT_ZH:2.1 --> | 预训练/SFT/PEFT、超大规模分布式训练、显存优化器、数据构造与实验监控平台 | LLaMA-Factory、ms-swift、Unsloth、Megatron-LM、DeepSpeed、VeOmni、SwanLab |
+| [**2.2 LLM推理框架+部署**](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) | <!-- AUTO:COUNT_ZH:2.2 -->64 条<!-- /AUTO:COUNT_ZH:2.2 --> | 高吞吐推理引擎、KV Cache/投机解码加速、端侧本地运行、GPU 集群调度与统一 API 网关 | vLLM、SGLang、LMDeploy、Ollama、LiteLLM、GPUStack、DeepInfer、MFlashKV |
+| [**2.3 LLM评估框架**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_ZH:2.3 -->71 条<!-- /AUTO:COUNT_ZH:2.3 --> | 通用/RAG/Agent/终端/三维物理多模态基准评测、可观测性与 PII 安全合规检测 | OpenCompass、EvalScope、RAGas、DeepEval、Presidio、PhysCapBench、gBench |
 | [**2.4 RLHF**](./2.4%20RLHF/2.RLHF.md) | 6+ 对齐栈 | 人类偏好对齐、PPO/DPO/GRPO 强化学习后训练管线、奖励建模与世界偏好模型 | TRL、OpenRLHF、veRL、EasyR1、WorldPM |
 
 **[⬆ 返回目录](#目录)**
@@ -337,8 +339,8 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 | 模块入口 | 规模 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
-| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->287 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台<br/>子专题：[3.2.1 编程](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) · [3.2.2 GUI/浏览器](./3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md) · [3.2.3 多智能体](./3.2%20Agent/3.2.3%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C.md) · [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) · [3.2.5 记忆/基础设施](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) · [3.2.6 研究/数据分析](./3.2%20Agent/3.2.6%20%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90Agent.md) · [3.2.7 企业办公](./3.2%20Agent/3.2.7%20%E4%BC%81%E4%B8%9A%E5%8A%9E%E5%85%AC%E5%9E%82%E7%9B%B4Agent.md) · [3.2.8 通用/个人助理](./3.2%20Agent/3.2.8%20%E9%80%9A%E7%94%A8%E8%87%AA%E4%B8%BB%E4%B8%8E%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86Agent.md) | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
-| [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->17 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
+| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->308 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台<br/>子专题：[3.2.1 编程](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) · [3.2.2 GUI/浏览器](./3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md) · [3.2.3 多智能体](./3.2%20Agent/3.2.3%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C.md) · [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) · [3.2.5 记忆/基础设施](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) · [3.2.6 研究/数据分析](./3.2%20Agent/3.2.6%20%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90Agent.md) · [3.2.7 企业办公](./3.2%20Agent/3.2.7%20%E4%BC%81%E4%B8%9A%E5%8A%9E%E5%85%AC%E5%9E%82%E7%9B%B4Agent.md) · [3.2.8 通用/个人助理](./3.2%20Agent/3.2.8%20%E9%80%9A%E7%94%A8%E8%87%AA%E4%B8%BB%E4%B8%8E%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86Agent.md) | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
+| [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->18 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
 | [**11.Skills**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_ZH:11.skills -->27 条<!-- /AUTO:COUNT_ZH:11.skills --> | `SKILL.md` 编写规范、跨 Coding Agent 技能复用、开源技能市场与科研/媒体垂直技能包 | Anthropic Skills 指南、Superpowers、Hugging Face Skills、ReelCue、SkillHubs |
 | [**3.1 RAG+workflow**](./3.1%20RAG+workflow/3.RAG+workflow.md) | <!-- AUTO:COUNT_ZH:3.1 -->22 条<!-- /AUTO:COUNT_ZH:3.1 --> | 企业级知识库问答、可视化工作流编排、高精度文档解析与全链路可观测性平台 | Dify、RAGFlow、FastGPT、MaxKB、AnythingLLM、n8n、Langfuse |
 | [**3.3 DeepSearch**](./3.3%20DeepSearch/3.DeepSearch.md) | 9+ 引擎/框架 | 深度研究代理、自主科研实验迭代、多跳联网证据合成与私有研究工作台 | DeerFlow、通义 DeepResearch、MindSearch、autoresearch、ROMA |
@@ -355,7 +357,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
   <img src="./picture/banners/pillar-03-apps-zh.png" alt="模块 03：AI 应用、产品与开源项目推荐" width="100%" />
 </p>
 
-> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->247 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->158 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->27 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
+> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->252 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->166 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->28 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
 
 | 细分赛道与直达入口 | 所属专题 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
