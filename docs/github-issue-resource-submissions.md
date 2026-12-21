@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），累计 84 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条已完成本地专题与台账归档，待发布与公开回执。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），累计 84 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -90,18 +90,18 @@
 | [89](https://github.com/tingaicompass/AI-Compass/issues/89) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/89#issuecomment-7864361290) | `zhexusun10` | 2026-12-17T10:33:48Z | [Piⁿ · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-89) |
 | [90](https://github.com/tingaicompass/AI-Compass/issues/90) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/90#issuecomment-7864362268) | `charliewwdev` | 2026-12-17T16:35:26Z | [ai-panel · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-90) |
 | [91](https://github.com/tingaicompass/AI-Compass/issues/91) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/91#issuecomment-7864363164) | `tony-sha` | 2026-12-18T08:37:03Z | [OpenDive · Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-91) |
-| [92](https://github.com/tingaicompass/AI-Compass/issues/92) | open | `mark-timeless` | 2026-12-20T14:07:45Z | [PredictScope · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-92) |
-| [93](https://github.com/tingaicompass/AI-Compass/issues/93) | open | `martinlaucnhk` | 2026-12-20T17:13:03Z | [Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93) |
-| [94](https://github.com/tingaicompass/AI-Compass/issues/94) | open | `martinlaucnhk` | 2026-12-20T17:31:28Z | [11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94) |
-| [95](https://github.com/tingaicompass/AI-Compass/issues/95) | open | `martinlaucnhk` | 2026-12-20T17:51:47Z | [CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4) |
+| [92](https://github.com/tingaicompass/AI-Compass/issues/92) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/92#issuecomment-7900249455) | `mark-timeless` | 2026-12-20T14:07:45Z | [PredictScope · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-92) |
+| [93](https://github.com/tingaicompass/AI-Compass/issues/93) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/93#issuecomment-7900250952) | `martinlaucnhk` | 2026-12-20T17:13:03Z | [Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93) |
+| [94](https://github.com/tingaicompass/AI-Compass/issues/94) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/94#issuecomment-7900252351) | `martinlaucnhk` | 2026-12-20T17:31:28Z | [11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94) |
+| [95](https://github.com/tingaicompass/AI-Compass/issues/95) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/95#issuecomment-7900253745) | `martinlaucnhk` | 2026-12-20T17:51:47Z | [CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4) |
 
 ## 增量收录（2026-12-21）
 
-以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 4 条开放资源收录申请（新增 3 条、复用 1 条），已完成本地专题与台账收录。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 4 条开放资源收录申请（新增 3 条、复用 1 条），已完成专题与台账收录，4 条均已发布收录回执并按完成关闭。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #92 PredictScope（预测市场 AI 事件研报）
 
-- 状态：`open`（核验日期：2026-12-21）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/92#issuecomment-7900249455)（核验日期：2026-12-21）
 - 作者：`mark-timeless`
 - 创建时间：2026-12-20T14:07:45Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/92
@@ -138,7 +138,7 @@
 
 ### #93 Teapot Router（多模型 API 聚合网关）
 
-- 状态：`open`（核验日期：2026-12-21）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/93#issuecomment-7900250952)（核验日期：2026-12-21）
 - 作者：`martinlaucnhk`
 - 创建时间：2026-12-20T17:13:03Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/93
@@ -166,7 +166,7 @@
 
 ### #94 11book（双协议多模型 API 网关）
 
-- 状态：`open`（核验日期：2026-12-21）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/94#issuecomment-7900252351)（核验日期：2026-12-21）
 - 作者：`martinlaucnhk`
 - 创建时间：2026-12-20T17:31:28Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/94
@@ -194,7 +194,7 @@
 
 ### #95 CoderPlan（复用既有 #4 条目）
 
-- 状态：`open`（核验日期：2026-12-21）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/95#issuecomment-7900253745)（核验日期：2026-12-21）
 - 作者：`martinlaucnhk`
 - 创建时间：2026-12-20T17:51:47Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/95
