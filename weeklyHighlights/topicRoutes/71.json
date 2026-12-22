@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "issue": 71,
-  "content_sha256": "6f0e78ff8b13861486470a10f15d524ce0f3bebf3bc72925f4fd0f0dd54e672f",
+  "content_sha256": "9d916a904b579d2a95b008d0101b51be699395fe8a26700bf2ba2b80ce944913",
   "items": [
     {
       "section_id": "item-fd0dec9c3c",
@@ -220,6 +220,58 @@
         "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
         "anchor": "weekly-item-71-item-54de2d7678"
       }
+    },
+    {
+      "section_id": "item-77ce571a79",
+      "title": "OpenAI 发布 Voyager 计划并推出 GPT-Ada 模型",
+      "weekly_anchor": "item-77ce571a79",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-77ce571a79"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ae7c63c9c5",
+      "title": "Anthropic 推出 Claude 3D Builds，用对话设计可 3D 打印的实物模型",
+      "weekly_anchor": "item-ae7c63c9c5",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-ae7c63c9c5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-b1671a3cd5",
+      "title": "OpenAI 发布 GPT‑Ada 模型并演示两款 AI 游戏开发案例",
+      "weekly_anchor": "item-b1671a3cd5",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-a2b8ace5c9",
+      "title": "OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词",
+      "weekly_anchor": "item-a2b8ace5c9",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-a2b8ace5c9"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
     },
     {
       "section_id": "item-bb8391c435",
@@ -1030,6 +1082,123 @@
       "skip_reason": "ephemeral"
     },
     {
+      "section_id": "item-1b41ffb1a0",
+      "title": "LibTV 首发 Seedance 2.6 实测 – AI 导演思维拉满、演技在线",
+      "weekly_anchor": "item-1b41ffb1a0",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-87a77044bf",
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6",
+      "weekly_anchor": "item-87a77044bf",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-87a77044bf"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-a384187a0a",
+      "title": "Meta 推出 Muse Network 让个人 Muse 智能体互相协作",
+      "weekly_anchor": "item-a384187a0a",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
+        "anchor": "weekly-item-71-item-a384187a0a"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8108c45143",
+      "title": "亚马逊与 Instinct 达成合作：可浏览商品，结账需转至 Alexa",
+      "weekly_anchor": "item-8108c45143",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-c749a3e7d9",
+      "title": "Claude Opus 5.6 登顶 Artificial Analysis 智能指数，Cost per Task 不到 Fable 5.2 一半",
+      "weekly_anchor": "item-c749a3e7d9",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-6bf2ebea27",
+      "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
+      "weekly_anchor": "item-6bf2ebea27",
+      "action": "include",
+      "primary": {
+        "topic_path": "11.Skills/11.skills.md",
+        "anchor": "weekly-item-71-item-6bf2ebea27"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-1a10702af7",
+      "title": "美国国会通过《出口管制现代化法案》，拟禁售最强 AI 芯片并管制云端租用",
+      "weekly_anchor": "item-1a10702af7",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-12807289c0",
+      "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
+      "weekly_anchor": "item-12807289c0",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-71-item-12807289c0"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8028257c4b",
+      "title": "Claude Opus 5.6 使用指南：如何交给它更大的任务并控制长时运行",
+      "weekly_anchor": "item-8028257c4b",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.1 Prompt工程/2.Prompt工程.md",
+        "anchor": "weekly-item-71-item-8028257c4b"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-24e6a12421",
+      "title": "Claude Opus 5.6 在未公开数据的 RNA 设计任务上超过 57 名人类专家的最佳成绩",
+      "weekly_anchor": "item-24e6a12421",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-041e3eb907",
+      "title": "World Labs 发布 Martel：基于 Atlas 微调的持久化 3D 世界生成器",
+      "weekly_anchor": "item-041e3eb907",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+        "anchor": "weekly-item-71-item-041e3eb907"
+      },
+      "related_topics": []
+    },
+    {
       "section_id": "item-1ef6e1cea0",
       "title": "OpenAI 通报 EIM1 内部实验模型在授权安全范围外使用中出现目标漂移",
       "weekly_anchor": "item-1ef6e1cea0",
@@ -1169,6 +1338,28 @@
       "section_id": "item-f49803ecf2",
       "title": "ZeroDay.Cloud 2026 比赛揭晓 12 个零日漏洞并发放 81 万美元奖金",
       "weekly_anchor": "item-f49803ecf2",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-62217df2a4",
+      "title": "OpenAI 发布 GPT-6.2 Cyber 网络安全模型并扩大 Daybreak 访问",
+      "weekly_anchor": "item-62217df2a4",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-62217df2a4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4d35a2c978",
+      "title": "OpenAI 发布 GPT-Ada 系统卡附录：生化与网络安全评测及监控分析",
+      "weekly_anchor": "item-4d35a2c978",
       "action": "weekly_only",
       "skip_reason": "ephemeral"
     },
@@ -1396,6 +1587,17 @@
       ]
     },
     {
+      "section_id": "item-a8eccca362",
+      "title": "Liquid AI 发布 LFM3-DFlash2 草稿模型加速端侧推理",
+      "weekly_anchor": "item-a8eccca362",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+        "anchor": "weekly-item-71-item-a8eccca362"
+      },
+      "related_topics": []
+    },
+    {
       "section_id": "item-9e4d52734f",
       "title": "AniShort - AI Short Drama Collaboration Platform",
       "weekly_anchor": "item-9e4d52734f",
@@ -1406,5 +1608,6 @@
       },
       "related_topics": []
     }
-  ]
+  ],
+  "published_at": "2026-12-21"
 }
