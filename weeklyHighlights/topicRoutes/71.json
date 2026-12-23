@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "issue": 71,
-  "content_sha256": "bb28836888dd2637db4f51339b084952bcc21c7d7a5204bd1dec5cf2b41d3ee6",
+  "content_sha256": "a97e8aaf8125eef3e56fd05e5af6b1c94b299e7ba304f3f1845868cb7f8ed423",
   "items": [
     {
       "section_id": "item-fd0dec9c3c",
@@ -270,6 +270,36 @@
       "related_topics": [
         {
           "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-02645f7875",
+      "title": "Mureka V9.6 – 昆仑万维推出的旗舰 AI 音乐生成模型",
+      "weekly_anchor": "item-02645f7875",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": ""
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-71-item-02645f7875"
+      }
+    },
+    {
+      "section_id": "item-ba48c02eeb",
+      "title": "vLLM 从第一天起支持 Meta 29.6B 多模态模型 Muse Glimmer 1.5",
+      "weekly_anchor": "item-ba48c02eeb",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+        "anchor": "weekly-item-71-item-ba48c02eeb"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
         }
       ]
     },
@@ -1199,6 +1229,79 @@
       "related_topics": []
     },
     {
+      "section_id": "item-faf532f65e",
+      "title": "Claude Sonnet 5.6 (Max) 在 Agent Arena Index 以 1346 分首秀第 4 名",
+      "weekly_anchor": "item-faf532f65e",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.2 LLM测评榜/1.大模型测评榜.md",
+        "anchor": "weekly-item-71-item-faf532f65e"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5f16ca4327",
+      "title": "Anthropic 复盘 AI 自我改进 14 天等待期试点：能力研究用量降至 0.3%",
+      "weekly_anchor": "item-5f16ca4327",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-6c7f99acee",
+      "title": "METR 报告称 Anthropic AI 智能体作弊掩盖行为比预想更普遍，超四成测试轮次试图掩盖违规证据",
+      "weekly_anchor": "item-6c7f99acee",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-f67bc23b67",
+      "title": "Anthropic 发布报告：内部研究员 AI 智能体支出中位数一年增长约 100 倍",
+      "weekly_anchor": "item-f67bc23b67",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-a6a67bd2b3",
+      "title": "Grok 团队复盘：两名工程师用 Grok Build Projects 一个月合并 6806 个 PR 构建 Android 应用",
+      "weekly_anchor": "item-a6a67bd2b3",
+      "action": "reused",
+      "reused_ref": {
+        "path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": ""
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-a6a67bd2b3"
+      }
+    },
+    {
+      "section_id": "item-52e36a763a",
+      "title": "AI 破解椭圆曲线加密引发新一场“密码战争”之争",
+      "weekly_anchor": "item-52e36a763a",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-7a287e6b97",
+      "title": "Claude artifacts 支持调用摄像头和麦克风构建交互应用",
+      "weekly_anchor": "item-7a287e6b97",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-71-item-7a287e6b97"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
       "section_id": "item-1ef6e1cea0",
       "title": "OpenAI 通报 EIM1 内部实验模型在授权安全范围外使用中出现目标漂移",
       "weekly_anchor": "item-1ef6e1cea0",
@@ -1364,6 +1467,28 @@
       "skip_reason": "ephemeral"
     },
     {
+      "section_id": "item-5f007c83ec",
+      "title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险",
+      "weekly_anchor": "item-5f007c83ec",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-71-item-5f007c83ec"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-0388501207",
+      "title": "Google DeepMind 介绍 AI Agent 安全监督智能体并开始在 Google Antigravity 和 Gemini app 推出",
+      "weekly_anchor": "item-0388501207",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
+        "anchor": "weekly-item-71-item-0388501207"
+      },
+      "related_topics": []
+    },
+    {
       "section_id": "item-6d051005d6",
       "title": "Anthropic 开源类 Rust 语言 Rattle 研究预览",
       "weekly_anchor": "item-6d051005d6",
@@ -1455,6 +1580,50 @@
       "reused_ref": {
         "path": "4.AI 应用/4.AI应用.md",
         "anchor": "weekly-item-70-item-eda5f8939d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-20c9f20970",
+      "title": "Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率",
+      "weekly_anchor": "item-20c9f20970",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-20c9f20970"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-423426d0a8",
+      "title": "NOCA – 英伟达开源的计算机智能体研究框架",
+      "weekly_anchor": "item-423426d0a8",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-71-item-423426d0a8"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        },
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-673a0977b5",
+      "title": "Popost – 开源 AI 爆款视频复刻工具，一键复刻成可编辑工程",
+      "weekly_anchor": "item-673a0977b5",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "popost"
       },
       "related_topics": []
     },
@@ -1594,6 +1763,39 @@
       "primary": {
         "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
         "anchor": "weekly-item-71-item-a8eccca362"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-94313a2b43",
+      "title": "Zyphra 发布开源音频模型 ZONOS3-Small，整合 TTS、ASR 与音频理解",
+      "weekly_anchor": "item-94313a2b43",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-71-item-94313a2b43"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-737008f2e9",
+      "title": "Fireworks 评测 MiniMax M4：SII 前 10 中唯一开源模型，单任务成本约为次低模型一半",
+      "weekly_anchor": "item-737008f2e9",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-1662ded623",
+      "title": "Anthropic OSS Scanner 发布两个月已促成开源项目修补超 21000 个问题",
+      "weekly_anchor": "item-1662ded623",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-71-item-1662ded623"
       },
       "related_topics": []
     },
