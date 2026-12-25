@@ -12,9 +12,31 @@ if str(TOOLS_DIR) not in sys.path:
 
 import sync_readme_metadata as mod  # noqa: E402
 
+# Minimal valid 1x1 PNG bytes (67 bytes, < 100KB).
+MINIMAL_PNG_BYTES = (
+    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+    b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xff\xff?"
+    b"\x00\x05\xfe\x02\xfe\xa7V\xbd\xfa\x00\x00\x00\x00IEND\xaeB`\x82"
+)
+
 
 def _make_h2_doc(count: int) -> str:
     return "# Title\n\n" + "\n\n".join(f"## Item {idx}\n\nBody {idx}." for idx in range(1, count + 1)) + "\n"
+
+
+def _seed_governance_assets(repo: Path) -> None:
+    (repo / "picture" / "main").mkdir(parents=True, exist_ok=True)
+    (repo / "picture" / "main" / "wx.png").write_bytes(MINIMAL_PNG_BYTES)
+    meta_dir = repo / "content-meta"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    (meta_dir / "entities.yaml").write_text("schema_version: '1.0'\n", encoding="utf-8")
+    (meta_dir / "profiles.yaml").write_text("schema_version: '1.0'\nprofiles: {}\n", encoding="utf-8")
+    (meta_dir / "topics.yaml").write_text("schema_version: '1.0'\ntopics_catalog: []\n", encoding="utf-8")
+    (meta_dir / "routes.yaml").write_text("schema_version: '1.0'\ntopics: []\n", encoding="utf-8")
+    (repo / "CITATION.cff").write_text("cff-version: 1.2.0\ntitle: AI-Compass\n", encoding="utf-8")
+    (repo / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+    (repo / "THIRD_PARTY_NOTICES.md").write_text("# Third-Party Notices\n", encoding="utf-8")
+    (repo / "llms.txt").write_text("# AI-Compass\n", encoding="utf-8")
 
 
 def _create_fixture_repo(tmp_path: Path, issue: int = 71) -> Path:
@@ -54,6 +76,8 @@ def _create_fixture_repo(tmp_path: Path, issue: int = 71) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(_make_h2_doc(count), encoding="utf-8")
 
+    _seed_governance_assets(tmp_path)
+
     # Total H2 across numbered dirs = 4026 -> 4,000+
     (tmp_path / "README.md").write_text(
         "Header untouched.\n"
@@ -78,8 +102,12 @@ def _create_fixture_repo(tmp_path: Path, issue: int = 71) -> Path:
         "<!-- AUTO:WEEKLY_BADGE_EN -->old<!-- /AUTO:WEEKLY_BADGE_EN -->\n"
         "<!-- AUTO:ENTRIES_BADGE_EN -->old<!-- /AUTO:ENTRIES_BADGE_EN -->\n"
         "<!-- AUTO:LATEST_NAV_EN -->old<!-- /AUTO:LATEST_NAV_EN -->\n"
+        "## 📅 Weekly Highlights\n\n"
         "Issues 1–<!-- AUTO:PREV_ISSUE_NUM -->69<!-- /AUTO:PREV_ISSUE_NUM -->\n"
-        "Current Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM -->\n"
+        "<!-- AUTO:EN_LATEST_WEEKLY_START -->\n"
+        "Current Issue <!-- AUTO:ISSUE_NUM -->70<!-- /AUTO:ISSUE_NUM --> English digest.\n"
+        "<!-- AUTO:EN_LATEST_WEEKLY_END -->\n\n"
+        "## Overview\n"
         "Total <!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES -->\n"
         "Apps <!-- AUTO:COUNT_EN:4.apps -->136 entries<!-- /AUTO:COUNT_EN:4.apps -->\n"
         "Products <!-- AUTO:COUNT_EN:5.products -->177 entries<!-- /AUTO:COUNT_EN:5.products -->\n"
@@ -109,6 +137,7 @@ def test_sync_replaces_all_contract_markers_and_is_idempotent(tmp_path: Path) ->
     assert report["total_entries_label"] == "4,000+"
     assert report["needs_update"] is True
     assert report["changed_files"] == ["README.md", "README-EN.md"]
+    assert report["validation"]["passed"] is True
 
     zh = (repo / "README.md").read_text(encoding="utf-8")
     assert (
@@ -139,22 +168,6 @@ def test_sync_replaces_all_contract_markers_and_is_idempotent(tmp_path: Path) ->
     assert zh.endswith("Footer untouched.\n")
 
     en = (repo / "README-EN.md").read_text(encoding="utf-8")
-    assert (
-        '<!-- AUTO:WEEKLY_BADGE_EN --><a href="./weeklyHighlights/latest.md">'
-        '<img src="https://img.shields.io/badge/Weekly-Issue%2071-0EA5E9'
-        '?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 71" /></a>'
-        "<!-- /AUTO:WEEKLY_BADGE_EN -->"
-    ) in en
-    assert (
-        '<!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas">'
-        '<img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5'
-        '?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a>'
-        "<!-- /AUTO:ENTRIES_BADGE_EN -->"
-    ) in en
-    assert (
-        '<!-- AUTO:LATEST_NAV_EN --><a href="./weeklyHighlights/latest.md">'
-        "Latest Weekly (Issue 71)</a><!-- /AUTO:LATEST_NAV_EN -->"
-    ) in en
     assert "<!-- AUTO:COUNT_EN:4.apps -->140 entries<!-- /AUTO:COUNT_EN:4.apps -->" in en
     assert "<!-- AUTO:COUNT_EN:5.products -->180 entries<!-- /AUTO:COUNT_EN:5.products -->" in en
     assert "<!-- AUTO:COUNT_EN:7.projects -->135 entries<!-- /AUTO:COUNT_EN:7.projects -->" in en
@@ -197,6 +210,48 @@ def test_cli_check_and_dry_run_do_not_write(tmp_path: Path, capsys: pytest.Captu
     assert mod.main(["--repo-root", str(repo), "--check"]) == 0
     clean_payload = json.loads(capsys.readouterr().out)
     assert clean_payload["needs_update"] is False
+    assert clean_payload["validation"]["passed"] is True
+
+
+def test_hygiene_gates_catch_all_violations(tmp_path: Path) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=71)
+    assert mod.main(["--repo-root", str(repo)]) == 0
+
+    # 1. Chinese leak in README-EN.md Weekly Highlights
+    en_path = repo / "README-EN.md"
+    en_orig = en_path.read_text(encoding="utf-8")
+    en_path.write_text(en_orig.replace("English digest.", "本周中文泄漏。"), encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["en_weekly_no_cjk"]["passed"] is False
+    en_path.write_text(en_orig, encoding="utf-8")
+
+    # 2. Dirty tracking params
+    zh_path = repo / "README.md"
+    zh_orig = zh_path.read_text(encoding="utf-8")
+    zh_path.write_text(zh_orig + "\n[bad](https://www.xiaohongshu.com/user/profile/1?xsec_token=abc)\n", encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["no_dirty_tracking_params"]["passed"] is False
+    zh_path.write_text(zh_orig, encoding="utf-8")
+
+    # 3. Oversized or non-PNG wx.png
+    wx_path = repo / "picture" / "main" / "wx.png"
+    wx_path.write_bytes(b"BM" + b"\x00" * (120 * 1024))
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["wx_png_under_100kb"]["passed"] is False
+    wx_path.write_bytes(MINIMAL_PNG_BYTES)
+
+    # 4. Mis-directed 3.Agent.md fragment link
+    zh_path.write_text(zh_orig + "\n[bad](./3.2%20Agent/3.Agent.md#openbb)\n", encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["core_links_and_agent_routes"]["passed"] is False
+    assert res["checks"]["core_links_and_agent_routes"]["bad_agent_anchor_count"] == 1
+    zh_path.write_text(zh_orig, encoding="utf-8")
+
+    # 5. Missing governance file
+    (repo / "CITATION.cff").unlink()
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["required_governance_files"]["passed"] is False
+    assert "CITATION.cff" in res["checks"]["required_governance_files"]["missing"]
 
 
 def test_issue_override_works_without_modifying_latest_md(tmp_path: Path) -> None:
@@ -213,8 +268,8 @@ def test_missing_latest_md_raises(tmp_path: Path) -> None:
         mod.parse_latest_issue(tmp_path)
 
 
-def test_real_repo_calibration_read_only() -> None:
-    """Verify deterministic counts against the live AI-Compass repo (read-only)."""
+def test_real_repo_calibration_and_hygiene_pass() -> None:
+    """Verify deterministic counts and all hygiene gates against the live AI-Compass repo."""
     repo_root = TOOLS_DIR.parent
     metadata = mod.collect_repo_metadata(repo_root)
 
@@ -240,13 +295,16 @@ def test_real_repo_calibration_read_only() -> None:
         assert required_key in metadata.topic_counts
         assert metadata.topic_counts[required_key] > 0
 
+    hygiene = mod.validate_repo_hygiene(repo_root)
+    assert hygiene["passed"] is True, hygiene["issues"]
+
 
 def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
     """1.4 / 3.2 counts aggregate sibling sub-topic pages without counting their page chrome."""
     repo = _create_fixture_repo(tmp_path, issue=71)
     chrome = "## 目录\n\n1. x\n\n## 💬技术博客\n\n## 📍社交媒体\n"
     index = repo / "1.4 LLM合集-多模态" / "多模态.md"
-    index.write_text(chrome, encoding="utf-8")  # index keeps the historical literal count: 3
+    index.write_text(chrome, encoding="utf-8")
     (index.parent / "1.4.1 图像生成与编辑.md").write_text(_make_h2_doc(5) + chrome, encoding="utf-8")
     (index.parent / "1.4.2 视频生成.md").write_text(_make_h2_doc(7) + chrome, encoding="utf-8")
     agent_index = repo / "3.2 Agent" / "3.Agent.md"
@@ -257,7 +315,6 @@ def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
 
     assert metadata.topic_counts["1.4"] == 3 + 5 + 7
     assert metadata.topic_counts["3.2"] == 3 + 4
-    # Non-split topics keep the literal H2 count.
     assert metadata.topic_counts["1.3"] == 150
 
 

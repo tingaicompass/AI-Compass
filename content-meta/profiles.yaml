@@ -1,0 +1,242 @@
+schema_version: "1.0"
+updated_at: "2026-12-24"
+policy:
+  tracking_params_forbidden:
+    - "xsec_token"
+    - "xsec_source"
+    - "share_token"
+    - "share_id"
+    - "spm"
+    - "utm_source"
+    - "utm_medium"
+    - "utm_campaign"
+    - "tt_from"
+    - "apptime"
+  note: "Only clean, stable canonical URLs may be listed as verified. Unverified or dirty-token URLs must remain status: pending_verification with url: null until manually confirmed."
+
+profiles:
+  github_repo:
+    platform: "GitHub"
+    category: "canonical_hub"
+    display_name: "tingaicompass/AI-Compass"
+    url: "https://github.com/tingaicompass/AI-Compass"
+    status: "verified"
+
+  github_user:
+    platform: "GitHub"
+    category: "canonical_hub"
+    display_name: "tingaicompass"
+    url: "https://github.com/tingaicompass"
+    status: "verified"
+
+  bilingual_site:
+    platform: "GitHub Pages (Astro)"
+    category: "canonical_hub"
+    display_name: "AI Compass 双语官网"
+    url: "https://tingaicompass.github.io/AI-Compass/"
+    status: "planned_pages_url"
+    note: "Target canonical homepage once GitHub Pages for AI-Compass/site is enabled."
+
+  host_root_site:
+    platform: "GitHub Pages (Root)"
+    category: "canonical_hub"
+    display_name: "tingaicompass.github.io"
+    url: "https://tingaicompass.github.io/"
+    status: "planned_pages_url"
+    note: "Host-root repository carrying /robots.txt, /llms.txt, and zero-JS entity hub."
+
+  gitee_mirror:
+    platform: "Gitee"
+    category: "canonical_hub"
+    display_name: "tingaicompass/ai-compass"
+    url: "https://gitee.com/tingaicompass/ai-compass"
+    status: "verified"
+
+  wechat_official_account:
+    platform: "微信公众号"
+    category: "community"
+    display_name: "汀丶人工智能"
+    url: null
+    local_asset: "picture/main/wx.png"
+    status: "verified"
+    note: "Scan local QR asset picture/main/wx.png or search 汀丶人工智能 in WeChat."
+
+  zsxq:
+    platform: "知识星球"
+    category: "community"
+    display_name: "AI Compass 知识星球"
+    url: "https://t.zsxq.com/Tj1eS"
+    local_asset: "picture/minor/KnowledgePlanet.md"
+    status: "verified"
+
+  zhihu:
+    platform: "知乎"
+    category: "blog_and_qa"
+    display_name: "汀丶人工智能"
+    url: "https://www.zhihu.com/people/tingaicompass"
+    columns:
+      ai_llm: "https://www.zhihu.com/column/c_1799759628948598785"
+      coding: "https://www.zhihu.com/column/c_2020543492816925592"
+      llm_interview: "https://www.zhihu.com/column/c_1964419775628312859"
+    status: "verified"
+
+  juejin:
+    platform: "稀土掘金"
+    category: "blog"
+    display_name: "汀丶人工智能"
+    url: "https://juejin.cn/user/4020284493662029"
+    status: "verified"
+
+  csdn:
+    platform: "CSDN"
+    category: "blog"
+    display_name: "汀丶人工智能"
+    url: "https://blog.csdn.net/sinat_39620217"
+    columns:
+      llm_interview: "https://blog.csdn.net/sinat_39620217/category_12620122.html"
+    status: "verified"
+
+  cnblogs:
+    platform: "博客园"
+    category: "tech_blog"
+    display_name: "汀丶人工智能"
+    url: "https://www.cnblogs.com/ting1"
+    status: "verified"
+
+  cto51:
+    platform: "51CTO"
+    category: "tech_blog"
+    display_name: "汀丶人工智能"
+    url: "https://blog.51cto.com/u_15485092"
+    status: "verified"
+
+  segmentfault:
+    platform: "SegmentFault 思否"
+    category: "tech_blog"
+    display_name: "汀丶人工智能"
+    url: "https://segmentfault.com/u/ting_61d6d9790dee8"
+    status: "verified"
+
+  tencentcloud:
+    platform: "腾讯云开发者社区"
+    category: "cloud_blog"
+    display_name: "汀丶人工智能"
+    url: "https://cloud.tencent.com/developer/user/9360375"
+    status: "verified"
+
+  volcengine:
+    platform: "火山引擎开发者社区"
+    category: "cloud_blog"
+    display_name: "汀丶人工智能"
+    url: "https://developer.volcengine.com/user/4399591860738825"
+    status: "verified"
+
+  cosmoplat:
+    platform: "卡奥斯开源社区"
+    category: "cloud_blog"
+    display_name: "汀丶人工智能"
+    url: "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0"
+    status: "verified"
+
+  bilibili:
+    platform: "Bilibili"
+    category: "video"
+    display_name: "汀丶人工智能"
+    url: "https://space.bilibili.com/15273386"
+    status: "verified"
+
+  xiaohongshu:
+    platform: "小红书"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"
+    status: "verified"
+    note: "Cleaned of xsec_token and app_share parameters."
+
+  douyin:
+    platform: "抖音"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE"
+    status: "verified"
+    note: "Canonical sec_uid profile URL cleaned from v.douyin.com shortlink redirect."
+
+  weibo:
+    platform: "微博"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: "https://weibo.com/u/6225151558"
+    status: "verified"
+
+  youtube:
+    platform: "YouTube"
+    category: "video_overseas"
+    display_name: "AI Compass"
+    url: "https://www.youtube.com/@tingting-b7p"
+    status: "verified"
+    note: "Verified via oEmbed; confirm whether to rename handle to a brand handle."
+
+  x_twitter:
+    platform: "X (Twitter)"
+    category: "social_overseas"
+    display_name: "AI Compass"
+    url: "https://x.com/tingtin78355811"
+    status: "verified"
+    note: "Verified active account; confirm whether to rename handle to a brand handle."
+
+  tiktok:
+    platform: "TikTok"
+    category: "video_overseas"
+    display_name: "AI Compass"
+    url: "https://www.tiktok.com/@ai_compass_ai"
+    status: "verified"
+
+  toutiao:
+    platform: "今日头条"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+    note: "Legacy mobile share_token link removed; fill clean desktop https://www.toutiao.com/c/user/token/.../ URL after verification."
+
+  wechat_channels:
+    platform: "微信视频号"
+    category: "video"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+
+  kuaishou:
+    platform: "快手"
+    category: "video"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+
+  baijiahao:
+    platform: "百家号"
+    category: "blog"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+
+  aliyun:
+    platform: "阿里云开发者社区"
+    category: "cloud_blog"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+
+  infoq:
+    platform: "InfoQ 写作社区"
+    category: "tech_blog"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "pending_verification"
+
+  podcasts:
+    platform: "AI Compass 双人技术播客（公众号 / 小红书 / 头条音频）"
+    category: "podcast"
+    display_name: "AI Compass 技术播客"
+    url: null
+    status: "pending_verification"

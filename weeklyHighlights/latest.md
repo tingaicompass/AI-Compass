@@ -1,19 +1,19 @@
 ---
 id: weekly-highlights-latest
 type: pointer
-latest_issue: 71
-latest_file: ./71.md
-latest_title: AI Compass前沿速览：Claude Opus 5.6、Mistral 5 与 Muse Glimmer 1.5 把推理与开放权重拉回可控成本，GPT-6.2 Cyber 与 Opensky 把智能体安全推入攻防
-published_at: 2026-12-21
-last_updated: 2026-12-23
+latest_issue: 72
+latest_file: ./72.md
+latest_title: AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线
+published_at: 2026-12-25
+last_updated: 2026-12-25
 ---
 
 # weeklyHighlights 最新一期
 
-- 最新期数：71
-- 发布时间：2026-12-21
-- 文件入口：[71.md](./71.md)
-- 标题：AI Compass前沿速览：Claude Opus 5.6、Mistral 5 与 Muse Glimmer 1.5 把推理与开放权重拉回可控成本，GPT-6.2 Cyber 与 Opensky 把智能体安全推入攻防
+- 最新期数：72
+- 发布时间：2026-12-25
+- 文件入口：[72.md](./72.md)
+- 标题：AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线
 
 ## AI 使用建议
 

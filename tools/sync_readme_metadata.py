@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize dynamic badges, issue numbers, and module entry counts in README files.
+"""Synchronize dynamic badges, issue numbers, module entry counts, and hygiene gates in README files.
 
 Counting calibration (verified against the AI-Compass repository v1 baseline):
 - Per-topic counts (`TOPIC_COUNT_PATHS`): exact count of Markdown level-2 headings
@@ -15,6 +15,16 @@ Counting calibration (verified against the AI-Compass repository v1 baseline):
   excluding the repeated page chrome (`目录` / `💬技术博客` / `📍社交媒体`) on the split
   sub-topic pages of 1.4 / 3.2. After the weekly-section pseudo-H2 cleanup it is 3,890 at
   Issue 70, floored to the nearest hundred (`3,800+`) when >= 100.
+
+Hygiene validation (`--check`):
+- Verifies README-EN.md Weekly Highlights section contains zero leaked Chinese prose.
+- Verifies external links in READMEs and `content-meta/profiles.yaml` have zero dirty tracking
+  parameters (`xsec_token`, `share_token`, `spm=`).
+- Verifies `picture/main/wx.png` is a valid PNG smaller than 100KB (`< 102400` bytes).
+- Verifies relative links in READMEs resolve to existing paths and contain no broken
+  `3.Agent.md#<anchor>` jumps to migrated sub-topic items.
+- Verifies required metadata and governance files (`content-meta/*.yaml`, `CITATION.cff`,
+  `LICENSE`, `THIRD_PARTY_NOTICES.md`, `llms.txt`) exist and are well-formed.
 """
 from __future__ import annotations
 
@@ -24,7 +34,12 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover - optional fallback if PyYAML is absent
+    yaml = None  # type: ignore[assignment]
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
@@ -60,12 +75,6 @@ TOPIC_COUNT_PATHS: dict[str, str] = {
     "11.skills": "11.Skills/11.skills.md",
 }
 
-# Topics split into sub-topic files: the key's count aggregates the H2 entries of every
-# `.md` file sitting next to the index file listed in `TOPIC_COUNT_PATHS`.
-# - The index page keeps the historical literal `^##\\s+` count (its own `## 目录` and footer
-#   headings), so the old baseline is preserved and the README count never drops because of the split.
-# - Sub-topic pages are counted by entries only: the standard chrome headings
-#   (`PAGE_CHROME_H2`) repeated on every sub page are excluded to avoid inflating the metric.
 DIRECTORY_AGGREGATED_TOPICS = frozenset({"1.4", "3.2"})
 
 SIMPLE_MARKER_PATTERN = re.compile(
@@ -77,6 +86,28 @@ COUNT_MARKER_PATTERN = re.compile(
     r"(.*?)"
     r"(<!-- /AUTO:COUNT_(?P=lang):(?P=key) -->)",
     re.DOTALL,
+)
+
+# Hygiene validation constants.
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+WX_PNG_REL_PATH = "picture/main/wx.png"
+WX_PNG_MAX_BYTES = 100 * 1024  # 100 KiB
+DIRTY_LINK_PATTERN = re.compile(
+    r"https?://[^\s)\">]*(?:[?&](?:xsec_token|share_token|spm)=)[^\s)\">]*",
+    re.IGNORECASE,
+)
+CJK_CHAR_PATTERN = re.compile(r"[\u4e00-\u9fff]")
+MARKDOWN_OR_HTML_LINK_PATTERN = re.compile(r'(?:\]\(|href=")(?P<target>[^)"]+)')
+MD_LINK_TARGET_STRIP_PATTERN = re.compile(r"\]\([^)]+\)")
+REQUIRED_GOVERNANCE_FILES: tuple[str, ...] = (
+    "content-meta/entities.yaml",
+    "content-meta/profiles.yaml",
+    "content-meta/topics.yaml",
+    "content-meta/routes.yaml",
+    "CITATION.cff",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "llms.txt",
 )
 
 
@@ -165,8 +196,6 @@ def collect_repo_metadata(
         if target.is_file():
             topic_counts[key] = count_topic_h2(target, aggregate_dir=key in DIRECTORY_AGGREGATED_TOPICS)
 
-    # Sub-topic pages of directory-aggregated topics are counted without their page chrome
-    # (`目录` / `💬技术博客` / `📍社交媒体`), consistent with the per-topic counts above.
     subpages: set[Path] = set()
     for key in DIRECTORY_AGGREGATED_TOPICS:
         index_path = (resolved_root / TOPIC_COUNT_PATHS[key]).resolve() if key in TOPIC_COUNT_PATHS else None
@@ -272,6 +301,181 @@ def apply_readme_metadata(text: str, metadata: RepoMetadata) -> tuple[str, int]:
     return updated, replacements
 
 
+def _extract_en_weekly_section(text: str) -> str:
+    """Return the Weekly Highlights section (past issues + latest digest) of README-EN.md."""
+    chunks: list[str] = []
+    heading_match = re.search(r"^##\s+📅\s*Weekly Highlights\b.*$", text, re.MULTILINE)
+    if heading_match:
+        rest = text[heading_match.start():]
+        next_h2 = re.search(r"^##\s+", rest[heading_match.end() - heading_match.start():], re.MULTILINE)
+        if next_h2:
+            chunks.append(rest[: (heading_match.end() - heading_match.start()) + next_h2.start()])
+        else:
+            chunks.append(rest)
+    auto_match = re.search(
+        r"<!-- AUTO:EN_LATEST_WEEKLY_START -->(.*?)<!-- AUTO:EN_LATEST_WEEKLY_END -->",
+        text,
+        re.DOTALL,
+    )
+    if auto_match and auto_match.group(1) not in "\n".join(chunks):
+        chunks.append(auto_match.group(1))
+    return "\n".join(chunks)
+
+
+def validate_repo_hygiene(
+    repo_root: Path,
+    *,
+    target_files: tuple[str, ...] = DEFAULT_TARGET_FILES,
+) -> dict[str, object]:
+    """Run deterministic repository hygiene checks required by `--check`."""
+    resolved_root = repo_root.expanduser().resolve()
+    issues: list[dict[str, str]] = []
+    checks: dict[str, dict[str, object]] = {}
+
+    # 1. README-EN.md weekly section must have zero Chinese prose leakage.
+    en_leaks: list[str] = []
+    en_path = resolved_root / "README-EN.md"
+    if en_path.is_file():
+        weekly_block = _extract_en_weekly_section(en_path.read_text(encoding="utf-8"))
+        for raw_line in weekly_block.splitlines():
+            # Strip link URL targets so historical filenames like `./weeklyHighlights/5.趣味应用.md` do not false-positive.
+            visible = MD_LINK_TARGET_STRIP_PATTERN.sub("]", raw_line)
+            if CJK_CHAR_PATTERN.search(visible):
+                en_leaks.append(visible.strip()[:100])
+    if en_leaks:
+        issues.append({
+            "check": "en_weekly_no_cjk",
+            "path": "README-EN.md",
+            "detail": f"Found {len(en_leaks)} line(s) with Chinese text in Weekly Highlights: {en_leaks[0]}",
+        })
+    checks["en_weekly_no_cjk"] = {"passed": not en_leaks, "leak_count": len(en_leaks)}
+
+    # 2. Zero dirty tracking parameters (xsec_token / share_token / spm=) in READMEs & profiles.yaml.
+    dirty_hits: list[dict[str, str]] = []
+    scan_paths = [*target_files, "content-meta/profiles.yaml"]
+    for rel_path in scan_paths:
+        target = resolved_root / rel_path
+        if not target.is_file():
+            continue
+        content = target.read_text(encoding="utf-8")
+        for match in DIRTY_LINK_PATTERN.findall(content):
+            dirty_hits.append({"path": rel_path, "url": match})
+            issues.append({
+                "check": "no_dirty_tracking_params",
+                "path": rel_path,
+                "detail": f"Dirty tracking parameter in URL: {match[:120]}",
+            })
+    checks["no_dirty_tracking_params"] = {"passed": not dirty_hits, "dirty_count": len(dirty_hits)}
+
+    # 3. picture/main/wx.png exists, is a genuine PNG, and is < 100KB.
+    wx_path = resolved_root / WX_PNG_REL_PATH
+    wx_ok = False
+    wx_size: int | None = None
+    wx_is_png = False
+    if not wx_path.is_file():
+        issues.append({
+            "check": "wx_png_under_100kb",
+            "path": WX_PNG_REL_PATH,
+            "detail": "Missing picture/main/wx.png",
+        })
+    else:
+        raw_bytes = wx_path.read_bytes()
+        wx_size = len(raw_bytes)
+        wx_is_png = raw_bytes.startswith(PNG_SIGNATURE)
+        wx_ok = wx_is_png and wx_size < WX_PNG_MAX_BYTES
+        if not wx_is_png:
+            issues.append({
+                "check": "wx_png_under_100kb",
+                "path": WX_PNG_REL_PATH,
+                "detail": "picture/main/wx.png does not have a valid PNG file signature",
+            })
+        if wx_size >= WX_PNG_MAX_BYTES:
+            issues.append({
+                "check": "wx_png_under_100kb",
+                "path": WX_PNG_REL_PATH,
+                "detail": f"picture/main/wx.png is {wx_size} bytes (>= {WX_PNG_MAX_BYTES} bytes limit)",
+            })
+    checks["wx_png_under_100kb"] = {
+        "passed": wx_ok,
+        "bytes": wx_size,
+        "is_png": wx_is_png,
+        "limit_bytes": WX_PNG_MAX_BYTES,
+    }
+
+    # 4. Core relative links exist and zero mis-directed `3.Agent.md#<anchor>` jumps.
+    broken_links: list[dict[str, str]] = []
+    bad_agent_links: list[dict[str, str]] = []
+    for rel_name in target_files:
+        path = resolved_root / rel_name
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for match in MARKDOWN_OR_HTML_LINK_PATTERN.finditer(text):
+            raw_target = match.group("target").strip()
+            if not raw_target or raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            file_part, _, frag = raw_target.partition("#")
+            decoded_file = unquote(file_part)
+            if decoded_file.endswith("3.Agent.md") and frag:
+                bad_agent_links.append({"path": rel_name, "target": raw_target})
+                issues.append({
+                    "check": "core_links_and_agent_routes",
+                    "path": rel_name,
+                    "detail": f"Mis-directed 3.Agent.md fragment link (use 3.2.1-3.2.8 sub-topic): {raw_target}",
+                })
+            resolved_target = (path.parent / decoded_file).resolve()
+            if not resolved_target.exists():
+                broken_links.append({"path": rel_name, "target": raw_target})
+                issues.append({
+                    "check": "core_links_and_agent_routes",
+                    "path": rel_name,
+                    "detail": f"Broken relative link: {raw_target}",
+                })
+    checks["core_links_and_agent_routes"] = {
+        "passed": not broken_links and not bad_agent_links,
+        "broken_count": len(broken_links),
+        "bad_agent_anchor_count": len(bad_agent_links),
+    }
+
+    # 5. Required governance & metadata files present and valid.
+    missing_gov: list[str] = []
+    invalid_yaml: list[str] = []
+    for rel_path in REQUIRED_GOVERNANCE_FILES:
+        target = resolved_root / rel_path
+        if not target.is_file() or not target.read_text(encoding="utf-8", errors="ignore").strip():
+            missing_gov.append(rel_path)
+            issues.append({
+                "check": "required_governance_files",
+                "path": rel_path,
+                "detail": f"Required metadata/governance file missing or empty: {rel_path}",
+            })
+            continue
+        if yaml is not None and target.suffix in {".yaml", ".yml", ".cff"}:
+            try:
+                loaded = yaml.safe_load(target.read_text(encoding="utf-8"))
+                if not isinstance(loaded, dict):
+                    raise ValueError("top-level YAML value must be a mapping")
+            except Exception as exc:
+                invalid_yaml.append(rel_path)
+                issues.append({
+                    "check": "required_governance_files",
+                    "path": rel_path,
+                    "detail": f"Invalid YAML in {rel_path}: {exc}",
+                })
+    checks["required_governance_files"] = {
+        "passed": not missing_gov and not invalid_yaml,
+        "missing": missing_gov,
+        "invalid_yaml": invalid_yaml,
+    }
+
+    return {
+        "passed": len(issues) == 0,
+        "issue_count": len(issues),
+        "issues": issues,
+        "checks": checks,
+    }
+
+
 def sync_readme_metadata(
     repo_root: Path = DEFAULT_REPO_ROOT,
     *,
@@ -311,6 +515,8 @@ def sync_readme_metadata(
             "replacements": replacement_count,
         }
 
+    validation = validate_repo_hygiene(resolved_root, target_files=target_files)
+
     return {
         "repo_root": str(resolved_root),
         "latest_issue": metadata.latest_issue,
@@ -321,6 +527,7 @@ def sync_readme_metadata(
         "files": file_reports,
         "changed_files": changed_files,
         "needs_update": bool(changed_files),
+        "validation": validation,
         "dry_run": dry_run,
         "check": check,
     }
@@ -330,7 +537,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Synchronize AUTO-marked weekly badges, issue numbers, total entries, "
-            "and per-topic counts in README.md and README-EN.md."
+            "and per-topic counts in README.md and README-EN.md, and run hygiene checks."
         )
     )
     parser.add_argument(
@@ -347,7 +554,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Check whether README files are out of sync without writing; exit 1 if updates are needed.",
+        help="Verify README sync and repository hygiene without writing; exit 1 on drift or violations.",
     )
     parser.add_argument(
         "--dry-run",
@@ -371,7 +578,9 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if args.check and report["needs_update"]:
+    validation = report.get("validation")
+    hygiene_failed = isinstance(validation, dict) and not validation.get("passed", True)
+    if args.check and (report["needs_update"] or hygiene_failed):
         return 1
     return 0
 

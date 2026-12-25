@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use AI-Compass in your research, engineering workflow, or documentation, please cite it using the metadata below."
+type: software
+title: "AI-Compass: Full-Stack AI Navigation, Weekly Frontier Digests, and Coding Agent Knowledge Ecosystem"
+authors:
+  - name: "AI Compass (tingaicompass / 汀丶人工智能)"
+    alias: "tingaicompass"
+repository-code: "https://github.com/tingaicompass/AI-Compass"
+url: "https://tingaicompass.github.io/AI-Compass/"
+abstract: "AI-Compass is a systematically curated, weekly-evolving bilingual AI knowledge ecosystem spanning foundation models, multimodal AI, agents, RAG, MCP/A2A protocols, inference/training infrastructure, original engineering guides, and a mountable Coding Agent local knowledge-base skill."
+keywords:
+  - "artificial-intelligence"
+  - "large-language-models"
+  - "ai-agents"
+  - "rag"
+  - "mcp"
+  - "multimodal"
+  - "coding-agent-skill"
+  - "knowledge-base"
+license: MIT
+date-released: "2026-12-24"
