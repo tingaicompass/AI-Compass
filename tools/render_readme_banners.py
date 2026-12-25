@@ -775,30 +775,40 @@ def render_banners(config_path: Path, only_ids: set[str] | None = None) -> list[
             executable_path=CHROME_EXECUTABLE,
             headless=True,
         )
-        context = browser.new_context(
-            viewport={"width": width, "height": height},
-            device_scale_factor=scale,
-        )
-        page = context.new_page()
+        context = None
+        try:
+            context = browser.new_context(
+                viewport={"width": width, "height": height},
+                device_scale_factor=scale,
+            )
+            page = context.new_page()
 
-        for banner in selected:
-            raw_path = RAW_DIR / banner["raw_bg"]
-            bg_uri = encode_backdrop_data_uri(raw_path)
-            builder = builders[banner["layout"]]
+            for banner in selected:
+                raw_path = RAW_DIR / banner["raw_bg"]
+                bg_uri = encode_backdrop_data_uri(raw_path)
+                builder = builders[banner["layout"]]
 
-            for lang in ("zh", "en"):
-                spec = banner[lang]
-                html_doc = builder(canvas, banner, spec, lang, bg_uri)
-                page.set_content(html_doc, wait_until="load")
-                raw_png = page.screenshot(
-                    type="png",
-                    clip={"x": 0, "y": 0, "width": width, "height": height},
-                )
-                out_path = BANNERS_DIR / spec["output"]
-                size = optimize_png_bytes(raw_png, out_path)
-                rendered.append((spec["output"], size))
-
-        browser.close()
+                for lang in ("zh", "en"):
+                    spec = banner[lang]
+                    html_doc = builder(canvas, banner, spec, lang, bg_uri)
+                    page.set_content(html_doc, wait_until="load")
+                    raw_png = page.screenshot(
+                        type="png",
+                        clip={"x": 0, "y": 0, "width": width, "height": height},
+                    )
+                    out_path = BANNERS_DIR / spec["output"]
+                    size = optimize_png_bytes(raw_png, out_path)
+                    rendered.append((spec["output"], size))
+        finally:
+            if context is not None:
+                try:
+                    context.close()
+                except Exception:
+                    pass
+            try:
+                browser.close()
+            except Exception:
+                pass
 
     return rendered
 

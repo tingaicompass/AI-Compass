@@ -1,0 +1,95 @@
+schema_version: "1.0"
+updated_at: "2026-12-24"
+
+canonical_brand:
+  display_name_bilingual: "AI Compass（开源项目 AI-Compass · 汀丶人工智能）"
+  display_name_zh: "AI Compass（汀丶人工智能）"
+  display_name_en: "AI Compass (AI-Compass)"
+  project_name: "AI-Compass"
+  maintainer_handle: "tingaicompass"
+  maintainer_brand_zh: "汀丶人工智能"
+  maintainer_brand_en: "Ting AI Compass"
+  protected_entities:
+    - "AI-Compass"
+    - "AI Compass"
+    - "汀丶人工智能"
+    - "tingaicompass"
+
+schema_org:
+  person:
+    "@type": "Person"
+    "@id": "https://tingaicompass.github.io/#person"
+    name: "汀丶人工智能"
+    alternateName:
+      - "AI Compass"
+      - "Ting AI Compass"
+      - "tingaicompass"
+    url: "https://tingaicompass.github.io/"
+    description: "Maintainer of AI-Compass, an open-source full-stack AI navigation, weekly frontier digest, and Coding Agent knowledge-base ecosystem."
+    sameAs:
+      - "https://github.com/tingaicompass"
+      - "https://gitee.com/tingaicompass"
+      - "https://www.zhihu.com/people/tingaicompass"
+      - "https://juejin.cn/user/4020284493662029"
+      - "https://blog.csdn.net/sinat_39620217"
+      - "https://www.cnblogs.com/ting1"
+      - "https://blog.51cto.com/u_15485092"
+      - "https://segmentfault.com/u/ting_61d6d9790dee8"
+      - "https://cloud.tencent.com/developer/user/9360375"
+      - "https://developer.volcengine.com/user/4399591860738825"
+      - "https://space.bilibili.com/15273386"
+      - "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"
+      - "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE"
+      - "https://weibo.com/u/6225151558"
+      - "https://www.youtube.com/@tingting-b7p"
+      - "https://x.com/tingtin78355811"
+      - "https://www.tiktok.com/@ai_compass_ai"
+
+  creative_work:
+    "@type": "SoftwareSourceCode"
+    "@id": "https://tingaicompass.github.io/AI-Compass/#project"
+    name: "AI-Compass"
+    alternateName:
+      - "AI Compass"
+      - "AI-Compass 全栈 AI 技术导航与知识生态系统"
+    codeRepository: "https://github.com/tingaicompass/AI-Compass"
+    url: "https://github.com/tingaicompass/AI-Compass"
+    sameAs:
+      - "https://gitee.com/tingaicompass/ai-compass"
+      - "https://tingaicompass.github.io/AI-Compass/"
+    author:
+      "@id": "https://tingaicompass.github.io/#person"
+    license:
+      code: "https://opensource.org/licenses/MIT"
+      original_documentation: "https://creativecommons.org/licenses/by/4.0/"
+    inLanguage:
+      - "zh-CN"
+      - "en"
+    keywords:
+      - "AI-Compass"
+      - "LLM"
+      - "AI Agents"
+      - "RAG"
+      - "MCP"
+      - "Multimodal"
+      - "Coding Agent Skill"
+
+  website:
+    "@type": "WebSite"
+    "@id": "https://tingaicompass.github.io/AI-Compass/#website"
+    name: "AI Compass"
+    alternateName:
+      - "AI-Compass Bilingual Knowledge Hub"
+      - "AI Compass 双语知识库"
+    url: "https://tingaicompass.github.io/AI-Compass/"
+    host_root: "https://tingaicompass.github.io/"
+    inLanguage:
+      - "zh-CN"
+      - "en"
+    publisher:
+      "@id": "https://tingaicompass.github.io/#person"
+    about:
+      "@id": "https://tingaicompass.github.io/AI-Compass/#project"
+    llms_txt: "https://tingaicompass.github.io/AI-Compass/llms.txt"
+    sitemap: "https://tingaicompass.github.io/AI-Compass/sitemap.xml"
+    video_sitemap: "https://tingaicompass.github.io/AI-Compass/video-sitemap.xml"

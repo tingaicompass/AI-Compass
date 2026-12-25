@@ -1,0 +1,475 @@
+{
+  "schema_version": 2,
+  "issue": 72,
+  "content_sha256": "0b8a8d8b73f044c6112e36305ad4e0dfb10d4c52547a65592ac0e12d8f786531",
+  "items": [
+    {
+      "section_id": "item-6415010758",
+      "title": "IQuest-Q1 实测 – 国产开源模型一句话生成 3D 网页",
+      "weekly_anchor": "item-6415010758",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-012447918d",
+      "title": "Hy World 3 – 腾讯混元团队推出的新一代世界生成模型",
+      "weekly_anchor": "item-012447918d",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+        "anchor": "weekly-item-72-item-012447918d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-3dbc023487",
+      "title": "Martel – 李飞飞World Labs推出的生成式 3D 世界模型",
+      "weekly_anchor": "item-3dbc023487",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+        "anchor": "weekly-item-71-item-041e3eb907"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-93ab20dfb6",
+      "title": "xAI 选定 1.8T looped 模型用于 Grok 4.8",
+      "weekly_anchor": "item-93ab20dfb6",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-105bbbb370",
+      "title": "约 9100 个恶意 AI 智能体技能攻陷 Vercel skills.sh 热门榜，窃取 Windows 密码与加密货币钱包",
+      "weekly_anchor": "item-105bbbb370",
+      "action": "reused",
+      "reused_ref": {
+        "path": "11.Skills/11.skills.md",
+        "anchor": "weekly-item-71-item-6bf2ebea27"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "11.Skills/11.skills.md",
+        "anchor": "weekly-item-72-item-105bbbb370"
+      }
+    },
+    {
+      "section_id": "item-9369235dab",
+      "title": "OpenAI 升级 ChatGPT 与 Codex 声音生成",
+      "weekly_anchor": "item-9369235dab",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-72-item-9369235dab"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-de57deae32",
+      "title": "OpenAI 宣布 ChatGPT 等停止支持 Intel Mac",
+      "weekly_anchor": "item-de57deae32",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-0937ec78df",
+      "title": "可灵 Kling 4.5 Preview 登顶文生视频与图生视频双榜单",
+      "weekly_anchor": "item-0937ec78df",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-71-item-e8043d3fc9"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-72-item-0937ec78df"
+      }
+    },
+    {
+      "section_id": "item-6df8dd54f4",
+      "title": "Claude Code 演示 /batch 命令并行处理大型代码任务",
+      "weekly_anchor": "item-6df8dd54f4",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-72-item-6df8dd54f4"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ad13c30ac6",
+      "title": "Pydantic AI 教程：在 CI 中设置质量门禁，让 eval 失败时阻止 AI 智能体发布",
+      "weekly_anchor": "item-ad13c30ac6",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-ad13c30ac6"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5b79b6128c",
+      "title": "Claude Code Projects 支持项目间互相发消息",
+      "weekly_anchor": "item-5b79b6128c",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-72-item-5b79b6128c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-97e4cfbb6f",
+      "title": "Anthropic 与数学家合作构建量子拓扑 Lean 黄金库",
+      "weekly_anchor": "item-97e4cfbb6f",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
+        "anchor": "weekly-item-72-item-97e4cfbb6f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-25c52bba3c",
+      "title": "Cognition 实测 Claude Opus 5.6 以 57.6% 居 FrontierCode 2.0 编码榜首",
+      "weekly_anchor": "item-25c52bba3c",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-87a77044bf"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-72-item-25c52bba3c"
+      }
+    },
+    {
+      "section_id": "item-582b19e8da",
+      "title": "OpenAI 发布 GPT-6.2 Cyber，可几乎无需人工介入破解路由器固件",
+      "weekly_anchor": "item-582b19e8da",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-62217df2a4"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-72-item-582b19e8da"
+      }
+    },
+    {
+      "section_id": "item-656d546e66",
+      "title": "美国国会全票通过 S. 6088 AI 芯片出口管制法案，SemiAnalysis 评估半导体供应链冲击",
+      "weekly_anchor": "item-656d546e66",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-f6adb4a2a2",
+      "title": "研究者分享 Gemini 4 医学能力评估结果",
+      "weekly_anchor": "item-f6adb4a2a2",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-f6adb4a2a2"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-5f337e29e9",
+      "title": "Cloudflare 前线复盘：如何防御 AI 驱动的网络攻击",
+      "weekly_anchor": "item-5f337e29e9",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-72-item-5f337e29e9"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-4fdcf4dc6f",
+      "title": "Berkeley RDI 发布 WiREBench 评测 AI 智能体逆向工程 Android 应用能力",
+      "weekly_anchor": "item-4fdcf4dc6f",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-4fdcf4dc6f"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-63894c8ca5",
+      "title": "METR 独立评估 Anthropic 内部数万智能体集群：人类直接指令降至不足 3%，监管存在盲区",
+      "weekly_anchor": "item-63894c8ca5",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-63894c8ca5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-baa31c0d86",
+      "title": "Claude Opus 5.6 在 97 个未公开研究问题基准上得分 76.6%",
+      "weekly_anchor": "item-baa31c0d86",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-87a77044bf"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-72-item-baa31c0d86"
+      }
+    },
+    {
+      "section_id": "item-48f4ff7985",
+      "title": "MiniCPM-o 5.5 – 面壁智能推出的原生全双工全模态Agent",
+      "weekly_anchor": "item-48f4ff7985",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-72-item-48f4ff7985"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        },
+        {
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-41170f97fe",
+      "title": "JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示词诱导智能体执行恶意软件",
+      "weekly_anchor": "item-41170f97fe",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-41170f97fe"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        },
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f6d4709085",
+      "title": "Pydantic AI 如何为智能体选择合适的大语言模型",
+      "weekly_anchor": "item-f6d4709085",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-f6d4709085"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.2 LLM测评榜/1.大模型测评榜.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8ef07adcf5",
+      "title": "Freefall – 免费 MacOS AI 语音操控 Agent，Skydive 开源平替",
+      "weekly_anchor": "item-8ef07adcf5",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-72-item-8ef07adcf5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.0 MCP+A2A/3.MCP+A2A.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e64d6f3d4e",
+      "title": "蚂蚁 inclusionAI 开源终端编码 Agent Ling-Harness",
+      "weekly_anchor": "item-e64d6f3d4e",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-72-item-e64d6f3d4e"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-a79bd77303",
+      "title": "蚂蚁 Venus 团队发布多模态 MoE 智能体模型 Agent-Venus-125BA6B 与 35BA3B",
+      "weekly_anchor": "item-a79bd77303",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-72-item-a79bd77303"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
+        },
+        {
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-185915a5fb",
+      "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
+      "weekly_anchor": "item-185915a5fb",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-185915a5fb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-eda5f8939d",
+      "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
+      "weekly_anchor": "item-eda5f8939d",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-eda5f8939d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-f57b0a9029",
+      "title": "Hy4.1 flash – 腾讯混元开源的轻量化生产力大模型",
+      "weekly_anchor": "item-f57b0a9029",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-72-item-f57b0a9029"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-8c9300fafd",
+      "title": "SenseNova Decision 4B – 商汤开源的全模态决策与定位模型",
+      "weekly_anchor": "item-8c9300fafd",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-72-item-8c9300fafd"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-f62e3f0cd5",
+      "title": "智谱 GLM-5.4 开源发布，首个基于 Loop Transformer 架构的旗舰模型",
+      "weekly_anchor": "item-f62e3f0cd5",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-72-item-f62e3f0cd5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c9c94a653c",
+      "title": "Thinking Machines Lab 研究 Inkling 2 训练中的奖励寻求行为并开源四项评测基准",
+      "weekly_anchor": "item-c9c94a653c",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-72-item-c9c94a653c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.4 RLHF/2.RLHF.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-9d44e10003",
+      "title": "Kimi K3.2 Flash (Max) 登顶 Code Arena: WebDev 开源权重榜，总榜第 5",
+      "weekly_anchor": "item-9d44e10003",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-71-item-20c9f20970"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-72-item-9d44e10003"
+      }
+    },
+    {
+      "section_id": "item-9e4d52734f",
+      "title": "AniShort - AI Short Drama Collaboration Platform",
+      "weekly_anchor": "item-9e4d52734f",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-70-item-9e4d52734f"
+      },
+      "related_topics": []
+    }
+  ],
+  "published_at": "2026-12-25"
+}
