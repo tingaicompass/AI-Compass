@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { videoPages, type VideoCompanionEntry } from '../../../lib/content';
+import { buildVideoCompanionJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return videoPages.zh_videos.map((video) => ({
+    params: { slug: video.slug },
+    props: { video },
+  }));
+}
+
+interface Props {
+  video: VideoCompanionEntry;
+}
+
+const { video } = Astro.props;
+const relPath = `/zh/videos/${video.slug}/`;
+const enRelPath = `/en/videos/${video.slug}/`;
+const baseSelfHref = sitePath(relPath);
+---
+<BaseLayout
+  title={video.title}
+  description={video.description}
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(relPath, enRelPath, relPath)}
+  jsonLd={buildVideoCompanionJsonLd(video, relPath)}
+  switchLangPath={enRelPath}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href={sitePath('/zh/')}>首页</a> / <a href={sitePath('/zh/videos/')}>视频伴生页</a>
+  </nav>
+
+  <section class="hero">
+    <h1>{video.title}</h1>
+    <p class="lead">{video.description}</p>
+    <div class="meta-row">
+      <span class={video.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+        结构化数据：{video.schema_type}
+      </span>
+      <span class="pill">时长：{video.duration_label} ({video.aspect_ratio})</span>
+      <span class="pill">实证来源：{video.source_provenance}</span>
+      <a href={sitePath(enRelPath)}>English Companion Page →</a>
+    </div>
+  </section>
+
+  {video.has_real_embeddable_player && video.embed_url ? (
+    <section aria-labelledby="player-heading">
+      <h2 id="player-heading">嵌入式视频播放器</h2>
+      <div class="video-frame">
+        <iframe
+          src={video.embed_url}
+          title={video.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        />
+      </div>
+      {video.watch_url && (
+        <p class="meta-row">
+          原始观看页：
+          <a href={video.watch_url} rel="noopener noreferrer" target="_blank">
+            {video.watch_url}
+          </a>
+        </p>
+      )}
+    </section>
+  ) : (
+    <section class="honest-notice" aria-labelledby="downgrade-heading">
+      <h2 id="downgrade-heading" style="margin-block-start: 0;">诚实降级声明（TechArticle，未虚构 VideoObject）</h2>
+      <p style="margin-block-end: 0;">
+        本视频仅发布于封闭不可嵌入平台（{video.receipts.map((r) => r.platform).join(' / ') || '闭源视频平台'}），不存在可公开验证的嵌入式 <code>&lt;iframe&gt;</code> 或原生视频流。按 AI-Compass-GEO 诚实性规范，本页不输出 <code>VideoObject</code> 且不进入 <code>video-sitemap.xml</code>，而是以 <code>TechArticle</code> 承载完整章节要点与清洗逐字稿。
+      </p>
+    </section>
+  )}
+
+  <section aria-labelledby="chapters-heading">
+    <h2 id="chapters-heading">章节时间轴与 ?t= 锚点（共 {video.chapters.length} 节）</h2>
+    <ul class="chapter-list">
+      {video.chapters.map((ch) => (
+        <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
+          <div class="meta-row">
+            <a class="pill ok" href={`${baseSelfHref}?t=${ch.start_sec}#chapter-${ch.start_sec}`}>
+              {ch.timestamp} (?t={ch.start_sec})
+            </a>
+            <strong>{ch.title}</strong>
+            {ch.watch_jump_url && (
+              <a href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+                外部播放器直达 {ch.timestamp}
+              </a>
+            )}
+          </div>
+          {ch.summary && <p style="margin-block: 0.45rem 0;">{ch.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="transcript" data-role="transcript" aria-labelledby="transcript-heading">
+    <h2 id="transcript-heading">清洗逐字稿（全文静态 SSR 可检索）</h2>
+    {video.transcript_cues.length > 0 ? (
+      <div>
+        {video.transcript_cues.map((cue) => (
+          <p>
+            <code>[{cue.timestamp}]</code> {cue.text}
+          </p>
+        ))}
+      </div>
+    ) : (
+      <p>{video.cleaned_transcript}</p>
+    )}
+  </section>
+
+  <section style="margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
+    <a href={sitePath('/zh/videos/')}>← 返回视频伴生页列表</a>
+  </section>
+</BaseLayout>

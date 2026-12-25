@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { weeklyPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const overviews = weeklyPages.zh_overviews;
+const issue71 = overviews.find((w) => w.slug === 'issue-71');
+const latestMod = overviews[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="AI Compass 前沿速览周报总览与 AST 语义拆分专题"
+  description={`AI Compass 第 1 至第 ${overviews[0]?.issue || 72} 期全量前沿周报归档，将 397KB 超长周报按 Markdown AST 语义拆分为独立专题子页，附一手来源与 GitHub 原文行号回指。`}
+  lang="zh-CN"
+  relPath="/zh/weekly/"
+  hreflangs={bilingualHreflangs('/zh/weekly/', '/en/weekly/', '/zh/weekly/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: 'AI Compass 前沿速览周报总览与 AST 语义拆分专题',
+    description: 'AI Compass 全部前沿周报总览及 AST 拆分子专题索引。',
+    relPath: '/zh/weekly/',
+    inLanguage: 'zh-CN',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/en/weekly/"
+>
+  <section class="hero">
+    <h1>AI Compass 前沿速览（全部 {overviews.length} 期）</h1>
+    <p class="lead">
+      每期大型周报（如 397KB 的第 71 期与第 72 期）均经 <code>tools/prepare_site_content.py</code> 按 Markdown AST 语义拆分为「周报总览 + 独立专题子页」，降低单页体积并保留精确到 GitHub 行号的一手实证回链。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">总期数：{overviews.length} 期</span>
+      <span class="pill">独立 AST 拆分子专题：{weeklyPages.zh_subpages.length} 篇</span>
+      <a href={sitePath('/en/weekly/')}>查看英文精选周报 →</a>
+    </div>
+  </section>
+
+  {issue71 && issue71.subpages.length > 0 && (
+    <section aria-labelledby="issue-71-showcase">
+      <h2 id="issue-71-showcase">第 71 期（397KB）AST 语义拆分专题直达</h2>
+      <p class="lead">
+        <a href={sitePath(`/zh/weekly/${issue71.slug}/`)}>进入第 71 期总览</a>，或直接按 6 大独立专题阅读：
+      </p>
+      <div class="grid">
+        {issue71.subpages.map((sp) => (
+          <article class="card">
+            <h3><a href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
+            <p>{sp.summary}</p>
+            <div class="meta-row">
+              <span class="pill ok">{sp.item_count} 条内容</span>
+              <a href={sp.github_url} rel="noopener noreferrer" target="_blank">
+                GitHub L{sp.start_line}-L{sp.end_line}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="all-weekly-list">
+    <h2 id="all-weekly-list">全部周报归档目录（第 {overviews[0]?.issue} 期 → 第 1 期）</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="all-weekly-list">
+      <table>
+        <thead>
+          <tr>
+            <th>期数</th>
+            <th>周报标题与总览入口</th>
+            <th>收录条目</th>
+            <th>拆分状态</th>
+            <th>原始文件</th>
+          </tr>
+        </thead>
+        <tbody>
+          {overviews.map((ov) => (
+            <tr>
+              <th>#{ov.issue}</th>
+              <td>
+                <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>{ov.title}</a>
+                {ov.has_en_twin && (
+                  <>
+                    {' '}
+                    · <a href={sitePath(`/en/weekly/${ov.slug}/`)}>EN</a>
+                  </>
+                )}
+              </td>
+              <td>{ov.total_items}</td>
+              <td>
+                {ov.is_ast_split ? (
+                  <span class="pill ok">{ov.subpages.length} 拆分子专题</span>
+                ) : (
+                  <span class="pill">归档总览</span>
+                )}
+              </td>
+              <td>
+                <a href={ov.github_url} rel="noopener noreferrer" target="_blank">
+                  {ov.repo_path}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

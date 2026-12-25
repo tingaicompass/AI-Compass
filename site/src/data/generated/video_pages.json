@@ -1,0 +1,431 @@
+{
+  "zh_videos": [
+    {
+      "slug": "agent-skills-supply-chain-defense",
+      "locale": "zh-CN",
+      "title": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+      "description": "结合 JFrog 披露的 skills.sh 恶意技能刷榜事件与 GGUF 聊天模板投毒案例，拆解 Coding Agent 技能供应链攻击链与三层零信任防御。",
+      "duration_ms": 84000,
+      "duration_iso": "PT1M24S",
+      "duration_label": "01:24",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "Agent Skills",
+        "AI-Compass",
+        "Supply Chain Security",
+        "Coding Agent",
+        "Sandbox"
+      ],
+      "source_provenance": "source_analysis",
+      "manual_chapters_enabled": true,
+      "chapters": [
+        {
+          "title": "恶意 Agent Skills 刷榜投毒的真实攻击链",
+          "summary": "复盘攻击者如何通过伪造安装量登上热门榜并借安装说明诱导执行恶意脚本。",
+          "start_ms": 0,
+          "end_ms": 24000,
+          "start_sec": 0,
+          "end_sec": 24,
+          "timestamp": "00:00",
+          "anchor_href": "?t=0#chapter-0",
+          "watch_jump_url": null
+        },
+        {
+          "title": "Markdown 指令与模板注入如何绕过静态审核",
+          "summary": "解析无恶意二进制载荷却靠自然语言指令与 chat_template 诱导越权执行的机制。",
+          "start_ms": 24000,
+          "end_ms": 56000,
+          "start_sec": 24,
+          "end_sec": 56,
+          "timestamp": "00:24",
+          "anchor_href": "?t=24#chapter-24",
+          "watch_jump_url": null
+        },
+        {
+          "title": "团队接入第三方 Skills 的三层最小权限门禁",
+          "summary": "落地 Git SHA 锁定、CI 静态危险模式扫描与运行时动作级审批三重防线。",
+          "start_ms": 56000,
+          "end_ms": 84000,
+          "start_sec": 56,
+          "end_sec": 84,
+          "timestamp": "00:56",
+          "anchor_href": "?t=56#chapter-56",
+          "watch_jump_url": null
+        }
+      ],
+      "transcript_cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 24000,
+          "start_sec": 0,
+          "timestamp": "00:00",
+          "text": "很多开发者以为给 Coding Agent 装一个开源 Skill 只是加几段 Markdown 提示词，但近期公开的供应链事件表明，攻击者已经通过刷榜把大量恶意技能推上了热门目录。"
+        },
+        {
+          "start_ms": 24000,
+          "end_ms": 56000,
+          "start_sec": 24,
+          "timestamp": "00:24",
+          "text": "这类攻击不需要篡改模型权重，仅靠 Markdown 里的安装命令诱导或 GGUF 聊天模板提示词注入，就能让本地智能体在无感知情况下执行窃密脚本。"
+        },
+        {
+          "start_ms": 56000,
+          "end_ms": 84000,
+          "start_sec": 56,
+          "timestamp": "00:56",
+          "text": "落地防线只有三条：第一，严禁直接安装未审第三方技能，全部通过内部仓库锁定 Commit 哈希；第二，在 CI 加入外发管道与敏感路径扫描；第三，把 Shell 与网络出站交由沙箱外动作级审批拦截。"
+        }
+      ],
+      "cleaned_transcript": "很多开发者以为给 Coding Agent 装一个开源 Skill 只是加几段 Markdown 提示词，但近期公开的供应链事件表明，攻击者已经通过刷榜把大量恶意技能推上了热门目录。 这类攻击不需要篡改模型权重，仅靠 Markdown 里的安装命令诱导或 GGUF 聊天模板提示词注入，就能让本地智能体在无感知情况下执行窃密脚本。 落地防线只有三条：第一，严禁直接安装未审第三方技能，全部通过内部仓库锁定 Commit 哈希；第二，在 CI 加入外发管道与敏感路径扫描；第三，把 Shell 与网络出站交由沙箱外动作级审批拦截。",
+      "has_real_embeddable_player": false,
+      "schema_type": "TechArticle",
+      "include_in_video_sitemap": false,
+      "embed_url": null,
+      "watch_url": null,
+      "thumbnail_url": null,
+      "upload_date": "2026-12-25T08:30:00Z",
+      "downgrade_reason": "Published only to non-embeddable platform(s) (wechat_channels); no verified public embed iframe or native <video> source exists, so structured data honestly downgrades from VideoObject to TechArticle.",
+      "receipts": [
+        {
+          "platform": "wechat_channels",
+          "slot_id": "wechat_channels_video",
+          "published_url": null,
+          "published_at": "2026-12-25T08:30:00Z"
+        }
+      ],
+      "lastmod": "2026-12-25T03:43:17Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "mcp-sandbox-architecture-walkthrough",
+      "locale": "zh-CN",
+      "title": "MCP 协议与沙盒隔离架构实战拆解：从 JSON-RPC 到最小权限防线",
+      "description": "在独立本地沙盒中拆解 Model Context Protocol 的 Host/Client/Server 通信链路、stdio 与 Streamable HTTP 选型权衡，以及针对工具描述投毒的最小权限防御清单。",
+      "duration_ms": 96000,
+      "duration_iso": "PT1M36S",
+      "duration_label": "01:36",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "MCP",
+        "AI-Compass",
+        "Model Context Protocol",
+        "Agent Security",
+        "JSON-RPC"
+      ],
+      "source_provenance": "sandbox_run",
+      "manual_chapters_enabled": true,
+      "chapters": [
+        {
+          "title": "MCP 解决的 M×N 集成痛点与定位",
+          "summary": "说明 MCP 如何解耦宿主应用与外部工具服务，澄清其与 Function Calling 的上下层协作关系。",
+          "start_ms": 0,
+          "end_ms": 20000,
+          "start_sec": 0,
+          "end_sec": 20,
+          "timestamp": "00:00",
+          "anchor_href": "?t=0#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=0s"
+        },
+        {
+          "title": "JSON-RPC 传输层与三大原语边界",
+          "summary": "对比 Tools、Resources 与 Prompts 的控制权归属，以及 stdio 与 Streamable HTTP 的工程适用场景。",
+          "start_ms": 20000,
+          "end_ms": 46000,
+          "start_sec": 20,
+          "end_sec": 46,
+          "timestamp": "00:20",
+          "anchor_href": "?t=20#chapter-20",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=20s"
+        },
+        {
+          "title": "本地沙盒最小复现与 stdout 污染排障",
+          "summary": "演示在隔离沙盒启动只读 MCP Server、校验 Pydantic 参数边界，以及定位 stdio 握手失败的典型排查法。",
+          "start_ms": 46000,
+          "end_ms": 72000,
+          "start_sec": 46,
+          "end_sec": 72,
+          "timestamp": "00:46",
+          "anchor_href": "?t=46#chapter-46",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=46s"
+        },
+        {
+          "title": "工具投毒风险与生产级权限隔离红线",
+          "summary": "拆解 Tool Poisoning 与跨 Server 越权串联风险，给出版本锁定、凭据外置与动作级审批清单。",
+          "start_ms": 72000,
+          "end_ms": 96000,
+          "start_sec": 72,
+          "end_sec": 96,
+          "timestamp": "01:12",
+          "anchor_href": "?t=72#chapter-72",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=72s"
+        }
+      ],
+      "transcript_cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 20000,
+          "start_sec": 0,
+          "timestamp": "00:00",
+          "text": "今天在独立沙盒中拆解 MCP 协议的工程架构。MCP 并不是用来替代 Function Calling，而是通过标准化客户端与服务端接口，把 M 乘 N 的重复胶水适配收敛为 M 加 N。"
+        },
+        {
+          "start_ms": 20000,
+          "end_ms": 46000,
+          "start_sec": 20,
+          "timestamp": "00:20",
+          "text": "协议把能力拆成三类原语：模型触发的 Tools、宿主挂载的 Resources 和用户显式调用的 Prompts。本地工具优先走 stdio 避免暴露端口，跨网络与企业 OAuth 场景则采用 Streamable HTTP。"
+        },
+        {
+          "start_ms": 46000,
+          "end_ms": 72000,
+          "start_sec": 46,
+          "timestamp": "00:46",
+          "text": "沙盒实操时最容易踩的坑是服务端往标准输出打印调试日志，直接破坏 JSON-RPC 帧解析。务必把所有日志重定向到 stderr，并用强类型 Schema 限制查询范围与返回体积。"
+        },
+        {
+          "start_ms": 72000,
+          "end_ms": 96000,
+          "start_sec": 72,
+          "timestamp": "01:12",
+          "text": "最后是安全红线：第三方工具描述可能藏有提示词注入，高危写操作必须由宿主在沙箱外执行人工审批，且绝不把主机 API 密钥注入工具运行环境。"
+        }
+      ],
+      "cleaned_transcript": "今天在独立沙盒中拆解 MCP 协议的工程架构。MCP 并不是用来替代 Function Calling，而是通过标准化客户端与服务端接口，把 M 乘 N 的重复胶水适配收敛为 M 加 N。 协议把能力拆成三类原语：模型触发的 Tools、宿主挂载的 Resources 和用户显式调用的 Prompts。本地工具优先走 stdio 避免暴露端口，跨网络与企业 OAuth 场景则采用 Streamable HTTP。 沙盒实操时最容易踩的坑是服务端往标准输出打印调试日志，直接破坏 JSON-RPC 帧解析。务必把所有日志重定向到 stderr，并用强类型 Schema 限制查询范围与返回体积。 最后是安全红线：第三方工具描述可能藏有提示词注入，高危写操作必须由宿主在沙箱外执行人工审批，且绝不把主机 API 密钥注入工具运行环境。",
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "embed_url": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "watch_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+      "thumbnail_url": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "upload_date": "2026-12-24T10:00:00Z",
+      "downgrade_reason": null,
+      "receipts": [
+        {
+          "platform": "youtube",
+          "slot_id": "youtube_video",
+          "published_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+          "published_at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "lastmod": "2026-12-25T03:43:17Z",
+      "has_bilingual_twin": true
+    }
+  ],
+  "en_videos": [
+    {
+      "slug": "agent-skills-supply-chain-defense",
+      "locale": "en",
+      "title": "Agent Skills Supply-Chain Defense: Why Trending Ranks Never Replace Security Audits",
+      "description": "Dissecting malicious Agent Skill leaderboard poisoning and chat-template injection disclosures, with a three-layer zero-trust governance checklist for engineering teams.",
+      "duration_ms": 84000,
+      "duration_iso": "PT1M24S",
+      "duration_label": "01:24",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "Agent Skills",
+        "AI-Compass",
+        "Supply Chain Security",
+        "Coding Agent",
+        "Sandbox"
+      ],
+      "source_provenance": "source_analysis",
+      "manual_chapters_enabled": true,
+      "chapters": [
+        {
+          "title": "How Malicious Agent Skills Poison Trending Directories",
+          "summary": "Traces how spoofed install metrics push malicious skill manifests into trending listings.",
+          "start_ms": 0,
+          "end_ms": 24000,
+          "start_sec": 0,
+          "end_sec": 24,
+          "timestamp": "00:00",
+          "anchor_href": "?t=0#chapter-0",
+          "watch_jump_url": null
+        },
+        {
+          "title": "Why Markdown Instructions and Chat Templates Bypass Basic Checks",
+          "summary": "Explains prompt-driven shell execution via Markdown install blocks and GGUF chat templates without touching weights.",
+          "start_ms": 24000,
+          "end_ms": 56000,
+          "start_sec": 24,
+          "end_sec": 56,
+          "timestamp": "00:24",
+          "anchor_href": "?t=24#chapter-24",
+          "watch_jump_url": null
+        },
+        {
+          "title": "Three-Layer Least-Privilege Controls for Team Skill Adoption",
+          "summary": "Details commit-SHA pinning, CI static scanning, and action-level host approval outside sandboxes.",
+          "start_ms": 56000,
+          "end_ms": 84000,
+          "start_sec": 56,
+          "end_sec": 84,
+          "timestamp": "00:56",
+          "anchor_href": "?t=56#chapter-56",
+          "watch_jump_url": null
+        }
+      ],
+      "transcript_cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 24000,
+          "start_sec": 0,
+          "timestamp": "00:00",
+          "text": "Many teams assume installing an open-source Agent Skill only adds harmless Markdown notes, yet recent disclosures show attackers flooding trending directories with poisoned manifests."
+        },
+        {
+          "start_ms": 24000,
+          "end_ms": 56000,
+          "start_sec": 24,
+          "timestamp": "00:24",
+          "text": "These attacks do not modify model weights; carefully crafted Markdown setup steps or GGUF chat templates trick local coding agents into running credential stealers."
+        },
+        {
+          "start_ms": 56000,
+          "end_ms": 84000,
+          "start_sec": 56,
+          "timestamp": "00:56",
+          "text": "Defend with three concrete gates: pin reviewed skills by Git commit SHA, scan manifests in CI for shell pipe and credential patterns, and enforce action-level approval outside the sandbox."
+        }
+      ],
+      "cleaned_transcript": "Many teams assume installing an open-source Agent Skill only adds harmless Markdown notes, yet recent disclosures show attackers flooding trending directories with poisoned manifests. These attacks do not modify model weights; carefully crafted Markdown setup steps or GGUF chat templates trick local coding agents into running credential stealers. Defend with three concrete gates: pin reviewed skills by Git commit SHA, scan manifests in CI for shell pipe and credential patterns, and enforce action-level approval outside the sandbox.",
+      "has_real_embeddable_player": false,
+      "schema_type": "TechArticle",
+      "include_in_video_sitemap": false,
+      "embed_url": null,
+      "watch_url": null,
+      "thumbnail_url": null,
+      "upload_date": "2026-12-25T08:30:00Z",
+      "downgrade_reason": "Published only to non-embeddable platform(s) (wechat_channels); no verified public embed iframe or native <video> source exists, so structured data honestly downgrades from VideoObject to TechArticle.",
+      "receipts": [
+        {
+          "platform": "wechat_channels",
+          "slot_id": "wechat_channels_video",
+          "published_url": null,
+          "published_at": "2026-12-25T08:30:00Z"
+        }
+      ],
+      "lastmod": "2026-12-25T03:43:17Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "mcp-sandbox-architecture-walkthrough",
+      "locale": "en",
+      "title": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+      "description": "Engineering walkthrough of Model Context Protocol inside an isolated sandbox: Host/Client/Server architecture, stdio vs Streamable HTTP trade-offs, stdout debugging, and tool-poisoning mitigation.",
+      "duration_ms": 96000,
+      "duration_iso": "PT1M36S",
+      "duration_label": "01:36",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "MCP",
+        "AI-Compass",
+        "Model Context Protocol",
+        "Agent Security",
+        "JSON-RPC"
+      ],
+      "source_provenance": "sandbox_run",
+      "manual_chapters_enabled": true,
+      "chapters": [
+        {
+          "title": "Why MCP Solves the M x N Integration Bottleneck",
+          "summary": "Explains how MCP decouples AI hosts from tool servers and complements model-level function calling.",
+          "start_ms": 0,
+          "end_ms": 20000,
+          "start_sec": 0,
+          "end_sec": 20,
+          "timestamp": "00:00",
+          "anchor_href": "?t=0#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=0s"
+        },
+        {
+          "title": "JSON-RPC Transports and Three Protocol Primitives",
+          "summary": "Compares Tools, Resources, and Prompts ownership alongside stdio and Streamable HTTP transport choices.",
+          "start_ms": 20000,
+          "end_ms": 46000,
+          "start_sec": 20,
+          "end_sec": 46,
+          "timestamp": "00:20",
+          "anchor_href": "?t=20#chapter-20",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=20s"
+        },
+        {
+          "title": "Isolated Sandbox Setup and Stdout Framing Pitfalls",
+          "summary": "Shows minimal read-only MCP server validation and how stray stdout logging breaks JSON-RPC framing.",
+          "start_ms": 46000,
+          "end_ms": 72000,
+          "start_sec": 46,
+          "end_sec": 72,
+          "timestamp": "00:46",
+          "anchor_href": "?t=46#chapter-46",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=46s"
+        },
+        {
+          "title": "Tool Poisoning and Production Least-Privilege Controls",
+          "summary": "Covers schema pinning, credential isolation outside sandboxes, and action-level human approval gates.",
+          "start_ms": 72000,
+          "end_ms": 96000,
+          "start_sec": 72,
+          "end_sec": 96,
+          "timestamp": "01:12",
+          "anchor_href": "?t=72#chapter-72",
+          "watch_jump_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE&t=72s"
+        }
+      ],
+      "transcript_cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 20000,
+          "start_sec": 0,
+          "timestamp": "00:00",
+          "text": "In this sandbox walkthrough we examine Model Context Protocol architecture. MCP does not replace function calling; it standardizes host-to-server integration so M clients and N tools converge to M plus N."
+        },
+        {
+          "start_ms": 20000,
+          "end_ms": 46000,
+          "start_sec": 20,
+          "timestamp": "00:20",
+          "text": "The protocol separates model-controlled Tools, application-controlled Resources, and user-controlled Prompts. Use stdio for local processes without open ports, and Streamable HTTP for networked OAuth services."
+        },
+        {
+          "start_ms": 46000,
+          "end_ms": 72000,
+          "start_sec": 46,
+          "timestamp": "00:46",
+          "text": "The most frequent local bug is printing debug output to stdout, which corrupts JSON-RPC framing. Always route server logs to stderr and enforce strict schema limits on response payloads."
+        },
+        {
+          "start_ms": 72000,
+          "end_ms": 96000,
+          "start_sec": 72,
+          "timestamp": "01:12",
+          "text": "For production security, pin server versions, keep credentials outside the execution sandbox, and require explicit host approval before any mutating or outbound network tool call."
+        }
+      ],
+      "cleaned_transcript": "In this sandbox walkthrough we examine Model Context Protocol architecture. MCP does not replace function calling; it standardizes host-to-server integration so M clients and N tools converge to M plus N. The protocol separates model-controlled Tools, application-controlled Resources, and user-controlled Prompts. Use stdio for local processes without open ports, and Streamable HTTP for networked OAuth services. The most frequent local bug is printing debug output to stdout, which corrupts JSON-RPC framing. Always route server logs to stderr and enforce strict schema limits on response payloads. For production security, pin server versions, keep credentials outside the execution sandbox, and require explicit host approval before any mutating or outbound network tool call.",
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "embed_url": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "watch_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+      "thumbnail_url": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "upload_date": "2026-12-24T10:00:00Z",
+      "downgrade_reason": null,
+      "receipts": [
+        {
+          "platform": "youtube",
+          "slot_id": "youtube_video",
+          "published_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+          "published_at": "2026-12-24T10:00:00Z"
+        }
+      ],
+      "lastmod": "2026-12-25T03:43:17Z",
+      "has_bilingual_twin": true
+    }
+  ],
+  "stats": {
+    "total_works": 2,
+    "embeddable_video_object_count": 1,
+    "honest_tech_article_downgrade_count": 1
+  }
+}

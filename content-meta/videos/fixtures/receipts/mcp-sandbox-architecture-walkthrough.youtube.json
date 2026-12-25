@@ -1,0 +1,41 @@
+{
+  "schema_version": "publication_receipt.v1",
+  "receipt_id": "rcpt-mcp-sandbox-youtube-01",
+  "content_id": "mcp-sandbox-architecture-walkthrough",
+  "edition_id": "en-US",
+  "cut_id": "long-16x9-en",
+  "platform": "youtube",
+  "slot_id": "youtube_video",
+  "published_url": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+  "external_id": "M7lc1UVf-VE",
+  "published_at": "2026-12-24T10:00:00Z",
+  "dry_run": false,
+  "fields": {
+    "title": {
+      "field_name": "title",
+      "requested": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+      "rendered": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+      "submitted": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+      "verified": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+      "status": "VERIFIED"
+    },
+    "embed_url": {
+      "field_name": "embed_url",
+      "requested": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "rendered": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "submitted": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "verified": "https://www.youtube.com/embed/M7lc1UVf-VE",
+      "status": "VERIFIED",
+      "evidence": "Public YouTube embed iframe verified"
+    },
+    "thumbnail_url": {
+      "field_name": "thumbnail_url",
+      "requested": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "rendered": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "submitted": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "verified": "https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg",
+      "status": "VERIFIED"
+    }
+  },
+  "null_reasons": {}
+}

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { weeklyPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const enOverviews = weeklyPages.en_overviews;
+const latestMod = enOverviews[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="Curated English Weekly AI Frontier Digests"
+  description="Curated English digests of recent AI Compass weekly frontier highlights with primary-source citations, open-weight model benchmarks, agent security disclosures, and exact GitHub source references."
+  lang="en"
+  relPath="/en/weekly/"
+  hreflangs={bilingualHreflangs('/zh/weekly/', '/en/weekly/', '/zh/weekly/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: 'Curated English Weekly AI Frontier Digests',
+    description: 'Curated English engineering summaries paired with the full Chinese AI-Compass weekly archive.',
+    relPath: '/en/weekly/',
+    inLanguage: 'en',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/zh/weekly/"
+>
+  <section class="hero">
+    <h1>Curated English Weekly Frontier Digests</h1>
+    <p class="lead">
+      Concise, evidence-first English summaries of flagship AI Compass weekly issues. Each digest preserves primary-source citations and links directly to the AST-split Chinese topic sub-pages and exact GitHub line numbers.
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">Curated EN Issues: {enOverviews.length}</span>
+      <a href={sitePath('/zh/weekly/')}>Browse Full 73-Issue Chinese Archive →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-weekly-cards">
+    <h2 id="en-weekly-cards">Featured Weekly Issues</h2>
+    <div class="grid">
+      {enOverviews.map((ov) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
+          <p>{ov.summary}</p>
+          <div class="meta-row">
+            <span class="pill ok">{ov.total_items} items tracked</span>
+            <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>Chinese Overview</a>
+            <a href={ov.github_url} rel="noopener noreferrer" target="_blank">GitHub Source</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

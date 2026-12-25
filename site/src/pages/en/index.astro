@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
+import { buildCoreEntityGraph } from '../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
+---
+<BaseLayout
+  title="AI Compass English Hub — Open-Source AI Digests, Interview Tracks & Video Companions"
+  description="Bilingual static knowledge hub for AI-Compass: curated English weekly AI frontier digests, production Agent/MCP/Skills/Reasoning interview guides, and verified video companion pages."
+  lang="en"
+  relPath="/en/"
+  hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
+  jsonLd={buildCoreEntityGraph()}
+  switchLangPath="/zh/"
+>
+  <section class="hero">
+    <h1>AI Compass English Knowledge Hub</h1>
+    <p class="lead">
+      Evidence-first bilingual companion site for the open-source <code>tingaicompass/AI-Compass</code> ecosystem. Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub source line references.
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">Latest Issue: #{siteMeta.latest_issue}</span>
+      <span class="pill">Curated EN Weekly: {weeklyPages.en_overviews.length} issues</span>
+      <span class="pill">Bilingual Interview Tracks: {interviewPages.en_articles.length} guides</span>
+      <span class="pill">Video Companions: {videoPages.en_videos.length} works</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-weekly-sec">
+    <h2 id="en-weekly-sec">Curated Weekly Frontier Digests (<a href={sitePath('/en/weekly/')}>All English Digests</a>)</h2>
+    <div class="grid">
+      {weeklyPages.en_overviews.map((ov) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
+          <p>{ov.summary}</p>
+          <div class="meta-row">
+            <span>{ov.total_items} source items tracked</span>
+            <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>Full Chinese Edition</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="en-interview-sec">
+    <h2 id="en-interview-sec">2026 Engineering Interview Tracks (<a href={sitePath('/en/interview/')}>View All Guides</a>)</h2>
+    <div class="grid">
+      {interviewPages.en_articles.map((art) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row">
+            <a href={sitePath(`/zh/interview/${art.slug}/`)}>中文对应全文</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="en-video-sec">
+    <h2 id="en-video-sec">Video Companion Text Pages (<a href={sitePath('/en/videos/')}>Browse Companions</a>)</h2>
+    <div class="grid">
+      {videoPages.en_videos.map((v) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row">
+            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+              {v.has_real_embeddable_player ? 'VideoObject (Real Embed)' : 'TechArticle (Honest Downgrade)'}
+            </span>
+            <span>{v.duration_label} · {v.chapters.length} chapters</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

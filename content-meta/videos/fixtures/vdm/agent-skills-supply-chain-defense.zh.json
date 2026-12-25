@@ -1,0 +1,61 @@
+{
+  "schema_version": "video_distribution_metadata.v1",
+  "content_id": "agent-skills-supply-chain-defense",
+  "edition_id": "zh-CN",
+  "cut_id": "vertical-9x16-zh",
+  "locale": "zh-Hans",
+  "aspect_ratio": "9:16",
+  "duration_ms": 84000,
+  "title": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+  "description": "结合 JFrog 披露的 skills.sh 恶意技能刷榜事件与 GGUF 聊天模板投毒案例，拆解 Coding Agent 技能供应链攻击链与三层零信任防御。\n\n00:00 恶意 Agent Skills 刷榜投毒的真实攻击链\n00:24 Markdown 指令与模板注入如何绕过静态审核\n00:56 团队接入第三方 Skills 的三层最小权限门禁",
+  "tags": [
+    "Agent Skills",
+    "AI-Compass",
+    "Supply Chain Security",
+    "Coding Agent",
+    "Sandbox"
+  ],
+  "chapters": [
+    {
+      "start_ms": 0,
+      "end_ms": 24000,
+      "title": "恶意 Agent Skills 刷榜投毒的真实攻击链",
+      "summary": "复盘攻击者如何通过伪造安装量登上热门榜并借安装说明诱导执行恶意脚本。"
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 56000,
+      "title": "Markdown 指令与模板注入如何绕过静态审核",
+      "summary": "解析无恶意二进制载荷却靠自然语言指令与 chat_template 诱导越权执行的机制。"
+    },
+    {
+      "start_ms": 56000,
+      "end_ms": 84000,
+      "title": "团队接入第三方 Skills 的三层最小权限门禁",
+      "summary": "落地 Git SHA 锁定、CI 静态危险模式扫描与运行时动作级审批三重防线。"
+    }
+  ],
+  "manual_chapters_enabled": true,
+  "subtitles": [
+    {
+      "lang": "zh-Hans",
+      "format": "srt",
+      "path": "subtitles/agent-skills-defense-zh.srt",
+      "content": "1\n00:00:00,000 --> 00:00:24,000\n很多开发者以为给 Coding Agent 装一个开源 Skill 只是加几段 Markdown 提示词，但近期公开的供应链事件表明，攻击者已经通过刷榜把大量恶意技能推上了热门目录。\n\n2\n00:00:24,000 --> 00:00:56,000\n这类攻击不需要篡改模型权重，仅靠 Markdown 里的安装命令诱导或 GGUF 聊天模板提示词注入，就能让本地智能体在无感知情况下执行窃密脚本。\n\n3\n00:00:56,000 --> 00:01:24,000\n落地防线只有三条：第一，严禁直接安装未审第三方技能，全部通过内部仓库锁定 Commit 哈希；第二，在 CI 加入外发管道与敏感路径扫描；第三，把 Shell 与网络出站交由沙箱外动作级审批拦截。\n",
+      "is_bilingual": false,
+      "cues_count": 3
+    }
+  ],
+  "is_short": false,
+  "related_video_id": null,
+  "playlist_id": null,
+  "collection_name": "AI Compass 安全专题",
+  "category_id": null,
+  "pinned_comment": "完整三层防御清单与静态审计脚本收录于 AI-Compass 面试与工程知识库。",
+  "companion_page_url": "https://tingaicompass.github.io/AI-Compass/zh/videos/agent-skills-supply-chain-defense/",
+  "source_provenance": "source_analysis",
+  "null_reasons": {
+    "related_video_id": "Standalone domestic vertical explainer published only to non-embeddable channels.",
+    "playlist_id": "Published to closed domestic video platforms without YouTube playlist ID."
+  }
+}

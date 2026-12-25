@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { videoPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const videos = videoPages.en_videos;
+const latestMod = videos[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="Video Companion Text Pages (VideoDistributionMetadata v1)"
+  description="English video companion pages generated from VideoDistributionMetadata v1 and PublicationReceipt records: real embeddable players emit VideoObject + Clip chapters, while closed platforms honestly downgrade to TechArticle."
+  lang="en"
+  relPath="/en/videos/"
+  hreflangs={bilingualHreflangs('/zh/videos/', '/en/videos/', '/zh/videos/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: 'Video Companion Text Pages',
+    description: 'Index of AI-Compass English video companion transcripts and structured metadata.',
+    relPath: '/en/videos/',
+    inLanguage: 'en',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/zh/videos/"
+>
+  <section class="hero">
+    <h1>Video Companion Text Pages</h1>
+    <p class="lead">
+      Generated deterministically from <code>VideoDistributionMetadata v1</code> and <code>PublicationReceipt</code> JSON records. Pages emit <code>VideoObject</code> and appear in <code>video-sitemap.xml</code> only when a real embeddable player exists; closed platforms honestly downgrade to <code>TechArticle</code>.
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">Embeddable VideoObject: {videoPages.stats.embeddable_video_object_count}</span>
+      <span class="pill warn">Honest TechArticle Downgrade: {videoPages.stats.honest_tech_article_downgrade_count}</span>
+      <a href={sitePath('/zh/videos/')}>中文视频伴生页 →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-video-cards">
+    <h2 id="en-video-cards">All Video Companions</h2>
+    <div class="grid">
+      {videos.map((v) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row">
+            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+              {v.schema_type}
+            </span>
+            <span class="pill">{v.duration_label} · {v.chapters.length} chapters</span>
+            <a href={sitePath(`/zh/videos/${v.slug}/`)}>中文版</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

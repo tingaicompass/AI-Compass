@@ -1,0 +1,66 @@
+{
+  "schema_version": "video_distribution_metadata.v1",
+  "content_id": "mcp-sandbox-architecture-walkthrough",
+  "edition_id": "en-US",
+  "cut_id": "long-16x9-en",
+  "locale": "en",
+  "aspect_ratio": "16:9",
+  "duration_ms": 96000,
+  "title": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
+  "description": "Engineering walkthrough of Model Context Protocol inside an isolated sandbox: Host/Client/Server architecture, stdio vs Streamable HTTP trade-offs, stdout debugging, and tool-poisoning mitigation.\n\n00:00 Why MCP Solves the M x N Integration Bottleneck\n00:20 JSON-RPC Transports and Three Protocol Primitives\n00:46 Isolated Sandbox Setup and Stdout Framing Pitfalls\n01:12 Tool Poisoning and Production Least-Privilege Controls",
+  "tags": [
+    "MCP",
+    "AI-Compass",
+    "Model Context Protocol",
+    "Agent Security",
+    "JSON-RPC"
+  ],
+  "chapters": [
+    {
+      "start_ms": 0,
+      "end_ms": 20000,
+      "title": "Why MCP Solves the M x N Integration Bottleneck",
+      "summary": "Explains how MCP decouples AI hosts from tool servers and complements model-level function calling."
+    },
+    {
+      "start_ms": 20000,
+      "end_ms": 46000,
+      "title": "JSON-RPC Transports and Three Protocol Primitives",
+      "summary": "Compares Tools, Resources, and Prompts ownership alongside stdio and Streamable HTTP transport choices."
+    },
+    {
+      "start_ms": 46000,
+      "end_ms": 72000,
+      "title": "Isolated Sandbox Setup and Stdout Framing Pitfalls",
+      "summary": "Shows minimal read-only MCP server validation and how stray stdout logging breaks JSON-RPC framing."
+    },
+    {
+      "start_ms": 72000,
+      "end_ms": 96000,
+      "title": "Tool Poisoning and Production Least-Privilege Controls",
+      "summary": "Covers schema pinning, credential isolation outside sandboxes, and action-level human approval gates."
+    }
+  ],
+  "manual_chapters_enabled": true,
+  "subtitles": [
+    {
+      "lang": "en",
+      "format": "srt",
+      "path": "subtitles/mcp-sandbox-en.srt",
+      "content": "1\n00:00:00,000 --> 00:00:20,000\nIn this sandbox walkthrough we examine Model Context Protocol architecture. MCP does not replace function calling; it standardizes host-to-server integration so M clients and N tools converge to M plus N.\n\n2\n00:00:20,000 --> 00:00:46,000\nThe protocol separates model-controlled Tools, application-controlled Resources, and user-controlled Prompts. Use stdio for local processes without open ports, and Streamable HTTP for networked OAuth services.\n\n3\n00:00:46,000 --> 00:01:12,000\nThe most frequent local bug is printing debug output to stdout, which corrupts JSON-RPC framing. Always route server logs to stderr and enforce strict schema limits on response payloads.\n\n4\n00:01:12,000 --> 00:01:36,000\nFor production security, pin server versions, keep credentials outside the execution sandbox, and require explicit host approval before any mutating or outbound network tool call.\n",
+      "is_bilingual": false,
+      "cues_count": 4
+    }
+  ],
+  "is_short": false,
+  "related_video_id": null,
+  "playlist_id": "PL_AI_COMPASS_ENGINEERING",
+  "collection_name": "AI Compass Engineering Deep Dives",
+  "category_id": "28",
+  "pinned_comment": "Full companion notes, interview checklist, and primary references live in the AI-Compass bilingual hub.",
+  "companion_page_url": "https://tingaicompass.github.io/AI-Compass/en/videos/mcp-sandbox-architecture-walkthrough/",
+  "source_provenance": "sandbox_run",
+  "null_reasons": {
+    "related_video_id": "Primary long-form 16:9 video; only Shorts reference a parent related_video_id."
+  }
+}

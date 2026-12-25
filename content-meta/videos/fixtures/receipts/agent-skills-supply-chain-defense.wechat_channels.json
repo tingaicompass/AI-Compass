@@ -1,0 +1,35 @@
+{
+  "schema_version": "publication_receipt.v1",
+  "receipt_id": "rcpt-agent-skills-wechat-channels-01",
+  "content_id": "agent-skills-supply-chain-defense",
+  "edition_id": "zh-CN",
+  "cut_id": "vertical-9x16-zh",
+  "platform": "wechat_channels",
+  "slot_id": "wechat_channels_video",
+  "published_url": null,
+  "external_id": "wxch-20261225-001",
+  "published_at": "2026-12-25T08:30:00Z",
+  "dry_run": false,
+  "fields": {
+    "title": {
+      "field_name": "title",
+      "requested": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+      "rendered": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+      "submitted": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+      "verified": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
+      "status": "VERIFIED"
+    },
+    "embed_url": {
+      "field_name": "embed_url",
+      "requested": null,
+      "rendered": null,
+      "submitted": null,
+      "verified": null,
+      "status": "NOT_APPLICABLE",
+      "null_reason": "WeChat Channels does not provide a public embeddable iframe player; companion page must downgrade to TechArticle."
+    }
+  },
+  "null_reasons": {
+    "published_url": "WeChat Channels videos are accessed via in-app channel search rather than a stable public web embed URL."
+  }
+}

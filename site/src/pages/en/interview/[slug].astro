@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { interviewPages, type InterviewArticle } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return interviewPages.en_articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: InterviewArticle;
+}
+
+const { article } = Astro.props;
+const relPath = `/en/interview/${article.slug}/`;
+const zhRelPath = `/zh/interview/${article.slug}/`;
+---
+<BaseLayout
+  title={article.title}
+  description={article.summary}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={buildTechArticleJsonLd({
+    title: article.title,
+    description: article.summary,
+    relPath,
+    inLanguage: 'en',
+    dateModified: article.lastmod,
+    keywords: ['AI Engineering Interview', 'AI-Compass', article.slug],
+  })}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> / <a href={sitePath('/en/interview/')}>Interview Guides</a>
+  </nav>
+
+  <section class="hero">
+    <h1>{article.title}</h1>
+    <p class="lead">{article.summary}</p>
+    <div class="meta-row">
+      <span class="pill ok">6-Intent Technical Coverage</span>
+      <a href={article.github_url} rel="noopener noreferrer" target="_blank">
+        Source Markdown ({article.repo_path})
+      </a>
+      <a href={sitePath(zhRelPath)}>中文版全文 →</a>
+    </div>
+  </section>
+
+  <article class="prose" set:html={article.body_html} />
+
+  <section style="margin-block-start: 2.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
+    <a href={sitePath('/en/interview/')}>← Back to All Interview Guides</a>
+  </section>
+</BaseLayout>

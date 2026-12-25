@@ -1,0 +1,106 @@
+name: Build, GEO Audit & Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-geo-ci
+  cancel-in-progress: false
+
+env:
+  SITE_ORIGIN: https://tingaicompass.github.io
+  SITE_BASE: /AI-Compass/
+
+jobs:
+  build_and_audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AI-Compass
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout AI-Compass-GEO Auditor (optional sibling / external checkout)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: tingaicompass/AI-Compass-GEO
+          path: .ci-geo
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml pytest pydantic jsonschema
+
+      - name: Verify README Metadata & Repo Hygiene
+        run: |
+          python tools/sync_readme_metadata.py --check
+          pytest tools/ -q --tb=short --maxfail=3
+
+      - name: Prepare Astro Site Content (AST Weekly Split + Video Companions)
+        run: |
+          python tools/prepare_site_content.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install Astro Dependencies & Build Static Site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run AI-Compass-GEO Static Site Gate (audit.mjs)
+        run: |
+          AUDIT_SCRIPT=""
+          if [ -f ".ci-geo/tools/geo-core-bridge/audit.mjs" ]; then
+            AUDIT_SCRIPT=".ci-geo/tools/geo-core-bridge/audit.mjs"
+          elif [ -f "../AI-Compass-GEO/tools/geo-core-bridge/audit.mjs" ]; then
+            AUDIT_SCRIPT="../AI-Compass-GEO/tools/geo-core-bridge/audit.mjs"
+          fi
+          if [ -n "$AUDIT_SCRIPT" ]; then
+            node "$AUDIT_SCRIPT" ./site/dist --origin "$SITE_ORIGIN" --base "$SITE_BASE" --strict
+          else
+            echo "::warning::AI-Compass-GEO audit.mjs not found in CI workspace; running fallback artifact existence check."
+            test -f site/dist/index.html
+            test -f site/dist/sitemap.xml
+            test -f site/dist/video-sitemap.xml
+            test -f site/dist/rss.xml
+            test -f site/dist/llms.txt
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build_and_audit
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

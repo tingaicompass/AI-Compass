@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { videoPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const videos = videoPages.zh_videos;
+const latestMod = videos[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="视频伴生文字页目录（VideoDistributionMetadata v1 管线）"
+  description="AI Compass 视频伴生文字页索引：按 VideoDistributionMetadata v1 与 PublicationReceipt 生成，真实可嵌入播放器输出 VideoObject 与 ?t= 章节时间轴，不可嵌入平台诚实降级为 TechArticle。"
+  lang="zh-CN"
+  relPath="/zh/videos/"
+  hreflangs={bilingualHreflangs('/zh/videos/', '/en/videos/', '/zh/videos/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: '视频伴生文字页目录',
+    description: 'AI Compass 视频伴生文字页索引与条件式结构化数据说明。',
+    relPath: '/zh/videos/',
+    inLanguage: 'zh-CN',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/en/videos/"
+>
+  <section class="hero">
+    <h1>视频伴生文字页（中文）</h1>
+    <p class="lead">
+      由 <code>tools/prepare_site_content.py</code> 消费 <code>VideoDistributionMetadata v1</code> 与 <code>PublicationReceipt</code> 自动构建：仅在存在真实可嵌入播放器（如 YouTube / Bilibili / Vimeo embed）时输出 <code>VideoObject</code> 并进入 <code>video-sitemap.xml</code>；仅发布在封闭平台（微信视频号、抖音、小红书）时严格诚实降级为 <code>TechArticle</code>。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">真实可嵌入 VideoObject：{videoPages.stats.embeddable_video_object_count} 篇</span>
+      <span class="pill warn">诚实降级 TechArticle：{videoPages.stats.honest_tech_article_downgrade_count} 篇</span>
+      <a href={sitePath('/en/videos/')}>English Video Companions →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="zh-video-cards">
+    <h2 id="zh-video-cards">全部视频伴生页</h2>
+    <div class="grid">
+      {videos.map((v) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row">
+            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+              {v.schema_type}
+            </span>
+            <span class="pill">时长 {v.duration_label} · {v.chapters.length} 章节</span>
+            <a href={sitePath(`/en/videos/${v.slug}/`)}>English</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

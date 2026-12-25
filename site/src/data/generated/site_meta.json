@@ -1,0 +1,1035 @@
+{
+  "latest_issue": 72,
+  "github_repo_url": "https://github.com/tingaicompass/AI-Compass",
+  "gitee_repo_url": "https://gitee.com/tingaicompass/ai-compass",
+  "meta_lastmod": "2026-12-25T10:06:21+08:00",
+  "entities": {
+    "schema_version": "1.0",
+    "updated_at": "2026-12-25",
+    "canonical_brand": {
+      "display_name_bilingual": "AI Compass（开源项目 AI-Compass · 汀丶人工智能）",
+      "display_name_zh": "AI Compass（汀丶人工智能）",
+      "display_name_en": "AI Compass (AI-Compass)",
+      "project_name": "AI-Compass",
+      "maintainer_handle": "tingaicompass",
+      "maintainer_brand_zh": "汀丶人工智能",
+      "maintainer_brand_en": "Ting AI Compass",
+      "protected_entities": [
+        "AI-Compass",
+        "AI Compass",
+        "汀丶人工智能",
+        "tingaicompass"
+      ]
+    },
+    "schema_org": {
+      "person": {
+        "@type": "Person",
+        "@id": "https://tingaicompass.github.io/#person",
+        "name": "汀丶人工智能",
+        "alternateName": [
+          "AI Compass",
+          "Ting AI Compass",
+          "tingaicompass"
+        ],
+        "url": "https://tingaicompass.github.io/",
+        "description": "Maintainer of AI-Compass, an open-source full-stack AI navigation, weekly frontier digest, and Coding Agent knowledge-base ecosystem.",
+        "sameAs": [
+          "https://github.com/tingaicompass",
+          "https://gitee.com/tingaicompass",
+          "https://www.zhihu.com/people/tingaicompass",
+          "https://juejin.cn/user/4020284493662029",
+          "https://blog.csdn.net/sinat_39620217",
+          "https://www.cnblogs.com/ting1",
+          "https://blog.51cto.com/u_15485092",
+          "https://segmentfault.com/u/ting_61d6d9790dee8",
+          "https://cloud.tencent.com/developer/user/9360375",
+          "https://developer.volcengine.com/user/4399591860738825",
+          "https://space.bilibili.com/15273386",
+          "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b",
+          "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE",
+          "https://weibo.com/u/6225151558",
+          "https://www.youtube.com/@tingting-b7p",
+          "https://x.com/tingtin78355811",
+          "https://www.tiktok.com/@ai_compass_ai",
+          "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/",
+          "https://author.baidu.com/home?app_id=1720830418670406"
+        ]
+      },
+      "creative_work": {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://tingaicompass.github.io/AI-Compass/#project",
+        "name": "AI-Compass",
+        "alternateName": [
+          "AI Compass",
+          "AI-Compass 全栈 AI 技术导航与知识生态系统"
+        ],
+        "codeRepository": "https://github.com/tingaicompass/AI-Compass",
+        "url": "https://github.com/tingaicompass/AI-Compass",
+        "sameAs": [
+          "https://gitee.com/tingaicompass/ai-compass",
+          "https://tingaicompass.github.io/AI-Compass/"
+        ],
+        "author": {
+          "@id": "https://tingaicompass.github.io/#person"
+        },
+        "license": {
+          "code": "https://opensource.org/licenses/MIT",
+          "original_documentation": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "inLanguage": [
+          "zh-CN",
+          "en"
+        ],
+        "keywords": [
+          "AI-Compass",
+          "LLM",
+          "AI Agents",
+          "RAG",
+          "MCP",
+          "Multimodal",
+          "Coding Agent Skill"
+        ]
+      },
+      "website": {
+        "@type": "WebSite",
+        "@id": "https://tingaicompass.github.io/AI-Compass/#website",
+        "name": "AI Compass",
+        "alternateName": [
+          "AI-Compass Bilingual Knowledge Hub",
+          "AI Compass 双语知识库"
+        ],
+        "url": "https://tingaicompass.github.io/AI-Compass/",
+        "host_root": "https://tingaicompass.github.io/",
+        "inLanguage": [
+          "zh-CN",
+          "en"
+        ],
+        "publisher": {
+          "@id": "https://tingaicompass.github.io/#person"
+        },
+        "about": {
+          "@id": "https://tingaicompass.github.io/AI-Compass/#project"
+        },
+        "llms_txt": "https://tingaicompass.github.io/AI-Compass/llms.txt",
+        "sitemap": "https://tingaicompass.github.io/AI-Compass/sitemap.xml",
+        "video_sitemap": "https://tingaicompass.github.io/AI-Compass/video-sitemap.xml"
+      }
+    }
+  },
+  "profiles": {
+    "schema_version": "1.0",
+    "updated_at": "2026-12-25",
+    "policy": {
+      "tracking_params_forbidden": [
+        "xsec_token",
+        "xsec_source",
+        "share_token",
+        "share_id",
+        "spm",
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "tt_from",
+        "apptime"
+      ],
+      "note": "Only clean, stable canonical URLs may be listed as verified. Unverified or dirty-token URLs must remain url: null with status: pending_verification, pending_public_url, verified_in_app_only, or disabled_by_user. Creator backend login URLs belong solely in creator_backend_url and must never appear in public url fields, README, sameAs, or JSON-LD."
+    },
+    "profiles": {
+      "github_repo": {
+        "platform": "GitHub",
+        "category": "canonical_hub",
+        "display_name": "tingaicompass/AI-Compass",
+        "url": "https://github.com/tingaicompass/AI-Compass",
+        "status": "verified"
+      },
+      "github_user": {
+        "platform": "GitHub",
+        "category": "canonical_hub",
+        "display_name": "tingaicompass",
+        "url": "https://github.com/tingaicompass",
+        "status": "verified"
+      },
+      "bilingual_site": {
+        "platform": "GitHub Pages (Astro)",
+        "category": "canonical_hub",
+        "display_name": "AI Compass 双语官网",
+        "url": "https://tingaicompass.github.io/AI-Compass/",
+        "status": "verified",
+        "note": "Live Astro bilingual knowledge hub on GitHub Pages."
+      },
+      "host_root_site": {
+        "platform": "GitHub Pages (Root)",
+        "category": "canonical_hub",
+        "display_name": "tingaicompass.github.io",
+        "url": "https://tingaicompass.github.io/",
+        "status": "verified",
+        "note": "Host-root repository carrying /robots.txt, /llms.txt, and zero-JS entity hub."
+      },
+      "gitee_mirror": {
+        "platform": "Gitee",
+        "category": "canonical_hub",
+        "display_name": "tingaicompass/ai-compass",
+        "url": "https://gitee.com/tingaicompass/ai-compass",
+        "status": "verified"
+      },
+      "wechat_official_account": {
+        "platform": "微信公众号",
+        "category": "community",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "local_asset": "picture/main/wx.png",
+        "status": "verified",
+        "note": "Scan local QR asset picture/main/wx.png or search 汀丶人工智能 in WeChat."
+      },
+      "zsxq": {
+        "platform": "知识星球",
+        "category": "community",
+        "display_name": "AI Compass 知识星球",
+        "url": "https://t.zsxq.com/Tj1eS",
+        "local_asset": "picture/minor/KnowledgePlanet.md",
+        "status": "verified"
+      },
+      "zhihu": {
+        "platform": "知乎",
+        "category": "blog_and_qa",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.zhihu.com/people/tingaicompass",
+        "columns": {
+          "coding": "https://www.zhihu.com/column/c_2020543492816925592",
+          "ai_llm": "https://www.zhihu.com/column/c_1799759628948598785",
+          "agent": "https://www.zhihu.com/column/c_1384162604609253377",
+          "nlp": "https://www.zhihu.com/column/c_1565647055070150656",
+          "deep_learning": "https://www.zhihu.com/column/c_1605978311712288768",
+          "search_recsys": "https://www.zhihu.com/column/c_1609240278187126784",
+          "computer_vision": "https://www.zhihu.com/column/c_1605978392737914882",
+          "machine_learning_dm": "https://www.zhihu.com/column/c_1605978059718479872",
+          "deep_rl": "https://www.zhihu.com/column/c_1605977710756683776",
+          "graph_neural_networks": "https://www.zhihu.com/column/c_1573608107158183936",
+          "knowledge_graph": "https://www.zhihu.com/column/c_1565647237128175616"
+        },
+        "free_columns": {
+          "coding": "https://www.zhihu.com/column/c_2020543492816925592",
+          "AI大模型": "https://www.zhihu.com/column/c_1799759628948598785",
+          "Agent": "https://www.zhihu.com/column/c_1384162604609253377",
+          "NLP": "https://www.zhihu.com/column/c_1565647055070150656",
+          "深度学习": "https://www.zhihu.com/column/c_1605978311712288768",
+          "搜索推荐算法": "https://www.zhihu.com/column/c_1609240278187126784",
+          "计算机视觉CV": "https://www.zhihu.com/column/c_1605978392737914882",
+          "机器学习数据挖掘": "https://www.zhihu.com/column/c_1605978059718479872",
+          "深度强化学习": "https://www.zhihu.com/column/c_1605977710756683776",
+          "图计算（图神经网络）": "https://www.zhihu.com/column/c_1573608107158183936",
+          "知识图谱": "https://www.zhihu.com/column/c_1565647237128175616"
+        },
+        "paid_columns": {
+          "AI面经必知必会": {
+            "url": "https://www.zhihu.com/column/c_1964419775628312859",
+            "article_count": 43,
+            "paid_users": 7,
+            "note": "43篇, 7人付费；已从原误归类的 columns.llm_interview 移出至 paid_columns。"
+          },
+          "强化学习（原理+项目实战）": {
+            "url": "https://www.zhihu.com/column/c_1956086281344909670",
+            "article_count": 52,
+            "paid_users": 10,
+            "note": "52篇, 10人付费"
+          },
+          "AI Agent": {
+            "url": "https://www.zhihu.com/column/c_1954286044259288608",
+            "article_count": 43,
+            "paid_users": 6,
+            "note": "43篇, 6人付费"
+          },
+          "LLM工业级落地实践": {
+            "url": "https://www.zhihu.com/column/c_1954239414675931533",
+            "article_count": 53,
+            "paid_users": 4,
+            "note": "53篇, 4人付费"
+          }
+        },
+        "status": "verified",
+        "note": "Columns split into 11 free_columns and 4 paid_columns. Legacy columns map keeps only the 11 free columns for backward compatibility."
+      },
+      "juejin": {
+        "platform": "稀土掘金",
+        "category": "blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://juejin.cn/user/4020284493662029",
+        "status": "verified"
+      },
+      "csdn": {
+        "platform": "CSDN",
+        "category": "blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://blog.csdn.net/sinat_39620217",
+        "columns": {
+          "llm_interview": "https://blog.csdn.net/sinat_39620217/category_12620122.html"
+        },
+        "status": "verified"
+      },
+      "cnblogs": {
+        "platform": "博客园",
+        "category": "tech_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.cnblogs.com/ting1",
+        "status": "verified"
+      },
+      "cto51": {
+        "platform": "51CTO",
+        "category": "tech_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://blog.51cto.com/u_15485092",
+        "status": "verified"
+      },
+      "segmentfault": {
+        "platform": "SegmentFault 思否",
+        "category": "tech_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://segmentfault.com/u/ting_61d6d9790dee8",
+        "status": "verified"
+      },
+      "tencentcloud": {
+        "platform": "腾讯云开发者社区",
+        "category": "cloud_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://cloud.tencent.com/developer/user/9360375",
+        "status": "verified"
+      },
+      "volcengine": {
+        "platform": "火山引擎开发者社区",
+        "category": "cloud_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://developer.volcengine.com/user/4399591860738825",
+        "status": "verified"
+      },
+      "cosmoplat": {
+        "platform": "卡奥斯开源社区",
+        "category": "cloud_blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0",
+        "status": "verified"
+      },
+      "bilibili": {
+        "platform": "Bilibili",
+        "category": "video",
+        "display_name": "汀丶人工智能",
+        "url": "https://space.bilibili.com/15273386",
+        "status": "verified"
+      },
+      "xiaohongshu": {
+        "platform": "小红书",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b",
+        "status": "verified",
+        "note": "Cleaned of xsec_token and app_share parameters."
+      },
+      "douyin": {
+        "platform": "抖音",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE",
+        "status": "verified",
+        "note": "Canonical sec_uid profile URL cleaned from v.douyin.com shortlink redirect."
+      },
+      "weibo": {
+        "platform": "微博",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": "https://weibo.com/u/6225151558",
+        "status": "verified"
+      },
+      "youtube": {
+        "platform": "YouTube",
+        "category": "video_overseas",
+        "display_name": "AI Compass",
+        "url": "https://www.youtube.com/@tingting-b7p",
+        "status": "verified",
+        "note": "Verified via oEmbed; 已确认保持现有 Handle。"
+      },
+      "x_twitter": {
+        "platform": "X (Twitter)",
+        "category": "social_overseas",
+        "display_name": "AI Compass",
+        "url": "https://x.com/tingtin78355811",
+        "status": "verified",
+        "note": "Verified active account; 已确认保持现有 Handle。"
+      },
+      "tiktok": {
+        "platform": "TikTok",
+        "category": "video_overseas",
+        "display_name": "AI Compass",
+        "url": "https://www.tiktok.com/@ai_compass_ai",
+        "status": "verified"
+      },
+      "toutiao": {
+        "platform": "今日头条",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/",
+        "creator_backend_url": "https://mp.toutiao.com/profile_v4/index",
+        "status": "verified",
+        "note": "Cleaned desktop canonical URL with ?enter_from=mp_profile stripped."
+      },
+      "wechat_channels": {
+        "platform": "微信视频号",
+        "category": "video",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "handle": "sphgZrmlWZvQiuh",
+        "creator_backend_url": "https://channels.weixin.qq.com/platform",
+        "status": "verified_in_app_only",
+        "note": "Verified WeChat Channels ID: sphgZrmlWZvQiuh (search in WeChat app; no public desktop homepage URL)."
+      },
+      "kuaishou": {
+        "platform": "快手",
+        "category": "video",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "creator_backend_url": "https://cp.kuaishou.com/profile",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "baijiahao": {
+        "platform": "百家号",
+        "category": "blog",
+        "display_name": "汀丶人工智能",
+        "url": "https://author.baidu.com/home?app_id=1720830418670406",
+        "creator_backend_url": "https://baijiahao.baidu.com/builder/rc/home",
+        "status": "verified",
+        "note": "Cleaned canonical author homepage with from=bjh_article& stripped."
+      },
+      "aliyun": {
+        "platform": "阿里云开发者社区",
+        "category": "cloud_blog",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "creator_backend_url": "https://developer.aliyun.com/creatorcenter/home",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "qq_om": {
+        "platform": "企鹅号",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "creator_backend_url": "https://om.qq.com/main",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "sohu": {
+        "platform": "搜狐号",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "media_id": "121297362",
+        "creator_backend_url": "https://mp.sohu.com/mpfe/v4/contentManagement/first/page",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "netease": {
+        "platform": "网易号",
+        "category": "social",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "wemedia_id": "W5153763069890023176",
+        "creator_backend_url": "https://mp.163.com/subscribe_v4/index.html#/content-manage?wemediaId=W5153763069890023176",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "infoq": {
+        "platform": "InfoQ 写作社区",
+        "category": "tech_blog",
+        "display_name": "汀丶人工智能",
+        "url": null,
+        "status": "disabled_by_user",
+        "note": "Disabled by user; excluded from public profile listings."
+      },
+      "podcasts": {
+        "platform": "AI Compass 双人技术播客（公众号 / 小红书 / 头条音频）",
+        "category": "podcast",
+        "display_name": "AI Compass 技术播客",
+        "url": null,
+        "status": "pending_verification"
+      }
+    }
+  },
+  "topics_catalog": [
+    {
+      "id": "1.1",
+      "slug": "prompt-engineering",
+      "pillar": "01-models-infra",
+      "title_zh": "Prompt 工程",
+      "title_en": "Prompt Engineering",
+      "repo_path": "1.1 Prompt工程/2.Prompt工程.md",
+      "status": "active"
+    },
+    {
+      "id": "1.2",
+      "slug": "llm-leaderboards",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 测评榜",
+      "title_en": "LLM Leaderboards",
+      "repo_path": "1.2 LLM测评榜/1.大模型测评榜.md",
+      "status": "active"
+    },
+    {
+      "id": "1.3",
+      "slug": "language-models",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 合集-语言",
+      "title_en": "Language Models",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "status": "active"
+    },
+    {
+      "id": "1.4",
+      "slug": "multimodal-models",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 合集-多模态（总览索引）",
+      "title_en": "Multimodal Models (Index)",
+      "repo_path": "1.4 LLM合集-多模态/多模态.md",
+      "status": "active",
+      "subtopics": [
+        {
+          "id": "1.4.1",
+          "slug": "multimodal-image-generation",
+          "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md"
+        },
+        {
+          "id": "1.4.2",
+          "slug": "multimodal-video-generation",
+          "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
+        },
+        {
+          "id": "1.4.3",
+          "slug": "multimodal-digital-human",
+          "repo_path": "1.4 LLM合集-多模态/1.4.3 数字人与角色动画.md"
+        },
+        {
+          "id": "1.4.4",
+          "slug": "multimodal-3d-world-models",
+          "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
+        },
+        {
+          "id": "1.4.5",
+          "slug": "multimodal-tts-voice-cloning",
+          "repo_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
+        },
+        {
+          "id": "1.4.6",
+          "slug": "multimodal-asr-realtime-voice",
+          "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md"
+        },
+        {
+          "id": "1.4.7",
+          "slug": "multimodal-music-audio",
+          "repo_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md"
+        },
+        {
+          "id": "1.4.8",
+          "slug": "multimodal-vision-ocr",
+          "repo_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md"
+        },
+        {
+          "id": "1.4.9",
+          "slug": "multimodal-omni-models",
+          "repo_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        }
+      ]
+    },
+    {
+      "id": "2.0",
+      "slug": "embedding-models",
+      "pillar": "01-models-infra",
+      "title_zh": "Embedding 模型",
+      "title_en": "Embedding Models",
+      "repo_path": "2.0 Embedding模型/2.Embedding模型.md",
+      "status": "active"
+    },
+    {
+      "id": "2.1",
+      "slug": "llm-training-frameworks",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 训练框架",
+      "title_en": "LLM Training Frameworks",
+      "repo_path": "2.1 LLM训练框架/2.大模型训练框架.md",
+      "status": "active"
+    },
+    {
+      "id": "2.2",
+      "slug": "llm-inference-deployment",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 推理框架与部署",
+      "title_en": "LLM Inference & Deployment",
+      "repo_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+      "status": "active"
+    },
+    {
+      "id": "2.3",
+      "slug": "llm-evaluation",
+      "pillar": "01-models-infra",
+      "title_zh": "LLM 评估框架",
+      "title_en": "LLM Evaluation Frameworks",
+      "repo_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+      "status": "active"
+    },
+    {
+      "id": "2.4",
+      "slug": "rlhf-alignment",
+      "pillar": "01-models-infra",
+      "title_zh": "RLHF 与后训练对齐",
+      "title_en": "RLHF & Post-Training",
+      "repo_path": "2.4 RLHF/2.RLHF.md",
+      "status": "active"
+    },
+    {
+      "id": "3.0",
+      "slug": "mcp-and-a2a",
+      "pillar": "02-agents-rag",
+      "title_zh": "MCP + A2A 协议生态",
+      "title_en": "MCP + A2A Protocols",
+      "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
+      "status": "active"
+    },
+    {
+      "id": "3.1",
+      "slug": "rag-and-workflow",
+      "pillar": "02-agents-rag",
+      "title_zh": "RAG + Workflow",
+      "title_en": "RAG & Workflow",
+      "repo_path": "3.1 RAG+workflow/3.RAG+workflow.md",
+      "status": "active"
+    },
+    {
+      "id": "3.2",
+      "slug": "ai-agents",
+      "pillar": "02-agents-rag",
+      "title_zh": "Agent 智能体（总览索引）",
+      "title_en": "AI Agents (Index)",
+      "repo_path": "3.2 Agent/3.Agent.md",
+      "status": "active",
+      "subtopics": [
+        {
+          "id": "3.2.1",
+          "slug": "coding-agents",
+          "repo_path": "3.2 Agent/3.2.1 编程Agent.md"
+        },
+        {
+          "id": "3.2.2",
+          "slug": "gui-browser-agents",
+          "repo_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md"
+        },
+        {
+          "id": "3.2.3",
+          "slug": "multi-agent-collaboration",
+          "repo_path": "3.2 Agent/3.2.3 多智能体协作.md"
+        },
+        {
+          "id": "3.2.4",
+          "slug": "agent-frameworks-platforms",
+          "repo_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        },
+        {
+          "id": "3.2.5",
+          "slug": "agent-memory-infra",
+          "repo_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        },
+        {
+          "id": "3.2.6",
+          "slug": "research-data-agents",
+          "repo_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md"
+        },
+        {
+          "id": "3.2.7",
+          "slug": "enterprise-vertical-agents",
+          "repo_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md"
+        },
+        {
+          "id": "3.2.8",
+          "slug": "general-personal-agents",
+          "repo_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "slug": "deep-search",
+      "pillar": "02-agents-rag",
+      "title_zh": "DeepSearch 深度研究",
+      "title_en": "DeepSearch",
+      "repo_path": "3.3 DeepSearch/3.DeepSearch.md",
+      "status": "active"
+    },
+    {
+      "id": "3.4",
+      "slug": "graphrag",
+      "pillar": "02-agents-rag",
+      "title_zh": "GraphRAG",
+      "title_en": "GraphRAG",
+      "repo_path": "3.4 GraphRAG/3.GraphRAG.md",
+      "status": "active"
+    },
+    {
+      "id": "3.5",
+      "slug": "nlp2sql",
+      "pillar": "02-agents-rag",
+      "title_zh": "NLP2SQL",
+      "title_en": "NLP2SQL",
+      "repo_path": "3.5 NLP2SQL/3.NL2SQL.md",
+      "status": "active"
+    },
+    {
+      "id": "3.6",
+      "slug": "popular-ai-frameworks",
+      "pillar": "02-agents-rag",
+      "title_zh": "主流 AI 编排框架",
+      "title_en": "Popular AI Frameworks",
+      "repo_path": "3.6 AI Popular Framework/3.AI Popular Framework.md",
+      "status": "active"
+    },
+    {
+      "id": "3.7",
+      "slug": "embodied-ai-robots",
+      "pillar": "02-agents-rag",
+      "title_zh": "具身智能与 AI 机器人",
+      "title_en": "AI Robot & Embodied AI",
+      "repo_path": "3.7 AI Robot/3.AIRobot.md",
+      "status": "active"
+    },
+    {
+      "id": "11.skills",
+      "slug": "agent-skills",
+      "pillar": "02-agents-rag",
+      "title_zh": "Coding Agent Skills",
+      "title_en": "Coding Agent Skills",
+      "repo_path": "11.Skills/11.skills.md",
+      "status": "active"
+    },
+    {
+      "id": "4.apps",
+      "slug": "ai-applications",
+      "pillar": "03-apps-products",
+      "title_zh": "AI 应用合集",
+      "title_en": "AI Applications",
+      "repo_path": "4.AI 应用/4.AI应用.md",
+      "status": "active"
+    },
+    {
+      "id": "5.products",
+      "slug": "ai-products",
+      "pillar": "03-apps-products",
+      "title_zh": "AI 产品与平台",
+      "title_en": "AI Products",
+      "repo_path": "5.AI产品/5.AI产品.md",
+      "status": "active"
+    },
+    {
+      "id": "7.projects",
+      "slug": "ai-open-source-projects",
+      "pillar": "03-apps-products",
+      "title_zh": "AI 开源项目推荐",
+      "title_en": "AI Open-Source Projects",
+      "repo_path": "7.AI项目推荐/7.AI项目推荐.md",
+      "status": "active"
+    },
+    {
+      "id": "0.nav",
+      "slug": "ai-navigation-toolset",
+      "pillar": "04-learning-code",
+      "title_zh": "AI 导航工具集",
+      "title_en": "AI Navigation Toolset",
+      "repo_path": "0.AI导航工具集/0.AI导航工具集.md",
+      "status": "reference"
+    },
+    {
+      "id": "6.courses",
+      "slug": "ai-courses",
+      "pillar": "04-learning-code",
+      "title_zh": "AI 课程",
+      "title_en": "AI Courses",
+      "repo_path": "6.AI课程/6.AI课程.md",
+      "status": "reference"
+    },
+    {
+      "id": "6.competitions",
+      "slug": "ai-llm-competitions",
+      "pillar": "04-learning-code",
+      "title_zh": "AI-LLM 比赛",
+      "title_en": "AI-LLM Competitions",
+      "repo_path": "6.AI-LLM比赛/6.AI-LLM比赛.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.0",
+      "slug": "python-stack",
+      "pillar": "04-learning-code",
+      "title_zh": "Python 基础生态",
+      "title_en": "Python Stack",
+      "repo_path": "8.0 Python/PY.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.1",
+      "slug": "ai-databases",
+      "pillar": "04-learning-code",
+      "title_zh": "AI 数据库",
+      "title_en": "AI Databases",
+      "repo_path": "8.1 AI数据库/8.AI数据库.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.2",
+      "slug": "ai-visualization",
+      "pillar": "04-learning-code",
+      "title_zh": "AI 可视化",
+      "title_en": "AI Visualization",
+      "repo_path": "8.2 AI可视化/8.AI可视.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.3",
+      "slug": "machine-learning",
+      "pillar": "04-learning-code",
+      "title_zh": "经典机器学习 ML",
+      "title_en": "Machine Learning",
+      "repo_path": "8.3 ML/ML.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.4",
+      "slug": "computer-vision",
+      "pillar": "04-learning-code",
+      "title_zh": "计算机视觉 CV",
+      "title_en": "Computer Vision",
+      "repo_path": "8.4 CV/8.CV.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.5",
+      "slug": "recommender-systems",
+      "pillar": "04-learning-code",
+      "title_zh": "推荐系统",
+      "title_en": "Recommender Systems",
+      "repo_path": "8.5 RecommenderSystem/推荐系统.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.6",
+      "slug": "reinforcement-learning",
+      "pillar": "04-learning-code",
+      "title_zh": "强化学习 RL",
+      "title_en": "Reinforcement Learning",
+      "repo_path": "8.6 RL/RL.md",
+      "status": "reference"
+    },
+    {
+      "id": "8.7",
+      "slug": "knowledge-graphs",
+      "pillar": "04-learning-code",
+      "title_zh": "知识图谱",
+      "title_en": "Knowledge Graphs",
+      "repo_path": "8.7 KnowledgeGraph/图谱.md",
+      "status": "reference",
+      "subtopics": [
+        {
+          "id": "8.7.2",
+          "slug": "knowledge-graph-tools",
+          "repo_path": "8.7 KnowledgeGraph/图谱2.md"
+        },
+        {
+          "id": "8.7.3",
+          "slug": "knowledge-graph-platforms",
+          "repo_path": "8.7 KnowledgeGraph/图谱3.md"
+        }
+      ]
+    },
+    {
+      "id": "9.learning",
+      "slug": "learning-platforms",
+      "pillar": "04-learning-code",
+      "title_zh": "学习平台",
+      "title_en": "Learning Platforms",
+      "repo_path": "9.学习平台/学习平台.md",
+      "status": "reference"
+    },
+    {
+      "id": "9.articles",
+      "slug": "curated-articles",
+      "pillar": "04-learning-code",
+      "title_zh": "精选文章集",
+      "title_en": "Curated Articles",
+      "repo_path": "9.文章集/文章集.md",
+      "status": "active"
+    },
+    {
+      "id": "9.communities",
+      "slug": "ai-communities",
+      "pillar": "04-learning-code",
+      "title_zh": "社区论坛与算力",
+      "title_en": "AI Communities & Compute",
+      "repo_path": "9.社区论坛/社区论坛.md",
+      "status": "reference",
+      "subtopics": [
+        {
+          "id": "9.communities.gpu",
+          "slug": "cloud-gpu-compute",
+          "repo_path": "9.社区论坛/云算力.md"
+        },
+        {
+          "id": "9.communities.docker",
+          "slug": "docker-hub-mirrors",
+          "repo_path": "9.社区论坛/Docker hub镜像加速.md"
+        }
+      ]
+    },
+    {
+      "id": "9.academic",
+      "slug": "academic-tools",
+      "pillar": "04-learning-code",
+      "title_zh": "学术工具",
+      "title_en": "Academic Tools",
+      "repo_path": "9.学术工具/学术工具.md",
+      "status": "reference"
+    },
+    {
+      "id": "9.software",
+      "slug": "developer-software",
+      "pillar": "04-learning-code",
+      "title_zh": "效率软件",
+      "title_en": "Developer Software",
+      "repo_path": "9.软件/软件.md",
+      "status": "reference"
+    },
+    {
+      "id": "9.interview",
+      "slug": "ai-interview-hub",
+      "pillar": "04-learning-code",
+      "title_zh": "AI 求职面试",
+      "title_en": "AI Interviews",
+      "repo_path": "9.面试/面试.md",
+      "status": "reference"
+    },
+    {
+      "id": "11.blog.coding",
+      "slug": "blog-python-107-problems",
+      "pillar": "04-learning-code",
+      "title_zh": "Python 与 107 道高频算法精讲",
+      "title_en": "Python & 107 Coding Interview Problems",
+      "repo_path": "11.blog/1.coding/readme.md",
+      "status": "evergreen"
+    },
+    {
+      "id": "11.blog.llm_interview",
+      "slug": "blog-llm-interview-series",
+      "pillar": "04-learning-code",
+      "title_zh": "LLM 指南与面试题专栏试读",
+      "title_en": "LLM Guide & Interview Series",
+      "repo_path": "11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md",
+      "status": "refresh_planned",
+      "note": "Planned refresh adding Agent, MCP, Skills, and Reasoning interview topics."
+    },
+    {
+      "id": "11.code.milvus",
+      "slug": "code-milvus-hybrid-rag",
+      "pillar": "04-learning-code",
+      "title_zh": "Milvus 混合检索 RAG 参考工程",
+      "title_en": "Milvus Hybrid RAG Reference Project",
+      "repo_path": "11.code/milvus/",
+      "status": "archived_reference",
+      "note": "Archived static reference implementation (last updated 2026-03-22); directory path preserved for backward compatibility."
+    },
+    {
+      "id": "10.datawhale",
+      "slug": "enterprise-datawhale",
+      "pillar": "05-enterprise-oss",
+      "title_zh": "Datawhale 开源教程",
+      "title_en": "Datawhale Open Courses",
+      "repo_path": "10.Datawhale/Datawhale.md",
+      "status": "reference"
+    },
+    {
+      "id": "10.huawei",
+      "slug": "enterprise-huawei",
+      "pillar": "05-enterprise-oss",
+      "title_zh": "华为开源生态",
+      "title_en": "Huawei Open Source",
+      "repo_path": "10.华为开源/华为.md",
+      "status": "reference"
+    },
+    {
+      "id": "10.tencent",
+      "slug": "enterprise-tencent",
+      "pillar": "05-enterprise-oss",
+      "title_zh": "腾讯开源生态",
+      "title_en": "Tencent Open Source",
+      "repo_path": "10.腾讯/腾讯.md",
+      "status": "reference"
+    },
+    {
+      "id": "10.alibaba",
+      "slug": "enterprise-alibaba",
+      "pillar": "05-enterprise-oss",
+      "title_zh": "阿里开源生态",
+      "title_en": "Alibaba Open Source",
+      "repo_path": "10.阿里开源/阿里.md",
+      "status": "reference"
+    },
+    {
+      "id": "10.paddle",
+      "slug": "enterprise-paddlepaddle",
+      "pillar": "05-enterprise-oss",
+      "title_zh": "百度飞桨生态",
+      "title_en": "Baidu PaddlePaddle",
+      "repo_path": "10.paddle/paddle1.md",
+      "status": "reference",
+      "subtopics": [
+        {
+          "id": "10.paddle.2",
+          "slug": "enterprise-paddlepaddle-2",
+          "repo_path": "10.paddle/paddle2.md"
+        }
+      ]
+    }
+  ],
+  "github_repository_metadata": {
+    "owner": "tingaicompass",
+    "repo": "AI-Compass",
+    "homepage_target": "https://tingaicompass.github.io/AI-Compass/",
+    "homepage_note": "Switch GitHub repo homepage from legacy CSDN ?spm= URL once GitHub Pages is live.",
+    "description_bilingual": "AI-Compass — Full-Stack AI Navigation, Weekly Frontier Digests & Coding Agent Knowledge Skill | 全栈 AI 技术导航、每周前沿速览与可挂载本地知识库",
+    "description_zh": "全栈 AI 技术导航与知识生态系统：周度前沿速览、3,900+ 一手精选专题、原创博客与可挂载 Coding Agent 本地知识库",
+    "description_en": "Full-stack AI navigation & knowledge ecosystem: weekly frontier digests, 3,900+ curated primary-source entries, original engineering guides, and a mountable Coding Agent skill.",
+    "recommended_features": {
+      "has_pages": true,
+      "has_discussions": true,
+      "weekly_releases": true
+    },
+    "topics": [
+      "ai",
+      "llm",
+      "ai-agents",
+      "rag",
+      "mcp",
+      "multimodal",
+      "prompt-engineering",
+      "llm-inference",
+      "llm-training",
+      "llm-evaluation",
+      "rlhf",
+      "graphrag",
+      "coding-agent",
+      "agent-skills",
+      "deepseek",
+      "awesome-ai",
+      "knowledge-base",
+      "embodied-ai",
+      "ai-engineering",
+      "chinese-ai"
+    ]
+  },
+  "route_counts": {
+    "topics": 68,
+    "weekly": 72,
+    "blog": 144
+  }
+}

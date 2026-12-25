@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-24"
+updated_at: "2026-12-25"
 policy:
   tracking_params_forbidden:
     - "xsec_token"
@@ -12,7 +12,7 @@ policy:
     - "utm_campaign"
     - "tt_from"
     - "apptime"
-  note: "Only clean, stable canonical URLs may be listed as verified. Unverified or dirty-token URLs must remain status: pending_verification with url: null until manually confirmed."
+  note: "Only clean, stable canonical URLs may be listed as verified. Unverified or dirty-token URLs must remain url: null with status: pending_verification, pending_public_url, verified_in_app_only, or disabled_by_user. Creator backend login URLs belong solely in creator_backend_url and must never appear in public url fields, README, sameAs, or JSON-LD."
 
 profiles:
   github_repo:
@@ -34,15 +34,15 @@ profiles:
     category: "canonical_hub"
     display_name: "AI Compass 双语官网"
     url: "https://tingaicompass.github.io/AI-Compass/"
-    status: "planned_pages_url"
-    note: "Target canonical homepage once GitHub Pages for AI-Compass/site is enabled."
+    status: "verified"
+    note: "Live Astro bilingual knowledge hub on GitHub Pages."
 
   host_root_site:
     platform: "GitHub Pages (Root)"
     category: "canonical_hub"
     display_name: "tingaicompass.github.io"
     url: "https://tingaicompass.github.io/"
-    status: "planned_pages_url"
+    status: "verified"
     note: "Host-root repository carrying /robots.txt, /llms.txt, and zero-JS entity hub."
 
   gitee_mirror:
@@ -74,11 +74,55 @@ profiles:
     category: "blog_and_qa"
     display_name: "汀丶人工智能"
     url: "https://www.zhihu.com/people/tingaicompass"
+    # Backward-compatible flat map of free columns only; paid column c_1964419775628312859
+    # (formerly misclassified under columns.llm_interview) has been moved to paid_columns.
     columns:
-      ai_llm: "https://www.zhihu.com/column/c_1799759628948598785"
       coding: "https://www.zhihu.com/column/c_2020543492816925592"
-      llm_interview: "https://www.zhihu.com/column/c_1964419775628312859"
+      ai_llm: "https://www.zhihu.com/column/c_1799759628948598785"
+      agent: "https://www.zhihu.com/column/c_1384162604609253377"
+      nlp: "https://www.zhihu.com/column/c_1565647055070150656"
+      deep_learning: "https://www.zhihu.com/column/c_1605978311712288768"
+      search_recsys: "https://www.zhihu.com/column/c_1609240278187126784"
+      computer_vision: "https://www.zhihu.com/column/c_1605978392737914882"
+      machine_learning_dm: "https://www.zhihu.com/column/c_1605978059718479872"
+      deep_rl: "https://www.zhihu.com/column/c_1605977710756683776"
+      graph_neural_networks: "https://www.zhihu.com/column/c_1573608107158183936"
+      knowledge_graph: "https://www.zhihu.com/column/c_1565647237128175616"
+    free_columns:
+      "coding": "https://www.zhihu.com/column/c_2020543492816925592"
+      "AI大模型": "https://www.zhihu.com/column/c_1799759628948598785"
+      "Agent": "https://www.zhihu.com/column/c_1384162604609253377"
+      "NLP": "https://www.zhihu.com/column/c_1565647055070150656"
+      "深度学习": "https://www.zhihu.com/column/c_1605978311712288768"
+      "搜索推荐算法": "https://www.zhihu.com/column/c_1609240278187126784"
+      "计算机视觉CV": "https://www.zhihu.com/column/c_1605978392737914882"
+      "机器学习数据挖掘": "https://www.zhihu.com/column/c_1605978059718479872"
+      "深度强化学习": "https://www.zhihu.com/column/c_1605977710756683776"
+      "图计算（图神经网络）": "https://www.zhihu.com/column/c_1573608107158183936"
+      "知识图谱": "https://www.zhihu.com/column/c_1565647237128175616"
+    paid_columns:
+      "AI面经必知必会":
+        url: "https://www.zhihu.com/column/c_1964419775628312859"
+        article_count: 43
+        paid_users: 7
+        note: "43篇, 7人付费；已从原误归类的 columns.llm_interview 移出至 paid_columns。"
+      "强化学习（原理+项目实战）":
+        url: "https://www.zhihu.com/column/c_1956086281344909670"
+        article_count: 52
+        paid_users: 10
+        note: "52篇, 10人付费"
+      "AI Agent":
+        url: "https://www.zhihu.com/column/c_1954286044259288608"
+        article_count: 43
+        paid_users: 6
+        note: "43篇, 6人付费"
+      "LLM工业级落地实践":
+        url: "https://www.zhihu.com/column/c_1954239414675931533"
+        article_count: 53
+        paid_users: 4
+        note: "53篇, 4人付费"
     status: "verified"
+    note: "Columns split into 11 free_columns and 4 paid_columns. Legacy columns map keeps only the 11 free columns for backward compatibility."
 
   juejin:
     platform: "稀土掘金"
@@ -174,7 +218,7 @@ profiles:
     display_name: "AI Compass"
     url: "https://www.youtube.com/@tingting-b7p"
     status: "verified"
-    note: "Verified via oEmbed; confirm whether to rename handle to a brand handle."
+    note: "Verified via oEmbed; 已确认保持现有 Handle。"
 
   x_twitter:
     platform: "X (Twitter)"
@@ -182,7 +226,7 @@ profiles:
     display_name: "AI Compass"
     url: "https://x.com/tingtin78355811"
     status: "verified"
-    note: "Verified active account; confirm whether to rename handle to a brand handle."
+    note: "Verified active account; 已确认保持现有 Handle。"
 
   tiktok:
     platform: "TikTok"
@@ -195,44 +239,84 @@ profiles:
     platform: "今日头条"
     category: "social"
     display_name: "汀丶人工智能"
-    url: null
-    status: "pending_verification"
-    note: "Legacy mobile share_token link removed; fill clean desktop https://www.toutiao.com/c/user/token/.../ URL after verification."
+    url: "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/"
+    creator_backend_url: "https://mp.toutiao.com/profile_v4/index"
+    status: "verified"
+    note: "Cleaned desktop canonical URL with ?enter_from=mp_profile stripped."
 
   wechat_channels:
     platform: "微信视频号"
     category: "video"
     display_name: "汀丶人工智能"
     url: null
-    status: "pending_verification"
+    handle: "sphgZrmlWZvQiuh"
+    creator_backend_url: "https://channels.weixin.qq.com/platform"
+    status: "verified_in_app_only"
+    note: "Verified WeChat Channels ID: sphgZrmlWZvQiuh (search in WeChat app; no public desktop homepage URL)."
 
   kuaishou:
     platform: "快手"
     category: "video"
     display_name: "汀丶人工智能"
     url: null
-    status: "pending_verification"
+    creator_backend_url: "https://cp.kuaishou.com/profile"
+    status: "pending_public_url"
+    note: "Creator backend recorded internally only; pending public profile URL."
 
   baijiahao:
     platform: "百家号"
     category: "blog"
     display_name: "汀丶人工智能"
-    url: null
-    status: "pending_verification"
+    url: "https://author.baidu.com/home?app_id=1720830418670406"
+    creator_backend_url: "https://baijiahao.baidu.com/builder/rc/home"
+    status: "verified"
+    note: "Cleaned canonical author homepage with from=bjh_article& stripped."
 
   aliyun:
     platform: "阿里云开发者社区"
     category: "cloud_blog"
     display_name: "汀丶人工智能"
     url: null
-    status: "pending_verification"
+    creator_backend_url: "https://developer.aliyun.com/creatorcenter/home"
+    status: "pending_public_url"
+    note: "Creator backend recorded internally only; pending public profile URL."
+
+  qq_om:
+    platform: "企鹅号"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: null
+    creator_backend_url: "https://om.qq.com/main"
+    status: "pending_public_url"
+    note: "Creator backend recorded internally only; pending public profile URL."
+
+  sohu:
+    platform: "搜狐号"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: null
+    media_id: "121297362"
+    creator_backend_url: "https://mp.sohu.com/mpfe/v4/contentManagement/first/page"
+    status: "pending_public_url"
+    note: "Creator backend recorded internally only; pending public profile URL."
+
+  netease:
+    platform: "网易号"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: null
+    wemedia_id: "W5153763069890023176"
+    creator_backend_url: "https://mp.163.com/subscribe_v4/index.html#/content-manage?wemediaId=W5153763069890023176"
+    status: "pending_public_url"
+    note: "Creator backend recorded internally only; pending public profile URL."
 
   infoq:
     platform: "InfoQ 写作社区"
     category: "tech_blog"
     display_name: "汀丶人工智能"
     url: null
-    status: "pending_verification"
+    status: "disabled_by_user"
+    note: "Disabled by user; excluded from public profile listings."
 
   podcasts:
     platform: "AI Compass 双人技术播客（公众号 / 小红书 / 头条音频）"

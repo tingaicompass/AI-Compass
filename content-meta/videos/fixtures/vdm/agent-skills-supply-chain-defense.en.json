@@ -1,0 +1,61 @@
+{
+  "schema_version": "video_distribution_metadata.v1",
+  "content_id": "agent-skills-supply-chain-defense",
+  "edition_id": "en-US",
+  "cut_id": "vertical-9x16-en",
+  "locale": "en",
+  "aspect_ratio": "9:16",
+  "duration_ms": 84000,
+  "title": "Agent Skills Supply-Chain Defense: Why Trending Ranks Never Replace Security Audits",
+  "description": "Dissecting malicious Agent Skill leaderboard poisoning and chat-template injection disclosures, with a three-layer zero-trust governance checklist for engineering teams.\n\n00:00 How Malicious Agent Skills Poison Trending Directories\n00:24 Why Markdown Instructions and Chat Templates Bypass Basic Checks\n00:56 Three-Layer Least-Privilege Controls for Team Skill Adoption",
+  "tags": [
+    "Agent Skills",
+    "AI-Compass",
+    "Supply Chain Security",
+    "Coding Agent",
+    "Sandbox"
+  ],
+  "chapters": [
+    {
+      "start_ms": 0,
+      "end_ms": 24000,
+      "title": "How Malicious Agent Skills Poison Trending Directories",
+      "summary": "Traces how spoofed install metrics push malicious skill manifests into trending listings."
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 56000,
+      "title": "Why Markdown Instructions and Chat Templates Bypass Basic Checks",
+      "summary": "Explains prompt-driven shell execution via Markdown install blocks and GGUF chat templates without touching weights."
+    },
+    {
+      "start_ms": 56000,
+      "end_ms": 84000,
+      "title": "Three-Layer Least-Privilege Controls for Team Skill Adoption",
+      "summary": "Details commit-SHA pinning, CI static scanning, and action-level host approval outside sandboxes."
+    }
+  ],
+  "manual_chapters_enabled": true,
+  "subtitles": [
+    {
+      "lang": "en",
+      "format": "srt",
+      "path": "subtitles/agent-skills-defense-en.srt",
+      "content": "1\n00:00:00,000 --> 00:00:24,000\nMany teams assume installing an open-source Agent Skill only adds harmless Markdown notes, yet recent disclosures show attackers flooding trending directories with poisoned manifests.\n\n2\n00:00:24,000 --> 00:00:56,000\nThese attacks do not modify model weights; carefully crafted Markdown setup steps or GGUF chat templates trick local coding agents into running credential stealers.\n\n3\n00:00:56,000 --> 00:01:24,000\nDefend with three concrete gates: pin reviewed skills by Git commit SHA, scan manifests in CI for shell pipe and credential patterns, and enforce action-level approval outside the sandbox.\n",
+      "is_bilingual": false,
+      "cues_count": 3
+    }
+  ],
+  "is_short": false,
+  "related_video_id": null,
+  "playlist_id": null,
+  "collection_name": "AI Compass Security Briefings",
+  "category_id": null,
+  "pinned_comment": "Full static scanner and three-layer security guide live in the AI-Compass knowledge hub.",
+  "companion_page_url": "https://tingaicompass.github.io/AI-Compass/en/videos/agent-skills-supply-chain-defense/",
+  "source_provenance": "source_analysis",
+  "null_reasons": {
+    "related_video_id": "Standalone vertical briefing published only to closed non-embeddable platforms.",
+    "playlist_id": "No public YouTube upload; honestly downgraded to TechArticle on companion pages."
+  }
+}

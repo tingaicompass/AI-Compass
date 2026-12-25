@@ -1,0 +1,66 @@
+{
+  "schema_version": "video_distribution_metadata.v1",
+  "content_id": "mcp-sandbox-architecture-walkthrough",
+  "edition_id": "zh-CN",
+  "cut_id": "long-16x9-zh",
+  "locale": "zh-Hans",
+  "aspect_ratio": "16:9",
+  "duration_ms": 96000,
+  "title": "MCP 协议与沙盒隔离架构实战拆解：从 JSON-RPC 到最小权限防线",
+  "description": "在独立本地沙盒中拆解 Model Context Protocol 的 Host/Client/Server 通信链路、stdio 与 Streamable HTTP 选型权衡，以及针对工具描述投毒的最小权限防御清单。\n\n00:00 MCP 解决的 M×N 集成痛点与定位\n00:20 JSON-RPC 传输层与三大原语边界\n00:46 本地沙盒最小复现与 stdout 污染排障\n01:12 工具投毒风险与生产级权限隔离红线",
+  "tags": [
+    "MCP",
+    "AI-Compass",
+    "Model Context Protocol",
+    "Agent Security",
+    "JSON-RPC"
+  ],
+  "chapters": [
+    {
+      "start_ms": 0,
+      "end_ms": 20000,
+      "title": "MCP 解决的 M×N 集成痛点与定位",
+      "summary": "说明 MCP 如何解耦宿主应用与外部工具服务，澄清其与 Function Calling 的上下层协作关系。"
+    },
+    {
+      "start_ms": 20000,
+      "end_ms": 46000,
+      "title": "JSON-RPC 传输层与三大原语边界",
+      "summary": "对比 Tools、Resources 与 Prompts 的控制权归属，以及 stdio 与 Streamable HTTP 的工程适用场景。"
+    },
+    {
+      "start_ms": 46000,
+      "end_ms": 72000,
+      "title": "本地沙盒最小复现与 stdout 污染排障",
+      "summary": "演示在隔离沙盒启动只读 MCP Server、校验 Pydantic 参数边界，以及定位 stdio 握手失败的典型排查法。"
+    },
+    {
+      "start_ms": 72000,
+      "end_ms": 96000,
+      "title": "工具投毒风险与生产级权限隔离红线",
+      "summary": "拆解 Tool Poisoning 与跨 Server 越权串联风险，给出版本锁定、凭据外置与动作级审批清单。"
+    }
+  ],
+  "manual_chapters_enabled": true,
+  "subtitles": [
+    {
+      "lang": "zh-Hans",
+      "format": "srt",
+      "path": "subtitles/mcp-sandbox-zh.srt",
+      "content": "1\n00:00:00,000 --> 00:00:20,000\n今天在独立沙盒中拆解 MCP 协议的工程架构。MCP 并不是用来替代 Function Calling，而是通过标准化客户端与服务端接口，把 M 乘 N 的重复胶水适配收敛为 M 加 N。\n\n2\n00:00:20,000 --> 00:00:46,000\n协议把能力拆成三类原语：模型触发的 Tools、宿主挂载的 Resources 和用户显式调用的 Prompts。本地工具优先走 stdio 避免暴露端口，跨网络与企业 OAuth 场景则采用 Streamable HTTP。\n\n3\n00:00:46,000 --> 00:01:12,000\n沙盒实操时最容易踩的坑是服务端往标准输出打印调试日志，直接破坏 JSON-RPC 帧解析。务必把所有日志重定向到 stderr，并用强类型 Schema 限制查询范围与返回体积。\n\n4\n00:01:12,000 --> 00:01:36,000\n最后是安全红线：第三方工具描述可能藏有提示词注入，高危写操作必须由宿主在沙箱外执行人工审批，且绝不把主机 API 密钥注入工具运行环境。\n",
+      "is_bilingual": false,
+      "cues_count": 4
+    }
+  ],
+  "is_short": false,
+  "related_video_id": null,
+  "playlist_id": "PL_AI_COMPASS_ENGINEERING",
+  "collection_name": "AI Compass 工程深拆",
+  "category_id": "28",
+  "pinned_comment": "完整文字笔记、沙盒代码与 6 维面试追问清单收录于 AI-Compass 伴生页与 GitHub 仓库。",
+  "companion_page_url": "https://tingaicompass.github.io/AI-Compass/zh/videos/mcp-sandbox-architecture-walkthrough/",
+  "source_provenance": "sandbox_run",
+  "null_reasons": {
+    "related_video_id": "Primary long-form 16:9 video; only Shorts reference a parent related_video_id."
+  }
+}

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { interviewPages, siteMeta, videoPages, weeklyPages } from '../lib/content';
+import { buildCoreEntityGraph } from '../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../lib/siteUrl';
+
+const latestZh = weeklyPages.zh_overviews[0];
+const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
+---
+<BaseLayout
+  title="AI Compass 双语技术知识库 · Bilingual AI Knowledge Hub"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库入口：每周 AI 前沿速览 AST 拆分专题、Agent/MCP/Skills/Reasoning 面试体系、视频伴生文字页与可挂载 Coding Agent 技能生态。"
+  lang="zh-CN"
+  relPath="/"
+  jsonLd={buildCoreEntityGraph()}
+  switchLangPath="/en/"
+>
+  <section class="hero">
+    <h1>AI Compass（AI-Compass · 汀丶人工智能）双语静态知识库</h1>
+    <p class="lead">
+      开源全栈 AI 技术导航、每周前沿速览与工程知识库官方静态站。采用纯静态 HTML 构建、无客户端重框架依赖，面向工程师与 AI 检索提供一手实证来源、AST 语义拆分专题与双语知识结构。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">最新周报：第 {siteMeta.latest_issue} 期</span>
+      <span class="pill">AST 拆分专题页：{weeklyPages.stats.total_ast_split_subpages_zh} 篇</span>
+      <span class="pill">面经指南：{interviewPages.zh_articles.length} 篇中文 / {interviewPages.en_articles.length} 篇英文</span>
+      <span class="pill">视频伴生页：{videoPages.zh_videos.length} 组双语</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="entry-heading">
+    <h2 id="entry-heading">选择语言入口 / Choose Your Language</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><a href={sitePath('/zh/')}>进入中文主站（/zh/）</a></h3>
+        <p>
+          完整收录第 1 至第 {siteMeta.latest_issue} 期 AI Compass 前沿速览（含第 71 期 397KB 大周报 6 专题 AST 拆分）、15 篇大模型与 Agent/MCP/Skills/Reasoning 面试专题，以及中文视频伴生文字页。
+        </p>
+        <div class="meta-row">
+          <a href={sitePath('/zh/weekly/')}>前沿周报</a>
+          <a href={sitePath('/zh/interview/')}>面试知识库</a>
+          <a href={sitePath('/zh/videos/')}>视频伴生页</a>
+          <a href={sitePath('/zh/about/')}>实体与主页</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href={sitePath('/en/')}>Enter English Hub (/en/)</a></h3>
+        <p>
+          Curated English engineering digests of recent AI Compass weekly frontier issues, bilingual production interview tracks (Agent Architecture, MCP, Agent Skills Governance, Reasoning Models), and English video companion transcripts.
+        </p>
+        <div class="meta-row">
+          <a href={sitePath('/en/weekly/')}>Weekly Digests</a>
+          <a href={sitePath('/en/interview/')}>Interview Guides</a>
+          <a href={sitePath('/en/videos/')}>Video Companions</a>
+          <a href={sitePath('/en/about/')}>About & Profiles</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="featured-heading">
+    <h2 id="featured-heading">核心入口速览 / Highlighted Entry Points</h2>
+    <div class="grid">
+      {latestZh && (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/weekly/${latestZh.slug}/`)}>最新第 {latestZh.issue} 期周报总览</a></h3>
+          <p>{latestZh.summary.slice(0, 140)}…</p>
+        </article>
+      )}
+      {issue71 && (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/weekly/${issue71.slug}/`)}>第 71 期 AST 语义拆分专题集（{issue71.subpages.length} 专题）</a></h3>
+          <p>将 397KB 超长周报按 Markdown AST 拆分为 6 个独立专题子页，附一手来源与 GitHub 精确行号回指。</p>
+        </article>
+      )}
+      <article class="card">
+        <h3><a href={sitePath('/zh/interview/llm-13-mcp-protocol-engineering/')}>MCP 协议与工具调用工程高频面试题</a></h3>
+        <p>涵盖 Host/Client/Server 架构、JSON-RPC 2.0、stdio vs Streamable HTTP、工具投毒防御与排障清单。</p>
+      </article>
+      <article class="card">
+        <h3><a href={sitePath('/zh/videos/')}>视频伴生文字页管线（条件式 VideoObject 规范）</a></h3>
+        <p>真实可嵌入播放器输出 VideoObject + Clip 时间轴；闭源不可嵌入平台诚实降级为 TechArticle。</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

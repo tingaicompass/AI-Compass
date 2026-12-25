@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-24"
+updated_at: "2026-12-25"
 
 canonical_brand:
   display_name_bilingual: "AI Compass（开源项目 AI-Compass · 汀丶人工智能）"
@@ -44,6 +44,8 @@ schema_org:
       - "https://www.youtube.com/@tingting-b7p"
       - "https://x.com/tingtin78355811"
       - "https://www.tiktok.com/@ai_compass_ai"
+      - "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/"
+      - "https://author.baidu.com/home?app_id=1720830418670406"
 
   creative_work:
     "@type": "SoftwareSourceCode"

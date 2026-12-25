@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
+import { buildCoreEntityGraph } from '../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
+
+const recentWeekly = weeklyPages.zh_overviews.slice(0, 4);
+const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
+---
+<BaseLayout
+  title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频伴生知识库"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、AST 拆分专题、Agent/MCP/Skills/Reasoning 面试指南与视频伴生文字页。"
+  lang="zh-CN"
+  relPath="/zh/"
+  hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
+  jsonLd={buildCoreEntityGraph()}
+  switchLangPath="/en/"
+>
+  <section class="hero">
+    <h1>AI Compass 中文技术知识库</h1>
+    <p class="lead">
+      面向工程师、算法研发与 AI 应用构建者的开源知识枢纽（开源主仓 <code>tingaicompass/AI-Compass</code> · 维护者「汀丶人工智能」）。全站输出零重框架纯静态 HTML、结构化三层 JSON-LD 实体图谱与一手实证回链。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">最新周报：第 {siteMeta.latest_issue} 期</span>
+      <span class="pill">收录周报：{weeklyPages.zh_overviews.length} 期</span>
+      <span class="pill">AST 拆分子专题：{weeklyPages.zh_subpages.length} 篇</span>
+      <span class="pill">面经指南：{interviewPages.zh_articles.length} 篇</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="zh-weekly-sec">
+    <h2 id="zh-weekly-sec">最新前沿周报（<a href={sitePath('/zh/weekly/')}>查看全部 {weeklyPages.zh_overviews.length} 期</a>）</h2>
+    <div class="grid">
+      {recentWeekly.map((ov) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/weekly/${ov.slug}/`)}>第 {ov.issue} 期：{ov.title.replace(/^AI[- ]Compass前沿速览[：:]\s*/, '')}</a></h3>
+          <p>{ov.summary.slice(0, 150)}…</p>
+          <div class="meta-row">
+            <span>{ov.total_items} 条内容</span>
+            {ov.is_ast_split && <span class="pill ok">{ov.subpages.length} 个 AST 拆分子专题</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="zh-interview-sec">
+    <h2 id="zh-interview-sec">2026 翻新硬核面经专题（<a href={sitePath('/zh/interview/')}>全部 {interviewPages.zh_articles.length} 篇</a>）</h2>
+    <div class="grid">
+      {modernInterviews.map((art) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row">
+            <span class="pill ok">6 维技术意图全覆盖</span>
+            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English Version</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="zh-video-sec">
+    <h2 id="zh-video-sec">视频伴生文字页（<a href={sitePath('/zh/videos/')}>查看全部伴生页</a>）</h2>
+    <div class="grid">
+      {videoPages.zh_videos.map((v) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row">
+            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+              {v.has_real_embeddable_player ? 'VideoObject（可嵌入播放器）' : 'TechArticle（不可嵌入诚实降级）'}
+            </span>
+            <span>时长 {v.duration_label} · {v.chapters.length} 章节</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

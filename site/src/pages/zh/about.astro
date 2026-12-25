@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfilesList, siteMeta } from '../../lib/content';
+import { buildCoreEntityGraph } from '../../lib/jsonld';
+import { bilingualHreflangs } from '../../lib/siteUrl';
+
+const profiles = getProfilesList();
+const verifiedProfiles = profiles.filter((p) => p.status === 'verified' && p.url);
+const plannedOrOffline = profiles.filter((p) => !(p.status === 'verified' && p.url) && p.status !== 'disabled_by_user');
+const brand = siteMeta.entities?.canonical_brand || {};
+const sameAs: string[] = siteMeta.entities?.schema_org?.person?.sameAs || [];
+const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
+---
+<BaseLayout
+  title="实体图谱与全平台官方主页总览"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）规范品牌实体、Schema.org 三层 JSON-LD 图谱（Person / SoftwareSourceCode / WebSite）与全平台去追踪参数官方主页清单。"
+  lang="zh-CN"
+  relPath="/zh/about/"
+  hreflangs={bilingualHreflangs('/zh/about/', '/en/about/', '/zh/about/')}
+  jsonLd={buildCoreEntityGraph()}
+  switchLangPath="/en/about/"
+>
+  <section class="hero">
+    <h1>实体图谱与跨平台官方主页总览</h1>
+    <p class="lead">
+      本页直接渲染仓库权威侧车元数据 <code>content-meta/entities.yaml</code> 与 <code>content-meta/profiles.yaml</code>，输出完整的 Schema.org 三层实体图谱（<code>Person</code> · <code>SoftwareSourceCode/CreativeWork</code> · <code>WebSite</code>），所有对外链接均剥离 <code>xsec_token</code>、<code>share_token</code>、<code>spm</code> 等脏追踪参数。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">规范品牌：{brand.display_name_bilingual || 'AI Compass（AI-Compass · 汀丶人工智能）'}</span>
+      <span class="pill">已验证跨平台主页：{verifiedProfiles.length} 个</span>
+      <span class="pill">sameAs 实体链接：{sameAs.length} 条</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="verified-profiles">
+    <h2 id="verified-profiles">已核验官方平台主页（Clean Canonical URLs）</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="verified-profiles">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>分类</th>
+            <th>账号名</th>
+            <th>规范直链</th>
+          </tr>
+        </thead>
+        <tbody>
+          {verifiedProfiles.map((p) => (
+            <tr>
+              <th>{p.platform}</th>
+              <td><code>{p.category}</code></td>
+              <td>{p.display_name}</td>
+              <td>
+                <a href={p.url!} rel="noopener noreferrer me" target="_blank">{p.url}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="pending-profiles">
+    <h2 id="pending-profiles">离线检索 / 待人工核验规范主页（绝不虚构链接）</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pending-profiles">
+      <table>
+        <thead>
+          <tr>
+            <th>平台</th>
+            <th>账号名</th>
+            <th>状态</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plannedOrOffline.map((p) => (
+            <tr>
+              <th>{p.platform}</th>
+              <td>{p.display_name}</td>
+              <td><code>{p.status}</code></td>
+              <td>{p.note || (p.url ? p.url : '在对应平台搜索官方账号名，待确认稳定无追踪 URL 后补录。')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="topics-overview">
+    <h2 id="topics-overview">核心知识专题导航（来自 content-meta/topics.yaml）</h2>
+    <div class="grid">
+      {topicsCatalog.slice(0, 12).map((t) => (
+        <article class="card">
+          <h3>{t.id} · {t.title_zh}</h3>
+          <p>{t.title_en} — 仓库路径 <code>{t.repo_path}</code></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

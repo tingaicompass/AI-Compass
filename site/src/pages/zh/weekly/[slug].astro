@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  weeklyPages,
+  type WeeklyOverviewZh,
+  type WeeklySubpageZh,
+} from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  const overviewPaths = weeklyPages.zh_overviews.map((ov) => ({
+    params: { slug: ov.slug },
+    props: { kind: 'overview' as const, overview: ov, subpage: null },
+  }));
+  const subpagePaths = weeklyPages.zh_subpages.map((sp) => ({
+    params: { slug: sp.slug },
+    props: { kind: 'subpage' as const, overview: null, subpage: sp },
+  }));
+  return [...overviewPaths, ...subpagePaths];
+}
+
+interface Props {
+  kind: 'overview' | 'subpage';
+  overview: WeeklyOverviewZh | null;
+  subpage: WeeklySubpageZh | null;
+}
+
+const { kind, overview, subpage } = Astro.props;
+const slug = kind === 'overview' ? overview!.slug : subpage!.slug;
+const relPath = `/zh/weekly/${slug}/`;
+const title = kind === 'overview' ? overview!.title : subpage!.title;
+const description = kind === 'overview' ? overview!.summary : subpage!.summary;
+const lastmod = kind === 'overview' ? overview!.lastmod : subpage!.lastmod;
+const hasEnTwin = kind === 'overview' && Boolean(overview?.has_en_twin);
+const hreflangs = hasEnTwin
+  ? bilingualHreflangs(relPath, `/en/weekly/${slug}/`, relPath)
+  : [];
+
+const siblingSubpages =
+  kind === 'subpage'
+    ? weeklyPages.zh_subpages.filter(
+        (s) => s.parent_slug === subpage!.parent_slug && s.slug !== subpage!.slug,
+      )
+    : [];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={hreflangs}
+  jsonLd={buildTechArticleJsonLd({
+    title,
+    description,
+    relPath,
+    inLanguage: 'zh-CN',
+    dateModified: lastmod,
+    keywords: ['AI-Compass', 'Weekly Highlights', kind === 'overview' ? `Issue ${overview!.issue}` : `Issue ${subpage!.issue}`],
+  })}
+  switchLangPath={hasEnTwin ? `/en/weekly/${slug}/` : '/en/weekly/'}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href={sitePath('/zh/')}>首页</a> /{' '}
+    <a href={sitePath('/zh/weekly/')}>前沿周报</a>
+    {kind === 'subpage' && (
+      <>
+        {' '}
+        / <a href={sitePath(`/zh/weekly/${subpage!.parent_slug}/`)}>第 {subpage!.issue} 期总览</a>
+      </>
+    )}
+  </nav>
+
+  {kind === 'overview' && overview && (
+    <>
+      <section class="hero">
+        <h1>{overview.title}</h1>
+        <p class="lead">{overview.summary}</p>
+        <div class="meta-row">
+          <span class="pill ok">第 {overview.issue} 期总览</span>
+          <span class="pill">{overview.overview_stats}</span>
+          <a href={overview.github_url} rel="noopener noreferrer" target="_blank">
+            GitHub 原文 ({overview.repo_path}#L{overview.start_line}-L{overview.end_line})
+          </a>
+          {overview.has_en_twin && (
+            <a href={sitePath(`/en/weekly/${overview.slug}/`)}>English Digest →</a>
+          )}
+        </div>
+      </section>
+
+      {overview.subpages.length > 0 && (
+        <section aria-labelledby="ast-subpages">
+          <h2 id="ast-subpages">AST 语义拆分独立专题子页（共 {overview.subpages.length} 篇）</h2>
+          <div class="grid">
+            {overview.subpages.map((sp) => (
+              <article class="card">
+                <h3><a href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
+                <p>{sp.summary}</p>
+                <div class="meta-row">
+                  <span class="pill ok">{sp.item_count} 项动态</span>
+                  <a href={sp.github_url} rel="noopener noreferrer" target="_blank">
+                    原文 L{sp.start_line}-L{sp.end_line}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {overview.highlights.length > 0 && (
+        <section aria-labelledby="highlights-sec">
+          <h2 id="highlights-sec">本期看点精选</h2>
+          <ol>
+            {overview.highlights.map((hl) => (
+              <li>
+                <strong>
+                  {hl.subpage_slug ? (
+                    <a href={sitePath(`/zh/weekly/${hl.subpage_slug}/`)}>{hl.title}</a>
+                  ) : (
+                    hl.title
+                  )}
+                </strong>
+                {hl.category && <> · <code>{hl.category}</code></>}
+                {hl.note && <p>{hl.note}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {overview.legacy_items.length > 0 && (
+        <section aria-labelledby="legacy-items-sec">
+          <h2 id="legacy-items-sec">本期收录项目与实证来源（{overview.legacy_items.length} 条）</h2>
+          <div class="grid">
+            {overview.legacy_items.map((item) => (
+              <article class="card" id={item.anchor_id}>
+                <h3>{item.title}</h3>
+                {item.summary && <p>{item.summary}</p>}
+                <div class="source-list">
+                  <a class="pill" href={item.github_url} rel="noopener noreferrer" target="_blank">
+                    GitHub L{item.start_line}-L{item.end_line}
+                  </a>
+                  {item.sources.map((src) => (
+                    <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+                      {src.label}
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )}
+
+  {kind === 'subpage' && subpage && (
+    <>
+      <section class="hero">
+        <h1>{subpage.title}</h1>
+        <p class="lead">{subpage.summary}</p>
+        <div class="meta-row">
+          <span class="pill ok">{subpage.part_label}</span>
+          <span class="pill">{subpage.item_count} 条实证记录</span>
+          <a href={subpage.github_url} rel="noopener noreferrer" target="_blank">
+            GitHub 原文 ({subpage.repo_path}#L{subpage.start_line}-L{subpage.end_line})
+          </a>
+          <a href={sitePath(`/zh/weekly/${subpage.parent_slug}/`)}>← 返回第 {subpage.issue} 期总览</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="subpage-items">
+        <h2 id="subpage-items">专题条目明细与一手实证来源</h2>
+        {subpage.items.map((item) => (
+          <article class="card" id={item.anchor_id} style="margin-block-end: 1rem;">
+            <h3>{item.title}</h3>
+            {item.summary && <p><strong>简介：</strong>{item.summary}</p>}
+            {item.features && <p><strong>核心功能：</strong>{item.features}</p>}
+            {item.mechanism && <p><strong>技术原理：</strong>{item.mechanism}</p>}
+            {item.use_cases && <p><strong>应用场景：</strong>{item.use_cases}</p>}
+            <div class="source-list">
+              <a class="pill ok" href={item.github_url} rel="noopener noreferrer" target="_blank">
+                GitHub 原文行号 L{item.start_line}-L{item.end_line}
+              </a>
+              {item.sources.map((src) => (
+                <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+                  {src.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {siblingSubpages.length > 0 && (
+        <section aria-labelledby="sibling-topics">
+          <h2 id="sibling-topics">第 {subpage.issue} 期其他拆分子专题</h2>
+          <div class="grid">
+            {siblingSubpages.map((sib) => (
+              <article class="card">
+                <h3><a href={sitePath(`/zh/weekly/${sib.slug}/`)}>{sib.title}</a></h3>
+                <p>{sib.item_count} 项动态 · 原文 L{sib.start_line}-L{sib.end_line}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  )}
+</BaseLayout>

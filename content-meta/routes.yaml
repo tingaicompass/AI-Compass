@@ -7,7 +7,7 @@ note: Permanent ASCII slug sidecar mapping preserving original repository paths 
 counts:
   topics: 68
   weekly: 72
-  blog: 140
+  blog: 144
 topics:
 - id: '1.1'
   slug: prompt-engineering
@@ -1339,3 +1339,23 @@ blog:
   slug: llm-09-sft-data-selection-part2
   repo_path: 11.blog/3.LLM_Interview/9.大模型指令微调的数据筛选-下.md
   zh_url: /AI-Compass/zh/blog/llm-09-sft-data-selection-part2/
+- group: llm-interview
+  slug: llm-12-agent-architecture
+  repo_path: 11.blog/3.LLM_Interview/12.Agent架构与长程执行系统高频面试题.md
+  zh_url: /AI-Compass/zh/interview/llm-12-agent-architecture/
+  en_url: /AI-Compass/en/interview/llm-12-agent-architecture/
+- group: llm-interview
+  slug: llm-13-mcp-protocol-engineering
+  repo_path: 11.blog/3.LLM_Interview/13.MCP协议与工具调用工程高频面试题.md
+  zh_url: /AI-Compass/zh/interview/llm-13-mcp-protocol-engineering/
+  en_url: /AI-Compass/en/interview/llm-13-mcp-protocol-engineering/
+- group: llm-interview
+  slug: llm-14-agent-skills-governance
+  repo_path: 11.blog/3.LLM_Interview/14.Agent_Skills工程化与安全治理高频面试题.md
+  zh_url: /AI-Compass/zh/interview/llm-14-agent-skills-governance/
+  en_url: /AI-Compass/en/interview/llm-14-agent-skills-governance/
+- group: llm-interview
+  slug: llm-15-reasoning-test-time-scaling
+  repo_path: 11.blog/3.LLM_Interview/15.Reasoning推理模型与测试时扩展高频面试题.md
+  zh_url: /AI-Compass/zh/interview/llm-15-reasoning-test-time-scaling/
+  en_url: /AI-Compass/en/interview/llm-15-reasoning-test-time-scaling/
