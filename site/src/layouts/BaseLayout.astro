@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import {
+  SITE_ORIGIN,
+  canonicalUrl,
+  sitePath,
+  type HreflangLink,
+} from '../lib/siteUrl';
+
+export interface Props {
+  title: string;
+  description: string;
+  lang: 'zh-CN' | 'en';
+  relPath: string;
+  hreflangs?: HreflangLink[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  switchLangPath?: string;
+}
+
+const {
+  title,
+  description,
+  lang,
+  relPath,
+  hreflangs = [],
+  jsonLd,
+  switchLangPath,
+} = Astro.props;
+
+const isZh = lang === 'zh-CN';
+const fullTitle = title.includes('AI Compass') ? title : `${title} | AI Compass`;
+const canonical = canonicalUrl(relPath);
+const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+
+const navItems = isZh
+  ? [
+      { label: '首页', path: '/zh/' },
+      { label: '前沿周报', path: '/zh/weekly/' },
+      { label: 'LLM/Agent 面经', path: '/zh/interview/' },
+      { label: '视频伴生页', path: '/zh/videos/' },
+      { label: '实体与主页', path: '/zh/about/' },
+    ]
+  : [
+      { label: 'Home', path: '/en/' },
+      { label: 'Weekly', path: '/en/weekly/' },
+      { label: 'Interview Guides', path: '/en/interview/' },
+      { label: 'Video Companions', path: '/en/videos/' },
+      { label: 'About & Profiles', path: '/en/about/' },
+    ];
+
+const fallbackSwitch = isZh ? '/en/' : '/zh/';
+const langToggleHref = sitePath(switchLangPath || fallbackSwitch);
+const currentNorm = sitePath(relPath);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {hreflangs.map((item) => (
+      <link rel="alternate" hreflang={item.hreflang} href={item.href} />
+    ))}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="AI Compass RSS"
+      href={canonicalUrl('/rss.xml')}
+    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {jsonLdItems.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href={sitePath(isZh ? '/zh/' : '/en/')}>
+          <span>AI Compass</span>
+          <span class="brand-badge">{isZh ? '汀丶人工智能' : 'AI-Compass'}</span>
+        </a>
+        <nav class="site-nav" aria-label={isZh ? '主导航' : 'Primary Navigation'}>
+          <ul>
+            {navItems.map((item) => {
+              const target = sitePath(item.path);
+              const isCurrent =
+                currentNorm === target ||
+                (item.path !== '/zh/' && item.path !== '/en/' && currentNorm.startsWith(target));
+              return (
+                <li>
+                  <a href={target} aria-current={isCurrent ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+            <li>
+              <a class="lang-switch" href={langToggleHref}>
+                {isZh ? 'English' : '中文'}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>AI Compass (AI-Compass · 汀丶人工智能)</strong> —{' '}
+          {isZh
+            ? '纯静态双语 AI 技术知识库（零客户端重框架，全量 SSR 可检索）'
+            : 'Static bilingual AI engineering knowledge hub (zero client SPA dependency)'}
+        </div>
+        <div class="footer-links">
+          <a href={sitePath('/')}>{isZh ? '双语入口' : 'Bilingual Entry'}</a>
+          <a href={`${SITE_ORIGIN}/`} rel="noopener noreferrer">
+            {isZh ? '主域实体中心' : 'Host Root'}
+          </a>
+          <a href="https://github.com/tingaicompass/AI-Compass" rel="noopener noreferrer" target="_blank">
+            GitHub
+          </a>
+          <a href={sitePath('/llms.txt')}>llms.txt</a>
+          <a href={sitePath('/rss.xml')}>RSS</a>
+          <a href={sitePath('/sitemap.xml')}>Sitemap</a>
+          <a href={sitePath('/video-sitemap.xml')}>Video Sitemap</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

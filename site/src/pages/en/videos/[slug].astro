@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { videoPages, type VideoCompanionEntry } from '../../../lib/content';
+import { buildVideoCompanionJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return videoPages.en_videos.map((video) => ({
+    params: { slug: video.slug },
+    props: { video },
+  }));
+}
+
+interface Props {
+  video: VideoCompanionEntry;
+}
+
+const { video } = Astro.props;
+const relPath = `/en/videos/${video.slug}/`;
+const zhRelPath = `/zh/videos/${video.slug}/`;
+const baseSelfHref = sitePath(relPath);
+---
+<BaseLayout
+  title={video.title}
+  description={video.description}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={buildVideoCompanionJsonLd(video, relPath)}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> / <a href={sitePath('/en/videos/')}>Video Companions</a>
+  </nav>
+
+  <section class="hero">
+    <h1>{video.title}</h1>
+    <p class="lead">{video.description}</p>
+    <div class="meta-row">
+      <span class={video.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
+        Structured Data: {video.schema_type}
+      </span>
+      <span class="pill">Duration: {video.duration_label} ({video.aspect_ratio})</span>
+      <span class="pill">Provenance: {video.source_provenance}</span>
+      <a href={sitePath(zhRelPath)}>中文伴生页 →</a>
+    </div>
+  </section>
+
+  {video.has_real_embeddable_player && video.embed_url ? (
+    <section aria-labelledby="en-player-heading">
+      <h2 id="en-player-heading">Embedded Video Player</h2>
+      <div class="video-frame">
+        <iframe
+          src={video.embed_url}
+          title={video.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        />
+      </div>
+      {video.watch_url && (
+        <p class="meta-row">
+          Watch URL:
+          <a href={video.watch_url} rel="noopener noreferrer" target="_blank">
+            {video.watch_url}
+          </a>
+        </p>
+      )}
+    </section>
+  ) : (
+    <section class="honest-notice" aria-labelledby="en-downgrade-heading">
+      <h2 id="en-downgrade-heading" style="margin-block-start: 0;">Honest TechArticle Downgrade (No Fabricated VideoObject)</h2>
+      <p style="margin-block-end: 0;">
+        {video.downgrade_reason ||
+          'Published only to non-embeddable platforms without a public iframe or native video stream; structured data honestly downgrades to TechArticle and this URL is excluded from video-sitemap.xml.'}
+      </p>
+    </section>
+  )}
+
+  <section aria-labelledby="en-chapters-heading">
+    <h2 id="en-chapters-heading">Chapters &amp; ?t= Timestamp Anchors ({video.chapters.length} Segments)</h2>
+    <ul class="chapter-list">
+      {video.chapters.map((ch) => (
+        <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
+          <div class="meta-row">
+            <a class="pill ok" href={`${baseSelfHref}?t=${ch.start_sec}#chapter-${ch.start_sec}`}>
+              {ch.timestamp} (?t={ch.start_sec})
+            </a>
+            <strong>{ch.title}</strong>
+            {ch.watch_jump_url && (
+              <a href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+                Jump on Player ({ch.timestamp})
+              </a>
+            )}
+          </div>
+          {ch.summary && <p style="margin-block: 0.45rem 0;">{ch.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="transcript" data-role="transcript" aria-labelledby="en-transcript-heading">
+    <h2 id="en-transcript-heading">Cleaned Full Transcript (Static SSR)</h2>
+    {video.transcript_cues.length > 0 ? (
+      <div>
+        {video.transcript_cues.map((cue) => (
+          <p>
+            <code>[{cue.timestamp}]</code> {cue.text}
+          </p>
+        ))}
+      </div>
+    ) : (
+      <p>{video.cleaned_transcript}</p>
+    )}
+  </section>
+
+  <section style="margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
+    <a href={sitePath('/en/videos/')}>← Back to Video Companion Directory</a>
+  </section>
+</BaseLayout>

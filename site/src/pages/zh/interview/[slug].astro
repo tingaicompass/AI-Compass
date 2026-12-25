@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { interviewPages, type InterviewArticle } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return interviewPages.zh_articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: InterviewArticle;
+}
+
+const { article } = Astro.props;
+const relPath = `/zh/interview/${article.slug}/`;
+const hreflangs = article.has_en_twin
+  ? bilingualHreflangs(relPath, `/en/interview/${article.slug}/`, relPath)
+  : [];
+---
+<BaseLayout
+  title={article.title}
+  description={article.summary}
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={hreflangs}
+  jsonLd={buildTechArticleJsonLd({
+    title: article.title,
+    description: article.summary,
+    relPath,
+    inLanguage: 'zh-CN',
+    dateModified: article.lastmod,
+    keywords: ['LLM Interview', 'AI-Compass', article.track],
+  })}
+  switchLangPath={article.has_en_twin ? `/en/interview/${article.slug}/` : '/en/interview/'}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href={sitePath('/zh/')}>首页</a> / <a href={sitePath('/zh/interview/')}>LLM/Agent 面经</a>
+  </nav>
+
+  <section class="hero">
+    <h1>{article.title}</h1>
+    <p class="lead">{article.summary}</p>
+    <div class="meta-row">
+      <span class={article.track === 'modern' ? 'pill ok' : 'pill'}>
+        {article.track === 'modern' ? '2026 前沿硬核专题' : '经典体系专题'}
+      </span>
+      <a href={article.github_url} rel="noopener noreferrer" target="_blank">
+        GitHub 源文件 ({article.repo_path})
+      </a>
+      {article.has_en_twin && (
+        <a href={sitePath(`/en/interview/${article.slug}/`)}>Read English Version →</a>
+      )}
+    </div>
+  </section>
+
+  <article class="prose" set:html={article.body_html} />
+
+  <section style="margin-block-start: 2.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
+    <a href={sitePath('/zh/interview/')}>← 返回全部 LLM & Agent 面试知识库</a>
+  </section>
+</BaseLayout>

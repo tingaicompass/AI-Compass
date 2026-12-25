@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { weeklyPages, type WeeklyOverviewEn } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return weeklyPages.en_overviews.map((ov) => ({
+    params: { slug: ov.slug },
+    props: { overview: ov },
+  }));
+}
+
+interface Props {
+  overview: WeeklyOverviewEn;
+}
+
+const { overview } = Astro.props;
+const relPath = `/en/weekly/${overview.slug}/`;
+const zhRelPath = `/zh/weekly/${overview.slug}/`;
+---
+<BaseLayout
+  title={overview.title}
+  description={overview.summary}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={buildTechArticleJsonLd({
+    title: overview.title,
+    description: overview.summary,
+    relPath,
+    inLanguage: 'en',
+    dateModified: overview.lastmod,
+    keywords: ['AI-Compass', 'AI Weekly Digest', `Issue ${overview.issue}`],
+  })}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> / <a href={sitePath('/en/weekly/')}>Weekly Digests</a>
+  </nav>
+
+  <section class="hero">
+    <h1>{overview.title}</h1>
+    <p class="lead">{overview.summary}</p>
+    <div class="meta-row">
+      <span class="pill ok">Issue #{overview.issue}</span>
+      <span class="pill">{overview.total_items} primary items</span>
+      <a href={overview.github_url} rel="noopener noreferrer" target="_blank">
+        GitHub Markdown ({overview.repo_path})
+      </a>
+      <a href={sitePath(zhRelPath)}>Full Chinese Overview →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="key-themes">
+    <h2 id="key-themes">Key Engineering Themes</h2>
+    <ul>
+      {overview.key_themes.map((theme) => (
+        <li>{theme}</li>
+      ))}
+    </ul>
+  </section>
+
+  {overview.section_refs.length > 0 && (
+    <section aria-labelledby="ast-clusters">
+      <h2 id="ast-clusters">AST-Split Topic Clusters (Chinese Deep-Dive Sub-Pages & Source Lines)</h2>
+      <div class="grid">
+        {overview.section_refs.map((sec) => (
+          <article class="card">
+            <h3><a href={sitePath(`/zh/weekly/${sec.zh_slug}/`)}>{sec.en_label}</a></h3>
+            <p>{sec.item_count} curated entries extracted with primary-source provenance.</p>
+            <div class="meta-row">
+              <a href={sec.github_url} rel="noopener noreferrer" target="_blank">
+                GitHub {sec.line_range}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {overview.primary_sources.length > 0 && (
+    <section aria-labelledby="primary-sources">
+      <h2 id="primary-sources">Selected Primary-Source References</h2>
+      <div class="source-list">
+        {overview.primary_sources.map((src) => (
+          <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+            {src.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

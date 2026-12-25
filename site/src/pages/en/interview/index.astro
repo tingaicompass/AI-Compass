@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { interviewPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const articles = interviewPages.en_articles;
+const latestMod = articles[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="LLM & AI Agent Engineering Interview Guides"
+  description="Bilingual production AI engineering interview tracks covering Agent Architecture & Harnesses, MCP Protocol Engineering, Agent Skills Supply-Chain Security, and Reasoning Models with Test-Time Compute Scaling."
+  lang="en"
+  relPath="/en/interview/"
+  hreflangs={bilingualHreflangs('/zh/interview/', '/en/interview/', '/zh/interview/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: 'LLM & AI Agent Engineering Interview Guides',
+    description: 'Production engineering interview tracks covering Agent, MCP, Skills Governance, and Reasoning Models.',
+    relPath: '/en/interview/',
+    inLanguage: 'en',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/zh/interview/"
+>
+  <section class="hero">
+    <h1>LLM & AI Agent Engineering Interview Guides</h1>
+    <p class="lead">
+      Staff-level interview preparation tracks designed around six technical intents: Definition, Mechanism, Hands-on Practice, Trade-offs, Troubleshooting, and Security Boundaries.
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">English Guides: {articles.length}</span>
+      <a href={sitePath('/zh/interview/')}>View All 15 Chinese Guides →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-interview-list">
+    <h2 id="en-interview-list">Available English Tracks</h2>
+    <div class="grid">
+      {articles.map((art) => (
+        <article class="card">
+          <h3><a href={sitePath(`/en/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row">
+            <a href={sitePath(`/zh/interview/${art.slug}/`)}>中文对应全文</a>
+            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

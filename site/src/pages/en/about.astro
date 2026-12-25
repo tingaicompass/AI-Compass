@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfilesList, siteMeta } from '../../lib/content';
+import { buildCoreEntityGraph } from '../../lib/jsonld';
+import { bilingualHreflangs } from '../../lib/siteUrl';
+
+const profiles = getProfilesList();
+const verifiedProfiles = profiles.filter((p) => p.status === 'verified' && p.url);
+const pendingProfiles = profiles.filter((p) => !(p.status === 'verified' && p.url) && p.status !== 'disabled_by_user');
+const sameAs: string[] = siteMeta.entities?.schema_org?.person?.sameAs || [];
+const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
+---
+<BaseLayout
+  title="Canonical Entity Graph & Verified Cross-Platform Profiles"
+  description="Structured three-layer Schema.org identity graph (Person, SoftwareSourceCode/CreativeWork, WebSite) and tracking-parameter-free official channel registry for AI-Compass."
+  lang="en"
+  relPath="/en/about/"
+  hreflangs={bilingualHreflangs('/zh/about/', '/en/about/', '/zh/about/')}
+  jsonLd={buildCoreEntityGraph()}
+  switchLangPath="/zh/about/"
+>
+  <section class="hero">
+    <h1>Canonical Entity Graph & Official Profiles</h1>
+    <p class="lead">
+      Generated directly from <code>content-meta/entities.yaml</code> and <code>content-meta/profiles.yaml</code>. Publishes a validated three-layer Schema.org graph (<code>Person</code>, <code>SoftwareSourceCode / CreativeWork</code>, and <code>WebSite</code>) backed by clean, tracking-parameter-free <code>sameAs</code> links.
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">Verified Profiles: {verifiedProfiles.length}</span>
+      <span class="pill">Schema.org sameAs Links: {sameAs.length}</span>
+      <span class="pill">License: MIT (Code) / CC BY 4.0 (Docs)</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-verified-profiles">
+    <h2 id="en-verified-profiles">Verified Official Channel Directory</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-verified-profiles">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Category</th>
+            <th>Handle / Name</th>
+            <th>Clean Canonical URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {verifiedProfiles.map((p) => (
+            <tr>
+              <th>{p.platform}</th>
+              <td><code>{p.category}</code></td>
+              <td>{p.display_name}</td>
+              <td>
+                <a href={p.url!} rel="noopener noreferrer me" target="_blank">{p.url}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-pending-profiles">
+    <h2 id="en-pending-profiles">Planned & Pending-Verification Channels</h2>
+    <p class="lead">
+      In accordance with AI-Compass evidence hygiene, unverified or tracking-token-polluted channel URLs remain explicitly marked rather than fabricated.
+    </p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-pending-profiles">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Account</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pendingProfiles.map((p) => (
+            <tr>
+              <th>{p.platform}</th>
+              <td>{p.display_name}</td>
+              <td><code>{p.status}</code></td>
+              <td>{p.note || 'Pending stable canonical desktop URL verification.'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="en-topics">
+    <h2 id="en-topics">Repository Topic Catalog Snapshot</h2>
+    <div class="grid">
+      {topicsCatalog.slice(0, 12).map((t) => (
+        <article class="card">
+          <h3>{t.id} · {t.title_en}</h3>
+          <p>Source file: <code>{t.repo_path}</code></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

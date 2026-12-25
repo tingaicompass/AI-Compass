@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { interviewPages } from '../../../lib/content';
+import { buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const modern = interviewPages.zh_articles.filter((a) => a.track === 'modern');
+const overview = interviewPages.zh_articles.filter((a) => a.track === 'overview');
+const classic = interviewPages.zh_articles.filter((a) => a.track === 'classic');
+const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-25';
+---
+<BaseLayout
+  title="LLM 与 AI Agent 高频面试知识库"
+  description="AI Compass 大模型与智能体工程面试知识库：包含 2026 翻新 Agent 架构、MCP 协议、Agent Skills 安全治理与 Reasoning 推理模型 4 大硬核专题，以及 10 篇经典 Transformer 与训练基础精讲。"
+  lang="zh-CN"
+  relPath="/zh/interview/"
+  hreflangs={bilingualHreflangs('/zh/interview/', '/en/interview/', '/zh/interview/')}
+  jsonLd={buildTechArticleJsonLd({
+    title: 'LLM 与 AI Agent 高频面试知识库',
+    description: '围绕原理讲清、代码落地、面试表达整理的大模型与 Agent 面试体系。',
+    relPath: '/zh/interview/',
+    inLanguage: 'zh-CN',
+    dateModified: latestMod,
+  })}
+  switchLangPath="/en/interview/"
+>
+  <section class="hero">
+    <h1>LLM 与 AI Agent 高频面试知识库</h1>
+    <p class="lead">
+      完整承接 <code>11.blog/3.LLM_Interview/</code> 全部存量与翻新资产（零旧路径破坏），按「定义 → 原理 → 实践代码 → 选型权衡 → 排障清单 → 安全与边界」6 维工程意图组织。
+    </p>
+    <div class="meta-row">
+      <span class="pill ok">2026 前沿专题：{modern.length} 篇（双语对照）</span>
+      <span class="pill">经典底座精讲：{classic.length} 篇</span>
+      <a href={sitePath('/en/interview/')}>English Interview Tracks →</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="modern-tracks">
+    <h2 id="modern-tracks">2026 翻新核心专题：Agent / MCP / Skills / Reasoning</h2>
+    <div class="grid">
+      {modern.map((art) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row">
+            <span class="pill ok">6 维子意图完备</span>
+            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English</a>}
+            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {overview.length > 0 && (
+    <section aria-labelledby="series-overview">
+      <h2 id="series-overview">系列路线图与专栏说明</h2>
+      <div class="grid">
+        {overview.map((art) => (
+          <article class="card">
+            <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+            <p>{art.summary}</p>
+            <div class="meta-row">
+              {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English</a>}
+              <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="classic-tracks">
+    <h2 id="classic-tracks">经典 LLM 底座与训练微调专题（1–10 篇）</h2>
+    <div class="grid">
+      {classic.map((art) => (
+        <article class="card">
+          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row">
+            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

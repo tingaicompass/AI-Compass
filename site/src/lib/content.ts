@@ -1,0 +1,252 @@
+import siteMetaRaw from '../data/generated/site_meta.json';
+import weeklyPagesRaw from '../data/generated/weekly_pages.json';
+import interviewPagesRaw from '../data/generated/interview_pages.json';
+import videoPagesRaw from '../data/generated/video_pages.json';
+
+export interface ExternalSource {
+  label: string;
+  url: string;
+}
+
+export interface WeeklyHighlightItem {
+  index: string;
+  title: string;
+  anchor_id: string;
+  category: string;
+  note: string;
+  subpage_slug?: string | null;
+}
+
+export interface WeeklySubpageSummary {
+  slug: string;
+  part_label: string;
+  section_heading: string;
+  title: string;
+  summary: string;
+  item_count: number;
+  start_line: number;
+  end_line: number;
+  github_url: string;
+}
+
+export interface WeeklyParsedItem {
+  title: string;
+  anchor_id: string;
+  summary: string;
+  features: string;
+  mechanism: string;
+  use_cases: string;
+  sources: ExternalSource[];
+  start_line: number;
+  end_line: number;
+  github_url: string;
+}
+
+export interface WeeklyOverviewZh {
+  issue: string;
+  slug: string;
+  title: string;
+  summary: string;
+  overview_stats: string;
+  total_items: number;
+  file_size_bytes: number;
+  is_ast_split: boolean;
+  highlights: WeeklyHighlightItem[];
+  subpages: WeeklySubpageSummary[];
+  legacy_items: WeeklyParsedItem[];
+  repo_path: string;
+  start_line: number;
+  end_line: number;
+  github_url: string;
+  lastmod: string;
+  has_en_twin: boolean;
+}
+
+export interface WeeklySubpageZh {
+  issue: string;
+  parent_slug: string;
+  parent_title: string;
+  slug: string;
+  part_label: string;
+  section_heading: string;
+  title: string;
+  summary: string;
+  item_count: number;
+  items: WeeklyParsedItem[];
+  repo_path: string;
+  start_line: number;
+  end_line: number;
+  github_url: string;
+  lastmod: string;
+}
+
+export interface WeeklyOverviewEn {
+  issue: string;
+  slug: string;
+  title: string;
+  summary: string;
+  key_themes: string[];
+  total_items: number;
+  section_refs: {
+    zh_slug: string;
+    en_label: string;
+    item_count: number;
+    line_range: string;
+    github_url: string;
+  }[];
+  primary_sources: ExternalSource[];
+  repo_path: string;
+  github_url: string;
+  lastmod: string;
+}
+
+export interface InterviewArticle {
+  slug: string;
+  order: number;
+  track: 'modern' | 'overview' | 'classic';
+  title: string;
+  summary: string;
+  headings?: string[];
+  body_html: string;
+  repo_path: string;
+  github_url: string;
+  lastmod: string;
+  has_en_twin?: boolean;
+  has_zh_twin?: boolean;
+}
+
+export interface VideoChapter {
+  title: string;
+  summary: string;
+  start_ms: number;
+  end_ms: number;
+  start_sec: number;
+  end_sec: number;
+  timestamp: string;
+  anchor_href: string;
+  watch_jump_url: string | null;
+}
+
+export interface VideoTranscriptCue {
+  start_ms: number;
+  end_ms: number;
+  start_sec: number;
+  timestamp: string;
+  text: string;
+}
+
+export interface VideoCompanionEntry {
+  slug: string;
+  locale: 'zh-CN' | 'en';
+  title: string;
+  description: string;
+  duration_ms: number;
+  duration_iso: string;
+  duration_label: string;
+  aspect_ratio: string;
+  tags: string[];
+  source_provenance: string;
+  manual_chapters_enabled: boolean;
+  chapters: VideoChapter[];
+  transcript_cues: VideoTranscriptCue[];
+  cleaned_transcript: string;
+  has_real_embeddable_player: boolean;
+  schema_type: 'VideoObject' | 'TechArticle';
+  include_in_video_sitemap: boolean;
+  embed_url: string | null;
+  watch_url: string | null;
+  thumbnail_url: string | null;
+  upload_date: string;
+  downgrade_reason: string | null;
+  receipts: {
+    platform: string;
+    slot_id: string;
+    published_url: string | null;
+    published_at: string | null;
+  }[];
+  lastmod: string;
+  has_bilingual_twin: boolean;
+}
+
+export interface ProfileEntry {
+  key: string;
+  platform: string;
+  category: string;
+  display_name: string;
+  url: string | null;
+  status: string;
+  note?: string;
+  columns?: Record<string, string>;
+}
+
+export const siteMeta = siteMetaRaw as any;
+export const weeklyPages = weeklyPagesRaw as {
+  zh_overviews: WeeklyOverviewZh[];
+  zh_subpages: WeeklySubpageZh[];
+  en_overviews: WeeklyOverviewEn[];
+  stats: Record<string, number>;
+};
+export const interviewPages = interviewPagesRaw as {
+  zh_articles: InterviewArticle[];
+  en_articles: InterviewArticle[];
+};
+export const videoPages = videoPagesRaw as {
+  zh_videos: VideoCompanionEntry[];
+  en_videos: VideoCompanionEntry[];
+  stats: Record<string, number>;
+};
+
+export function getProfilesList(): ProfileEntry[] {
+  const raw = (siteMeta.profiles?.profiles || {}) as Record<string, any>;
+  return Object.entries(raw).map(([key, val]) => ({
+    key,
+    platform: String(val.platform || key),
+    category: String(val.category || 'other'),
+    display_name: String(val.display_name || ''),
+    url: val.url ? String(val.url) : null,
+    status: String(val.status || 'pending_verification'),
+    note: val.note ? String(val.note) : undefined,
+    columns: val.columns ? (val.columns as Record<string, string>) : undefined,
+  }));
+}
+
+export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
+  const latestMod = weeklyPages.zh_overviews[0]?.lastmod || siteMeta.meta_lastmod || '2026-12-25';
+  const metaMod = siteMeta.meta_lastmod || latestMod;
+  const entries: { relPath: string; lastmod: string }[] = [
+    { relPath: '/', lastmod: latestMod },
+    { relPath: '/zh/', lastmod: latestMod },
+    { relPath: '/en/', lastmod: latestMod },
+    { relPath: '/zh/about/', lastmod: metaMod },
+    { relPath: '/en/about/', lastmod: metaMod },
+    { relPath: '/zh/weekly/', lastmod: latestMod },
+    { relPath: '/en/weekly/', lastmod: latestMod },
+    { relPath: '/zh/interview/', lastmod: interviewPages.zh_articles[0]?.lastmod || latestMod },
+    { relPath: '/en/interview/', lastmod: interviewPages.en_articles[0]?.lastmod || latestMod },
+    { relPath: '/zh/videos/', lastmod: videoPages.zh_videos[0]?.lastmod || latestMod },
+    { relPath: '/en/videos/', lastmod: videoPages.en_videos[0]?.lastmod || latestMod },
+  ];
+
+  for (const ov of weeklyPages.zh_overviews) {
+    entries.push({ relPath: `/zh/weekly/${ov.slug}/`, lastmod: ov.lastmod });
+  }
+  for (const sp of weeklyPages.zh_subpages) {
+    entries.push({ relPath: `/zh/weekly/${sp.slug}/`, lastmod: sp.lastmod });
+  }
+  for (const enOv of weeklyPages.en_overviews) {
+    entries.push({ relPath: `/en/weekly/${enOv.slug}/`, lastmod: enOv.lastmod });
+  }
+  for (const art of interviewPages.zh_articles) {
+    entries.push({ relPath: `/zh/interview/${art.slug}/`, lastmod: art.lastmod });
+  }
+  for (const art of interviewPages.en_articles) {
+    entries.push({ relPath: `/en/interview/${art.slug}/`, lastmod: art.lastmod });
+  }
+  for (const v of videoPages.zh_videos) {
+    entries.push({ relPath: `/zh/videos/${v.slug}/`, lastmod: v.lastmod });
+  }
+  for (const v of videoPages.en_videos) {
+    entries.push({ relPath: `/en/videos/${v.slug}/`, lastmod: v.lastmod });
+  }
+  return entries;
+}
