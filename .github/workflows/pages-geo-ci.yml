@@ -104,3 +104,79 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing / ChatGPT Search / Copilot)
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$INDEXNOW_KEY" ]; then
+            echo "::notice::INDEXNOW_KEY secret is not configured; skipping IndexNow notification."
+            exit 0
+          fi
+          sleep 5
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          origin = os.environ["SITE_ORIGIN"].rstrip("/")
+          base = "/" + os.environ["SITE_BASE"].strip("/") + "/"
+          key = os.environ["INDEXNOW_KEY"].strip()
+          event_name = os.environ.get("EVENT_NAME", "push")
+          host = urllib.parse.urlparse(origin).hostname
+          sitemap_url = f"{origin}{base}sitemap.xml"
+
+          data = urllib.request.urlopen(sitemap_url, timeout=20).read()
+          root = ET.fromstring(data)
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          entries = []
+          for u in root.findall("sm:url", ns):
+              loc = (u.findtext("sm:loc", default="", namespaces=ns) or "").strip()
+              lm = (u.findtext("sm:lastmod", default="", namespaces=ns) or "").strip()[:10]
+              if loc.startswith(origin):
+                  entries.append((loc, lm))
+
+          core = [
+              f"{origin}/",
+              f"{origin}{base}",
+              f"{origin}{base}en/",
+              f"{origin}/llms.txt",
+              f"{origin}{base}llms.txt",
+          ]
+
+          dated = sorted({lm for _, lm in entries if len(lm) == 10})
+          if event_name == "workflow_dispatch" or not dated:
+              selected = [loc for loc, _ in entries]
+          else:
+              latest_date = datetime.date.fromisoformat(dated[-1])
+              cutoff = (latest_date - datetime.timedelta(days=7)).isoformat()
+              selected = [loc for loc, lm in entries if lm >= cutoff]
+
+          # 去重保序并限制在 IndexNow 单次 10,000 条上限内
+          url_list = list(dict.fromkeys(core + selected))[:10000]
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"{origin}/{key}.txt",
+              "urlList": url_list,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"IndexNow submitted {len(url_list)} URLs -> HTTP {resp.status}")
+          except urllib.error.HTTPError as e:
+              print(f"::warning::IndexNow returned HTTP {e.code} for {len(url_list)} URLs")
+              raise
+          PY
