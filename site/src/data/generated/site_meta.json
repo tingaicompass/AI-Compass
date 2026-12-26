@@ -2,10 +2,10 @@
   "latest_issue": 72,
   "github_repo_url": "https://github.com/tingaicompass/AI-Compass",
   "gitee_repo_url": "https://gitee.com/tingaicompass/ai-compass",
-  "meta_lastmod": "2026-12-25T10:06:21+08:00",
+  "meta_lastmod": "2026-12-25T18:06:48+08:00",
   "entities": {
     "schema_version": "1.0",
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "canonical_brand": {
       "display_name_bilingual": "AI Compass（开源项目 AI-Compass · 汀丶人工智能）",
       "display_name_zh": "AI Compass（汀丶人工智能）",
@@ -52,7 +52,8 @@
           "https://x.com/tingtin78355811",
           "https://www.tiktok.com/@ai_compass_ai",
           "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/",
-          "https://author.baidu.com/home?app_id=1720830418670406"
+          "https://author.baidu.com/home?app_id=1720830418670406",
+          "https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz"
         ]
       },
       "creative_work": {
@@ -118,7 +119,7 @@
   },
   "profiles": {
     "schema_version": "1.0",
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-26",
     "policy": {
       "tracking_params_forbidden": [
         "xsec_token",
@@ -313,6 +314,10 @@
         "category": "video",
         "display_name": "汀丶人工智能",
         "url": "https://space.bilibili.com/15273386",
+        "season_title": "人工智能",
+        "season_id": 964948,
+        "section_id": 1114790,
+        "tid": 231,
         "status": "verified"
       },
       "xiaohongshu": {
@@ -343,6 +348,11 @@
         "category": "video_overseas",
         "display_name": "AI Compass",
         "url": "https://www.youtube.com/@tingting-b7p",
+        "channel_id": "UCEusUPDz39ztCDG5Cy31xXg",
+        "playlist_id": "PLBrsmJ8UU9MI",
+        "playlist_title": "AI Compass Deep Dives",
+        "feature_eligibility": "intermediate",
+        "related_video_enabled": true,
         "status": "verified",
         "note": "Verified via oEmbed; 已确认保持现有 Handle。"
       },
@@ -359,6 +369,9 @@
         "category": "video_overseas",
         "display_name": "AI Compass",
         "url": "https://www.tiktok.com/@ai_compass_ai",
+        "handle": "@ai_compass_ai",
+        "account_type": "personal",
+        "bio_link_unlocked": false,
         "status": "verified"
       },
       "toutiao": {
@@ -420,11 +433,11 @@
         "platform": "搜狐号",
         "category": "social",
         "display_name": "汀丶人工智能",
-        "url": null,
+        "url": "https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz",
         "media_id": "121297362",
         "creator_backend_url": "https://mp.sohu.com/mpfe/v4/contentManagement/first/page",
-        "status": "pending_public_url",
-        "note": "Creator backend recorded internally only; pending public profile URL."
+        "status": "verified",
+        "note": "Cleaned public profile URL with ?spm= stripped; creator_backend_url recorded internally only."
       },
       "netease": {
         "platform": "网易号",
@@ -433,6 +446,15 @@
         "url": null,
         "wemedia_id": "W5153763069890023176",
         "creator_backend_url": "https://mp.163.com/subscribe_v4/index.html#/content-manage?wemediaId=W5153763069890023176",
+        "status": "pending_public_url",
+        "note": "Creator backend recorded internally only; pending public profile URL."
+      },
+      "dayu": {
+        "platform": "大鱼号",
+        "category": "social",
+        "display_name": "汀人工智能技术",
+        "url": null,
+        "creator_backend_url": "https://mp.dayu.com/dashboard/index",
         "status": "pending_public_url",
         "note": "Creator backend recorded internally only; pending public profile URL."
       },
