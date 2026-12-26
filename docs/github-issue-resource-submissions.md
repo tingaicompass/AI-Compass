@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），累计已收录 95 条（台账另记录 1 条暂不收录申请）。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。2026-12-26 批次待复核发布与 GitHub 回执，当前状态暂记为核对时的 open。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），累计已收录 95 条（台账另记录 1 条暂不收录申请）。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。2026-12-26 批次 11 条已收录申请均已发布公开收录回执并按完成关闭（#80 判定暂不收录，仍保持 open）。创建日期使用 UTC。
 
 ## 汇总
 
@@ -95,21 +95,21 @@
 | [93](https://github.com/tingaicompass/AI-Compass/issues/93) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/93#issuecomment-7900250952) | `martinlaucnhk` | 2026-12-20T17:13:03Z | [Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93) |
 | [94](https://github.com/tingaicompass/AI-Compass/issues/94) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/94#issuecomment-7900252351) | `martinlaucnhk` | 2026-12-20T17:31:28Z | [11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94) |
 | [95](https://github.com/tingaicompass/AI-Compass/issues/95) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/95#issuecomment-7900253745) | `martinlaucnhk` | 2026-12-20T17:51:47Z | [CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4) |
-| [96](https://github.com/tingaicompass/AI-Compass/issues/96) | open | `jarbird-router-ops` | 2026-12-21T08:06:52Z | [Jarbird · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-96) |
-| [97](https://github.com/tingaicompass/AI-Compass/issues/97) | open | `parlorsky` | 2026-12-21T21:32:59Z | [Adun · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-97) |
-| [98](https://github.com/tingaicompass/AI-Compass/issues/98) | open | `Bitcoinnewbee` | 2026-12-22T04:57:58Z | [川行 PicklePort · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-98) |
-| [99](https://github.com/tingaicompass/AI-Compass/issues/99) | open | `jasonjin-ai` | 2026-12-22T10:10:11Z | [DSH Explore · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-99) |
-| [100](https://github.com/tingaicompass/AI-Compass/issues/100) | open | `feng2026-3` | 2026-12-24T02:15:40Z | [Vooqi（伍六七API） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-100) |
-| [101](https://github.com/tingaicompass/AI-Compass/issues/101) | open | `hhtower` | 2026-12-24T04:52:51Z | [知途 · 拾价 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-101) |
-| [103](https://github.com/tingaicompass/AI-Compass/issues/103) | open | `yanstd888` | 2026-12-25T17:17:33Z | [9RouterX · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-103) |
-| [104](https://github.com/tingaicompass/AI-Compass/issues/104) | open | `Anagnoraxis` | 2026-12-25T17:53:57Z | [中文文本去重实验（nlp-text-dedup-lab） · Machine Learning](../8.3%20ML/ML.md#github-issue-104) |
-| [105](https://github.com/tingaicompass/AI-Compass/issues/105) | open | `CharlesHarry7` | 2026-12-25T18:03:56Z | [aivd.ai · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-105) |
-| [106](https://github.com/tingaicompass/AI-Compass/issues/106) | open | `yygmind` | 2026-12-26T00:45:54Z | [AIGC Ultra Prompt · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-106) |
-| [107](https://github.com/tingaicompass/AI-Compass/issues/107) | open | `al-global-tech` | 2026-12-26T00:54:37Z | [MartLLM · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-107) |
+| [96](https://github.com/tingaicompass/AI-Compass/issues/96) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/96#issuecomment-8081850272) | `jarbird-router-ops` | 2026-12-21T08:06:52Z | [Jarbird · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-96) |
+| [97](https://github.com/tingaicompass/AI-Compass/issues/97) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/97#issuecomment-8081851464) | `parlorsky` | 2026-12-21T21:32:59Z | [Adun · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-97) |
+| [98](https://github.com/tingaicompass/AI-Compass/issues/98) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/98#issuecomment-8081852508) | `Bitcoinnewbee` | 2026-12-22T04:57:58Z | [川行 PicklePort · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-98) |
+| [99](https://github.com/tingaicompass/AI-Compass/issues/99) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/99#issuecomment-8081853655) | `jasonjin-ai` | 2026-12-22T10:10:11Z | [DSH Explore · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-99) |
+| [100](https://github.com/tingaicompass/AI-Compass/issues/100) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/100#issuecomment-8081854899) | `feng2026-3` | 2026-12-24T02:15:40Z | [Vooqi（伍六七API） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-100) |
+| [101](https://github.com/tingaicompass/AI-Compass/issues/101) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/101#issuecomment-8081856037) | `hhtower` | 2026-12-24T04:52:51Z | [知途 · 拾价 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-101) |
+| [103](https://github.com/tingaicompass/AI-Compass/issues/103) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/103#issuecomment-8081857242) | `yanstd888` | 2026-12-25T17:17:33Z | [9RouterX · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-103) |
+| [104](https://github.com/tingaicompass/AI-Compass/issues/104) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/104#issuecomment-8081858465) | `Anagnoraxis` | 2026-12-25T17:53:57Z | [中文文本去重实验（nlp-text-dedup-lab） · Machine Learning](../8.3%20ML/ML.md#github-issue-104) |
+| [105](https://github.com/tingaicompass/AI-Compass/issues/105) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/105#issuecomment-8081859641) | `CharlesHarry7` | 2026-12-25T18:03:56Z | [aivd.ai · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-105) |
+| [106](https://github.com/tingaicompass/AI-Compass/issues/106) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/106#issuecomment-8081860905) | `yygmind` | 2026-12-26T00:45:54Z | [AIGC Ultra Prompt · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-106) |
+| [107](https://github.com/tingaicompass/AI-Compass/issues/107) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/107#issuecomment-8081862043) | `al-global-tech` | 2026-12-26T00:54:37Z | [MartLLM · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-107) |
 
 ## 增量收录（2026-12-26）
 
-以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 12 条开放资源收录申请（新增收录 11 条，婉拒 1 条 `#80`），专题与台账已写入并完成本地校验，待复核后进入发布与 GitHub 回执阶段。项目能力以各专题中已核对的一手资料和边界说明为准。
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 12 条开放资源收录申请（新增收录 11 条，婉拒 1 条 `#80`），已完成专题与台账收录，11 条已收录申请均已发布公开收录回执并按完成关闭（`#80` 判定暂不收录，仍保持 `open`）。项目能力以各专题中已核对的一手资料和边界说明为准。
 
 ### #80 SeedTopic（暂不收录 / decline）
 
@@ -154,7 +154,7 @@
 
 ### #96 Jarbird（OpenRouter 兼容多模型 API 路由）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/96#issuecomment-8081850272)（核验日期：2026-12-26）
 - 作者：`jarbird-router-ops`
 - 创建时间：2026-12-21T08:06:52Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/96
@@ -182,7 +182,7 @@
 
 ### #97 Adun（面向自学者的 AI 家教）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/97#issuecomment-8081851464)（核验日期：2026-12-26）
 - 作者：`parlorsky`
 - 创建时间：2026-12-21T21:32:59Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/97
@@ -214,7 +214,7 @@
 
 ### #98 川行 PicklePort（多模型 API 中转服务）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/98#issuecomment-8081852508)（核验日期：2026-12-26）
 - 作者：`Bitcoinnewbee`
 - 创建时间：2026-12-22T04:57:58Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/98
@@ -244,7 +244,7 @@
 
 ### #99 DSH Explore（AI 交互作品库与 DeepSeek Harness 插件）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/99#issuecomment-8081853655)（核验日期：2026-12-26）
 - 作者：`jasonjin-ai`
 - 创建时间：2026-12-22T10:10:11Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/99
@@ -281,7 +281,7 @@
 
 ### #100 Vooqi（伍六七API）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/100#issuecomment-8081854899)（核验日期：2026-12-26）
 - 作者：`feng2026-3`
 - 创建时间：2026-12-24T02:15:40Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/100
@@ -315,7 +315,7 @@
 
 ### #101 知途 · 拾价（AI 订阅与数字商品比价平台）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/101#issuecomment-8081856037)（核验日期：2026-12-26）
 - 作者：`hhtower`
 - 创建时间：2026-12-24T04:52:51Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/101
@@ -344,7 +344,7 @@
 
 ### #103 9RouterX（单文件 Go 自托管大模型网关）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/103#issuecomment-8081857242)（核验日期：2026-12-26）
 - 作者：`yanstd888`
 - 创建时间：2026-12-25T17:17:33Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/103
@@ -376,7 +376,7 @@
 
 ### #104 中文文本去重实验（nlp-text-dedup-lab）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/104#issuecomment-8081858465)（核验日期：2026-12-26）
 - 作者：`Anagnoraxis`
 - 创建时间：2026-12-25T17:53:57Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/104
@@ -412,7 +412,7 @@
 
 ### #105 aivd.ai（多模型 AI 视频工作室）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/105#issuecomment-8081859641)（核验日期：2026-12-26）
 - 作者：`CharlesHarry7`
 - 创建时间：2026-12-25T18:03:56Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/105
@@ -444,7 +444,7 @@
 
 ### #106 AIGC Ultra Prompt（多模型 AI 视频提示词对照工作台）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/106#issuecomment-8081860905)（核验日期：2026-12-26）
 - 作者：`yygmind`
 - 创建时间：2026-12-26T00:45:54Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/106
@@ -474,7 +474,7 @@
 
 ### #107 MartLLM（多模型视频/图像/文本 API 价格市场）
 
-- 状态：`open`（核验日期：2026-12-26）
+- 状态：`closed` · [已回复](https://github.com/tingaicompass/AI-Compass/issues/107#issuecomment-8081862043)（核验日期：2026-12-26）
 - 作者：`al-global-tech`
 - 创建时间：2026-12-26T00:54:37Z
 - 来源：https://github.com/tingaicompass/AI-Compass/issues/107
