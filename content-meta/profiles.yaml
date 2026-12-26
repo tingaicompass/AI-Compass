@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-25"
+updated_at: "2026-12-26"
 policy:
   tracking_params_forbidden:
     - "xsec_token"
@@ -182,6 +182,10 @@ profiles:
     category: "video"
     display_name: "汀丶人工智能"
     url: "https://space.bilibili.com/15273386"
+    season_title: "人工智能"
+    season_id: 964948
+    section_id: 1114790
+    tid: 231
     status: "verified"
 
   xiaohongshu:
@@ -212,6 +216,9 @@ profiles:
     category: "video_overseas"
     display_name: "AI Compass"
     url: "https://www.youtube.com/@tingting-b7p"
+    channel_id: "UCEusUPDz39ztCDG5Cy31xXg"
+    playlist_id: "PLBrsmJ8UU9MI"
+    playlist_title: "AI Compass Deep Dives"
     status: "verified"
     note: "Verified via oEmbed; 已确认保持现有 Handle。"
 
@@ -228,6 +235,9 @@ profiles:
     category: "video_overseas"
     display_name: "AI Compass"
     url: "https://www.tiktok.com/@ai_compass_ai"
+    handle: "@ai_compass_ai"
+    account_type: "personal"
+    bio_link_unlocked: false
     status: "verified"
 
   toutiao:
@@ -283,14 +293,21 @@ profiles:
     platform: "搜狐号"
     category: "social"
     display_name: "汀丶人工智能"
-    url: null
-    status: "pending_public_url"
-    note: "pending public profile URL."
+    url: "https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz"
+    status: "verified"
 
   netease:
     platform: "网易号"
     category: "social"
     display_name: "汀丶人工智能"
+    url: null
+    status: "pending_public_url"
+    note: "pending public profile URL."
+
+  dayu:
+    platform: "大鱼号"
+    category: "social"
+    display_name: "汀人工智能技术"
     url: null
     status: "pending_public_url"
     note: "pending public profile URL."
