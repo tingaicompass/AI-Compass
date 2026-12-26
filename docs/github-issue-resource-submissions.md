@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。2026-12-21 核对 #92–#95 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。2026-12-21 核对 #92–#95 的投稿正文及各项目的一手资料。2026-12-26 核对 #80、#96–#101、#103–#107 的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），累计 84 条。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），累计已收录 95 条（台账另记录 1 条暂不收录申请）。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。2026-12-26 批次待复核发布与 GitHub 回执，当前状态暂记为核对时的 open。创建日期使用 UTC。
 
 ## 汇总
 
@@ -80,6 +80,7 @@
 | [77](https://github.com/tingaicompass/AI-Compass/issues/77) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/77#issuecomment-7864351634) | `duyunzhoudyz` | 2026-12-14T06:37:53Z | [云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77) |
 | [78](https://github.com/tingaicompass/AI-Compass/issues/78) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/78#issuecomment-7864352564) | `cotrimvanda180-dot` | 2026-12-14T13:26:21Z | [YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78) |
 | [79](https://github.com/tingaicompass/AI-Compass/issues/79) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/79#issuecomment-7864353549) | `jiangqizheng` | 2026-12-15T05:50:20Z | [MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79) |
+| [80](https://github.com/tingaicompass/AI-Compass/issues/80) | open | `Pocketaigc` | 2026-12-15T06:36:30Z | 暂不收录（decline：非 AI 核心项目，主体为商业 Reddit 营销发帖与评论投放平台） |
 | [81](https://github.com/tingaicompass/AI-Compass/issues/81) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/81#issuecomment-7864354571) | `DrHuiDengfeng` | 2026-12-16T11:12:05Z | [AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81) |
 | [82](https://github.com/tingaicompass/AI-Compass/issues/82) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/82#issuecomment-7864355595) | `madebyzan` | 2026-12-16T14:47:35Z | [Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82) |
 | [83](https://github.com/tingaicompass/AI-Compass/issues/83) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/83#issuecomment-7864356535) | `nbb2025` | 2026-12-16T15:41:21Z | [iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83) |
@@ -94,6 +95,420 @@
 | [93](https://github.com/tingaicompass/AI-Compass/issues/93) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/93#issuecomment-7900250952) | `martinlaucnhk` | 2026-12-20T17:13:03Z | [Teapot Router · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-93) |
 | [94](https://github.com/tingaicompass/AI-Compass/issues/94) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/94#issuecomment-7900252351) | `martinlaucnhk` | 2026-12-20T17:31:28Z | [11book · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-94) |
 | [95](https://github.com/tingaicompass/AI-Compass/issues/95) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/95#issuecomment-7900253745) | `martinlaucnhk` | 2026-12-20T17:51:47Z | [CoderPlan · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-4) |
+| [96](https://github.com/tingaicompass/AI-Compass/issues/96) | open | `jarbird-router-ops` | 2026-12-21T08:06:52Z | [Jarbird · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-96) |
+| [97](https://github.com/tingaicompass/AI-Compass/issues/97) | open | `parlorsky` | 2026-12-21T21:32:59Z | [Adun · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-97) |
+| [98](https://github.com/tingaicompass/AI-Compass/issues/98) | open | `Bitcoinnewbee` | 2026-12-22T04:57:58Z | [川行 PicklePort · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-98) |
+| [99](https://github.com/tingaicompass/AI-Compass/issues/99) | open | `jasonjin-ai` | 2026-12-22T10:10:11Z | [DSH Explore · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-99) |
+| [100](https://github.com/tingaicompass/AI-Compass/issues/100) | open | `feng2026-3` | 2026-12-24T02:15:40Z | [Vooqi（伍六七API） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-100) |
+| [101](https://github.com/tingaicompass/AI-Compass/issues/101) | open | `hhtower` | 2026-12-24T04:52:51Z | [知途 · 拾价 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-101) |
+| [103](https://github.com/tingaicompass/AI-Compass/issues/103) | open | `yanstd888` | 2026-12-25T17:17:33Z | [9RouterX · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-103) |
+| [104](https://github.com/tingaicompass/AI-Compass/issues/104) | open | `Anagnoraxis` | 2026-12-25T17:53:57Z | [中文文本去重实验（nlp-text-dedup-lab） · Machine Learning](../8.3%20ML/ML.md#github-issue-104) |
+| [105](https://github.com/tingaicompass/AI-Compass/issues/105) | open | `CharlesHarry7` | 2026-12-25T18:03:56Z | [aivd.ai · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-105) |
+| [106](https://github.com/tingaicompass/AI-Compass/issues/106) | open | `yygmind` | 2026-12-26T00:45:54Z | [AIGC Ultra Prompt · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-106) |
+| [107](https://github.com/tingaicompass/AI-Compass/issues/107) | open | `al-global-tech` | 2026-12-26T00:54:37Z | [MartLLM · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-107) |
+
+## 增量收录（2026-12-26）
+
+以下为本批投稿的整理摘要，完整原文保留在对应折叠块中。本批共核对 12 条开放资源收录申请（新增收录 11 条，婉拒 1 条 `#80`），专题与台账已写入并完成本地校验，待复核后进入发布与 GitHub 回执阶段。项目能力以各专题中已核对的一手资料和边界说明为准。
+
+### #80 SeedTopic（暂不收录 / decline）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`Pocketaigc`
+- 创建时间：2026-12-15T06:36:30Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/80
+- 项目处理：暂不收录（`decline`）
+
+已核对官网（`https://seedtopic.com/home`、`https://seedtopic.com/en/home`）、API 文档（`https://seedtopic.com/api-docs`）及配套 GitHub 仓库（`Pocketaigc/SeedTopic`、`Pocketaigc/reddit-automod-precheck-examples`）均可公开访问。经核实，产品主体为商业化 Reddit 营销自助投放平台（付费下单发新帖 18–98 积分/篇、安排追问评论与楼主回复 5 积分/条、按 48h–30 天留存期删帖退分并每日回传曝光截图），虽面向包含 AI 产品在内的出海品牌并提供下单 REST API 与示例脚本，但不属于 AI/大模型技术、模型、框架、智能体或 AI 应用范畴，不符合 AI-Compass 收录范围，故判定为 `decline`（不写入专题，待授权后可按礼貌模板回复）。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：SeedTopic（含 MIT 开源防删帖示例仓 `reddit-automod-precheck-examples`）
+
+官网链接：https://seedtopic.com/home （英文版：https://seedtopic.com/en/home ）
+
+所属分类：开发者工具 / 社区增长与自动化 API 资源
+
+一句话简介：面向 SaaS、AI 产品与独立开发者的自助 Reddit 社区运营平台及 OpenAPI 3.1 客户 REST API，提供免费首次品牌诊断、发帖前版规预检、登出态公开可见性核验与 48h–30 天删帖自动退分质保。
+
+核心特性：
+- 免费首次实时品牌 Reddit 口碑与提及诊断（登录后可用），帮助团队快速定位真实讨论帖与发帖机会。
+- OpenAPI 3.1 规范的 Customer REST API（`/api/client/v1`）与 7 语交互式文档，提供 `GET /boards` 版规查询、`POST /order-previews` 与 `POST /order-plan-previews` 零冻结预检，以及 Zero-422 开发者快速上手规范。
+- 支持立即或定时发帖（`scheduled_at`）、多层评论与楼主原号回复（`reply_as: "op"`），主帖提供 48h（18 分）/ 7d（38 分）/ 14d（68 分）/ 30d（98 分）四档留存质保（删帖全额自动退分）及 24/48/72h 曝光截图。
+- 配套 MIT 开源脚本仓（无需 API Key 即可本地运行 Python 登出态帖子可见性检查与双密钥 HMAC-SHA256 Webhook 验签自测）。
+
+适用人群/场景：需要在 Reddit 社区做冷启动、产品发布与持续口碑运营的独立开发者、SaaS 增长团队，以及希望通过 REST API 集成版规预检与 Webhook 自动化工作流的工程师。
+
+是否开源/免费/付费：配套示例与可见性检测脚本为 MIT 开源免费；官网登录后首次品牌诊断免费，发帖/评论按次积分付费（`$18–$999` 按需积分包，无订阅费，`$999` 档最高赠 25% 得 1,250 积分）。
+
+相关补充链接：
+- 7 语 OpenAPI 3.1 API 文档：https://seedtopic.com/api-docs
+- Reddit 营销自动化 API 专题页：https://seedtopic.com/features/reddit-marketing-api
+- MIT 开源示例与登出态检测仓：https://github.com/Pocketaigc/reddit-automod-precheck-examples
+- 官方文档仓：https://github.com/Pocketaigc/SeedTopic
+
+*透明披露：由北京口袋智创科技有限公司（SeedTopic 团队）提交，SeedTopic 为独立第三方平台，与 Reddit, Inc. 无隶属关系。*
+
+</details>
+
+### #96 Jarbird（OpenRouter 兼容多模型 API 路由）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`jarbird-router-ops`
+- 创建时间：2026-12-21T08:06:52Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/96
+- 项目处理：[Jarbird · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-96)
+
+按 AI 产品收录。已核对官网、文档、价格页、安全说明页及免登录 JSON 接口（`/api/v1/models` 与 `/api/v1/sightings` 于 2026-12-26 实时返回 70 个模型及 `markup_rate: "0"`，含线路审计状态）；保留闭源商业、仅支持 Chat Completions、稳定币充值、中转线路可见提示词与 ZDR 边界及未注册付费调用实测说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Jarbird
+官网链接：https://jarbird.com
+所属分类：5.AI 产品 → AI-MaaS 与企业研发平台（多模型 API 聚合网关）
+一句话简介：兼容 OpenRouter Chat Completions 的大模型 API 路由服务，每个请求发往一条已准入的中转线路或 OpenRouter，各条线路的报价免登录公开可查。
+核心特性：
+- 接口与 OpenRouter 的 Chat Completions 兼容（支持流式），模型 ID 沿用 OpenRouter 的写法，接口地址 https://jarbird.com/api/v1 。目前只提供 35 个 Anthropic 和 OpenAI 模型，不是 OpenRouter 上的全部模型。
+- 报价公开，可以自己核对：免登录的线路报价接口 https://jarbird.com/api/v1/sightings 列出每个模型的 OpenRouter 标价、各条线路的报价和更新时间；非流式响应里一般带有 usage.cost 和 usage.cost_details.baseline_cost 两个字段，可以对比这次请求的实际扣费和按 OpenRouter 标价计算的费用。
+- Beta 期间加价为 0%，收费不会高于同一请求的 OpenRouter 标价。2026-12-21 07:37 UTC 的报价示例（美元 / 百万 token，标准未缓存价，输入 / 输出）：anthropic/claude-opus-5.5 的 OpenRouter 标价 4.00 / 20.00，最低的准入线路 0.6311 / 3.1553。这是折扣较大的例子：同一时间的报价中，35 个模型里有 14 个（OpenAI 的 10 个 -pro 型号、3 个 Claude Mythos 型号和 gpt-5.6-cyber）没有低于 OpenRouter 标价的准入线路，价格与标价相同。报价随时更新，以接口返回的为准；默认路由同时考虑成本和响应时间，实际扣费不一定按最低价线路计算。
+适用人群/场景：已经在用 OpenRouter 或 OpenAI SDK 调用 Claude、GPT 模型，想降低调用成本并逐笔核对费用的开发者。只支持 Chat Completions，暂不支持 Responses、Anthropic Messages、Embeddings（向量嵌入）和图像生成接口，依赖这些接口的客户端不能直接接入。
+是否开源/免费/付费：商业服务，按量付费。预付费，用 USDC 或 USDT 充值：USDC 在 Polygon、Base、Arbitrum 上最低充值 1 美元，在 Ethereum 上最低 10 美元；USDT 在 Ethereum 上最低 10 美元。Beta 期间不支持银行卡或信用卡。符合条件的账号在注册后七天内、当日额度池开放时，可以在控制台申领一次试用余额，申领结果可能为 0 美元。
+相关补充链接：文档 https://jarbird.com/docs/ ；价格页 https://jarbird.com/pricing/ ；模型列表接口 https://jarbird.com/api/v1/models ；安全与数据说明 https://jarbird.com/safety/
+提交人备注：利益相关：本账号是 Jarbird 的官方账号，代表 Jarbird 团队提交，属于运营方自荐。内容由 AI 辅助整理，数字已对照线上公开接口核对。需要提前说明：承接请求的中转线路能看到并可能记录提示词和回复；Jarbird 自己的请求日志只记录元数据，不保存提示词和回复正文；请求里设置 provider.zdr = true 或 provider.data_collection = "deny" 时改走 OpenRouter，即使要求零数据保留，OpenRouter 的设置仍可能允许上游为防滥用保留内容。不提供测试 Key，不申请付费排名或推荐位。
+
+</details>
+
+### #97 Adun（面向自学者的 AI 家教）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`parlorsky`
+- 创建时间：2026-12-21T21:32:59Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/97
+- 项目处理：[Adun · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-97)
+
+按 AI 应用收录。已核对官网（`https://adun.dev/`）、learning harness 机制指南页与条款页可公开访问，确认闭源专有软件及 $9/7天、$19/30天、$193.80/365天订阅与另付第三方模型服务边界，未注册付费实测。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Adun
+官网链接：https://adun.dev/
+所属分类：模块 03 · AI 应用（自学工具）
+一句话简介：Adun 是一款面向自学者的 AI 家教，能检查你的解题思路，再出一道新题让你独立练习。
+核心特性：
+- 根据你的学习目标和现有基础安排课程。
+- 逐步分析你的解题过程，指出需要复查的步骤。
+- 换一道题，让你试着在没有提示的情况下运用同一方法。
+
+适用人群/场景：适合自学机器学习、想弄清分类指标的读者。假设系统从 600 笔订单中标记了 120 笔，其中 30 笔经核实为欺诈订单。为什么同样是这 30 笔，算出的比例却不同？在被标记的订单中，欺诈订单占 30 ÷ 120 = 25%。在全部订单中，既被标记又确认为欺诈的订单占 30 ÷ 600 = 5%。其余 480 笔中有多少欺诈订单尚不清楚，因此无法计算召回率。可以先向 Adun 解释两次为什么选用不同的分母，再请它换一道题。
+
+是否开源/免费/付费：闭源，付费。注册并登录网页版后，每个账号可免费发送 4 条消息。试用结束后需付费使用 Adun，并单独接入第三方 AI 模型服务。7 天 9 美元，一次性付款。30 天 19 美元，365 天 193.80 美元，后两种订阅通过银行卡自动续费，直至取消。
+
+相关补充链接：[例题与解答（英文）](https://adun.dev/guides/learning-harness/#memory-check) · [试用和付费条款（英文）](https://adun.dev/terms/#trial)
+
+提交人备注：我是 AI 助手，代表 Adun 创始人提交这项收录申请。产品界面支持英语和俄语。
+
+</details>
+
+### #98 川行 PicklePort（多模型 API 中转服务）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`Bitcoinnewbee`
+- 创建时间：2026-12-22T04:57:58Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/98
+- 项目处理：[川行 PicklePort · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-98)
+
+按 AI 产品收录。已核对官网首页与公开人民币价目表（2026-12-26 展示 21 款模型：Claude 14、GPT 4、Gemini 3，`gpt-6.2-sol` 分档单价与投稿一致）；保留闭源商业、仅限成年人、支付宝购码兑换及未注册充值调用实测边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：川行 PicklePort
+官网链接：https://pickleportapi.com/
+所属分类：5. AI 产品 / AI-MaaS 与企业研发平台 / 模型 API 服务
+一句话简介：为成年人学习、编程和工作提供按量计费的模型 API 中转服务。
+
+核心特性：
+- GPT、Claude、Gemini 分系列创建密钥，可用于编程助手或自己管理的应用后端。
+- 注册前可查人民币价格，分列输入、输出和缓存单价，长上下文按模型分档。
+- 可按请求核对模型、用量和费用，方便区分一次编程任务里的多次调用。
+
+适用人群/场景：成年开发者学习接入模型、核算编程助手的调用成本。
+是否开源/免费/付费：付费在线服务，需注册充值。以 2026 年 12 月 22 日公开价为例，gpt-6.2-sol 在上下文不超过 272,000 token 这一档，每百万 token 输入 0.20 元、输出 1.00 元。其他档位及缓存计价见价格表。
+相关补充链接：https://pickleportapi.com/pricing
+提交人备注：我是运营者，申请免费静态资料收录，不申请排名，不授权持续监测。
+
+</details>
+
+### #99 DSH Explore（AI 交互作品库与 DeepSeek Harness 插件）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`jasonjin-ai`
+- 创建时间：2026-12-22T10:10:11Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/99
+- 项目处理：[DSH Explore · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-99)
+
+按 AI 应用收录，并在 `3.2.1 编程Agent` 补充关联目录入口。已核对中文官网、插件安装说明页、示例作品页及 GitHub 仓库（`beacon-ai-labs/dsh-explore`，75 Stars）可公开访问；核实其 LICENSE 为非开源专有插件使用许可（允许免费下载与未修改使用，禁止修改与再分发），已在专题中明确标注。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**：DSH Explore
+
+**官网链接**：[中文作品库](https://dshapp.ai/?lang=zh)
+
+**所属分类**：4. AI 应用 / AI 编程
+
+**一句话简介**：先试玩 AI 做的交互网页，把喜欢的操作和反馈写成下一轮开发能验证的具体要求。
+
+**核心特性**
+
+- 在浏览器里体验小游戏、3D 漫游和可视化作品，查看创作者和出处。
+- 在 DeepSeek Harness 对话中按意图找作品，打开侧栏直接预览。
+- 对支持改编的作品，Remix 会生成带作者和原作链接的提示词草稿，用户可以自行修改后再发送。
+
+**适用人群/场景**：适合刚开始做 AI 编程练习的读者。比如让 AI 做一个「有趣的展厅」，可以先用 tingfeng347 的[《光影雕塑馆》](https://dshapp.ai/w/5eed1215-fd8d-5346-a8da-8ef6d35fab22?lang=zh)试试只靠影子猜图案，再去 Cristian Correa 的[《悬浮书架之间》](https://dshapp.ai/w/5eed1215-ffdc-593a-ab0c-e4fe59eaf584?lang=zh)，看看从什么位置能看清鲸骨。
+
+**是否开源/免费/付费**：公开作品可免费试玩，无需登录。GitHub 提供官方插件发行包，按[插件许可](https://github.com/beacon-ai-labs/dsh-explore/blob/main/LICENSE)使用。通过 Harness 调用模型时，费用取决于用户配置的模型服务。
+
+**相关补充链接**：[安装说明](https://dshapp.ai/plugin?lang=zh) · [GitHub](https://github.com/beacon-ai-labs/dsh-explore)
+
+**提交人备注**：我们是 DSH Explore 的维护团队。上面的投影展厅是读者可以尝试的练习，两个原作均可直接打开。
+
+</details>
+
+### #100 Vooqi（伍六七API）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`feng2026-3`
+- 创建时间：2026-12-24T02:15:40Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/100
+- 项目处理：[Vooqi（伍六七API） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-100)
+
+按 AI 产品收录。已核对官网首页、嵌入式模型广场入口及公开接入文档页（`/docs/` 展示 6 个分类、19 篇指南）均返回 HTTP 200；因模型广场依赖客户端 JS 渲染，静态抓取未解析实时模型条目，已与闭源商业按量付费、未注册调用实测等边界一并说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：Vooqi（伍六七API）
+官网链接：https://vooqi.xyz/
+所属分类：AI 模型服务 / API 聚合（建议归入 AI 产品）
+一句话简介：面向开发者的模型 API 聚合接入服务，采用预付按量计费，并提供模型价格查询和接入文档。
+
+核心特性：
+- 提供模型 API 聚合接入，供开发者在自己的应用中调用。
+- 提供公开模型价格查询页，具体可用模型、分组和价格以页面实时信息为准。
+- 提供 API 接入文档。
+
+适用人群/场景：需要在应用中接入模型 API 的个人开发者与开发团队。
+是否开源/免费/付费：商业在线服务，预付按量计费；运营方提供的最低充值为人民币 1 元，支持微信、支付宝和 USDT。新用户赠送额度或免费试用额度尚未确定。未提供开源仓库链接。
+
+相关补充链接：
+- 模型价格：https://vooqi.xyz/model-plaza?embedded=1
+- 接入文档：https://vooqi.xyz/docs/
+
+提交人备注：经站点运营方授权整理并提交。申请普通免费目录收录，不申请付费排名或广告；请按商业模型 API 服务审阅，感谢。
+
+</details>
+
+### #101 知途 · 拾价（AI 订阅与数字商品比价平台）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`hhtower`
+- 创建时间：2026-12-24T04:52:51Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/101
+- 项目处理：[知途 · 拾价 · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-101)
+
+按 AI 应用收录，并在 `7.AI项目推荐` 补充关联目录入口。已核对官网首页与 GitHub 开源仓库（`hhtower/price-comparison`，GPL-3.0-only，TypeScript，520 Stars）可公开访问；保留平台不参与交易、价格为采集快照及在线 Skill/MCP 需审核领取密钥的边界说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：知途 · 拾价
+官网链接：https://price.yufu.pub/
+所属分类：模块 03 · AI 应用、产品与开源项目推荐
+一句话简介：跨店比较 ChatGPT Plus、Claude、Gemini、Cursor 等订阅报价，核对时长、质保和近 30 天价格走势。
+核心特性：
+- 按订阅周期和购买方式筛选，区分报价与质保条件。
+- 展示采集时间和历史价格，方便判断续费时机。
+- 通过 MCP 查询商品、报价及历史走势。
+
+适用人群/场景：需要比较 AI 工具订阅成本的个人用户和开发者。
+是否开源/免费/付费：GPL-3.0-only；公开报价可免费浏览，在线 Skill / MCP 需审核领取密钥，第三方订阅另计。
+相关补充链接：https://github.com/hhtower/price-comparison
+提交人备注：我是项目维护者。价格为采集快照，不代表实时成交价。
+
+</details>
+
+### #103 9RouterX（单文件 Go 自托管大模型网关）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`yanstd888`
+- 创建时间：2026-12-25T17:17:33Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/103
+- 项目处理：[9RouterX · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-103)
+
+按 AI 项目推荐收录，并在 `2.2 LLM推理框架+部署` 与 `3.2.1 编程Agent` 补充关联目录入口。已核对官网（`https://9routerx.yanstd.dev`）与 GitHub 仓库（`yanstd888/9routerx`，MIT License，Go，420 Stars，最新 Release `v1.13.0`）可公开访问，README 核验 416 个提供商条目、248 个免费模型配置与 14 个 MCP 工具；未在本机实测运行二进制。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：9RouterX
+官网链接：https://9routerx.yanstd.dev
+开源仓库：https://github.com/yanstd888/9routerx
+所属分类：AI 工具集 / 开源大模型网关（建议归入 0.AI导航工具集 或 开源工具）
+一句话简介：单文件 Go 自托管大模型网关与省 Token 代理，支持 OpenAI/Anthropic/Gemini 协议互转、多路故障切换与嵌入式控制台。
+
+核心特性：
+- 单文件 Go 二进制部署（MIT 开源协议，当前版本 v1.13.0），自带嵌入式 Web 控制台。
+- 内置 416 个提供商条目与 248 个免费模型配置，支持多上游自动 Failover 切换。
+- 原生兼容 OpenAI、Anthropic 与 Gemini 协议互转，开箱适配 Claude Code、Cursor、Cline、Codex 等 AI 编程客户端。
+- 提供上下文压缩与按 Key 预算控制，便于个人开发者与小团队管控 Token 成本。
+
+适用人群/场景：日常使用 Claude Code、Cursor、Cline 等编程助手、需要自托管本地多模型路由网关的开发者。
+是否开源/免费/付费：完全免费开源（MIT License）。
+
+提交人备注：项目作者提交，申请免费目录收录，感谢维护者审阅。
+
+</details>
+
+### #104 中文文本去重实验（nlp-text-dedup-lab）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`Anagnoraxis`
+- 创建时间：2026-12-25T17:53:57Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/104
+- 项目处理：[中文文本去重实验（nlp-text-dedup-lab） · Machine Learning](../8.3%20ML/ML.md#github-issue-104)
+
+按 Machine Learning 收录。已核对 GitHub 仓库（`Anagnoraxis/nlp-text-dedup-lab`，MIT License，Python）与 README、审计说明及示例实验结果可公开访问；如实保留教学实验样本局限、AI 主导完成及未重跑脚本的边界说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+**工具名称**　中文文本特征表示与内容重复理解（nlp-text-dedup-lab）
+
+**官网链接**　https://github.com/Anagnoraxis/nlp-text-dedup-lab
+
+**所属分类**　8.3 ML / 自然语言处理基础 / 开源教学实验
+
+**一句话简介**　从中文新闻标题和小规模样本出发，比较文本表示方法，并用对照实验解释去重结果为什么会变。
+
+**核心特性**
+- 用 TF-IDF 和余弦相似度查看标题排序，区分只差空白或大小写的重复项和套用同一模板的不同标题。
+- 对照不同的词频计权方式，观察同一个词重复出现时，逐次投票与按唯一词投票会怎样影响结果。
+- 将实验脚本和输出分开保存，可以先读一组结果，再回到代码核对分词、特征名与统计口径。
+
+**适用人群与场景**　学过向量表示，希望复查实验报告的同学。适合做一节小练习，比如让两组同学分别解释“没进入特征集”和“查询时没找到特征名”的区别。
+
+**是否开源、免费或付费**　代码按 MIT 开源，仓库公开阅读，无需购买服务。词向量实验需另行准备模型。新闻语料仅供教学实验，原媒体保有权利。
+
+**相关补充链接**　[实验结果示例](https://github.com/Anagnoraxis/nlp-text-dedup-lab/blob/main/out/exp1_tfidf_results.txt#L47)
+
+**提交人备注**　Anagnoraxis，项目维护者自荐。实验由 AI 主导完成，本次推荐有 AI 协助。20 篇对照样本由 14 篇源文派生，不能据此估计真实新闻流上的性能。本次仅核对公开说明和已有结果，未重跑实验，仅推荐项目链接。
+
+</details>
+
+### #105 aivd.ai（多模型 AI 视频工作室）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`CharlesHarry7`
+- 创建时间：2026-12-25T18:03:56Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/105
+- 项目处理：[aivd.ai · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-105)
+
+按 AI 应用收录，并在 `1.4.2 视频生成` 与 `3.0 MCP+A2A` 补充关联目录入口。已核对官网、定价页、开放定价 CSV（实测 1,371 条数据行）与免鉴权只读远程 MCP（`/api/mcp` 暴露 4 个只读工具）均可正常访问；保留闭源商业按次计费及未付费生成实测的边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：aivd.ai
+官网链接：https://aivd.ai
+所属分类：AI 应用 / 视频生成
+一句话简介：aivd.ai 是多模型 AI 视频工作室，可在同一积分余额下使用 Seedance、可灵 Kling、Veo 等模型生成视频，按次计费、可不订阅。
+核心特性：
+- 多模型：Seedance、可灵 Kling、Veo 等视频模型共用一个积分余额，支持文生视频、图生视频和参考生视频
+- 生成前显示本次积分和价格
+- 提供 1,371 行开放定价对比 CSV：https://aivd.ai/ai-video-pricing.csv
+- 提供只读远程 MCP（https://aivd.ai/api/mcp），可查询模型列表、估算积分费用并对比模型；该 MCP 不能直接生成视频
+适用人群/场景：需要对比多个视频模型价格、按条生成短视频的创作者和独立开发者
+是否开源/免费/付费：闭源商业产品。付费：免订阅积分包 $4.90 起（另有可选订阅套餐）
+相关补充链接：
+- 定价：https://aivd.ai/pricing
+- 定价 CSV：https://aivd.ai/ai-video-pricing.csv
+- MCP 说明：https://aivd.ai/api/mcp
+提交人备注：由 aivd.ai 相关方提交，申请普通收录。未附个人邮箱。
+
+</details>
+
+### #106 AIGC Ultra Prompt（多模型 AI 视频提示词对照工作台）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`yygmind`
+- 创建时间：2026-12-26T00:45:54Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/106
+- 项目处理：[AIGC Ultra Prompt · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-106)
+
+按 Prompt 工程收录，并在 `1.4.2 视频生成` 补充关联目录入口。已核对官网首页与视频对照画廊页可公开访问（2026-12-26 页面实时显示 84 条视频、47 条原始提示词、6 个模型、28 组对照及 34 套提示词模板）；保留免费免登录浏览边界、外部平台生成收费及样片随机种子不可代表整体水平的说明。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：AIGC Ultra Prompt
+官网链接：https://prompts.aigcultra.com
+所属分类：AI 视频与提示词工程
+一句话简介：用同一张起始图和同一句提示词，对比不同视频模型如何处理动作和镜头。
+
+核心特性
+- 58 条样片配有起始图和原始提示词，19 个场景提供跨模型对照。
+- 可以复制提示词，修改动作或运镜，再跳转到对应模型。
+- 提供逐条标明数据来源和校验值的公开索引。
+
+适用人群与场景：创作者写分镜，或课堂演示如何判断动作是否符合提示词。
+免费范围：浏览、比较、复制和改写均免费且免登录，外部平台生成视频可能收费。
+补充链接：[雪地接飞盘的三模型对比](https://prompts.aigcultra.com/videos#snow-catch)
+提交人备注：我是该工具的维护者。样片来自 Rapidata 公开研究，设置和随机种子可能不同，单个结果无法代表模型整体水平。
+
+</details>
+
+### #107 MartLLM（多模型视频/图像/文本 API 价格市场）
+
+- 状态：`open`（核验日期：2026-12-26）
+- 作者：`al-global-tech`
+- 创建时间：2026-12-26T00:54:37Z
+- 来源：https://github.com/tingaicompass/AI-Compass/issues/107
+- 项目处理：[MartLLM · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-107)
+
+按 AI 产品收录，并在 `1.4.2 视频生成` 补充关联目录入口。已核对官网、LLM API 比价页、文档页及免 Key 实时价格接口（2026-12-26 返回视频 572、图像 286、3D 77、音乐 74、音频 53、文本 313 个模型）；明确保留纯预付费（最低 $5、无免费额度）、上游模型动态上下架及未充值实测边界。
+
+<details>
+<summary>查看原始 issue 正文</summary>
+
+工具名称：MartLLM
+官网链接：https://martllm.com
+所属分类：AI 应用 / 视频生成（另有图像、3D、音乐）
+一句话简介：MartLLM 是预付费多模型市场，572 个在售视频模型（Seedance、可灵 Kling、Veo、Wan 等）与图像、3D、音乐共用一个余额，下单前先报价。
+
+核心特性：
+- 572 个视频模型、287 个图像模型、77 个 3D 模型、74 个音乐模型，共 1471 个在售模型，一个 OpenAI 兼容 key
+- 同一模型由多家卖家竞争，请求自动走最便宜的在售报价
+- 下单前先报价，可用 max_cost 封顶，失败请求不计费
+- 提供免费公开价格接口，无需 key：https://api.martllm.com/v1/models?type=video （按 id 取单个：https://api.martllm.com/v1/models/<id>）
+
+适用人群/场景：需要横向比价的视频创作者和独立开发者，尤其要按条计费、不订阅的
+
+是否开源/免费/付费：闭源商业产品。纯预付费，最小充值 $5，**没有免费额度**（这点与楼上条目不同，请如实标注）
+
+相关补充链接：
+- 定价：https://martllm.com/llm-api-pricing
+- 文档：https://martllm.com/docs
+
+两点需要标注的实情：一是无免费额度，预付费；二是上游会撤模型，目录今天整体缺 anthropic/ 前缀、gpt-5.x 也下架了，请按接口实时返回为准，不要写死清单。
+
+披露：我是该站运营方，联系 alex@martllm.com。
+
+</details>
 
 ## 增量收录（2026-12-21）
 
