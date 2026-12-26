@@ -48,6 +48,7 @@
 34. 数学建模
 35. 特征筛选方法
 36. [水豚桌面 – 免费 AI 桌面工作台，智能分类桌面应用与文件](#weekly-item-53-item-35339bdfc6) <!-- ai-compass-weekly-highlight-sync:route weekly_report_20260824_1112.md::item-35339bdfc6 -->
+37. [中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验](#github-issue-104) <!-- github-issue-resource: #104 -->
 
 # 数据集
 
@@ -936,6 +937,35 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 * 项目官网：https://desktop.ishuitunapp.com/
 
 <!-- ai-compass-weekly-highlight-sync:end weekly_report_20260824_1112.md::item-35339bdfc6 -->
+
+<!-- github-issue-resource: #104 -->
+<a id="github-issue-104"></a>
+------------------------------------------------------------
+
+## 中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验
+
+#### 简介
+`nlp-text-dedup-lab` 是一个以中文新闻语料为样本的开源 NLP 教学与复现实验仓库，围绕「文本特征表示 → 文本相似度 → 内容重复识别」主线，通过四组对照实验拆解 TF-IDF、MinHash+LSH、词向量聚类与加权 SimHash 在不同统计口径和实现细节下结果变化的原因。
+
+#### 核心功能
+- **四组完整对照实验**：覆盖 TF-IDF 特征表示与余弦相似检索、MinHash + LSH 短文本去重、腾讯 AI Lab 预训练词向量文档表示与聚类、SimHash 网页新闻近似重复检测。
+- **脚本与输出分离、可溯源复查**：4 个实验脚本分别生成人读结果（`out/*_results.txt`）与机读摘要（`out/results_summary_*.json`），便于先读结果再回溯分词、特征词表与投票口径。
+- **独立复现审计记录**：仓库内置 `out/AUDIT_NOTES.md` 及一致性自检脚本，完整记录对早期提交中 SimHash 投票单位实现错误的排查与修正过程（指出决定效果的是“按词逐次投票 vs 按唯一词投票”而非简单套用 IDF 权重）。
+
+#### 技术与实现说明
+采用 Python 实现，结合 `jieba` 分词、停用词过滤、`max_features=1000` 与 `ngram_range=(1,2)` 等基础 NLP 工程配置，固定随机种子（`seed=42`）保证在固定语料快照下可复现。维护者如实标注局限：仓库包含 2,579 条中文新闻标题与 170 篇正文（含 20 篇由 14 篇源文派生的对照样本），**不可据此估计真实大规模新闻流上的生产性能**；词向量实验需另行准备外部词向量模型。
+
+#### 应用场景
+- 学习过文本向量表示与传统 NLP 算法、希望通过具体对照实验理解“词未进入特征词表”与“查询未命中特征名”、以及投票单位如何影响 SimHash 召回率的学生与课程教学练习。
+
+#### 开源与使用说明
+项目维护者自荐（如实披露实验由 AI 主导完成），代码按 **MIT License** 开源，无需付费或额外服务；语料仅供教学实验使用，原新闻媒体保留相应权利。2026-12-26 已核对 GitHub 仓库、README、MIT 许可与示例实验输出文件均可公开访问，未在本地重跑实验脚本。
+
+* GitHub 仓库：https://github.com/Anagnoraxis/nlp-text-dedup-lab
+* TF-IDF 实验输出示例：https://github.com/Anagnoraxis/nlp-text-dedup-lab/blob/main/out/exp1_tfidf_results.txt#L47
+* 收录申请：[GitHub Issue #104](https://github.com/tingaicompass/AI-Compass/issues/104)
+
+<!-- github-issue-resource: end #104 -->
 
 ------------------------------------------------------------
 

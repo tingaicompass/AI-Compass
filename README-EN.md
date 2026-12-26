@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
   <!-- AUTO:WEEKLY_BADGE_EN --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2072-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 72" /></a><!-- /AUTO:WEEKLY_BADGE_EN -->
-  <!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas"><img src="https://img.shields.io/badge/Curated%20Entries-3%2C900%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="3,900+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_EN -->
+  <!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas"><img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_EN -->
   <a href="https://tingaicompass.github.io/AI-Compass/"><img src="https://img.shields.io/badge/Docs-Astro%20Bilingual%20Hub-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass Bilingual Docs Hub" /></a>
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Discovery-llms.txt-0F766E?style=flat-square&logoColor=white" alt="llms.txt" /></a>
@@ -35,7 +35,7 @@
 
 > **Canonical Entity Hub**: [Bilingual Docs Site](https://tingaicompass.github.io/AI-Compass/) (Astro / GitHub Pages) · [GitHub Repository](https://github.com/tingaicompass/AI-Compass) · [Gitee Mirror](https://gitee.com/tingaicompass/ai-compass) · [Latest Weekly (Issue <!-- AUTO:ISSUE_NUM -->72<!-- /AUTO:ISSUE_NUM -->)](./weeklyHighlights/latest.md) · [Coding Agent Skill Setup](./Install.md) · [Verified Profiles](./content-meta/profiles.yaml) · [Entity Schema](./content-meta/entities.yaml)
 
-**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass gives you a clear path from fundamentals to real-world delivery. The repository evolves across three connected layers—**weekly frontier digests**, **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->3,900+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code**—equally effortless for humans to navigate and ready to mount as a local knowledge-base skill for your Coding Agent.
+**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass gives you a clear path from fundamentals to real-world delivery. The repository evolves across three connected layers—**weekly frontier digests**, **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->4,000+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code**—equally effortless for humans to navigate and ready to mount as a local knowledge-base skill for your Coding Agent.
 
 ## 🎯 Project Positioning & Target Audiences
 
@@ -318,7 +318,7 @@ Pick your entry point based on what you want to accomplish today:
   <img src="./picture/banners/pillar-03-apps-en.png" alt="Pillar 03: AI Applications, Products, and Open-Source Projects" width="100%" />
 </p>
 
-> Covers **4. AI Applications** (<!-- AUTO:COUNT_EN:4.apps -->254 entries<!-- /AUTO:COUNT_EN:4.apps -->), **5. AI Products** (<!-- AUTO:COUNT_EN:5.products -->171 entries<!-- /AUTO:COUNT_EN:5.products -->), and **7. AI Project Recommendations** (<!-- AUTO:COUNT_EN:7.projects -->28 entries<!-- /AUTO:COUNT_EN:7.projects -->), broken down by real-world tracks with direct jump links:
+> Covers **4. AI Applications** (<!-- AUTO:COUNT_EN:4.apps -->258 entries<!-- /AUTO:COUNT_EN:4.apps -->), **5. AI Products** (<!-- AUTO:COUNT_EN:5.products -->175 entries<!-- /AUTO:COUNT_EN:5.products -->), and **7. AI Project Recommendations** (<!-- AUTO:COUNT_EN:7.projects -->29 entries<!-- /AUTO:COUNT_EN:7.projects -->), broken down by real-world tracks with direct jump links:
 
 | Sub-Track & Direct Links | Topic Hub | Core Coverage | Featured & Frontier Picks |
 | --- | --- | --- | --- |
