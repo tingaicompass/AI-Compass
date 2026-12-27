@@ -41,6 +41,10 @@ Datawhale模块汇聚了国内领先的开源学习社区的优质教育资源�
 17. [Zero to SGLang – Datawhale 与 RadixArk 联合出品的从零手写 SGLang 推理引擎双语教程](#curated-2026-dw-zero-to-sglang)
 18. [Agentic-RL-Lab – 低算力门槛复现 GRPO、DAPO 与 Search-R1 等前沿 Agentic RL 实验手册](#curated-2026-dw-agentic-rl-lab)
 19. [Dive into Embodied AI（深入具身智能） – 贯穿感知、决策、控制与在线仿真的具身智能开源入门与实战教程](#curated-2026-dw-dive-into-embodied-ai)
+20. [Vibe-Vibe – Datawhale 开源的面向零基础到全栈实战的系统化 Vibe Coding 教程](#curated-2026-dw-vibe-vibe)
+21. [DIY-LLM – 对标斯坦福 CS336 深度本土化的 16 章从零炼成大语言模型中文开源实战教程](#curated-2026-dw-diy-llm)
+22. [Torch-RecHub – Datawhale 开源的轻量易扩展 PyTorch 推荐系统算法库与实战教学框架](#curated-2026-dw-torch-rechub)
+23. [Hugging-Infra – Datawhale 开源的涵盖 PyTorch、Triton 与 CUDA 的大模型底层算法与系统实战教程](#curated-2026-dw-hugging-infra)
 
 # 0.LLM系列
 
@@ -654,6 +658,138 @@ Dive into Embodied AI《深入具身智能》是 Datawhale 联合社区打造的
 
 * 项目官网：https://datawhalechina.github.io/dive-into-embodied-ai/
 * GitHub 仓库：https://github.com/datawhalechina/dive-into-embodied-ai
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-vibe-vibe"></a>
+## Vibe-Vibe – Datawhale 开源的面向零基础到全栈实战的系统化 Vibe Coding 教程
+
+#### 简介
+
+Vibe-Vibe 是 Datawhale 社区发起的系统化 AI 辅助编程（Vibe Coding）开源教程，践行“从 Coder 到 Commander”的对话式开发理念，面向编程零基础者、学生与开发者打造从“产生想法”到“全栈产品上线”的完整学习路径。教程划分为基础篇、进阶篇、实践篇与优质文章篇四大板块，并支持通过 Docker 在本地或内网私有化部署阅读站点。
+
+#### 核心功能
+
+- **四大渐进式学习板块**：由浅入深分为基础篇（Vibe Coding 启示录与心法）、16 章进阶篇（从零到生产上线的全栈避坑指南）、分人群实践篇以及持续追踪前沿的优质文章篇。
+- **Vibe Coding 与 Spec Coding 双范式并重**：既讲解用自然语言与 Cursor、Windsurf、Bolt.new、Replit 等工具快速搭建 MVP，也系统梳理需求拆解、规格约束与产品经理思维。
+- **全栈交付与工程化实战覆盖**：进阶内容完整串联现代前后端架构、用户系统开发、生产级部署上线与 AI 对话协作技法，帮助学习者跨越“只能写玩具 Demo”的鸿沟。
+- **在线阅读与 Docker 私有化双形态**：提供免费公开的在线文档站点，同时在仓库内置 `Dockerfile` 与 `docker-compose.yml`，支持一键本地或内网离线部署。
+
+#### 技术原理
+
+教程以开源文档站点与代码实践案例结合的方式组织，围绕现代 AI 编程工具链、MVP 产品拆解方法论、上下文提示工程及全栈 Web 部署流程构建结构化知识体系，并通过社区多高校及在职工程师协同共创持续扩充案例库。
+
+#### 应用场景
+
+- **编程零基础者与非技术人群 AI 造物入门**：帮助产品经理、创业者、大学生与职场人士借助自然语言快速做出可上线的最小可行产品。
+- **传统开发者向 AI 原生全栈工作流转型**：系统掌握 Spec Coding、上下文管理与 AI 协同排障心法，提升个人与小团队全栈交付速度。
+- **高校社团与企业内训私有化教学站点**：使用仓库自带的 Docker Compose 配置在内网快速部署教学文档平台开展工作坊实训。
+
+#### 开源与使用说明
+
+项目全部内容在 GitHub 开源且在线免费阅读（访问官网即可按自身基础选择推荐起点）；如需本地或内网部署，克隆仓库后运行 `docker compose up -d --build` 即可在本地端口启动完整教程站点。
+
+* 项目官网：https://www.vibevibe.cn/
+* GitHub 仓库：https://github.com/datawhalechina/vibe-vibe
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-diy-llm"></a>
+## DIY-LLM – 对标斯坦福 CS336 深度本土化的 16 章从零炼成大语言模型中文开源实战教程
+
+#### 简介
+
+DIY-LLM（《大模型是怎样炼成的》）是 Datawhale 社区对标斯坦福 CS336（同步跟进 2025 与 2026 春季课程演进）深度本土化重构的开源大模型全栈教程。项目并非简单机翻，而是按构建大模型的真实工程流程重新编排为 16 章正文与 6 项渐进式可运行代码作业，补齐数学/PyTorch/GPU 前置知识，并融入 Qwen、DeepSeek、DeepSeekMoE、R1/GRPO 与 C-EVAL 等国产模型及评测实践。
+
+#### 核心功能
+
+- **16 章正文 + 6 项完整可运行代码作业**：从手写 BPE 分词器、RoPE/RMSNorm/SwiGLU 与 MoE 架构，到 Triton 实现 FlashAttention-2、分布式并行、推理优化、数据清洗、对齐与新增的模型评估作业全覆盖。
+- **按工程链路重排的深度中文原创打磨**：由社区贡献者人工撰写定稿并经多轮内测公测审校，逐行复盘作业实现时的思考过程，显著降低直接研读英文原版硬核讲义的门槛。
+- **深度融合国产大模型与前沿后训练范式**：在国际主流路线外专门补充 Qwen、Qwen-VL、DeepSeekMoE、GRPO/RLVR 可验证奖励强化学习及 C-EVAL 中文基准评测实践。
+- **面向国内算力条件的友好适配**：提供 CPU 调试、MacBook MPS 适配、云算力方案以及可离线阅读的 PDF 讲义，兼顾无多卡高端 GPU 环境的自学需求。
+
+#### 技术原理
+
+课程围绕现代大语言模型全栈技术链路展开：底层剖析 FLOPs/显存估算、Triton 算子核函数与数据/模型并行；模型侧覆盖标准 Transformer 与 Top-K MoE 路由负载均衡、KV Cache、投机解码、量化与连续批处理；数据与对齐侧贯通 Common Crawl 清洗去重脱敏、SFT、DPO/RLHF、GRPO/RLVR 以及 lm-evaluation-harness/evalscope 多维评估与 Scaling Laws 拟合。
+
+#### 应用场景
+
+- **大模型底层原理与从零手写系统进阶**：适合具备 Python 与 PyTorch 基础的算法工程师与研究生彻底打通预训练、推理与对齐全链路。
+- **国内学习者自学斯坦福 CS336 的配套主教材**：借助本土化工程脉络、中文推导详解与 Mac/CPU 调试指南高效完成硬核作业训练。
+- **大模型算法岗面试与底层系统知识体系构建**：全面覆盖架构变体、显存算力估算、Triton 算子、MoE 与 RLVR 等高频核心考点。
+
+#### 开源与使用说明
+
+项目在 GitHub 开源并配套免费在线阅读站点与离线 PDF 讲义。建议具备扎实的 Python、PyTorch 与线性代数/概率论/微积分基础，按仓库章节顺序结合 6 项代码作业循序渐进实操。
+
+* 项目官网：https://datawhalechina.github.io/diy-llm/
+* GitHub 仓库：https://github.com/datawhalechina/diy-llm
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-torch-rechub"></a>
+## Torch-RecHub – Datawhale 开源的轻量易扩展 PyTorch 推荐系统算法库与实战教学框架
+
+#### 简介
+
+Torch-RecHub 是 Datawhale 开源维护的轻量级 PyTorch 推荐模型框架，致力于兼顾学术教学可读性与工程落地可扩展性。框架内置 30 余种覆盖双塔召回、精排交互、多任务学习到生成式推荐的经典与前沿模型，统一抽象稀疏/稠密/序列特征处理与训练评估器，支持多类国产及国际硬件加速器，并打通向量近邻检索与 ONNX 生产导出。
+
+#### 核心功能
+
+- **30+ 主流推荐模型与论文对照实现**：涵盖 DeepFM 等精排模型、双塔召回、多目标排序与生成式推荐范式，搭配清晰 Jupyter 示例与论文线索便于对照精读。
+- **灵活的特征工程与统一训练评估抽象**：支持自由组合稀疏、稠密与用户行为序列特征，允许用户历史与候选物品共享 Embedding 表，各任务提供统一 Trainer 简化训练与指标评估。
+- **多硬件生态原生兼容**：支持在 NVIDIA GPU（CUDA）、AMD GPU（ROCm）、华为昇腾 NPU（CANN）以及普通 CPU 上运行训练。
+- **检索导出与实验观测工具链完备**：双塔模型产出向量可直接接入 Annoy、Faiss 或 Milvus 执行近邻召回，支持导出 ONNX 对接推理服务，并集成 torchview、W&B、SwanLab 与 TensorBoardX。
+
+#### 技术原理
+
+框架基于 Python 3.10+ 与 PyTorch 2.6+ 采用模块化设计，将特征定义（Feature Columns）、共享嵌入层、模型网络结构与任务级 Trainer 清晰解耦；通过标准化数据流水线与评估接口，使开发者能够在同一份数据集切分上公平对比不同排序 AUC 或召回 Recall@K，并复用统一导出管线将训练产物平滑迁移至 ONNX 线上推理服务。
+
+#### 应用场景
+
+- **推荐系统课程教学与算法自学**：通过简洁可读的 PyTorch 源码与内置 Criteo 样例，动手掌握特征交叉、双塔召回与多任务建模原理。
+- **推荐算法竞赛快速基线搭建**：在同一数据划分下快速复现与横向对比多种经典排序和召回模型，借助 SwanLab/W&B 追踪迭代收益。
+- **中小规模推荐业务团队原型落地**：支持单机多卡训练及国产昇腾 NPU 适配，并经由 Faiss/Milvus 向量检索与 ONNX 导出快速对接在线服务。
+
+#### 开源与使用说明
+
+项目采用 MIT 开源协议。可在现有项目中通过 `python -m pip install torch-rechub` 直接安装稳定版，或克隆仓库后使用 `uv sync` 安装依赖并一键运行 `examples/ranking` 等内置样例。
+
+* 项目官网：https://datawhalechina.github.io/torch-rechub
+* GitHub 仓库：https://github.com/datawhalechina/torch-rechub
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-hugging-infra"></a>
+## Hugging-Infra – Datawhale 开源的涵盖 PyTorch、Triton 与 CUDA 的大模型底层算法与系统实战教程
+
+#### 简介
+
+Hugging-Infra（《模型之下》，原名 `llm-algo-leetcode`）是 Datawhale 开源的硬核大模型算法与系统工程实战教程，聚焦揭示大模型表现背后“训练如何发生、推理如何运行、性能为何受限与显存如何优化”的底层机理。项目以可运行的 Jupyter Notebook 练习、参考答案、自动化测试与对照实验为核心，支持按六大循序渐进模块或五大工程问题方向双轨学习。
+
+#### 核心功能
+
+- **六大进阶 Part 覆盖软硬件全栈**：依次贯穿 Python/PyTorch 基础、GPU 内存层级与通信数学、PyTorch 大模型组件实战、Triton 算子开发与融合调优、CUDA C++ 运行时与分布式系统，以及综合性能决策项目。
+- **按五大真实工程问题定向索引**：提供模型架构与训练、后训练优化（SFT/偏好/奖励与 LoRA）、推理优化（Prefill/Decode 与 KV Cache/连续批处理）、性能优化及算子优化五条专题导读路线。
+- **全套可运行 Notebook、答案解析与对照验证**：每个核心机制均配以可复现实验与单元测试，强调在固定负载基线下通过执行轨迹与显存记录量化改动收益，而非停留在概念描述。
+- **中英双语与多环境配置脚本**：提供中英文在线文档及一键环境配置工具（`install_environment_profile.py`），支持从纯 CPU 入门练习平滑过渡到 GPU、推理服务与多卡集群实验。
+
+#### 技术原理
+
+教程将算法实现与底层系统性能分析深度融合：在算法层以 PyTorch 手写解码器前向反向传播、后训练对齐、量化及 KV Cache 调度机制；在算子与系统层引入 GPU 内存层次与访存带宽分析，指导学习者使用 Triton 与 CUDA C++ 编写融合核函数、剖析 Profiling 执行轨迹并验证数值正确性与端到端吞吐收益。
+
+#### 应用场景
+
+- **大模型 Infra 与推理加速工程师系统进阶**：从 PyTorch 进阶到 Triton 算子融合、CUDA 显存管理与 KV Cache 连续批处理调优。
+- **算法工程师补齐底层硬件与性能剖析短板**：通过实测基线与配对复测方法，建立定位延迟、吞吐与显存瓶颈的系统化工程直觉。
+- **大模型底层机制动手刷题与实验复现**：借助自带练习题、参考答案与自动化测试的 Notebook 体系开展每日手写内核与组件训练。
+
+#### 开源与使用说明
+
+项目文档文字（Markdown、公式与图示）采用 CC BY 4.0 协议，代码与可执行实现采用 Apache-2.0 协议，支持官网免费在线阅读。本地实操可克隆仓库后运行 `tools/install_environment_profile.py` 快速创建 CPU 或 GPU Conda 实验环境并启动 JupyterLab。
+
+* 项目官网：https://hugging-infra.datawhale.cc/
+* GitHub 仓库：https://github.com/datawhalechina/hugging-infra
 
 ------------------------------------------------------------
 

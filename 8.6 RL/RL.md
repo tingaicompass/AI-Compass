@@ -39,6 +39,14 @@
 28. [d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库](#curated-2026-d3rlpy)
 29. [EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎](#curated-2026-envpool)
 30. [RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库](#curated-2026-rl-games)
+31. [PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库](#curated-2026-pufferlib)
+32. [OpenSpiel – Google DeepMind 开源的通用博弈强化学习、搜索与规划研究框架](#curated-2026-openspiel)
+33. [RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库](#curated-2026-rsl-rl)
+34. [Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集](#curated-2026-gymnasium-robotics)
+35. [skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库](#curated-2026-skrl)
+36. [JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库](#curated-2026-jaxmarl)
+37. [Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库](#curated-2026-unitree-rl-mjlab)
+38. [BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库](#curated-2026-benchmarl)
 
 # 强化学习库推荐
 
@@ -1026,6 +1034,271 @@ RL-Games 针对 GPU 常驻张量环境消除 CPU 往返拷贝，采用高度向�
 采用 MIT 开源协议。最新 2.0 系列面向 Python 3.11–3.14 与 Gymnasium 生态，通过 `pip install rl-games` 或源码安装即可使用；大规模 GPU 仿真训练需搭配 PyTorch CUDA 环境及对应的 Isaac Lab、MJLab 或 EnvPool 仿真后端。
 
 * GitHub 仓库：https://github.com/Denys88/rl_games
+
+------------------------------------------------------------
+
+<a id="curated-2026-pufferlib"></a>
+## PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库
+
+#### 简介
+
+PufferLib 是由 PufferAI 开源的高性能强化学习训练与仿真基础设施库，专注于消除传统 RL 环境封装与采样环节的性能瓶颈，帮助开发者在极短时间内训练紧凑高效的强策略模型。项目将自研学习算法、超参数调优与高速并行仿真方法完全开源，致力于让强化学习实验变得更快速、简洁且可控。
+
+#### 核心功能
+
+- **极致高速仿真与并行训练闭环**：围绕高吞吐环境交互与向量化采样深度优化，支持在秒级至分钟级时间内完成小型高效策略的快速训练与验证。
+- **一体化算法与超参调优工具链**：内置团队自研的强化学习训练算法、系统化超参数调优能力与高性能环境适配方法，开箱即可开展端到端实验。
+- **轻量紧凑策略训练导向**：针对需要低推理开销的实时控制与游戏智能体，支持以极小参数规模训练具备强竞争力的策略网络。
+- **全栈免费开源与活跃社区文档**：全部核心工具与仿真组件均以宽松协议开源，官方文档托管于 `puffer.ai` 并由活跃社区持续维护迭代。
+
+#### 技术原理
+
+PufferLib 通过高效率环境向量化封装与底层采样通信优化，最大化 CPU 仿真步进与 GPU 策略更新之间的流水线吞吐，减少 Python 侧序列化和锁竞争开销，并将自研在线学习算法与自动化超参搜索无缝衔接，实现低硬件门槛下的高采样率强化学习。
+
+#### 应用场景
+
+- **高吞吐游戏与复杂多环境 RL 研究**：在有限本地算力上加速大规模并行环境采样与策略迭代，显著缩短实验周期。
+- **低延迟嵌入式与实时控制小模型训练**：训练体积精巧、推理迅速的专用强化学习策略以适配实时交互场景。
+- **自定义高性能仿真环境工程化接入**：依托 PufferLib 的环境封装与训练框架快速验证自研业务仿真器上的强化学习可行性。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。可通过 PyPI 安装并在官方 `puffer.ai` 查阅完整安装指南、支持环境列表、算法配置与超参调优文档。
+
+* 项目官网：https://puffer.ai/
+* GitHub 仓库：https://github.com/PufferAI/PufferLib
+
+------------------------------------------------------------
+
+<a id="curated-2026-openspiel"></a>
+## OpenSpiel – Google DeepMind 开源的通用博弈强化学习、搜索与规划研究框架
+
+#### 简介
+
+OpenSpiel 是由 Google DeepMind 开源的博弈环境与算法集合，面向通用强化学习、树搜索、博弈论求解与多智能体规划研究。它以过程化扩展式博弈（Procedural Extensive-Form Games）为统一抽象，全面覆盖单人/多人、零和/合作/非零和、回合制/同时行动及完全/不完全信息博弈，并内置学习动态分析与评测工具。
+
+#### 核心功能
+
+- **全谱系博弈环境与社会困境覆盖**：统一支持两人及多人零和、合作与一般和博弈，涵盖单步与序贯博弈、回合与同时决策、完全与不完全信息棋牌（如扑克、金拉米）以及经典多智能体网格世界与社会困境。
+- **C++ 核心引擎与 Python 无缝绑定**：底层核心 API 与博弈环境使用 C++ 实现以保障搜索与模拟性能，并通过绑定完整暴露给 Python，算法与分析工具同时提供 C++ 与 Python 实现。
+- **博弈论求解、搜索与 RL 算法齐全**：内置反事实遗憾最小化（CFR）、搜索规划、强化学习基线、复制者动态（Replicator Dynamics）等经典与前沿方法及评估指标。
+- **丰富教程、Web 交互与预训练基线**：提供浏览器试玩界面、Colab 交互式教程及发布于 Google Cloud Storage（`gs://openspiel-data`）的预训练基线检查点与参考数据集。
+
+#### 技术原理
+
+OpenSpiel 以过程化扩展式博弈作为统一数学表示并做自然扩展（支持同时移动与随机机会节点），借助 C++ 高效实现状态转移、信息集查询与树遍历核心，再向 Python 暴露统一接口；上层无缝组合精确博弈求解器、蒙特卡洛树搜索与深度强化学习训练管线。
+
+#### 应用场景
+
+- **不完全信息博弈与纳什均衡求解研究**：在 Kuhn/Leduc 扑克、Gin Rummy 等标准基准上研发与评测 CFR、深度反事实遗憾与多智能体自博弈算法。
+- **多智能体合作、竞争与社会困境实验**：利用内置学习动态分析工具，研究复杂策略演化与多智能体均衡收敛性质。
+- **大模型与搜索规划结合的博弈基准评测**：以标准化 C++/Python 接口评测语言模型或混合规划智能体在复杂规则博弈中的推理水平。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。支持 Linux、macOS（及单独指南支持的 Windows）安装，可通过 Python 包或 C++ 源码编译集成，官方在 `open_spiel/colabs` 提供了免本地安装的 Google Colab 快速入门与教学 Notebook。
+
+* GitHub 仓库：https://github.com/google-deepmind/open_spiel
+* 官方论文：https://arxiv.org/abs/1908.09453
+
+------------------------------------------------------------
+
+<a id="curated-2026-rsl-rl"></a>
+## RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库
+
+#### 简介
+
+RSL-RL 是由苏黎世联邦理工学院机器人系统实验室（ETH Zurich RSL）开源的轻量级、GPU 加速机器人强化学习库。项目刻意保持主干代码精简直观，避免重型 RL 框架的抽象负担，方便研究者快速原型化与修改算法，同时已作为核心训练引擎被 Isaac Lab、Legged Gym、mjlab 与 MuJoCo Playground 等主流机器人仿真平台广泛采用。
+
+#### 核心功能
+
+- **精简可读且易于魔改的核心架构**：`main` 分支保持极小且结构清晰的纯 PyTorch 实现，社区贡献的扩展算法与模型则分离维护于 `extras` 分支，兼顾易上手与扩展性。
+- **机器人控制优先的核心算法集**：专注足式与具身机器人高频使用的方法，原生内置 PPO、SAC 与师生蒸馏（Student-Teacher Distillation），并经大量顶会机器人论文实证。
+- **原生多卡 GPU 高吞吐训练**：全链路张量驻留 GPU 以配合大规模并行物理仿真器，原生支持 Multi-GPU 分布式加速训练。
+- **主流机器人仿真生态事实标准**：开箱无缝对接 NVIDIA Isaac Lab、Legged Gym、基于 MuJoCo Warp 的 mjlab 以及 DeepMind MuJoCo Playground。
+
+#### 技术原理
+
+RSL-RL 面向千级至万级并行 GPU 物理仿真环境设计，将环境观测采集、经验回放缓冲（Rollout Storage）与策略梯度更新全程保持在 GPU 显存内零拷贝流转，消除了传统 CPU-GPU 频繁同步瓶颈；代码库以极薄抽象层组织 Actor-Critic 与蒸馏流程，便于研究者直接插入特权信息编码器或自定义奖励模块。
+
+#### 应用场景
+
+- **四足与人形机器人运动控制训练**：搭配 Isaac Lab、mjlab 或 MuJoCo Playground，在分钟级内训练出高鲁棒性全地形行走与奔跑策略。
+- **Sim-to-Real 师生特权信息蒸馏**：先在仿真中利用地形高度等特权信息训练教师策略，再通过内置蒸馏流程迁移至仅依赖本体传感器的真机学生策略。
+- **机器人 RL 算法快速原型验证**：依托清晰短小的源码结构，低成本改动网络结构、探索策略或约束损失并立刻在并行仿真中验证。
+
+#### 开源与使用说明
+
+代码已在 GitHub 开源并发布官方论文（具体开源协议以仓库 LICENSE 文件为准）。需 Python 3.9+，在对应仿真框架（如 Isaac Lab）虚拟环境中直接执行 `pip install rsl-rl-lib` 即可作为依赖安装，科研定制推荐克隆仓库后 `pip install -e .` 开发模式安装。
+
+* 项目官网：https://leggedrobotics.github.io/rsl_rl/
+* GitHub 仓库：https://github.com/leggedrobotics/rsl_rl
+* RSL-RL 技术论文：https://arxiv.org/abs/2509.10771
+
+------------------------------------------------------------
+
+<a id="curated-2026-gymnasium-robotics"></a>
+## Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集
+
+#### 简介
+
+Gymnasium Robotics 是由 Farama Foundation 维护的开源机器人强化学习标准环境集合，基于官方 MuJoCo 物理引擎与 Python 绑定构建，无缝遵循 Gymnasium 接口规范。它整合了经典的 Fetch 机械臂、Shadow 灵巧手、Adroit、Franka Kitchen、迷宫导航以及多智能体 MaMuJoCo 等基准任务，并扩展了面向稀疏奖励学习的多目标 GoalEnv API。
+
+#### 核心功能
+
+- **经典机器人操作与导航基准全覆盖**：内置 7 自由度 Fetch 机械臂（Reach/Push/Slide/Pick-and-Place）、24 自由度 Shadow 灵巧手（含 92 触觉传感器变体）、Adroit 灵巧臂、9 自由度 Franka Kitchen 多任务厨房及多难度迷宫导航环境。
+- **原生多目标 GoalEnv API 支持 HER**：字典观测统一包含 `observation`、`desired_goal` 与 `achieved_goal`，并暴露可重算的奖励、终止与截断函数，原生适配事后经验回放（Hindsight Experience Replay）。
+- **多智能体因子化 MaMuJoCo 集成**：提供将单机器人 MuJoCo 控制拆分为协同多智能体关节控制的因子化框架，直接兼容 `pettingzoo.ParallelEnv` 多智能体标准接口。
+- **整合重构版 D4RL 离线基准与免独立引擎安装**：直接依赖官方 `mujoco` Python 包无需手动配置外部引擎，同时纳入重构后的 D4RL 环境并与 Minari 离线数据生态衔接。
+
+#### 技术原理
+
+Gymnasium Robotics 以 DeepMind 维护的现代 `mujoco` Python 绑定替代已停更的 `mujoco-py` 作为底层动力学引擎，在标准 Gymnasium 生命周期之上扩展 `GoalEnv` 抽象，允许离线或离策略算法在事后任意替换目标向量并精确重算稀疏/稠密奖励。
+
+#### 应用场景
+
+- **目标条件与稀疏奖励强化学习研究**：结合 `GoalEnv` 接口在 Fetch 与 Shadow Hand 任务上验证 HER、对比学习与目标达成算法。
+- **灵巧手与多任务机械臂操作评测**：利用带触觉传感器的 24-DoF Shadow Hand、Adroit 与 Franka Kitchen 基准对比精细操控策略。
+- **连续控制多智能体协同算法验证**：借助 MaMuJoCo 与 PettingZoo 并行接口，测试多智能体强化学习在连续关节协同控制上的泛化表现。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议，官方在 Linux 与 macOS 上持续测试支持。直接执行 `pip install gymnasium-robotics` 即可自动附带安装 `mujoco` 引擎并开始使用（若需兼容旧版 `mujoco-py` 环境可安装 `gymnasium-robotics[mujoco-py]`）。
+
+* 项目官网：https://robotics.farama.org/
+* GitHub 仓库：https://github.com/Farama-Foundation/Gymnasium-Robotics
+
+------------------------------------------------------------
+
+<a id="curated-2026-skrl"></a>
+## skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库
+
+#### 简介
+
+skrl 是一款发表于 JMLR 的开源模块化 Python 强化学习库，设计理念聚焦算法实现的模块化、高可读性、简洁性与透明度。它同时提供 PyTorch、JAX 与 NVIDIA Warp 三大计算后端实现，并原生支持从经典 Gymnasium/PettingZoo 到 NVIDIA Isaac Lab、ManiSkill 与 MuJoCo Playground 等前沿 GPU 并行仿真环境。
+
+#### 核心功能
+
+- **PyTorch / JAX / NVIDIA Warp 三后端统一实现**：研究者可依据硬件环境与仿真框架偏好，在相同清晰的模块化接口下灵活选用 PyTorch、JAX 或 NVIDIA Warp 加速训练。
+- **前沿机器人与多智能体仿真全兼容**：除 OpenAI Gym、Farama Gymnasium 与 PettingZoo 外，开箱适配 ManiSkill、NVIDIA Isaac Lab 及 Google DeepMind MuJoCo Playground。
+- **支持多智能体按作用域（Scopes）并发训练**：允许在同一训练进程中将全部并行环境划分为多个子集作用域，同时训练多个独立或共享资源的不同智能体，提升超参探索与多角色协同效率。
+- **高度透明且活跃迭代的组件架构**：清晰解耦模型、记忆缓冲、智能体算法、噪声与训练器组件，持续保持活跃开发并提供详尽的官方指南与范例。
+
+#### 技术原理
+
+skrl 采用高度解耦的组件化架构，将网络定义、经验回放、算法更新逻辑与环境包装层清晰分离；针对 Isaac Lab 与 MuJoCo Playground 等全 GPU 仿真器提供零主机拷贝的张量直通包装器，并通过统一接口屏蔽 PyTorch、JAX 与 NVIDIA Warp 三套后端的底层差异。
+
+#### 应用场景
+
+- **NVIDIA Isaac Lab 与 MuJoCo Playground 机器人训练**：直接加载现成配置在数千并行 GPU 仿真环境中训练操作与移动策略。
+- **多智能体与多任务同场并行训练**：利用 Scopes 机制在单次运行中为不同环境子集分配差异化策略或并行开展多组消融实验。
+- **跨计算后端的透明算法研究与教学**：依托可读性强、无黑盒封装的代码结构，对比 PyTorch、JAX 与 Warp 后端的训练吞吐并定制新算法。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。可通过 `pip install skrl`（按需搭配 PyTorch、JAX 或 Warp 后端依赖）安装使用，完整环境接入示例与 API 文档托管于 ReadTheDocs，并可在 Hugging Face 获取配套示例资源。
+
+* 项目官网：https://skrl.readthedocs.io/
+* GitHub 仓库：https://github.com/Toni-SM/skrl
+
+------------------------------------------------------------
+
+<a id="curated-2026-jaxmarl"></a>
+## JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库
+
+#### 简介
+
+JaxMARL 是面向多智能体强化学习（MARL）的开源 JAX 框架，致力于将易用性与 GPU 端到端向量化加速融为一体。它将大量经典 MARL 基准环境以纯 JAX 重写并集成单文件 CleanRL 风格的基线算法，同时原创推出无需运行星际争霸 II 引擎的轻量化向量化微操环境 SMAX，大幅降低 MARL 评测与复现的算力门槛。
+
+#### 核心功能
+
+- **十余种纯 JAX 向量化 MARL 环境**：全面覆盖 MPE、Overcooked 及部分可观测随机扩展 OvercookedV2、Hanabi、MABrax、STORM 矩阵博弈、JaxNav、Coin Game、Traffic Junction、Predator-Prey 以及支持开源真机迁移的 JaxRobotarium。
+- **原创无引擎星际微操基准 SMAX**：提供与经典 SMAC 对应的纯 JAX 向量化简化版微操环境，彻底摆脱对 StarCraft II 游戏客户端与 CPU 进程的依赖，实现成百上千倍采样加速。
+- **CleanRL 风格单文件可读基线算法**：提供 IPPO、MAPPO 等主流 MARL 算法的高可读单文件实现，结合 Hydra 管理实验配置与可选 WandB 日志，便于公平对比与快速魔改。
+- **全链路 GPU 驻留与教学友好**：环境步进与神经网络更新可在同一 XLA 编译图中端到端运行于 GPU/TPU，并附带详细博客解读与 Colab 漫游教程。
+
+#### 技术原理
+
+JaxMARL 利用 JAX 的 `vmap` 自动向量化与 `jit` XLA 即时编译能力，将数千个多智能体环境实例的状态转移、观测构造、奖励计算与策略更新完整编译为单一加速器计算图，彻底消除传统多智能体框架中大量跨进程通信与 CPU 仿真瓶颈。
+
+#### 应用场景
+
+- **高效多智能体协作与涌现通信研究**：在单张消费级或科研 GPU 上高速跑通 OvercookedV2、Hanabi、Traffic Junction 等复杂协作基准的多随机种子实验。
+- **轻量化 SMAC 替代方案规模化评测**：使用纯 JAX 的 SMAX 替代重型星际争霸 II 引擎，在极短时间内完成 MARL 算法迭代与消融对比。
+- **多机器人仿真到真机（Sim2Real）验证**：借助集成的 JaxRobotarium 环境与 Robotarium 开放平台衔接多智能体导航控制研究。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。支持在配备 JAX（CPU/GPU/TPU）的 Python 环境中安装使用，通过 Hydra 命令行配置即可一键启动 `baselines/` 下的 IPPO/MAPPO 等基线实验，或通过官方 Colab Notebook 直接在线上手。
+
+* 项目官网：https://jaxmarl.foersterlab.com/
+* GitHub 仓库：https://github.com/bold-lab-ai/JaxMARL
+
+------------------------------------------------------------
+
+<a id="curated-2026-unitree-rl-mjlab"></a>
+## Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库
+
+#### 简介
+
+Unitree RL MJLab 是宇树科技（Unitree Robotics）官方开源的机器人强化学习实现仓库，基于融合 Isaac Lab 易用 API 与 MuJoCo-Warp 物理引擎的 `mjlab` 框架构建。项目完整覆盖从 `Train → Play → Sim2Real` 的工程闭环，支持宇树旗下四足与人形全系多款机型，并进一步推出基于 SuperMimic 的 H2X 全身动作追踪分支。
+
+#### 核心功能
+
+- **覆盖宇树全系四足与人形机器人**：原生支持 GO2、A2、AS2 四足机器人以及 G1、R1、H1_2、H2、H2X 等多款人形机器人，内置平地、崎岖地形速度跟踪与动作模仿等丰富注册任务。
+- **Train → Play → Sim2Real 完整工程链路**：提供一键千级并发环境训练（默认 4096 环境并支持 `--gpu-ids` 多卡扩展）、策略回放验证与物理真机部署全流程。
+- **支持 G1 动作模仿与 H2X SuperMimic 全身追踪**：内置 CSV 到 NPZ 动作重采样管线驱动 G1 模仿舞蹈等参考动作；`supermimic` 分支更开放基于 SuperMimic 的单一策略追踪 100STYLE 动作集及 H2X 真机部署代码与模型。
+- **紧跟现代 MuJoCo-Warp 与 RSL-RL 工具链**：适配 `mjlab v1.6.0`、MuJoCo-Warp 与 RSL-RL，默认集成 TensorBoard 训练曲线监控与清晰的 Python 集合语法 CLI 参数。
+
+#### 技术原理
+
+项目以 `mjlab` 为核心仿真与任务编排层，将 Isaac Lab 风格的模块化场景、观测与奖励配置接口映射到高性能 MuJoCo-Warp GPU 物理后端，训练端衔接 RSL-RL 执行大规模并行强化学习与动作模仿优化，最终将收敛策略无缝导出部署至宇树真实机器人控制器。
+
+#### 应用场景
+
+- **宇树四足与人形机器人自主运控研发**：面向 GO2、G1、H1_2、H2X 等真实硬件快速训练自定义地形适应、步态优化与抗干扰运动策略。
+- **人形机器人全身动捕模仿学习**：将人类动捕 CSV 轨迹转换为训练数据，让 G1 或 H2X 在仿真与真机中复现复杂舞蹈与全身动作。
+- **轻量化 MuJoCo-Warp Sim2Real 教学与科研**：无需重型闭源仿真器即可在 MuJoCo 生态下跑通工业级人形与四足机器人强化学习部署全流程。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。支持 Python 3.10–3.13（推荐 3.11），参照 `doc/setup_en.md` 配置 `mjlab`、MuJoCo-Warp 与 RSL-RL 环境后，运行 `python -m pip install --upgrade -e .` 安装，即可通过 `python scripts/train.py Unitree-G1-Flat --env.scene.num-envs=4096` 等命令启动训练并借助 TensorBoard 查看日志。
+
+* GitHub 仓库：https://github.com/unitreerobotics/unitree_rl_mjlab
+
+------------------------------------------------------------
+
+<a id="curated-2026-benchmarl"></a>
+## BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库
+
+#### 简介
+
+BenchMARL 是 Meta（Facebook Research）开源的多智能体强化学习（MARL）训练与基准评测库，以“可复现性”和“标准化”为两大核心原则。它基于 PyTorch 官方 TorchRL 高性能后端构建，借助 Hydra 实现算法、环境与网络模型的正交解耦配置，并兼容 `marl-eval` 统计报告规范，帮助研究者在统一基线上公平、严谨地横向比较不同 MARL 方法。
+
+#### 核心功能
+
+- **算法、环境与模型彻底正交解耦**：通过 Hydra 配置文件即可自由组合任意 MARL 算法（如 MAPPO 等）、任务环境与神经网络结构（MLP、GNN 等），一行命令启动对比实验。
+- **TorchRL 工业级后端支撑**：直接复用 TorchRL 久经考验的张量字典、回放缓冲与高性能算法基础设施，避免重复造轮子并保障训练效率与正确性。
+- **广覆盖 MARL 仿真环境按需插拔**：所有环境依赖均设计为可选模块，支持按需接入 VMAS、PettingZoo、DeepMind MeltingPot、MAgent2 与 SMACv2 等主流多智能体基准。
+- **标准化统计评测与可复现报告**：原生兼容 `marl-eval` 标准化评估与置信区间绘图协议，内置细粒度日志记录、断点检查点与回调机制，并附带公开调优基线报告与 Colab 教程。
+
+#### 技术原理
+
+BenchMARL 将 MARL 实验抽象为 Experiment、Algorithm、Task 与 Model 四大标准维度，依托 TorchRL 的 `TensorDict` 统一表达异构多智能体观测、动作与共享/独立参数策略，再通过 Hydra 声明式配置管理确保每一组超参数与随机种子可精确复现并输出统计学可靠的横向评测曲线。
+
+#### 应用场景
+
+- **MARL 论文严谨基线对比与消融实验**：在同一代码基线与统计协议下将新提出的算法与 MAPPO 等经典方法跨多环境横向评估。
+- **异构多机器人协同策略探索**：结合 VMAS 向量化多智能体物理仿真器与图神经网络（GNN）策略，研究多构型机器人避障导航与协同任务。
+- **团队级可复现强化学习实验管理**：依托 Hydra 配置体系、检查点机制与公开调优基准，沉淀统一可复用的 MARL 实验规范。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。先安装 `pip install torchrl`，再通过 `pip install benchmarl`（或克隆源码 `pip install -e BenchMARL`）安装主包，并按需安装目标环境（如 `pip install vmas` 或 `pip install "pettingzoo[all]"`），运行 `python benchmarl/run.py algorithm=mappo task=vmas/balance` 即可启动标准实验。
+
+* 项目官网：https://benchmarl.readthedocs.io
+* GitHub 仓库：https://github.com/facebookresearch/BenchMARL
+* 技术论文：https://arxiv.org/abs/2312.01472
 
 ------------------------------------------------------------
 

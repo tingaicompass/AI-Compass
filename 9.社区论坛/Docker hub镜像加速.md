@@ -16,6 +16,13 @@
 - [Spegel – 面向 Kubernetes 集群的无状态本地 P2P OCI 镜像缓存代理](#curated-2026-spegel)
 - [Skopeo – 免守护进程、无需 Root 权限的跨仓库 OCI 容器镜像搬运与同步工具](#curated-2026-skopeo)
 - [Unregistry – 基于 SSH 增量传层、免外部仓库直推 Docker 镜像到远程主机](#curated-2026-unregistry)
+- [Distribution – CNCF 生态标准的开源 OCI 容器镜像仓库参考实现与 Pull-through Cache 核心底座](#curated-2026-oci-distribution)
+- [Uber Kraken – Uber 开源的面向大规模集群、支持 TB 级镜像秒级分发的 P2P Docker 镜像仓库](#curated-2026-uber-kraken)
+- [go-containerregistry – Google 维护的 Go 容器镜像操作核心库与免守护进程 `crane` 同步搬运工具集](#curated-2026-go-containerregistry)
+- [zot – CNCF 生态轻量级、厂商中立的纯 OCI 原生容器镜像与制品仓库](#curated-2026-project-zot)
+- [regclient – 集 `regctl`、`regsync` 与 `regbot` 于一体的无守护进程 Go OCI 镜像同步与维护套件](#curated-2026-regclient)
+- [docker-registry-proxy – 基于 Nginx 的支持多上游统一缓存、鉴权注入与防 Docker Hub 限流的 HTTPS 镜像代理](#curated-2026-docker-registry-proxy)
+- [DaoCloud CRProxy – 支持前缀映射转发与 Pull-through Cache 组合部署的开源通用容器镜像代理软件](#curated-2026-daocloud-crproxy)
 
 ------------------------------------------------------------
 
@@ -279,6 +286,233 @@ Unregistry 是一款轻量级容器镜像仓库与 Docker CLI 插件（`docker p
 
 * 项目官网：https://uncloud.run
 * GitHub 仓库：https://github.com/psviderski/unregistry
+
+------------------------------------------------------------
+
+<a id="curated-2026-oci-distribution"></a>
+## Distribution – CNCF 生态标准的开源 OCI 容器镜像仓库参考实现与 Pull-through Cache 核心底座
+
+#### 简介
+
+Distribution（原 Docker Distribution / Docker Registry 核心项目）是遵循 OCI Distribution Specification 标准的权威开源容器镜像存储与分发工具集。作为 Docker Hub、GHCR、GitLab Container Registry、Harbor 等众多主流容器仓库的底层核心组件，它既可用于几分钟内启动轻量的私有镜像仓库，也是企业与开发者自建 Docker Hub Pull-through Cache 镜像缓存加速节点最稳固的官方基石。
+
+#### 核心功能
+
+- **权威 OCI Distribution 标准实现**：严格通过 OCI 一致性测试，作为事实标准支撑容器镜像与各类 OCI 制品的打包、存储与高可靠分发。
+- **原生 Pull-through Cache 镜像加速**：内置代理缓存模式，可无缝配置为 Docker Hub 等上游仓库的拉取缓存代理，显著缓解限流并大幅加速内网节点二次拉取。
+- **丰富的可插拔存储与安全防护**：支持本地文件系统、S3、GCS、Azure Blob 等多种对象存储后端，并提供垃圾回收（GC）、Range 断点传输、鉴权及高安全评分保障。
+- **广泛兼容主流容器运行时**：通过标准 HTTP OCI 接口与 Docker、containerd、Podman 及 Kubernetes 节点无缝协同。
+
+#### 技术原理
+
+采用 Go 语言编写，围绕内容寻址（Content-Addressable）机制将容器镜像拆分为 Manifest 清单与不可变 Blob 层分别存储与校验；在 Pull-through Cache 模式下按需从上游拉取缺失层并持久化至本地或对象存储，后续请求直接内网极速命中返回。
+
+#### 应用场景
+
+- **团队/内网自建 Docker Hub 镜像缓存**：配置 Proxy 模式部署单机或集群级 Pull-through Cache，消除 CI/CD 与多台开发机重复拉取外网镜像的延迟与限流报错。
+- **轻量级私有容器镜像与 AI 镜像仓库**：无需引入重型管理平台即可快速托管企业内部基础镜像、微调环境镜像与模型容器制品。
+- **企业级自定义 OCI 制品平台底座**：作为高可靠的底层核心库或服务引擎，与前端网关、认证服务及对象存储组合构建大规模镜像分发平台。
+
+#### 开源与使用说明
+
+核心代码采用 Apache-2.0 开源协议（文档采用 CC-BY-4.0）。官方提供开箱即用的 `registry` 容器镜像与详尽文档，修改 YAML 配置开启 `proxy.remoteurl` 即可快速启动 Pull-through Cache 加速服务。
+
+* 项目官网：https://distribution.github.io/distribution/
+* GitHub 仓库：https://github.com/distribution/distribution
+
+------------------------------------------------------------
+
+<a id="curated-2026-uber-kraken"></a>
+## Uber Kraken – Uber 开源的面向大规模集群、支持 TB 级镜像秒级分发的 P2P Docker 镜像仓库
+
+#### 简介
+
+Kraken 是 Uber 开源的基于 P2P 网络的分布式 Docker 镜像仓库与分发加速系统，专为混合云与超大规模集群中的海量容器镜像管理、跨集群复制和极速分发而设计。自 2018 年起经受 Uber 生产环境考验（高峰期单集群每日分发超百万 Blob，30 秒内分发 2 万个百 MB 至 GB 级镜像层），无需替换既有存储后端即可作为高性能分发层，大幅解决大规模 AI/GPU 集群拉取超大镜像的带宽瓶颈。
+
+#### 核心功能
+
+- **超大规模 P2P 极速扩展**：单集群可支撑 1.5 万台以上宿主机并发拉取，每台主机均能跑出超过最大下载带宽 50% 的速率，且几乎不随集群规模和镜像体积增大而衰减。
+- **原生支持超大 AI 镜像层与高可用**：支持任意大尺寸 Blob（生产实践可达 20GB 级单层）分发，全架构无单点故障，并支持 TLS 传输加密与上传鉴权。
+- **可插拔后端存储与极简外部依赖**：自身不锁死存储方案，可轻松对接 S3、GCS、ECR、HDFS 或现有 Docker Registry，除可选 DNS 外几乎无额外基础设施依赖。
+- **无损跨集群异步复制**：内置基于规则的跨集群异步镜像复制机制，保障多地域/混合云集群间的镜像一致性与高可用。
+
+#### 技术原理
+
+核心由 Tracker（调度器）、Origin（专职做种源节点）与运行在每台宿主机上的 Agent（实现标准 Docker Registry 接口）组成：Tracker 将拉取同一镜像层的数千个节点动态组织为高连通度、低直径的伪随机正则 P2P 图，使节点边下载边互为做种源，从根本上消除中心仓库出口带宽打满问题。
+
+#### 应用场景
+
+- **大规模 AI / GPU 训练集群镜像极速拉起**：数百至数千台 GPU 节点同时拉取数十 GB 的 CUDA / PyTorch / LLM 推理镜像时，将数十分钟等待压缩至秒级。
+- **混合云与多地域容器镜像同步**：利用规则驱动的无损跨集群异步复制，在多个数据中心间自动同步核心基础与业务镜像。
+- **既有镜像仓库的分发层无侵入加速**：在 S3/ECR/私有 Registry 前端挂载 Kraken 作为 P2P 分发层，平滑突破中心仓库吞吐上限。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。仓库提供完整的本地 `devcluster` 体验环境与 Kubernetes 集群部署指南，可按文档对接现有对象存储或上游容器镜像仓库快速落地。
+
+* GitHub 仓库：https://github.com/uber/kraken
+
+------------------------------------------------------------
+
+<a id="curated-2026-go-containerregistry"></a>
+## go-containerregistry – Google 维护的 Go 容器镜像操作核心库与免守护进程 `crane` 同步搬运工具集
+
+#### 简介
+
+go-containerregistry 是由 Google 开源并持续维护的 Go 语言容器镜像与 OCI Registry 操作库，配套提供业界广受赞誉的命令行工具 `crane`、`gcrane` 与 `krane`。它无需运行本地 Docker Daemon，即可高效完成跨仓库镜像拉取、推送、远程复制、清单修改与离线 Tarball 导出，是构建自动化镜像同步流水线、离线搬运与容器供应链安全工具的核心基础设施。
+
+#### 核心功能
+
+- **免 Docker 守护进程的 `crane` 工具链**：`crane` 与面向 GCR/Artifact Registry 优化的 `gcrane` 支持直接在无特权 CI/CD 环境中高速复制、检查、重打标与导出远端镜像。
+- **不可变视图与函数式组合架构**：围绕 `v1.Image`、`v1.ImageIndex` 与 `v1.Layer` 提供统一不可变抽象，打通远程 Registry、本地 Tarball、Docker Daemon 与 OCI Layout 多种读写媒介。
+- **按需惰性读取与高效流式传输**：支持仅拉取 Manifest 或差异层实现跨仓库镜像同步，并通过 `mutate` 原语无重构建即可追加层、修改配置或调整标签。
+- **广泛沉淀为云原生生态基石**：作为众多开源容器构建、镜像代理、安全签名与加速同步项目的底层 Go 依赖库，长期保持高兼容性与活跃维护。
+
+#### 技术原理
+
+以 Go 接口抽象 OCI 镜像规范核心对象，将镜像来源（Sources）、目标存储（Sinks）与纯函数式变更（Mutate）彻底解耦；借助惰性加载（Lazy Evaluation）与并发 HTTP 传输机制，在执行跨仓库镜像同步或清单改写时跳过不必要的本地解包与重压缩开销。
+
+#### 应用场景
+
+- **跨地域/国内外镜像仓库自动化同步**：在 GitHub Actions 或企业 CI 中通过 `crane copy` 将 Docker Hub/GHCR/Quay 镜像快速同步至国内私有仓库实现自建加速。
+- **无 Docker 环境（Air-gapped）离线镜像搬运**：利用 `crane pull` / `crane push` 在无特权容器或堡垒机上将多架构镜像打包为 Tarball 导入内网仓库。
+- **容器镜像代理与云原生工具二次开发**：在 Go 项目中直接引入 `pkg/v1/remote` 与 `mutate` 包，快速开发定制镜像扫描、校验或同步加速服务。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。可直接通过 `go install github.com/google/go-containerregistry/cmd/crane@latest` 或下载 Releases 二进制安装 `crane` 命令行工具，亦可在 Go 模块中直接导入其核心库。
+
+* GitHub 仓库：https://github.com/google/go-containerregistry
+
+------------------------------------------------------------
+
+<a id="curated-2026-project-zot"></a>
+## zot – CNCF 生态轻量级、厂商中立的纯 OCI 原生容器镜像与制品仓库
+
+#### 简介
+
+zot 是一款面向生产环境、厂商中立的开源 OCI 原生容器镜像与通用制品仓库。与沿袭旧版 Docker Registry 协议转换的传统方案不同，zot 从底层磁盘存储到网络传输均严格原生遵循 OCI Image Layout 与 OCI Distribution Specification，并采用单二进制加模块化扩展架构，原生集成上游同步缓存（Sync）、GraphQL 检索、漏洞扫描与 Cosign 镜像签名校验能力。
+
+#### 核心功能
+
+- **纯正 OCI 原生存储与协议实现**：磁盘原生采用 OCI Image Layout、传输严格遵循 OCI Distribution 规范，天然兼容容器镜像、Helm Chart、SBOM、模型权重等各类 OCI 制品。
+- **内置 `sync` 扩展实现上游镜像加速**：同时支持定时全量镜像同步与按需拉取缓存（Pull-Through Cache）两种模式，完整保留上游 Digest、媒体类型及配套签名制品。
+- **GraphQL 元数据搜索与 Trivy 漏洞扫描**：通过可选 `search` 扩展提供强大 GraphQL API 查询层共享关系与标签体积，并可集成 Trivy 定时扫描仓库镜像 CVE 漏洞。
+- **内置 `imagetrust` 供应链安全校验**：基于 OCI 1.1 Referrers 规范原生存储并校验 Sigstore Cosign 与 Notation 加密签名，可在仓库层拦截未认证镜像。
+
+#### 技术原理
+
+使用 Go 语言构建轻量单二进制服务，核心极简且通过统一 `config.json`/`config.yaml` 按需开关 `sync`、`search`、`imagetrust` 等模块化扩展；借助标准 OCI 内容寻址与 Referrers 图结构，以极低资源开销支撑横向扩展与企业级安全合规。
+
+#### 应用场景
+
+- **轻量级企业私有 OCI 仓库与镜像缓存**：相比多组件重型仓库，用单一轻量进程同时搞定内网私有存储与 Docker Hub/GHCR 按需拉取缓存加速。
+- **边缘计算与资源受限环境镜像分发**：在边缘节点或中小集群中以极低内存占用部署具备同步与签名校验能力的标准 OCI 仓库。
+- **AI 模型制品与供应链安全托管**：统一存放大体积 AI 容器镜像、OCI 模型包、SBOM 与 Cosign 签名，并在拉取前自动执行漏洞与信任策略检查。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。官方提供精简版与全功能版（含全部扩展）二进制及容器镜像，按 `zotregistry.dev` 文档配置 `extensions.sync` 即可快速启用上游仓库镜像缓存与同步。
+
+* 项目官网：https://zotregistry.dev/
+* GitHub 仓库：https://github.com/project-zot/zot
+
+------------------------------------------------------------
+
+<a id="curated-2026-regclient"></a>
+## regclient – 集 `regctl`、`regsync` 与 `regbot` 于一体的无守护进程 Go OCI 镜像同步与维护套件
+
+#### 简介
+
+regclient 是一套高影响力的开源 OCI Registry Go 客户端库与命令行工具集，包含三大核心工具：`regctl`（镜像检查与操控）、`regsync`（声明式仓库镜像同步）与 `regbot`（自动化策略维护）。它完全不依赖本地容器运行时或特权权限，可在保留原始 Digest 与 Cosign 签名的前提下高效执行跨仓库按需同步、Docker Hub 拉取限流查询及多架构镜像重组。
+
+#### 核心功能
+
+- **`regsync` 声明式批量镜像同步**：通过简洁 YAML 配置自动将上游公共仓库的指定镜像、标签正则与多架构清单持续同步至内网私有仓库，构建稳定可控的私有镜像加速源。
+- **无侵入保真复制与 OCI 制品/签名支持**：复制与重打标时仅传输缺失层并严格保持原始 Digest 不变，完整支持多平台镜像、OCI Artifacts、OCI Referrers 以及 Sigstore/Cosign 签名标签同步。
+- **`regctl` 强力检查、限流查询与离线导入**：免 Docker Daemon 即可远程查看镜像清单、查询 Docker Hub 剩余拉取限额、导入导出 OCI Layout/Tar 文件及合成多架构索引。
+- **`regbot` 策略自动化与高鲁棒传输**：内置脚本化仓库清理与巡检能力，自动导入 Docker CLI 凭据与证书，并在网络抖动时自动重试及降级为分块 Blob 上传。
+
+#### 技术原理
+
+以纯 Go 实现的 OCI Distribution 客户端库为底座，直接基于内容摘要与 HTTP Range/Chunked 传输和远端 Registry 交互，避免拉取完整镜像至本地磁盘；同时支持通过无损层/注解改写与 Referrers 索引遍历，将容器镜像与配套安全元数据一体化搬运。
+
+#### 应用场景
+
+- **企业级可控镜像同步加速管线**：使用 `regsync` 按白名单规则定时将海外基础镜像与 AI 框架镜像同步至国内私有 Harbor/zot 仓库，彻底摆脱公网波动。
+- **CI/CD 多架构镜像拼装与发布**：用 `regctl` 将独立构建的 `amd64` 与 `arm64` 镜像无损合成为多平台 Manifest，并同步附带 SBOM 与签名制品。
+- **镜像仓库自动化治理与限额巡检**：借助 `regbot` 定期按规则清理过期开发标签，并用 `regctl` 实时监控 Docker Hub 账号拉取配额。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。官方提供全平台预编译单文件二进制与轻量容器镜像，也可作为 Go 库直接集成；只需编写一份 `regsync.yml` 即可一键运行单次或常驻镜像同步任务。
+
+* 项目官网：https://regclient.org/
+* GitHub 仓库：https://github.com/regclient/regclient
+
+------------------------------------------------------------
+
+<a id="curated-2026-docker-registry-proxy"></a>
+## docker-registry-proxy – 基于 Nginx 的支持多上游统一缓存、鉴权注入与防 Docker Hub 限流的 HTTPS 镜像代理
+
+#### 简介
+
+docker-registry-proxy 是一款长期活跃维护的开源通用 Docker HTTPS 缓存代理容器，旨在以集中化方式同时代理并缓存来自 Docker Hub、Quay.io、GHCR 与 `registry.k8s.io` 等任意上游容器仓库的镜像流量。区别于只能代理单一源站的普通 Registry Mirror，它不仅能大幅缓存庞大的镜像 Blob 层以节省带宽，还支持分级 Manifest 缓存与集中凭证注入，从根源化解集群触发 Docker Hub `Too Many Requests` 拉取限流的难题。
+
+#### 核心功能
+
+- **单一代理覆盖任意多上游仓库**：通过标准 HTTPS 代理机制透明缓存 Docker Hub、GHCR、Quay.io、`registry.k8s.io` 等多源镜像，无需修改 Kubernetes YAML 中的镜像地址前缀。
+- **分级 Manifest 缓存抵御拉取限流**：开启 `ENABLE_MANIFEST_CACHE=true` 后可按标签正则配置不同缓存时长（如高频标签短缓存、明确语义版本标签长缓存 60 天），大幅削减上游限流计数。
+- **集中化鉴权与自有凭据透传**：支持在代理侧统一配置上游仓库账号（`AUTH_REGISTRIES`），亦支持通过 `ALLOW_OWN_AUTH` / `ALLOW_PUSH_WITH_OWN_AUTH` 透传客户端 `docker login` 凭据。
+- **持续安全基线与调试支持**：基于持续更新的 Nginx 与 Alpine 基座（及时修复 CVE 与更新受信任 CA 证书包），并附带集成 mitmproxy 的 `-debug` 镜像辅助排障。
+
+#### 技术原理
+
+基于定制 Nginx + 动态 CA 签名与上游认证路由构建透明 HTTPS 反向缓存代理：针对不可变的大体积 Blob 层执行长周期磁盘缓存以极大节省外网出口流量，同时按可配置正则规则分层缓存易变的 Manifest 请求，并在转发上游时安全注入集中托管的认证令牌。
+
+#### 应用场景
+
+- **Kubernetes 集群透明防限流加速**：无需在每个命名空间繁琐配置 `imagePullSecrets` 或批量改写镜像前缀，统一为全集群节点注入多源加速与认证。
+- **CI/CD 与多机房研发带宽节流**：集中缓存高频拉取的数 GB 级基础镜像与 AI 运行时层，使重复构建与扩容节点直接享受内网千兆级命中速度。
+- **多海外私有/公共仓库统一出口管控**：为内网主机提供唯一可控的容器镜像访问代理入口，并支持启用 `DISABLE_IPV6` 等网络适配选项。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。直接通过官方容器镜像 `rpardini/docker-registry-proxy` 启动，配置目标代理域名、缓存卷与可选鉴权环境变量，再在客户端 Docker/containerd 节点配置 HTTP(S) 代理及信任自签 CA 即可生效。
+
+* GitHub 仓库：https://github.com/rpardini/docker-registry-proxy
+
+------------------------------------------------------------
+
+<a id="curated-2026-daocloud-crproxy"></a>
+## DaoCloud CRProxy – 支持前缀映射转发与 Pull-through Cache 组合部署的开源通用容器镜像代理软件
+
+#### 简介
+
+DaoCloud CRProxy（Container Registry Proxy）是 DaoCloud 开源的通用型容器镜像代理软件，也是广为人知的“镜像前缀一键加速”模式（如 `<proxy-domain>/docker.io/...`）背后的自托管实现方案。相比仅面向公众提供公共端点的免费加速站，CRProxy 让个人开发者与企业能够自主部署可控的通用镜像代理服务，并可与标准 Registry Pull-through Cache、S3/OSS 存储及 Kubernetes ArgoCD 组合构建企业级内网镜像缓存体系。
+
+#### 核心功能
+
+- **极简通用镜像前缀代理模式**：客户端无需修改复杂运行时配置，仅在原镜像名称前追加自建代理域名前缀即可透明拉取任意上游容器仓库镜像。
+- **Docker 与 Kubernetes 原生兼容**：无论是本地 `docker pull` 命令还是 Kubernetes Pod 清单中的 `image` 字段，均可直接通过前缀映射完成代理转发。
+- **与 Registry Pull-through Cache 深度组合**：官方提供与标准 Registry 缓存模式、PVC/S3（兼容 MinIO/OSS）对象存储以及 `cert-manager`/Ingress 协同的企业级集群部署参考方案。
+- **轻量开源 Go 实现便于自托管**：代码结构简洁清晰，支持灵活部署在自有海外中转服务器或企业边界节点，避免公共代理限流与下线风险。
+
+#### 技术原理
+
+基于 Go 语言实现通用 OCI/Docker Registry HTTP 反向代理与路径前缀重写引擎，将带有代理前缀的拉取请求动态解析并路由至对应上游仓库域名；在大型集群场景下可前置对接开启 Pull-through Cache 模式的后端 Registry，实现高命中率的持久化层缓存与多节点共享。
+
+#### 应用场景
+
+- **个人与中小团队自建私有前缀加速站**：在自有云主机上部署专属 CRProxy 实例，为本地开发机与测试服务器提供稳定、私密的多仓库前缀加速服务。
+- **Kubernetes 集群免侵入代理中转**：结合 ArgoCD、Ingress 与对象存储落地内网容器镜像缓存网关，保障业务与 AI 容器镜像稳定拉取。
+- **跨网络边界私有化镜像访问桥接**：在受限内网环境中通过边界 CRProxy 节点统一收口对外部公共容器仓库的访问流量。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。可参照仓库提供的默认部署示例自行编译或使用容器镜像部署至自有服务器，亦可按文档与 Registry Pull-through Cache 及对象存储组合部署至 Kubernetes 集群。
+
+* GitHub 仓库：https://github.com/DaoCloud/crproxy
 
 ------------------------------------------------------------
 

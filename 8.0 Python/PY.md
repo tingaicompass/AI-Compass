@@ -25,6 +25,12 @@ Python模块构建了面向AI开发的完整Python技术栈，涵盖了从基础
 13. [FastAPI – 基于标准 Python 类型注解的高性能现代 API 框架](#curated-2026-fastapi)
 14. [marimo – 可复现、Git 友好且 AI 原生的响应式 Python Notebook](#curated-2026-marimo)
 15. [DuckDB – 高性能进程内嵌入式分析型 SQL 数据库系统](#curated-2026-duckdb)
+16. [Pyright – Microsoft 维护的高性能标准化 Python 静态类型检查器与语言工具](#curated-2026-pyright)
+17. [JupyterLab – Project Jupyter 新一代可扩展交互式计算与数据科学工作环境](#curated-2026-jupyterlab)
+18. [Pyrefly – Meta 开源的 Rust 超高速 Python 类型检查器与全功能 IDE 语言服务器](#curated-2026-pyrefly)
+19. [Ibis – 一套 API 统一驱动 20+ 本地与云端计算引擎的可移植 Python DataFrame 库](#curated-2026-ibis)
+20. [Granian – 基于 Rust Hyper 与 Tokio 构建的高性能 Python HTTP/ASGI/WSGI/RSGI 服务器](#curated-2026-granian)
+21. [msgspec – 零依赖、超高速的 Python 多格式序列化与类型注解数据校验库](#curated-2026-msgspec)
 
 # py课程
 
@@ -401,6 +407,203 @@ DuckDB 是高性能、零外部依赖的进程内分析型 SQL 数据库，直�
 
 * 项目官网：https://duckdb.org
 * GitHub 仓库：https://github.com/duckdb/duckdb
+
+------------------------------------------------------------
+
+<a id="curated-2026-pyright"></a>
+## Pyright – Microsoft 维护的高性能标准化 Python 静态类型检查器与语言工具
+
+#### 简介
+
+Pyright 是由 Microsoft 开发并持续维护的全功能、遵循 Python 类型标准的静态类型检查器，专为大型 Python 代码库的高性能类型分析而设计。它同时提供独立的命令行工具与 Visual Studio Code 官方扩展，并作为微软 Pylance 语言服务的核心类型检查底座，在 Python 工程化与 CI 质量门禁中应用广泛。
+
+#### 核心功能
+
+- **严格遵循 Python 类型标准**：全面覆盖 PEP 类型标注规范与复杂泛型推导，帮助团队在运行前提前捕获类型不匹配、空值引用与接口契约偏差。
+- **面向大型代码库的高性能分析**：针对超大型 Python 仓库持续优化运行耗时与峰值内存占用，官方提供每周公开基准测试与版本性能追踪记录。
+- **CLI 与 VS Code 双端形态覆盖**：既可在本地终端或 CI/CD 流水线中通过命令行执行全量静态检查，也提供 VS Code 扩展实现实时诊断反馈。
+- **浏览器在线演练场与灵活环境配置**：官方提供免安装 Pyright Playground 供快速验证类型推断行为，并支持 `PYRIGHT_TMPDIR` 等环境变量适配远程与受限容器环境。
+
+#### 技术原理
+
+Pyright 采用 TypeScript/Node.js 实现高性能词法/语法解析与流敏感类型推断引擎，在静态分析阶段无需执行目标 Python 代码即可构建符号表、解析类型存根（Stubs）并沿控制流收窄变量类型；同时通过增量分析与缓存策略在大规模工程中保持较快响应。
+
+#### 应用场景
+
+- **大型 Python 服务端与 AI 工程 CI 门禁**：在提交前与持续集成阶段运行 Pyright CLI 强制校验类型安全，降低线上运行时类型异常。
+- **VS Code 日常类型诊断与开发辅助**：配合官方扩展或 Pylance 获得精准的静态类型提示、错误定位与重构安全网。
+- **开源库类型存根与 PEP 特性验证**：借助在线 Playground 与严格模式检查公共 API 的类型标注完备性。
+
+#### 开源与使用说明
+
+项目已在 GitHub 开源（具体授权条款以仓库 LICENSE 文件为准）。可通过 npm、Python 包装包或 VS Code 扩展市场直接安装使用，无需安装即可通过官方 Pyright Playground 在线体验；本地源码开发需 Node.js 24 及 pnpm。
+
+* 项目官网：https://microsoft.github.io/pyright
+* GitHub 仓库：https://github.com/microsoft/pyright
+
+------------------------------------------------------------
+
+<a id="curated-2026-jupyterlab"></a>
+## JupyterLab – Project Jupyter 新一代可扩展交互式计算与数据科学工作环境
+
+#### 简介
+
+JupyterLab 是 Project Jupyter 推出的下一代 Web 交互式计算环境，在保留经典 Jupyter Notebook 核心交互体验的基础上，将 Notebook、终端、文本编辑器、文件浏览器与富媒体输出整合进灵活的多标签/分屏工作区中。它面向可复现计算、科研探索与数据工程，并拥有高度开放的插件扩展架构。
+
+#### 核心功能
+
+- **一体化模块化交互工作区**：在同一浏览器工作台内自由拖拽排布 Notebook、命令行终端、代码与 Markdown 编辑器、CSV/图像等富媒体预览窗口，大幅提升探索效率。
+- **全面开放的扩展插件体系**：基于公开 API 与 npm 包机制构建，支持通过 PyPI、conda 等直接分发免编译预构建扩展（Prebuilt Extensions），或从 npm 安装源码扩展深度定制工作台。
+- **多内核与可复现计算支撑**：依托标准 Jupyter 协议无缝对接 Python 及多种科学计算内核，清晰记录代码、公式、可视化图表与实验说明。
+- **持续演进的 JupyterLab 4 主线**：官方已结束 JupyterLab 3 维护并全面推进 JupyterLab 4 系列，持续改进大文档渲染性能、无障碍体验与现代浏览器兼容性。
+
+#### 技术原理
+
+JupyterLab 采用前后端分离架构：后端基于 Jupyter Server 管理内核会话、文件系统与服务扩展，前端以 TypeScript 和模块化的 Lumino 应用框架构建可插拔插件宿主，所有内置功能本身亦以标准扩展形态组织，实现极高的界面组合自由度与生态可扩展性。
+
+#### 应用场景
+
+- **机器学习与大模型交互式实验**：在分屏工作区中同步编写训练/评估 Notebook、监控终端 GPU 状态与查阅数据文件。
+- **数据分析、可视化与可复现研究报告**：将探索代码、统计图表与文字分析融为一体，便于团队共享与复现实验结论。
+- **科研机构与企业定制化计算平台**：基于预构建扩展 API 集成内部数据源、版本控制、权限认证与 AI 编程辅助插件。
+
+#### 开源与使用说明
+
+采用 BSD-3-Clause 开源协议。可通过 `pip install jupyterlab`、`conda install -c conda-forge jupyterlab` 或 `mamba install -c conda-forge jupyterlab` 安装，随后在终端运行 `jupyter lab` 即可自动在浏览器中启动工作区。
+
+* 项目官网：https://jupyterlab.readthedocs.io/
+* GitHub 仓库：https://github.com/jupyterlab/jupyterlab
+
+------------------------------------------------------------
+
+<a id="curated-2026-pyrefly"></a>
+## Pyrefly – Meta 开源的 Rust 超高速 Python 类型检查器与全功能 IDE 语言服务器
+
+#### 简介
+
+Pyrefly 是由 Meta 团队使用 Rust 编写的新一代高速 Python 类型检查器与 IDE 语言服务器（已发布稳定 1.x 版本）。它以每秒检查逾 185 万行代码的极速性能著称，不仅用于 Meta 旗下 Instagram 数千万行 Python 代码，还已被 Google Monorepo 采纳替代 Pytype，并获 Microsoft Pylance、PyTorch、JAX、Polars 与 Dify 等众多头部项目采用。
+
+#### 核心功能
+
+- **极致 Rust 性能与毫秒级 IDE 响应**：官方基准显示其检查速度超过每秒 185 万行代码，在 PyTorch 等大型仓库上较 Mypy 和 Pyright 提速可达 15 倍，IDE 保存后增量重检通常低于 10 毫秒。
+- **CLI 与编辑器体验完全一致**：原生提供跳转定义、自动补全、悬停提示、内联类型提示与语义高亮等完整语言服务能力，已适配 VS Code、Neovim、Zed 与 Positron，并可通过 Type Server Protocol（TSP）接入 Pylance。
+- **深度理解现代 Python 与 AI 生态**：内置对 Pydantic、Django 与 pytest 的语义支持，并提供实验性 PyTorch 张量形状检查（Tensor Shape Checking）以提前发现维度不匹配缺陷。
+- **平滑渐进式迁移工具链**：内置 `pyrefly init` 从 Mypy/Pyright 一键迁移、`pyrefly suppress` 批量静默存量错误，以及 `pyrefly infer` 自动补充类型注解，支持从单文件起步渐进落地。
+
+#### 技术原理
+
+Pyrefly 采用 Rust 原生实现并发增量类型检查与语言服务引擎，从底层消除 Python/JS 运行时开销；通过细粒度依赖图跟踪实现文件保存后的亚 10ms 局部增量重算，并原生建模 Pydantic/Django 元编程模式以及 PyTorch 张量维度约束。
+
+#### 应用场景
+
+- **超大型 Python 单体仓库静态检查**：在百万至千万行级企业或开源仓库中替代较慢的传统类型检查器，大幅缩短本地与 CI 等待耗时。
+- **PyTorch 与深度学习代码维度缺陷预防**：利用内置实验性张量形状检查，在启动昂贵 GPU 训练前提前暴露张量维度拼接错误。
+- **多编辑器统一高精度语言服务**：在 VS Code、Neovim 或 Zed 中以单一 Rust 二进制同时获得极速补全与和 CI 一致的类型诊断。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。命令行工具可通过 `pip install pyrefly` 一键安装（支持 `pyrefly init`、`pyrefly infer` 与 `pyrefly suppress`），同时在 VS Code Marketplace、Open VSX 及官网 Sandbox 提供编辑器扩展与浏览器在线体验。
+
+* 项目官网：https://pyrefly.org
+* GitHub 仓库：https://github.com/pyrefly-org/pyrefly
+
+------------------------------------------------------------
+
+<a id="curated-2026-ibis"></a>
+## Ibis – 一套 API 统一驱动 20+ 本地与云端计算引擎的可移植 Python DataFrame 库
+
+#### 简介
+
+Ibis 是一款可移植的开源 Python DataFrame 库，旨在用同一套惰性求值表达式 API 统一本地数据分析与大规模分布式计算。默认情况下它借助 DuckDB 提供极速本地执行，同时支持无缝连接超过 20 种主流数据库与计算引擎，让开发者在本地小样本迭代后仅改一行连接代码即可直接部署到生产集群。
+
+#### 核心功能
+
+- **一套 DataFrame API 覆盖 20+ 后端**：无需重写业务逻辑，即可在 DuckDB、Polars、PostgreSQL、Apache DataFusion、Apache Flink、Apache Druid、Apache Impala 等 20 余种执行引擎间自由切换。
+- **Python 表达式与 SQL 深度互操作**：支持将 Ibis 链式表达式编译为标准优化 SQL（`ibis.to_sql`），也允许在 DataFrame 流水线中直接嵌入自定义 `.sql(...)` 查询并继续链式组合。
+- **惰性计算与交互模式兼得**：底层采用延迟构建表达式树避免不必要的中间数据物化，同时开启 `ibis.options.interactive = True` 即可获得直观的交互式表格探索体验。
+- **本地开发到远端生产零摩擦迁移**：依托统一语义与类型系统，数据科学家可在笔记本上基于 DuckDB 快速调试，上线时仅替换后端连接对象即可下推至云端数仓执行。
+
+#### 技术原理
+
+Ibis 的核心是一套后端无关的强类型关系代数中间表示（IR）与表达式编译器：用户编写的 Python DataFrame 操作不会立即在内存中逐行执行，而是构建可优化的逻辑执行计划，并由目标后端编译器翻译为高度优化的方言 SQL 或原生计算算子下推到引擎侧执行。
+
+#### 应用场景
+
+- **跨本地与云端数仓的统一特征工程**：在本地用 DuckDB 调试特征清洗脚本，生产环境无缝切换至分布式数仓或 Flink/DataFusion 引擎运行。
+- **避免数据栈供应商锁定的分析代码**：在多数据库并存的企业环境中维护一套可移植的 Python 分析代码，降低引擎迁移成本。
+- **AI 与数据管道中的 Python + SQL 混合编排**：在需要兼顾 Python 可组合性与现代 SQL 下推性能的数据预处理流水线中作为核心编排层。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。通过 pip 按需安装对应后端扩展，例如安装默认 DuckDB 后端与示例数据：`pip install 'ibis-framework[duckdb,examples]'`；亦可通过 conda-forge 安装 `ibis-framework`。
+
+* 项目官网：https://ibis-project.org
+* GitHub 仓库：https://github.com/ibis-project/ibis
+
+------------------------------------------------------------
+
+<a id="curated-2026-granian"></a>
+## Granian – 基于 Rust Hyper 与 Tokio 构建的高性能 Python HTTP/ASGI/WSGI/RSGI 服务器
+
+#### 简介
+
+Granian 是由 Emmett Framework 团队使用 Rust 构建的高性能 Python HTTP 应用服务器，底层依托 Hyper 与 Tokio 异步网络栈。它致力于用单一精简依赖替代传统 Unix 环境中繁琐的 Gunicorn + Uvicorn + http-tools 组合，原生支持 HTTP/1、HTTP/2、WebSockets 与 ASGI/WSGI/RSGI 多种接口标准，为高并发 Python Web 与 AI 服务提供稳定高吞吐能力。
+
+#### 核心功能
+
+- **全协议与多接口单包统一承载**：单一二进制/Python 包即可同时支持 ASGI/3、WSGI 与为 Rust 交互优化的 RSGI 接口，并原生涵盖 HTTP/1、HTTP/2、HTTPS、mTLS、WebSockets 与静态文件直出。
+- **替代多层代理组合的极致吞吐**：依托 Rust 编写的 HTTP 解析与连接管理层，无需额外编排 Gunicorn/Uvicorn 进程管理器即可获得稳定且领先的并发吞吐与低尾延迟。
+- **多 Python 异步与并发运行时兼容**：除默认 `asyncio` 与线程模型外，额外支持 Trio、Gevent（GIL Python 下的 WSGI）与面向 Free-Threaded Python 的 TonIO，并提供 `uvloop`/`rloop`/`winloop` 等可选事件循环扩展。
+- **完善的生产 CLI 与扩展特性**：支持 Unix Domain Socket、ASGI `pathsend` 扩展、开发期热重载（`reload`）、`.env` 加载（`dotenv`）及自定义进程名（`pname`），所有参数均可通过命令行或环境变量配置。
+
+#### 技术原理
+
+Granian 将网络 I/O、TLS 握手、HTTP/1 & HTTP/2 帧解析、连接复用与工作进程调度全部下沉至 Rust 的 Tokio/Hyper 运行时，再通过轻量化绑定桥接 Python 应用逻辑（尤其在 RSGI 模式下进一步削减 ASGI 字典分配与跨语言序列化开销），从而在 WebSocket 与高并发接口场景下大幅减轻 Python GIL 争用。
+
+#### 应用场景
+
+- **高并发 AI 模型网关与 FastAPI/Starlette 部署**：作为新一代生产服务器替代 Uvicorn/Gunicorn 组合，承载高并发流式推理、SSE 与 WebSocket 长连接。
+- **HTTP/2 与 mTLS 安全微服务**：在需要原生 HTTP/2 多路复用或双向 TLS 认证的 Python API 服务中直接开箱部署。
+- **Free-Threaded Python 前沿高并发探索**：结合 TonIO 运行时与 RSGI 接口，挖掘无 GIL Python 在高吞吐 Web 场景下的多核潜力。
+
+#### 开源与使用说明
+
+采用 BSD-3-Clause 开源协议。直接通过 `pip install granian`（或按需附加扩展如 `pip install granian[pname,uvloop]`）安装，随后运行 `granian --interface asgi main:app`（亦可选 `rsgi` 或 `wsgi`）即可启动服务。
+
+* GitHub 仓库：https://github.com/emmett-framework/granian
+
+------------------------------------------------------------
+
+<a id="curated-2026-msgspec"></a>
+## msgspec – 零依赖、超高速的 Python 多格式序列化与类型注解数据校验库
+
+#### 简介
+
+msgspec 是一款主打极致性能且无任何外部依赖的 Python 序列化、反序列化与模式校验库，原生内置对 JSON、MessagePack、YAML 与 TOML 四种主流协议的支持。借助标准 Python 类型注解与高速 `msgspec.Struct` 结构定义，它能在单次解码过程中同步完成零额外开销的严格数据校验，在高吞吐 API 与 AI 数据处理链路中表现突出。
+
+#### 核心功能
+
+- **多格式极速编解码引擎**：原生实现高性能 JSON、MessagePack、YAML 与 TOML 编解码器，其 JSON 与 MessagePack 性能在官方基准测试中长期位居 Python 生态前列。
+- **解码即校验的零开销类型验证**：直接基于熟悉的 Python 类型注解（如 `str | None`、`set[str]`）在反序列化时同步验证数据结构，官方基准显示其“解码+校验”速度甚至快于 `orjson` 单独解码。
+- **超轻量高速 `msgspec.Struct` 类型**：提供与 `dataclasses`/`attrs` 风格相近的 `Struct` 结构化数据类，常见创建与操作速度提升数倍至数十倍，内存占用更低。
+- **零外部依赖与灵活类型扩展**：安装包体积精巧且无需额外第三方依赖，同时开放扩展钩子以支持自定义 Python 类型的编解码与校验。
+
+#### 技术原理
+
+msgspec 核心以高度优化的 C 扩展实现，采用单遍扫描（Single-Pass）机制将字节流解析与目标类型约束检查合并完成，避免先构造中间通用字典再二次转换校验的冗余开销；`msgspec.Struct` 则通过紧凑的 C 级内存布局加速属性访问、实例化与序列化。
+
+#### 应用场景
+
+- **高吞吐 AI 推理网关与微服务接口**：在 FastAPI/Litestar 或内部 RPC 服务中替代较慢的纯 Python 序列化与校验层，显著降低 CPU 瓶颈。
+- **大规模语料、JSONL 日志与配置解析**：以极低延迟解析和校验海量 JSONL 训练数据、MessagePack 缓存消息或 YAML/TOML 配置文件。
+- **结构化 Agent 输出与工具参数强校验**：结合标准类型注解严格校验模型返回的 JSON 工具入参，并以清晰路径定位校验报错（如 `$.groups[0]`）。
+
+#### 开源与使用说明
+
+采用 BSD-3-Clause（New BSD）开源协议。通过 `pip install msgspec` 或 `conda install -c conda-forge msgspec` 安装，定义继承自 `msgspec.Struct` 的数据模型后，直接调用 `msgspec.json.encode` / `msgspec.json.decode(msg, type=Model)` 等接口即可使用。
+
+* 项目官网：https://msgspec.dev
+* GitHub 仓库：https://github.com/msgspec/msgspec
 
 ------------------------------------------------------------
 
