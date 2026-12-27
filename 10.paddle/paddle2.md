@@ -93,6 +93,14 @@
 88. 6.PaddlePALM多任务学习框架
 89. 6.PaddleScience飞桨科学工具包
 90. 6.paddle迁移学习
+91. [LoongSage – 百度百舸开源的生产级高吞吐 Agentic RL 大模型后训练框架](#curated-2026-paddle2-loongsage)
+92. [LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架](#curated-2026-paddle2-loongforge)
+93. [vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件](#curated-2026-paddle2-vllm-kunlun)
+94. [LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架](#curated-2026-paddle2-loongflow)
+95. [X2Paddle – 支持多框架预测模型转换与 PyTorch 训练代码迁移的飞桨转换工具](#curated-2026-paddle2-x2paddle)
+96. [Paddle-Lite-Demo – 覆盖 Android、iOS 与 ArmLinux 及多类端侧 NPU 的飞桨端侧部署工程集](#curated-2026-paddle2-paddle-lite-demo)
+97. [千帆 AppBuilder-SDK – 面向产业级 RAG 与 AI 原生应用编排部署的百度智能云开发套件](#curated-2026-paddle2-appbuilder-sdk)
+98. [BCE Qianfan SDK – 覆盖模型推理、训练微调与托管的百度千帆大模型平台 LMOps 多语言 SDK](#curated-2026-paddle2-bce-qianfan-sdk)
 
 # 0.FleetX 飞桨分布式
 
@@ -1934,6 +1942,272 @@ ElasticCTR的核心技术原理主要包括：
 
 
 - [PaddleTransfer: 飞桨迁移学习算法库](https://github.com/PaddlePaddle/PaddleTransfer)
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-loongsage"></a>
+## LoongSage – 百度百舸开源的生产级高吞吐 Agentic RL 大模型后训练框架
+
+#### 简介
+
+LoongSage 是百度智能云百舸团队开源的生产级 Agentic RL 大模型后训练框架，以 Ray 为调度底座、Megatron-Core 为训练引擎、SGLang 为推理后端，核心代码精简至约 1.6 万行。框架聚焦超大规模 MoE 极简训练、黑盒智能体零侵入接入与系统级训推一致性，内置经生产验证的数学、代码修复与在线蒸馏配方。
+
+#### 核心功能
+
+- **零侵入黑盒 Agent 统一接入**：任意外部智能体（含 OpenCode、Codex、Claude Code 等）仅需调用标准对话补全接口，内置 AgentFlow 自动接管多轮拼接、工具输出识别、Loss 掩码、轨迹收集与沙箱全生命周期。
+- **系统级训推概率一致性保障**：集成专家路由回放（R3）、FP32 输出层、TITO、重要性采样修正、M2PO 与 OPSM 等对齐技术及实时偏差监控，将 MoE 与低精度场景下的训推概率偏差稳定控制在 1e-4 量级。
+- **全异步解耦训练与自适应权重同步**：支持部分采样与过采样，采样与训练时间完全重叠并内置灵活陈旧度策略，配合同机 CUDA IPC 零拷贝与跨机 NCCL 分桶广播，实测显著提升训练吞吐。
+- **多范式在线蒸馏与混合数据源训练**：原生支持 PG-Style、GKD-Style、多教师及全词表 KL 蒸馏，并确保多数据源在各 Rank 与 Mini-Batch 中严格保持全局配比一致。
+- **12 大核心热插拔扩展点与生产级配方**：覆盖智能体、奖励模型、沙箱、优势估计、策略损失与异步调度，开箱提供 DeepSeek-V4、Qwen3/4、ERNIE-5.5 等模型已验证配方。
+
+#### 技术原理
+
+采用松耦合三层分布式架构，由 Ray Placement Groups 编排同机复用或训推分离 GPU 布局，底层复用 Megatron-Core、Megatron-Bridge 与 SGLang 承接上游模型生态；借助全异步流水线与路由一致性校验，消除长尾阻塞并防止 MoE RL 训练崩溃。
+
+#### 应用场景
+
+- **SWE 代码修复与自主 Agent 强化学习**：无需修改现有编程智能体源码，直接接入沙箱环境开展大规模多轮交互式强化学习后训练。
+- **前沿 MoE 模型数学推理与多模态 RL**：复用经过生产收敛验证的 DAPO、PPO、视觉 RL 与 QAT 配方，稳定训练千亿级 MoE 推理模型。
+- **多教师全词表在线知识蒸馏**：在统一框架内混合多源推理与工具数据，将强教师模型能力高效蒸馏至轻量生产模型。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。需 Python 3.12、Ray、Megatron-Core 与 SGLang 环境，官方在 Docker Hub 提供预构建镜像（`loongsage/loongsage`）；支持从单卡快速验证示例（如 Countdown）平滑扩展至多机多卡大规模 MoE 分布式集群。
+
+* GitHub 仓库：https://github.com/baidu-baige/LoongSage
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-loongforge"></a>
+## LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架
+
+#### 简介
+
+LoongForge 是百度智能云百舸团队由 AIAK-Training-LLM 演进开源的大规模模型训练框架，统一覆盖 LLM、VLM、扩散与具身智能（VLA/WAM）模型的预训练、中训练、SFT 与 LoRA。框架采用 Megatron 与原生 PyTorch 双后端，适配 NVIDIA GPU 与昆仑芯 XPU，经 5000+ XPU 生产验证并开源 40 余款模型配方。
+
+#### 核心功能
+
+- **Megatron + torch-native 双引擎架构**：针对 LLM/VLM/扩散模型提供带 MoE 专家并行、分组件异构并行与长序列优化的 Megatron 后端；针对具身智能提供基于 DDP/ZeRO-1/FSDP/HSDP 的原生 PyTorch 后端。
+- **40+ 主流大模型与具身模型开箱配方**：内置 DeepSeek-V4.1、ERNIE-5.5、GLM、Kimi、Pi0.5、DreamZero、GR00T 等模型的完整启动脚本、权重转换与数据预处理工具。
+- **极致吞吐加速且 Loss 严格对齐基线**：深度优化 I/O、通信策略、专家负载均衡与底层算子，例如具身模型 DreamZero 实测训练吞吐可达开源基线的 4.38 倍且 Loss 曲线保持对齐。
+- **具身智能全链路工具与推理打通**：开源第一视角人类操作转双臂抓取管线 `ego2gripper`、视觉增量动作模型 LoongForge-VLDA，并支持将训练策略一键导出至 PhyAI 直接推理部署。
+- **超大规模异构算力生产验证**：原生适配 NVIDIA GPU 与百度昆仑芯 XPU 集群，支持 Muon 分布式优化器，历经 5000+ XPU 级生产任务锤炼。
+
+#### 技术原理
+
+根据不同模型家族的计算特征解耦双训练后端：Megatron 后端融合 MoE 专家负载均衡（TAOT）与多组件异构并行，解决超大规模语言与多模态模型通信与显存瓶颈；torch-native 后端结合 FSDP/HSDP 与定制数据加载、算子内核优化，为高吞吐具身策略模型提供接近线性扩展的集群训练效率。
+
+#### 应用场景
+
+- **千卡级企业私有大模型预训练与精调**：在 NVIDIA GPU 或昆仑芯 XPU 集群上高效开展 DeepSeek、ERNIE 等大规模 MoE 模型的全量预训练、SFT 与 LoRA 训练。
+- **具身智能 VLA 与世界动作模型研发**：加速机器人操作策略与多模态具身模型训练，并结合 `ego2gripper` 数据工具与 PhyAI 导出能力打通真机部署闭环。
+- **异构算力基础设施标准化训练底座**：使用统一框架、配置与检查点转换工具管理团队内文本、视觉、扩散与机器人多条算法研发线。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。提供官方 Docker Hub 预装镜像（`loongforge`）及详尽在线文档，支持 NVIDIA GPU 与昆仑芯 XPU 环境部署；内置 40 余款模型开箱配置与数据转换工具，可按集群规模灵活选择单机微调或千卡级分布式训练。
+
+* 项目官网：https://baidu-baige.github.io/LoongForge/
+* GitHub 仓库：https://github.com/baidu-baige/LoongForge
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-vllm-kunlun"></a>
+## vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件
+
+#### 简介
+
+vLLM-Kunlun 是百度面向昆仑芯 XPU 开源并由社区维护的 vLLM 硬件解耦插件，遵循 Hardware Pluggable 规范零侵入接入上游引擎。插件适配 DeepSeek-V3/R1、Qwen2/3/3.5、GLM、Llama、Gemma4 及多款多模态模型，整合分段昆仑图、FlashMLA、多精度量化与推测解码优化，助力昆仑芯 P800 快速部署高吞吐推理服务。
+
+#### 核心功能
+
+- **标准插件化零侵入集成**：通过 vLLM 官方平台插件机制自动注册，无需修改 vLLM 上游源码即可在昆仑芯 XPU 上使用原生 V1 引擎与 OpenAI 兼容 API。
+- **20+ 主流生成与多模态模型支持**：覆盖 Qwen 全系列（含 MoE 与 VL）、DeepSeek-V3/R1/V3.2、GLM4.5/5、Llama3、Gemma4、InternVL 等主流稠密与稀疏大模型。
+- **分段昆仑图与底层算子深度加速**：集成 Piecewise Kunlun Graph 硬件图优化、面向 DeepSeek MLA 的 FlashMLA 注意力算子、小批融合 MoE 算子及 Flash-Infer Top-K/Top-P 高速采样。
+- **全面量化、LoRA 与推测解码能力**：支持 W8A8（INT8）、AWQ、GPTQ 及 compressed-tensors W4A16 量化，支持 Qwen 系列 Multi-LoRA 并发推理以及 DeepSeek-V3.2 MTP 与 DFlash 推测解码。
+- **多卡张量并行与生产级服务**：支持多块 XPU 分布式张量并行推理，提供完整设备环境变量调优指南与性能可视化基准。
+
+#### 技术原理
+
+依托 vLLM 硬件可插拔平台接口，将模型计算图、KV Cache 调度与定制核函数无缝路由至昆仑芯定制 PyTorch（`xpytorch`）及 XFT/XMLIR 运行时；借助分段昆仑图捕获、融合 MoE/SwiGLU 算子与低比特量化内核，在国产昆仑芯 3 代 P800 上充分释放高并发长上下文推理性能。
+
+#### 应用场景
+
+- **国产昆仑芯算力中心大模型上线**：在昆仑芯 P800 服务器上快速部署 DeepSeek、Qwen 等主流开源模型的高并发 OpenAI 兼容推理服务。
+- **多租户业务 Multi-LoRA 共享部署**：在单一基座模型实例上动态挂载多个业务 LoRA 适配器，以极低性能损耗服务差异化垂直任务。
+- **低成本量化与多模态推理落地**：结合 W8A8/W4A16 量化与视觉语言模型适配，降低千亿级大模型与图文理解服务的显存占用与单卡部署成本。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。需运行在配备昆仑芯 3 代 P800 硬件与 Ubuntu 20.04 的 Linux 环境中，依赖 Python 3.10+、昆仑芯定制版 `xpytorch`（PyTorch >= 2.5.1）及对应版本 vLLM；安装插件后直接使用标准 `vllm.entrypoints.openai.api_server` 命令即可拉起推理服务。
+
+* 项目官网：https://vllm-kunlun.readthedocs.io/en/latest/
+* GitHub 仓库：https://github.com/baidu/vLLM-Kunlun
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-loongflow"></a>
+## LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架
+
+#### 简介
+
+LoongFlow 是百度智能云百舸团队开源的专家级智能体开发框架，面向长程复杂推理与持续实验迭代场景。框架提出“规划—执行—总结”（PES）循环工程范式与多结构融合经验记忆，使智能体在试错中沉淀经验并免重训持续进化，内置通用编程（General-Agent）、数学发现（Math-Agent）与机器学习（ML-Agent）三大专家智能体。
+
+#### 核心功能
+
+- **PES 规划-执行-总结结构化循环范式**：打破传统简单提示重试局限，通过严谨的规划设计、实验执行与深度总结闭环，显著提升智能体在长程高难度问题上的探索上限。
+- **多结构融合经验记忆实现免重训进化**：在任务迭代过程中主动沉淀与提炼推理上下文和失败教训，无需高昂模型重训练即可让智能体持续积累领域经验并改进策略。
+- **三大开箱即用专家级内置 Agent**：提供面向技能驱动编码与除错的 General-Agent、面向数学算法演化的 Math-Agent 以及面向端到端自主建模调优的 ML-Agent。
+- **权威数学与机器学习基准实证有效**：官方公布其在多项高难数学算法探索问题上取得前沿突破，并在 MLE-bench 全部 48 项 Kaggle 机器学习挑战中斩获奖牌。
+
+#### 技术原理
+
+核心引擎围绕 PES（Planning-Execution-Summary）状态机循环编排多轮推理与代码验证执行，底层配合多结构融合记忆存储与检索模块，对历史候选方案、评测反馈与失败归因进行结构化组织，在每轮迭代中动态重构高质量推理上下文以驱动定向进化而非盲目搜索。
+
+#### 应用场景
+
+- **自动化机器学习与竞赛方案迭代**：使用 ML-Agent 自动完成数据探索、特征工程、模型选型、交叉验证与超参调优的端到端实验闭环。
+- **复杂算法设计与数学优化探索**：借助 Math-Agent 针对启发式算法、组合优化与科学计算难题开展多轮假设验证与代码演化。
+- **长程软件工程开发与疑难 Bug 排查**：通过技能驱动的 General-Agent 自主拆解复杂编码需求、运行测试并依据日志持续修复迭代。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。需 Python 3.12+ 运行环境，已发布至 PyPI（`LoongFlow`），安装后配置兼容大模型 API Key 并参考仓库中 `general_agent`、`math_agent`、`ml_agent` 示例配置即可快速启动本地实验循环。
+
+* GitHub 仓库：https://github.com/baidu-baige/LoongFlow
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-x2paddle"></a>
+## X2Paddle – 支持多框架预测模型转换与 PyTorch 训练代码迁移的飞桨转换工具
+
+#### 简介
+
+X2Paddle 是百度飞桨开源的跨框架模型转换与项目迁移工具，助力开发者低成本将存量模型和训练工程迁移至飞桨平台。工具同时支持 PyTorch、ONNX、TensorFlow 与 Caffe 四大框架推理模型一键转换及 PyTorch 训练代码自动迁移，覆盖数百种高频 CV/NLP 算子，并支持一键导出 Paddle-Lite 端侧格式。
+
+#### 核心功能
+
+- **四大主流框架预测模型一键转换**：通过一条命令行或简洁 Python API，即可将 PyTorch、ONNX、TensorFlow 与 Caffe 模型转换为飞桨预测模型，便于接入 Paddle Inference 部署。
+- **PyTorch 训练项目全代码自动迁移**：支持将 PyTorch 训练与预测 Python 工程源码及预训练权重按三步流水线一键转为飞桨代码，并配套详尽的跨框架 API 对照文档。
+- **丰富算子覆盖与主流模型验证**：覆盖 130+ PyTorch 算子、90+ ONNX 算子、90+ TensorFlow 算子及 30+ Caffe 算子，适配主流 CV 与 NLP 模型架构。
+- **一键导出 Paddle-Lite 端侧部署格式**：命令行支持 `--to_lite` 参数直接联动 opt 工具生成面向 ARM、移动与边缘硬件的 `naive_buffer` 轻量模型。
+- **支持 VisualDL 在线可视化转换**：除本地 CLI 与 API 外，亦在飞桨 VisualDL 官网提供在线 ONNX2Paddle 图形化模型转换服务。
+
+#### 技术原理
+
+内部构建统一计算图中间表示与算子映射规则库：预测转换路径解析源框架计算图（或通过 PyTorch trace/script 捕获）并执行图优化、算子等价映射与代码生成；训练迁移路径则基于语法树分析与 API 映射表自动改写训练脚本并转换权重参数格式。
+
+#### 应用场景
+
+- **异构框架存量模型统一收口至飞桨部署**：将企业历史沉淀的 PyTorch、TensorFlow、ONNX 或 Caffe 业务模型统一转换为飞桨格式，降低线上多引擎维护成本。
+- **移动端与边缘端跨框架模型下发**：将外部开源模型经 X2Paddle 转换并一键导出 Paddle-Lite 格式，快速部署至手机或 ARM 嵌入式设备。
+- **PyTorch 科研代码迁移国产算力与星河平台**：自动转换社区前沿 PyTorch 训练仓库为飞桨工程，加速国产芯片适配与产业化二次开发。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。支持 Python 3.8+ 环境，推荐直接通过 `pip install x2paddle` 安装（亦提供官方开发 Docker 镜像），按待转换源模型类型选装对应版本的 PyTorch、TensorFlow、ONNX 或 Paddle-Lite 即可通过命令行或 Python API 运行。
+
+* 项目官网：https://www.paddlepaddle.org.cn/
+* GitHub 仓库：https://github.com/PaddlePaddle/X2Paddle
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-paddle-lite-demo"></a>
+## Paddle-Lite-Demo – 覆盖 Android、iOS 与 ArmLinux 及多类端侧 NPU 的飞桨端侧部署工程集
+
+#### 简介
+
+Paddle-Lite-Demo 是飞桨轻量化端侧推理引擎 Paddle-Lite 的官方多平台部署示例工程集，为移动与边缘开发者提供开箱可编译的端到端模板。仓库覆盖图像分类、目标检测、OCR、人脸关键点、姿态估计与人像分割等视觉任务，支持 Android、iOS 与 ArmLinux 平台，并配套 ARM CPU、GPU 及多类端侧 NPU 加速接入指南。
+
+#### 核心功能
+
+- **高频视觉与 OCR 端侧场景全覆盖**：内置 MobileNet、YOLOv3/v5、PP-PicoDet、PP-OCR、PP-TinyPose、DeepLabV3 与 PPLCNet 等典型模型的完整端侧推理工程。
+- **Android、iOS 与 ArmLinux 三端工程模板**：提供可直接导入 Android Studio 与 Xcode 的完整移动端 App 工程，以及面向 RK3399、树莓派等嵌入式 Linux 设备的 C++ 编译示例。
+- **广泛的端侧异构加速硬件适配指引**：配套详尽的端侧后端接入文档，覆盖 ARM/x86 CPU、OpenCL、Apple Metal、Android NNAPI、华为麒麟/昇腾 NPU、昆仑芯 XPU、高通 QNN、联发科 APU 与 Intel OpenVINO。
+- **一键拉取预测库与模型脚本**：提供自动化依赖下载脚本与编译说明，大幅缩短首次搭建端侧交叉编译、OpenCV 集成与真机联调环境的耗时。
+
+#### 技术原理
+
+示例工程基于 Paddle-Lite 轻量级 C++ 推理库封装，将图像前处理（OpenCV/摄像头输入）、优化后 `naive_buffer` 轻量模型加载、硬件加速后端调度及检测框/关键点后处理渲染集成至原生移动端与嵌入式工程框架中，充分展示端侧低时延离线推理的最佳工程实践。
+
+#### 应用场景
+
+- **移动端离线 AI App 快速原型开发**：直接复用 Android/iOS 示例工程，在手机端零云端依赖落地实时拍照识字（OCR）、实时目标检测与人像抠图功能。
+- **嵌入式边缘盒子与树莓派视觉应用**：基于 ArmLinux C++ 工程在 RK3399 或树莓派等开发板上对接摄像头，快速构建智慧安防与人体姿态监测终端。
+- **多品牌端侧芯片推理性能评估与移植**：参考官方多后端指南，快速验证自有飞桨模型在麒麟、昇腾、高通或瑞芯微等异构端侧芯片上的推理延迟与精度。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。克隆仓库后按目标平台准备对应工具链（Android 需 Android Studio 与 adb、iOS 需 macOS 与 Xcode、ArmLinux 需 gcc/cmake/OpenCV），执行依赖脚本拉取 Paddle-Lite 预测库与示例模型即可一键编译并部署至真机或开发板测试。
+
+* 项目官网：https://www.paddlepaddle.org.cn/lite
+* GitHub 仓库：https://github.com/PaddlePaddle/Paddle-Lite-Demo
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-appbuilder-sdk"></a>
+## 千帆 AppBuilder-SDK – 面向产业级 RAG 与 AI 原生应用编排部署的百度智能云开发套件
+
+#### 简介
+
+千帆 AppBuilder-SDK 是百度智能云千帆面向 AI 原生应用开发者开源的一站式客户端开发、编排与部署套件。它封装了千帆平台多模型调用与 40 余个百度生态原子能力组件，打通文档解析切片、向量检索、知识库管理、工作流编排、可视化 Tracing 监控及 API/前端服务化部署全链路，并支持 Python、Java 与 Go 多语言接入。
+
+#### 核心功能
+
+- **40+ 百度生态原子组件与多模型统一调用**：通过 Playground 自由切换调用千帆平台托管的文心与 DeepSeek 等主流模型，并可直接组合搜索增强、OCR、表格抽取、幻觉检测与 Query 分解等专业组件。
+- **端到端产业级 RAG 构建流水线**：覆盖文档矫正增强、格式转换、解析切分、向量计算、VectorDB/BES 索引召回到多轮改写、阅读理解问答与幻觉校验全流程。
+- **多级工作流编排与端云联动**：提供 `Message`、`Component`、`AgentRuntime` 抽象与知识库增删改查接口，支持注册本地函数联动云端发布应用，并兼容 LangChain 与 OpenAI 生态。
+- **生产级可观测与一键服务化部署**：内置可视化 Tracing 与详细 DebugLog，`AgentRuntime` 支持一键部署为 Flask/Gunicorn API 服务、Chainlit 交互前端或通过 `appbuilder_bce_deploy` 发布公网服务。
+
+#### 技术原理
+
+以 `Message` 标准化数据流与 `Component` 原子能力为基元，经由 `AgentRuntime` 运行时引擎统一管理多组件编排、流式输出、Token 统计与链路追踪；客户端通过安全 Token 鉴权对接千帆云端模型推理、知识库与检索基础设施，实现本地业务逻辑与云端能力组件的高效协同。
+
+#### 应用场景
+
+- **企业高精度 RAG 知识问答系统**：自由拼装文档解析、表格抽取、向量检索、Query 改写与幻觉检测组件，快速构建面向客服与内控的企业知识库问答应用。
+- **联网搜索增强与实时信息助手**：直接集成百度搜索增强（RagWithBaiduSearchPro）与大模型语义理解能力，打造带引用溯源的实时热点与行业研报助手。
+- **快速原型到云端 API 服务交付**：在本地编写并调试完多步工作流后，通过内置服务化框架一键封装为标准 HTTP 接口或对话 Web 应用上线。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。Python 版本要求 Python >= 3.9，可通过 `pip install --upgrade appbuilder-sdk` 直接安装，同时提供 Java、Go 版本及 Docker 镜像支持；运行前需在百度智能云千帆平台获取个人 API Token 并配置至环境变量。
+
+* 项目官网：https://appbuilder.cloud.baidu.com/
+* GitHub 仓库：https://github.com/baidubce/app-builder
+
+------------------------------------------------------------
+
+<a id="curated-2026-paddle2-bce-qianfan-sdk"></a>
+## BCE Qianfan SDK – 覆盖模型推理、训练微调与托管的百度千帆大模型平台 LMOps 多语言 SDK
+
+#### 简介
+
+BCE Qianfan SDK 是百度智能云官方开源的千帆大模型平台 LMOps 工具链客户端，帮助开发者以统一编程与命令行方式接入 MaaS 能力。SDK 覆盖大模型推理调用、训练数据管理、精调预训练、模型托管及 Prompt/Debug 开发工具，同步提供 Python、Go、Java 与 JavaScript 四语言版本，便于企业系统快速集成。
+
+#### 核心功能
+
+- **统一封装多类大模型推理接口**：一站式支持文心（ERNIE）系列及平台托管主流开源大模型的对话（Chat）、文本补全（Completion）与向量化（Embedding）调用。
+- **端到端 LMOps 训练与托管工作流**：集成数据集管理、模型精调、预训练任务提交以及训练后模型发布托管能力，打通从数据准备到线上服务的自动化流水线。
+- **Python、Go、Java 与 JS 多语言原生支持**：同步发布至 PyPI、Maven Central、npm 与 Go Modules，满足微服务后端、前端工程与算法脚本等不同技术栈需求。
+- **内置 CLI 工具与生态中间件适配**：提供开箱即用的命令行工具与 Prompt 调试能力，支持通过环境变量、DotEnv 或代码灵活配置鉴权，并适配常见大模型开发中间层框架。
+
+#### 技术原理
+
+基于百度智能云统一 IAM 鉴权与标准 REST 接口封装，采用分层客户端架构将底层签名认证、重试流控与流式响应解析抽离为公共传输层，上层向多语言 SDK 暴露语义一致的推理、训练任务与数据集管理接口，兼顾高并发工程调用与脚本化实验编排。
+
+#### 应用场景
+
+- **企业多语言后端系统接入大模型能力**：在现有 Java、Go 或 Node.js 业务微服务中直接引入对应官方 SDK，安全稳定地调用对话与向量检索模型。
+- **自动化模型微调与发布流水线（LMOps）**：利用 Python SDK 与 CLI 将行业数据上传、模型精调触发、效果评估与在线服务发布编排进 CI/CD 流程。
+- **多模型路由测试与 Prompt 工程迭代**：借助内置调试工具与统一接口抽象，在文心与多款开源大模型间低成本开展对比评估与提示词调优。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。Python 版需 Python 3.7+，可通过 `pip install 'qianfan[dataset_base]'` 安装；Go（1.18+）、Java（8+）与 JavaScript（Node 16+）版本均可直接从官方包仓库引入，调用前需在百度智能云控制台申请 Access Key 与 Secret Key 进行鉴权配置。
+
+* 项目官网：https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
+* GitHub 仓库：https://github.com/baidubce/bce-qianfan-sdk
 
 ------------------------------------------------------------
 

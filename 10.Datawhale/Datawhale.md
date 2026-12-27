@@ -33,6 +33,14 @@ Datawhale模块汇聚了国内领先的开源学习社区的优质教育资源�
 9. 2.CV
 10. 3.面经
 11. 3.自动化办公
+12. [Hello-Agents（从零开始构建智能体） – Datawhale 系统化 AI 原生智能体原理与从零自研框架实战教程](#curated-2026-dw-hello-agents)
+13. [How-Agentic（从零开始设计智能体） – 衔接 Hello-Agents 的进阶智能体系统设计与六大前沿专题实战手册](#curated-2026-dw-how-agentic)
+14. [All-in-RAG – 面向大模型应用开发者的检索增强生成（RAG）全栈技术与实战指南](#curated-2026-dw-all-in-rag)
+15. [Easy-Vibe – 支持十国语言的交互式零基础 Vibe Coding AI 产品构建实战教程](#curated-2026-dw-easy-vibe)
+16. [Deep Agents 实战 – 基于 LangChain 与 LangGraph 的生产级 Deep Agents 中文开源实战课程](#curated-2026-dw-deepagents-in-action)
+17. [Zero to SGLang – Datawhale 与 RadixArk 联合出品的从零手写 SGLang 推理引擎双语教程](#curated-2026-dw-zero-to-sglang)
+18. [Agentic-RL-Lab – 低算力门槛复现 GRPO、DAPO 与 Search-R1 等前沿 Agentic RL 实验手册](#curated-2026-dw-agentic-rl-lab)
+19. [Dive into Embodied AI（深入具身智能） – 贯穿感知、决策、控制与在线仿真的具身智能开源入门与实战教程](#curated-2026-dw-dive-into-embodied-ai)
 
 # 0.LLM系列
 
@@ -382,6 +390,272 @@ Datawhale 的 Daily Interview 项目是一个由 Datawhale 成员整理、旨在
 
 
 - [datawhalechina/office-automation: python自动化办公](https://github.com/datawhalechina/office-automation)
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-hello-agents"></a>
+## Hello-Agents（从零开始构建智能体） – Datawhale 系统化 AI 原生智能体原理与从零自研框架实战教程
+
+#### 简介
+
+Hello-Agents《从零开始构建智能体》是 Datawhale 社区发起的系统性开源智能体教程，聚焦真正以大模型驱动的 AI Native Agent。全书共十六章，从智能体基础理论与经典范式出发，依次覆盖低代码与主流代码框架、基于原生 API 从零自研智能体框架、记忆与上下文工程、通信协议、Agentic RL 训练及多智能体综合实战项目。
+
+#### 核心功能
+
+- **穿透框架表象手写核心范式**：完整拆解并手把手代码实现 ReAct、Plan-and-Solve、Reflection 等经典智能体范式，进而基于原生接口从零构建自有 Agent 框架。
+- **主流低代码与代码框架全览**：涵盖 Coze、Dify、n8n 低代码平台，以及 AutoGen、AgentScope、LangGraph 等主流开源代码框架的工程实践对比。
+- **深度覆盖记忆、协议与强化学习**：专门设章系统讲解记忆与 RAG、上下文工程、MCP/A2A/ANP 智能体通信协议、从 SFT 到 GRPO 的 Agentic RL 与性能评估体系。
+- **真实综合案例与求职面试扩展**：包含智能旅行助手、自动化深度研究（DeepResearch）与赛博小镇三大综合实战项目，并在社区精选附录提供 Agent 面试题库与避坑指南。
+
+#### 技术原理
+
+教程采用“理论原理—范式手写—框架实战—系统扩展”四层递进设计，代码全部基于 Python 与主流大模型 API / 开源模型构建，串联 Tool Calling、向量记忆存储、MCP 协议对接以及 SFT 到 GRPO 的策略优化全链路，帮助学习者从底层机理掌握 AI 原生智能体系统。
+
+#### 应用场景
+
+- **大模型使用者转型智能体开发者**：具备基础 Python 与 LLM 认知的开发者，通过十六章完整路线从零建立系统化的 Agent 工程能力。
+- **AI Agent 岗位面试与毕业设计**：借助课程的综合实战项目、社区共创毕设案例与 Extra-Chapter 面试题总结高效备战算法/应用岗面试。
+- **高校课程与团队内部培训教材**：直接作为在线免费开源电子书用于读书会、企业内训或智能体专题组队学习。
+
+#### 开源与使用说明
+
+由 Datawhale 社区开源免费提供学习，具体授权条款参见 GitHub 仓库 LICENSE 文件。无需下载即可通过在线阅读站点（含国内加速入口）浏览全文，配套源码与社区扩展章节可直接克隆仓库按章节环境配置指南本地运行。
+
+* 项目官网：https://hello-agents.datawhale.cc/
+* GitHub 仓库：https://github.com/datawhalechina/hello-agents
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-how-agentic"></a>
+## How-Agentic（从零开始设计智能体） – 衔接 Hello-Agents 的进阶智能体系统设计与六大前沿专题实战手册
+
+#### 简介
+
+How-Agentic《从零开始设计智能体》是 Datawhale 社区在 Hello-Agents 之后推出的进阶开源学习手册，面向希望深入理解“智能体为何能够行动”及系统设计取舍的学习者。全书分为“上篇基础”与“下篇六大独立专题”，覆盖 Agent Loop、Harness、KV 缓存复用，以及个人记忆、多智能体短片协作、自进化、Agentic RL、具身与沙盒基建六大主题项目。
+
+#### 核心功能
+
+- **演进式夯实智能体底层机制**：上篇围绕同一个持续演进的旅行助手代码，依次亲手实现 Agent Loop、Harness 容错、MCP/Skills 按需加载、上下文预算与混合检索记忆。
+- **六大前沿方向独立主题项目**：下篇提供 Feya 长期记忆助手、咕铛的厨房多智能体短片协作、灯火小镇自进化游戏、电商售后 GiGPO、双臂 VLA 装盘与 Agent 沙盒工作台六个实战。
+- **正文与代码解耦且配云端镜像**：每章代码均可独立配置运行，同时官方提供预置 CPU/GPU 环境的 AutoDL 社区镜像、AMD 算力方案及免配环境的浏览器交互回放工具。
+- **多端阅读与中英双语 PDF 发行**：提供在线文档站点、本地阅读工具及官方免费发布的中英文完整 PDF 电子书，便于离线系统研读。
+
+#### 技术原理
+
+手册以模块化工程架构串联现代智能体关键机制，涵盖工具容错恢复与按需加载、多轮输入预算压缩与前缀/KV 缓存复用、带时间版本的长期记忆整理微调、基于 GiGPO 的交互轨迹强化学习、多视角 VLA 闭环控制以及浏览器可见沙盒的执行隔离与断点恢复。
+
+#### 应用场景
+
+- **智能体工程架构进阶学习**：已学完基础 Agent 教程的开发者，进一步深入掌握 Harness 设计、上下文缓存优化与多智能体编排取舍。
+- **垂直前沿方向快速切入复现**：高校研究生与算法工程师可按兴趣直接切入下篇的记忆微调、Agentic RL、具身 VLA 或 Agent Infra 任一专题复现。
+- **配合 AI 编程工具边学边做**：官方倡导结合 AI 编码助手阅读源码与调试实验，在动手拆解真实主题项目中积累系统级工程经验。
+
+#### 开源与使用说明
+
+由 Datawhale 社区完全开源免费发布，具体授权条款以仓库 LICENSE 文件为准。支持在线文档站阅读或在 GitHub Releases 下载 V1.0.0 中英文 PDF，本地实验可克隆仓库进入对应章节 `code/` 目录按说明配置环境，GPU 章节推荐直接使用预置 AutoDL 镜像。
+
+* 项目官网：https://datawhalechina.github.io/how-agentic/zh/
+* GitHub 仓库：https://github.com/datawhalechina/how-agentic
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-all-in-rag"></a>
+## All-in-RAG – 面向大模型应用开发者的检索增强生成（RAG）全栈技术与实战指南
+
+#### 简介
+
+All-in-RAG 是 Datawhale 开源的检索增强生成（RAG）技术全栈教程，致力于解决市面上 RAG 资料零散、缺乏生产级架构视野的问题。课程采用“理论讲解 + 代码实战”双轨编排，完整覆盖文档加载分块、文本与多模态向量嵌入、Milvus 检索优化、混合检索与 Text2SQL、系统评估及 Graph RAG 项目实战。
+
+#### 核心功能
+
+- **完整 RAG 工程全链路覆盖**：从四步快速上手出发，循序深入数据清洗分块、稠密/稀疏混合检索、查询重构分发、格式化生成与系统化评估指标。
+- **原生涵盖多模态与 Graph RAG**：突破纯文本问答局限，包含图文多模态向量化、Milvus 多模态检索实践，以及结合 Neo4j 的知识图谱 Graph RAG 优化实战。
+- **贴近生产的查询理解与 Text2SQL**：专门拆解自然语言转 SQL（Text2SQL）、智能查询路由与高级检索算法，打通结构化与非结构化企业知识检索。
+- **源码数据齐全且持续社区扩展**：仓库按 `docs/`、`code/`、`data/` 清晰组织，并在 `Extra-chapter` 持续收录 Neo4j 应用与 Omni 多模态嵌入等社区实战专栏。
+
+#### 技术原理
+
+教程基于 Python（推荐 3.12）与 Docker 环境构建，整合主流嵌入模型、Milvus 向量数据库、Neo4j 图数据库与大语言模型接口，在代码层面逐项演示文本切分优化、稠密加稀疏混合检索引擎、图数据建模与智能查询路由等核心 RAG 工程组件。
+
+#### 应用场景
+
+- **企业私有知识库与智能问答开发**：帮助 AI 应用工程师系统构建高召回、可评估、支持多模态与图谱推理的生产级知识检索系统。
+- **Python 开发者快速入门大模型应用**：零散用过接口但未搭过完整 RAG 系统的工程师，按大纲循序打通数据准备到系统评测闭环。
+- **RAG 检索调优与评估参考手册**：在遇到分块失真、召回率偏低或结构化查数需求时，直接对照对应章节与代码模板落地优化。
+
+#### 开源与使用说明
+
+由 Datawhale 开源免费学习，具体授权条款以仓库 LICENSE 文件为准。推荐直接在在线文档站点浏览图文教程，并克隆仓库在本地 Python 3.12 与 Docker 环境中运行 `code/` 下的各章示例与实战项目。
+
+* 项目官网：https://datawhalechina.github.io/all-in-rag/
+* GitHub 仓库：https://github.com/datawhalechina/all-in-rag
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-easy-vibe"></a>
+## Easy-Vibe – 支持十国语言的交互式零基础 Vibe Coding AI 产品构建实战教程
+
+#### 简介
+
+Easy-Vibe 是 Datawhale 社区推出的一套面向零基础与产品创造者的 Vibe Coding 实战开源教程，围绕“从第一个想法走到真实产品上线”设计了清晰的三阶段进阶路线。项目提供包括简体中文、英文、日文、韩文在内的 10 种语言支持，并内置模拟 IDE 引导、RAG 交互组件与可视化终端动画，大幅降低新手入门门槛。
+
+#### 核心功能
+
+- **三阶段渐进式产品上线路线**：从第一阶段用小游戏体验 AI 能力与验证创意，过渡到第二阶段完整全栈项目（如结合 Supabase 上线应用），再到第三阶段进阶工程工作流。
+- **高互动可视化与模拟编程教学**：通过模拟鼠标引导的沉浸式 IDE 教程、动态原理动画（扩散生图、终端逻辑）和像玩游戏一样的 RAG 数据流交互组件打破抽象障碍。
+- **十国语言国际化原生支持**：同步维护简体中文、繁体中文、英语、日语、韩语、西语、法语、德语、阿拉伯语与越南语版本，服务全球初学者社区。
+- **真实学习者案例共创生态**：持续收集学生作品、课堂工具与独立产品实战案例，通过 PR 机制沉淀从原型构思到公开发布的真实经验。
+
+#### 技术原理
+
+教程以现代化交互式 Web 文档站点呈现，将前端交互组件、动态演示动画与渐进式项目脚手架融为一体，引导学习者借助主流 AI 编程工具串联需求验证、原型开发、数据库与云服务集成（如 Supabase）以及产品上线发布全流程。
+
+#### 应用场景
+
+- **零编程基础人群快速做出首个产品**：产品经理、设计、文科生及独立创作者借助自然语言与 AI 编码工具，从零跑通网页与实用小工具开发上线。
+- **高校通识课与 AI 编程工作坊**：利用可视化交互教程与三阶段学习地图开展面向非计算机专业学生的 AI 产品创造教学。
+- **独立开发者原型验证与效率提升**：参考高阶工作流与真实社区案例，快速将产品灵感落地为可演示的全栈 MVP。
+
+#### 开源与使用说明
+
+采用 CC BY-NC-SA 4.0 知识共享许可协议。无需配置复杂本地环境，直接访问官方在线交互式文档站按自身基础选择对应学习起点即可开始体验与实战。
+
+* 项目官网：https://datawhalechina.github.io/easy-vibe/
+* GitHub 仓库：https://github.com/datawhalechina/easy-vibe
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-deepagents-in-action"></a>
+## Deep Agents 实战 – 基于 LangChain 与 LangGraph 的生产级 Deep Agents 中文开源实战课程
+
+#### 简介
+
+《Deep Agents 实战》是由 LangChain 官方认证大使在 Datawhale 社区出品的中文开源实战课程，配套 17 章图文讲解、可复现实验模板与持续更新的视频教程。课程系统厘清 Runtime、Framework 与 Harness 三层架构关系，带领开发者基于 Deep Agents 0.5 至 0.7.x 掌握虚拟文件系统、任务规划、子 Agent 协作与上下文管理。
+
+#### 核心功能
+
+- **吃透 Agent Harness 架构分层**：深入剖析 Deep Agents、LangChain 与 LangGraph 的职责边界，拆解单次 `invoke()` 背后的核心执行循环与中间件机制。
+- **17 章渐进式深度能力体系**：依次覆盖虚拟文件系统上下文工程、Todo 任务分解、子 Agent 与异步子 Agent 委派、可复用 Skills、权限中断、流式事件 v3 与决策模型。
+- **配套 AgentSeek 一键实验模板**：每章均配备标准化项目模板，通过 `agentseek` 命令行一键拉取、自检环境与启动前后端，告别繁琐样板代码配置。
+- **紧跟 v0.7 演进与迁移评估**：专门提供 v0.6 到 v0.7 版本变化与迁移指南，解释默认 Harness 轻量化、Todo 按需启用与评测 Trace 验证方法。
+
+#### 技术原理
+
+课程基于 Python 3.11+、LangChain/LangGraph 与 Deep Agents（推荐 0.7.x），结合 AgentSeek 模板工作流，深入演示中间件原位覆盖、虚拟文件系统上下文管理、子任务上下文隔离及 LangSmith Trace 追踪调优。
+
+#### 应用场景
+
+- **LangChain/LangGraph 开发者进阶**：已熟悉基础链式调用的工程师，系统升级为具备复杂任务规划与多子智能体编排能力的 Harness 架构师。
+- **长链路复杂研究与自动化任务开发**：参考课程中的研究助手、内容构建器与动态子 Agent 模板，搭建高可控、可中断审批的生产级智能体应用。
+- **团队规范化 Agent 工程排错**：配套安装官方推荐的 LangChain 开发指南与 LangSmith Trace 技能，建立基于 Trace 的可观测调试习惯。
+
+#### 开源与使用说明
+
+课程内容采用 CC BY-NC-SA 4.0 许可协议。推荐先在线阅读文档，本地通过 `uv tool install --upgrade agentseek` 安装脚手架并执行 `agentseek create deepagents/default` 按章拉取实验模板，配置支持工具调用的模型 API 密钥即可运行。
+
+* 项目官网：https://datawhalechina.github.io/deepagents-in-action/
+* GitHub 仓库：https://github.com/datawhalechina/deepagents-in-action
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-zero-to-sglang"></a>
+## Zero to SGLang – Datawhale 与 RadixArk 联合出品的从零手写 SGLang 推理引擎双语教程
+
+#### 简介
+
+Zero to SGLang 是由 Datawhale 与 SGLang 创始团队公司 RadixArk 联合发起的中英双语大模型推理引擎实战教程，填补了推理引擎学习中“只讲概念不碰代码”与“直接啃庞大源码无从下手”之间的断层。课程由 SGLang 核心成员深度参与撰写，带你从推理硬件瓶颈出发，亲手构建 mini-sglang，最终读懂真实 SGLang 源码并提交开源 PR。
+
+#### 核心功能
+
+- **推理底层原理与指标定量推导**：Part I 零 GPU 门槛讲透 Prefill/Decode 差异、Compute-bound 与 Memory-bound、Roofline 模型、KV Cache 显存核算及 TTFT/TPOT/Goodput 基准评测。
+- **从零手写完整 mini-sglang 引擎**：Part II 逐模块实现前向推理、KV Cache、HTTP 服务、Continuous Batching、Paged KV Cache 与 RadixAttention 核心机制。
+- **直击真实 SGLang 源码与前沿优化**：深入剖析真实 SGLang 请求生命周期、量化、分层缓存、DP Attention/EP/PP 并行及 Prefill-Decode 分离架构。
+- **双语全文、PDF 与开源贡献实战**：完整中英文教程与可下载 PDF 讲义同步更新，并系统教授 Profiling/Trace 性能分析与向 SGLang 提交高质量 PR 的全流程。
+
+#### 技术原理
+
+课程基于 Python 与 PyTorch，结合 SGLang 官方 `mini-sglang` 参考实现，从单请求 200 行前向解码起步，逐步引入分页显存管理、连续批处理调度器与前缀共享基数树（RadixAttention），并与 GPU 内存带宽模型和真实性能剖析工具相结合。
+
+#### 应用场景
+
+- **AI Infra 与推理引擎工程师成长**：系统掌握现代高性能 LLM 推理框架核心原理与调度数据结构，弥补纯应用开发对底层系统的认知盲区。
+- **大模型线上推理性能调优**：掌握 TTFT/TPOT/尾延迟测量与 Profiling 分析方法，为线上吞吐优化、批处理与 PD 分离部署提供理论依据。
+- **切入顶级开源推理项目贡献**：跟随课程完整走通真实 SGLang 源码阅读与 PR 贡献流程，完成个人首个高质量 AI Infra 开源提交。
+
+#### 开源与使用说明
+
+由 Datawhale 与 RadixArk 联合开源免费学习，具体授权条款参见仓库 LICENSE 文件。Part I 无需 GPU，Part II 大部分代码可在 CPU 调试，完整性能实验建议配置单张 GPU（或云算力）；支持在线阅读或直接从 GitHub Releases 下载中英文 PDF 讲义。
+
+* 项目官网：https://zero-to-sglang.datawhale.cc/
+* GitHub 仓库：https://github.com/datawhalechina/zero-to-sglang
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-agentic-rl-lab"></a>
+## Agentic-RL-Lab – 低算力门槛复现 GRPO、DAPO 与 Search-R1 等前沿 Agentic RL 实验手册
+
+#### 简介
+
+Agentic-RL-Lab 是 Datawhale 开源的 LLM 与智能体强化学习（Agentic RL）实验教程与复现仓库，致力于打破传统训推一体框架高耦合与多卡门槛的限制。项目依托 PyTRIO 远程训练接口、SwanLab 实验追踪与自研轻量框架 Rondo-RL，用清晰简洁的代码逐篇拆解并复现 GRPO、DAPO、GSPO、OPD、Search-R1、ReTool 等十余种前沿算法。
+
+#### 核心功能
+
+- **十余篇前沿 RL 论文代码级复现**：覆盖 GRPO、DAPO、GSPO、OPD/OPSD、AgentOPSD、Vision GRPO、TEMPO、Score Centering 等策略优化与蒸馏算法。
+- **多轮工具与真实环境智能体训练**：包含 Search-R1 多轮搜索、ReTool 代码沙箱交织推理、ToolRL 工具调用、ALFWorld 长轨迹家务、Spec-o3 与 SWE-Gym 修 Bug 实战。
+- **零本地 GPU 极低门槛上手**：借助 Train API（PyTRIO）剥离复杂分布式训推工程噪声，让学习者无需自备 4 卡/8 卡集群即可专注公式、Reward 与 Loss 本身。
+- **原理、数据与追踪全流程透明**：每章均完整提供论文背景剖析、核心变量讲解、可运行数据与训练循环代码，并默认接入 SwanLab 记录完整训练曲线。
+
+#### 技术原理
+
+仓库基于 Python 3.13+ 与 `uv`，借助 PyTRIO 远程训练 API 与轻量框架 `Rondo-RL` 解耦采样与训练，清晰展示 PPO、CISPO 与序列级裁剪等 Loss 实现，并整合代码沙箱、搜索后端与 TextWorld 交互环境。
+
+#### 应用场景
+
+- **LLM 后训练与 RL 零门槛入门**：学生与个人开发者无需昂贵多卡算力，按“环境配置→Loss→GRPO”路线亲手跑通首个大模型强化学习实验。
+- **Agentic RL 算法调研与快速验证**：研究员对照 DAPO、GSPO、OPSD 与多轮工具调用 RL 的精简参考实现，快速验证新奖励函数与策略改进。
+- **垂直领域推理与代码修复实战**：参考 Medical OPD、Spec-o3 与 SWE-Gym 章节，探索结合领域验证器与测试反馈训练专属决策小模型。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。支持在线阅读中英文实验手册，本地克隆仓库后执行 `uv sync` 同步环境并按入门章节配置 PyTRIO 与 SwanLab 账号即可零本地 GPU 跑通首个 GRPO 实验，部分特定环境章节需按文档安装额外依赖。
+
+* 项目官网：https://datawhalechina.github.io/agentic-rl-lab/
+* GitHub 仓库：https://github.com/datawhalechina/agentic-rl-lab
+
+------------------------------------------------------------
+
+<a id="curated-2026-dw-dive-into-embodied-ai"></a>
+## Dive into Embodied AI（深入具身智能） – 贯穿感知、决策、控制与在线仿真的具身智能开源入门与实战教程
+
+#### 简介
+
+Dive into Embodied AI《深入具身智能》是 Datawhale 联合社区打造的具身智能开源入门与工程进阶教程，围绕机器人在真实世界中完成“感知—决策—控制”闭环组织全栈知识。教程涵盖具身导论、强化学习/VLA/世界模型、运动控制与 ROS 2 理论底座，并提供人形、四足、双足与机械臂等多载体实战项目与免配置浏览器在线仿真。
+
+#### 核心功能
+
+- **全栈具身技能树系统梳理**：按大脑（RL/VLA/World-Model）、小脑（控制器/运动规划）、感官（VLM/触觉/标定与 Sim2Real）与工程（仿真/ROS 2/CAN 通信）四大模块构建体系。
+- **多形态机器人真机与仿真项目**：覆盖 Unitree G1 人形抗推撞运控、CS123 与 Go2 四足、MicroDuck/Flamingo 双足轮腿、Quaddle SmolVLA 导航及 ACT/RECAP 机械臂模仿学习。
+- **免配置浏览器在线仿真体验**：无需本地安装 MuJoCo 或 Isaac Lab，打开网页即可直接试玩 Unitree Go2/G1/H1、Pupper v3、MicroDuck 等 7 款机器人并测试外力推撞恢复。
+- **兼顾 CUDA 与 AMD ROCm 算力生态**：除主流 NVIDIA 平台外，专门开设 AMD ROCm 实战专区，涵盖 Radeon GPU 原生加速强化学习运控训练与评测。
+
+#### 技术原理
+
+教程整合 MuJoCo、MuJoCo Warp、Isaac Lab、ROS 2 与 LeRobot/VLA 工具链，系统打通 PPO/CaT 强化学习步态训练、ACT 动作分块模仿学习、SmolVLA 视觉语言端到端导航、Sim2Sim 迁移以及低显存（如 10 GB 显存复现）环境下的具身策略部署技术。
+
+#### 应用场景
+
+- **AI 开发者跨界入门具身智能**：借助具身导论、领域技能树与零配置在线仿真快速建立机器人技术栈全局认知，不再迷失于跨学科概念。
+- **高校机器人实验室与竞赛实战**：直接复用 Unitree G1、四足视觉追球、SLAM/Nav2 移动操作与双臂模仿学习实验代码，加速科研复现与真机落地。
+- **个人消费级显卡复现 VLA 与运控**：依托教程中的低显存 SmolVLA 导航与 MuJoCo 轻量训练方案，在单卡环境下完成端到端具身实验。
+
+#### 开源与使用说明
+
+采用 CC BY-NC-SA 4.0 许可协议，提供中文、英文与意大利语文档。推荐直接访问官方在线文档站点获得全文搜索与免环境在线仿真体验，本地复现各机器人实战项目可克隆仓库并按对应子目录文档配置 MuJoCo、Isaac Lab 或 ROS 2 环境。
+
+* 项目官网：https://datawhalechina.github.io/dive-into-embodied-ai/
+* GitHub 仓库：https://github.com/datawhalechina/dive-into-embodied-ai
+
+------------------------------------------------------------
 
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
