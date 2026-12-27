@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { videoPages, type VideoCompanionEntry } from '../../../lib/content';
-import { buildVideoCompanionJsonLd } from '../../../lib/jsonld';
+import { videoPages, type VideoEntry } from '../../../lib/content';
+import { buildVideoJsonLd } from '../../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 
 export function getStaticPaths() {
@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 
 interface Props {
-  video: VideoCompanionEntry;
+  video: VideoEntry;
 }
 
 const { video } = Astro.props;
@@ -26,7 +26,7 @@ const isVertical = video.aspect_ratio === '9:16';
   lang="en"
   relPath={relPath}
   hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
-  jsonLd={buildVideoCompanionJsonLd(video, relPath)}
+  jsonLd={buildVideoJsonLd(video, relPath)}
   switchLangPath={zhRelPath}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -80,6 +80,9 @@ const isVertical = video.aspect_ratio === '9:16';
             {lnk.label} ↗
           </a>
         ))}
+        <a class="platform-btn" href={sitePath(zhRelPath)} lang="zh-CN">
+          中文版（B 站 / 国内平台）→
+        </a>
       </div>
     </section>
   )}

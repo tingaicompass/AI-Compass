@@ -97,15 +97,21 @@ REGEX_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
             r"https?://(?:"
             r"creator\.douyin\.com|"
             r"creator\.xiaohongshu\.com|"
+            r"creator\.zhihu\.com|"
             r"mp\.toutiao\.com|"
             r"mp\.sohu\.com/mpfe|"
             r"mp\.163\.com|"
+            r"mp\.weixin\.qq\.com/cgi-bin|"
+            r"mp\.csdn\.net/mp_blog|"
             r"channels\.weixin\.qq\.com/platform|"
             r"cp\.kuaishou\.com|"
             r"baijiahao\.baidu\.com/builder|"
             r"developer\.aliyun\.com/creatorcenter|"
             r"om\.qq\.com/main|"
-            r"mp\.dayu\.com/dashboard"
+            r"mp\.dayu\.com/dashboard|"
+            r"studio\.youtube\.com|"
+            r"studio\.tiktok\.com|"
+            r"member\.bilibili\.com"
             r")\b",
             re.IGNORECASE,
         ),
@@ -114,7 +120,7 @@ REGEX_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
         "internal_metadata_key",
         "Internal account or commercial metadata key detected",
         re.compile(
-            r'^\s*"?(?:creator_backend_\w+|paid_u\w+|wemedia_\w+|media_id)"?\s*:',
+            r'(?:^|[\s{,])["\']?(?:creator_backend_\w+|paid_u\w+|wemedia_\w+|media_id)["\']?\s*:',
             re.IGNORECASE,
         ),
     ),
@@ -126,12 +132,18 @@ REGEX_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
 )
 
 # SHA-256[:16] of lowercased blocked tokens (internal workspace names, private domains,
-# personal VPN names, and placeholder test video IDs) so no sensitive strings live in source.
+# private sibling repo/skill slugs, personal VPN names, and placeholder test video IDs)
+# so no sensitive strings live in source.
 BLOCKED_ASCII_TOKEN_HASHES: dict[str, str] = {
     "b5d229aa6293dd7d": "blocked_internal_workspace_ref",
     "0e33138b035c4d2d": "blocked_internal_domain_ref",
     "6b397be52ac0f735": "blocked_placeholder_video_id",
     "b360b39bb1b3a14d": "blocked_placeholder_video_id",
+    "186db1f96846c186": "private_sibling_repo",
+    "39f2197021d5334a": "private_sibling_repo",
+    "8588db6f739a5b1a": "private_sibling_repo",
+    "0917d5c7afdde038": "private_sibling_repo",
+    "112ae81409516cb2": "private_sibling_repo",
 }
 
 BLOCKED_CJK3_HASHES: dict[str, str] = {
@@ -224,7 +236,7 @@ def scan_text(rel_path: str, text: str) -> list[dict[str, Any]]:
                     }
                 )
 
-        # 2. Hashed ASCII token checks (also split on '/' and '.' sub-segments where needed)
+        # 2. Hashed ASCII token checks (also split on '.', '_' and '-' sub-segments)
         seen_line_rules: set[str] = set()
         for raw_tok in ASCII_TOKEN_RE.findall(line):
             low = raw_tok.lower().strip("._-")
@@ -233,6 +245,13 @@ def scan_text(rel_path: str, text: str) -> list[dict[str, Any]]:
                 parts = low.split(".")
                 if len(parts) >= 2:
                     candidates.add(".".join(parts[-2:]))
+            if "_" in low or "-" in low:
+                sub_parts = [p for p in re.split(r"[_-]+", low) if len(p) >= 3]
+                candidates.update(sub_parts)
+                dash_parts = [p for p in low.split("-") if p]
+                if len(dash_parts) >= 4 and dash_parts[0] == "ai" and dash_parts[1] == "compass":
+                    candidates.add("-".join(dash_parts[:3]))
+                    candidates.add("-".join(dash_parts[:4]))
             for cand in candidates:
                 rule_id = BLOCKED_ASCII_TOKEN_HASHES.get(_sha16(cand))
                 if rule_id and rule_id not in seen_line_rules:

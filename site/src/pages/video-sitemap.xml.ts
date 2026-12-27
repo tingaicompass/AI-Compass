@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { videoPages, type VideoCompanionEntry } from '../lib/content';
+import { videoPages, type VideoEntry } from '../lib/content';
 import { canonicalUrl } from '../lib/siteUrl';
 
 function escapeXml(value: string): string {
@@ -11,7 +11,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function renderVideoUrlEntry(video: VideoCompanionEntry, relPath: string): string {
+function renderVideoUrlEntry(video: VideoEntry, relPath: string): string {
   const loc = canonicalUrl(relPath);
   const durationSec = Math.max(1, Math.round(video.duration_ms / 1000));
   const thumb = video.thumbnail_url || canonicalUrl('/');
@@ -32,7 +32,7 @@ function renderVideoUrlEntry(video: VideoCompanionEntry, relPath: string): strin
 }
 
 export const GET: APIRoute = () => {
-  // ONLY include video companion pages backed by a REAL embeddable player
+  // ONLY include video pages backed by a REAL embeddable player
   const entries: string[] = [];
   for (const v of videoPages.zh_videos) {
     if (v.include_in_video_sitemap && v.has_real_embeddable_player && v.embed_url) {

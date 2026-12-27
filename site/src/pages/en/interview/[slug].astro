@@ -47,8 +47,8 @@ const zhRelPath = `/zh/interview/${article.slug}/`;
     <h1>{article.title}</h1>
     <p class="lead">{article.summary}</p>
     <div class="meta-row">
-      <a class="pill blue" href={article.github_url} rel="noopener noreferrer" target="_blank">
-        Source Markdown ({article.repo_path}) ↗
+      <a class="pill blue" href={article.github_url} rel="noopener noreferrer" target="_blank" title={article.repo_path}>
+        View Source Markdown on GitHub ↗
       </a>
       <a class="pill ok" href={sitePath(zhRelPath)} lang="zh-CN">中文版全文 →</a>
     </div>

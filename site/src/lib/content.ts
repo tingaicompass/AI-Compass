@@ -131,7 +131,7 @@ export interface VideoPlatformLink {
   url: string;
 }
 
-export interface VideoCompanionEntry {
+export interface VideoEntry {
   slug: string;
   locale: 'zh-CN' | 'en';
   featured_on_root: boolean;
@@ -180,8 +180,8 @@ export const interviewPages = interviewPagesRaw as {
   en_articles: InterviewArticle[];
 };
 export const videoPages = videoPagesRaw as {
-  zh_videos: VideoCompanionEntry[];
-  en_videos: VideoCompanionEntry[];
+  zh_videos: VideoEntry[];
+  en_videos: VideoEntry[];
   stats: Record<string, number>;
 };
 

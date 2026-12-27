@@ -9,6 +9,70 @@ const verifiedProfiles = profiles.filter((p) => p.status === 'verified' && p.url
 const pendingProfiles = profiles.filter((p) => !(p.status === 'verified' && p.url) && p.status !== 'disabled_by_user');
 const sameAs: string[] = siteMeta.entities?.schema_org?.person?.sameAs || [];
 const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
+
+const EN_PROFILE_LABELS: Record<string, { platform: string; displayName?: string; note?: string }> = {
+  github_repo: { platform: 'GitHub', displayName: 'tingaicompass/AI-Compass' },
+  github_user: { platform: 'GitHub', displayName: 'tingaicompass' },
+  bilingual_site: { platform: 'GitHub Pages (Astro)', displayName: 'AI Compass Bilingual Hub' },
+  host_root_site: { platform: 'GitHub Pages (Root)', displayName: 'tingaicompass.github.io' },
+  gitee_mirror: { platform: 'Gitee', displayName: 'tingaicompass/ai-compass' },
+  wechat_official_account: {
+    platform: 'WeChat Official Account',
+    displayName: 'Ting AI Compass (WeChat)',
+    note: 'Scan picture/main/wx.png in the repository or search the official brand name in WeChat.',
+  },
+  zsxq: { platform: 'Knowledge Planet (ZSXQ)', displayName: 'AI Compass Community' },
+  zhihu: { platform: 'Zhihu', displayName: 'tingaicompass' },
+  juejin: { platform: 'Juejin', displayName: 'tingaicompass' },
+  csdn: { platform: 'CSDN', displayName: 'tingaicompass' },
+  cnblogs: { platform: 'CNBlogs', displayName: 'tingaicompass' },
+  cto51: { platform: '51CTO', displayName: 'tingaicompass' },
+  segmentfault: { platform: 'SegmentFault', displayName: 'tingaicompass' },
+  tencentcloud: { platform: 'Tencent Cloud Developer', displayName: 'tingaicompass' },
+  volcengine: { platform: 'Volcengine Developer', displayName: 'tingaicompass' },
+  cosmoplat: { platform: 'COSMOPlat OpenLab', displayName: 'tingaicompass' },
+  bilibili: { platform: 'Bilibili', displayName: 'tingaicompass' },
+  xiaohongshu: { platform: 'Xiaohongshu (RedNote)', displayName: 'tingaicompass' },
+  douyin: { platform: 'Douyin', displayName: 'tingaicompass' },
+  weibo: { platform: 'Weibo', displayName: 'tingaicompass' },
+  youtube: { platform: 'YouTube', displayName: 'AI Compass' },
+  x_twitter: { platform: 'X (Twitter)', displayName: 'AI Compass' },
+  tiktok: { platform: 'TikTok', displayName: 'AI Compass' },
+  toutiao: { platform: 'Toutiao', displayName: 'tingaicompass' },
+  wechat_channels: {
+    platform: 'WeChat Channels',
+    displayName: 'sphgZrmlWZvQiuh',
+    note: 'Search verified WeChat Channels ID sphgZrmlWZvQiuh inside the WeChat app.',
+  },
+  kuaishou: {
+    platform: 'Kuaishou',
+    displayName: 'Ting AI Compass (Kuaishou)',
+    note: 'Search the official maintainer brand in the Kuaishou app.',
+  },
+  baijiahao: { platform: 'Baijiahao', displayName: 'tingaicompass' },
+  aliyun: { platform: 'Alibaba Cloud Developer', displayName: 'tingaicompass' },
+  qq_om: { platform: 'Tencent Penguin (OM)', displayName: 'tingaicompass' },
+  sohu: { platform: 'Sohu', displayName: 'tingaicompass' },
+  netease: { platform: 'NetEase', displayName: 'tingaicompass' },
+  dayu: { platform: 'Dayu', displayName: 'tingaicompass' },
+  podcasts: {
+    platform: 'AI Compass Tech Podcast',
+    displayName: 'AI Compass Podcast',
+    note: 'Dual-host audio editions distributed via WeChat, Xiaohongshu, and Toutiao Audio.',
+  },
+};
+
+function enPlatform(p: { key: string; platform: string }): string {
+  return EN_PROFILE_LABELS[p.key]?.platform || p.platform;
+}
+
+function enDisplayName(p: { key: string; display_name: string }): string {
+  return EN_PROFILE_LABELS[p.key]?.displayName || p.display_name;
+}
+
+function enNote(p: { key: string; note?: string }): string {
+  return EN_PROFILE_LABELS[p.key]?.note || p.note || 'Search the official account name inside the platform app.';
+}
 ---
 <BaseLayout
   title="Canonical Entity Graph & Verified Cross-Platform Profiles"
@@ -51,9 +115,9 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
         <tbody>
           {verifiedProfiles.map((p) => (
             <tr>
-              <th>{p.platform}</th>
+              <th>{enPlatform(p)}</th>
               <td><code>{p.category}</code></td>
-              <td>{p.display_name}</td>
+              <td>{enDisplayName(p)}</td>
               <td>
                 <a href={p.url!} rel="noopener noreferrer me" target="_blank">{p.url}</a>
               </td>
@@ -83,9 +147,9 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
         <tbody>
           {pendingProfiles.map((p) => (
             <tr>
-              <th>{p.platform}</th>
-              <td>{p.display_name}</td>
-              <td>{p.note || 'Search the official account name inside the platform app.'}</td>
+              <th>{enPlatform(p)}</th>
+              <td>{enDisplayName(p)}</td>
+              <td>{enNote(p)}</td>
             </tr>
           ))}
         </tbody>
@@ -105,7 +169,7 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
         <article class="card">
           <span class="pill blue mono-badge" style="align-self:flex-start;">{t.id}</span>
           <h3>{t.title_en}</h3>
-          <p>Source file: <code>{t.repo_path}</code></p>
+          <p>Source path: <code lang="zh-CN">{t.repo_path}</code></p>
         </article>
       ))}
     </div>

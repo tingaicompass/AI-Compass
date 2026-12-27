@@ -183,7 +183,15 @@ const hostRootUrl = `${SITE_ORIGIN}/`;
         </nav>
         <div class="footer-meta">
           <span>
-            © 2026 <strong>AI Compass</strong>（开源项目 AI-Compass · 维护者 <strong>汀丶人工智能</strong>）
+            {isZh ? (
+              <>
+                © 2026 <strong>AI Compass</strong>（开源项目 AI-Compass · 维护者 <strong>汀丶人工智能</strong>）
+              </>
+            ) : (
+              <>
+                © 2026 <strong>AI Compass</strong> (Open-source project <code>AI-Compass</code> · Maintained by <strong>tingaicompass</strong>)
+              </>
+            )}
           </span>
           <span>
             {isZh

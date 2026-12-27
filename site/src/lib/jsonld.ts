@@ -1,4 +1,4 @@
-import { siteMeta, type VideoCompanionEntry } from './content';
+import { siteMeta, type VideoEntry } from './content';
 import { SITE_ORIGIN, SITE_BASE, canonicalUrl } from './siteUrl';
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`;
@@ -90,8 +90,8 @@ export function buildTechArticleJsonLd(opts: {
  * Video page structured data:
  * Emits Schema.org VideoObject + Clip chapters when an official embedded player is configured.
  */
-export function buildVideoCompanionJsonLd(
-  video: VideoCompanionEntry,
+export function buildVideoJsonLd(
+  video: VideoEntry,
   relPath: string,
 ): Record<string, unknown> {
   const pageUrl = canonicalUrl(relPath);
@@ -104,6 +104,12 @@ export function buildVideoCompanionJsonLd(
       endOffset: ch.end_sec,
       url: ch.watch_jump_url || `${pageUrl}#chapter-${ch.start_sec}`,
     }));
+    const sameAsUrls = Array.from(
+      new Set([
+        ...(video.watch_url ? [video.watch_url] : []),
+        ...video.platform_links.map((l) => l.url).filter(Boolean),
+      ]),
+    );
 
     return {
       '@context': 'https://schema.org',
@@ -114,7 +120,7 @@ export function buildVideoCompanionJsonLd(
       uploadDate: video.upload_date,
       duration: video.duration_iso,
       embedUrl: video.embed_url,
-      ...(video.watch_url ? { contentUrl: video.watch_url } : {}),
+      ...(sameAsUrls.length > 0 ? { sameAs: sameAsUrls } : {}),
       url: pageUrl,
       inLanguage: video.locale,
       author: { '@id': PERSON_ID },
