@@ -403,7 +403,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
   <img src="./picture/banners/pillar-03-apps-zh.png" alt="模块 03：AI 应用、产品与开源项目推荐" width="100%" />
 </p>
 
-> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->258 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->175 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->29 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
+> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->266 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->183 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->37 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
 
 | 细分赛道与直达入口 | 所属专题 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |

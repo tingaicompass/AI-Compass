@@ -334,7 +334,7 @@ Pick your entry point based on what you want to accomplish today:
   <img src="./picture/banners/pillar-03-apps-en.png" alt="Pillar 03: AI Applications, Products, and Open-Source Projects" width="100%" />
 </p>
 
-> Covers **4. AI Applications** (<!-- AUTO:COUNT_EN:4.apps -->258 entries<!-- /AUTO:COUNT_EN:4.apps -->), **5. AI Products** (<!-- AUTO:COUNT_EN:5.products -->175 entries<!-- /AUTO:COUNT_EN:5.products -->), and **7. AI Project Recommendations** (<!-- AUTO:COUNT_EN:7.projects -->29 entries<!-- /AUTO:COUNT_EN:7.projects -->), broken down by real-world tracks with direct jump links:
+> Covers **4. AI Applications** (<!-- AUTO:COUNT_EN:4.apps -->266 entries<!-- /AUTO:COUNT_EN:4.apps -->), **5. AI Products** (<!-- AUTO:COUNT_EN:5.products -->183 entries<!-- /AUTO:COUNT_EN:5.products -->), and **7. AI Project Recommendations** (<!-- AUTO:COUNT_EN:7.projects -->37 entries<!-- /AUTO:COUNT_EN:7.projects -->), broken down by real-world tracks with direct jump links:
 
 | Sub-Track & Direct Links | Topic Hub | Core Coverage | Featured & Frontier Picks |
 | --- | --- | --- | --- |

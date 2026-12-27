@@ -31,6 +31,14 @@
 20. 强化学习下五子棋
 21. 强化学习打扑克
 22. 量化交易
+23. [MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎](#curated-2026-mujoco)
+24. [CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库](#curated-2026-cleanrl)
+25. [TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架](#curated-2026-torchrl)
+26. [PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库](#curated-2026-pettingzoo)
+27. [MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件](#curated-2026-mujoco-playground)
+28. [d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库](#curated-2026-d3rlpy)
+29. [EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎](#curated-2026-envpool)
+30. [RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库](#curated-2026-rl-games)
 
 # 强化学习库推荐
 
@@ -755,6 +763,269 @@ RLCard则是一个通用工具包，其原理基于强化学习，提供标准�
 - [量化投资的强化学习神器！FinRL 入门指南 - 知乎](https://zhuanlan.zhihu.com/p/538026404)
 - [强化学习（Reinforcement Learning）在量化交易领域如何应用？ - 知乎](https://www.zhihu.com/question/45116323/answer/2933125710)
 - [【FinRL】量化交易深度强化学习库-使用 1 - 知乎](https://zhuanlan.zhihu.com/p/409775057)
+
+------------------------------------------------------------
+
+<a id="curated-2026-mujoco"></a>
+## MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎
+
+#### 简介
+
+MuJoCo（Multi-Joint dynamics with Contact）是由 Google DeepMind 维护的开源通用物理仿真引擎，面向机器人学、生物力学与强化学习等需要高速精确模拟多关节接触动力学的领域。其核心采用预分配低层数据结构的 C API 实现极致性能，并提供 Python 绑定、Unity 插件、浏览器交互查看器及 MJX/Warp 生态。
+
+#### 核心功能
+
+- **高精度多关节与复杂接触动力学**：内置 XML 模型编译器与广义坐标动力学求解器，精确高效模拟机器人肢体、灵巧手与环境间的刚柔接触交互。
+- **原生 C 性能与多语言生态绑定**：提供高性能 C API、官方开箱即用的 Python 绑定、Unity 插件及 WebAssembly/JavaScript 支持，并支持多线程 `rollout` 采样。
+- **桌面与浏览器交互式可视化**：内置 `simulate` 与 MuJoCo Studio 交互式查看器，支持零安装在浏览器通过 WebAssembly 拖放检查模型与物理响应。
+- **完整机器人与 GPU 加速强化学习生态**：作为 `dm_control`、MuJoCo Menagerie、MuJoCo XLA（MJX）及 MuJoCo Warp / MuJoCo Playground 的核心物理底座。
+
+#### 技术原理
+
+MuJoCo 通过内置 MJCF/XML 编译器在加载期一次性完成低层连续内存数据结构预分配，运行时避免动态内存分配开销，并在广义坐标下求解平滑约束优化接触动力学问题；同时开放大量物理量计算接口与模型程序化编辑 API（`mjspec`），兼顾仿真精度、速度与可微分析需求。
+
+#### 应用场景
+
+- **连续控制与机器人强化学习基准**：作为人形机器人运动控制、四足行走与灵巧手操作策略训练的行业标准物理仿真核心。
+- **最优控制与系统辨识研究**：依托丰富的物理雅可比与导数计算接口，直接用于 LQR 线性二次控制器综合、轨迹优化与非线性最小二乘辨识。
+- **科研教学与跨端模型快速演示**：利用官方 Colab 教程笔记本与浏览器 WebAssembly 版 MuJoCo Studio 零门槛调试和展示机器人模型。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议，按月发布版本化预编译包，覆盖 Linux（x86-64/AArch64）、Windows（x86-64）与 macOS（arm64）。Python 3.11+ 用户执行 `pip install mujoco` 即可安装自带引擎核心的官方绑定，无需单独编译底层 C 库。
+
+* 项目官网：https://mujoco.org
+* GitHub 仓库：https://github.com/google-deepmind/mujoco
+
+------------------------------------------------------------
+
+<a id="curated-2026-cleanrl"></a>
+## CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库
+
+#### 简介
+
+CleanRL（Clean Implementation of RL Algorithms）是发表于 JMLR 的开源深度强化学习算法库，以“单文件独立实现”理念著称。每个算法变体（如 `ppo_atari.py` 仅约 340 行）将网络、采样循环、损失与工程技巧完整写入单一脚本，规避过度抽象，并配套公开基准、实验日志与视频录制，是 RL 研读与科研原型的经典参考。
+
+#### 核心功能
+
+- **极致清晰的单文件算法实现**：完整涵盖 PPO、DQN、C51、DDPG、TD3、SAC、PPG 等主流算法及其 Atari、连续控制、LSTM、EnvPool 与 JAX 变体。
+- **经过严格验证的公开基准表现**：官方维护跨 7+ 算法与 34+ 环境的标准基准记录，帮助研究者直观对齐复现曲线与关键实现细节。
+- **科研友好的实验管理与复现工具**：原生集成固定随机种子、TensorBoard 与 Weights & Biases 日志追踪，以及智能体博弈过程自动录屏。
+- **原生高速扩展与云端批跑支持**：内置对接 EnvPool（3–4 倍 Atari 加速）、JAX XLA 编译以及 Docker + AWS Batch 千级实验规模化调度方案。
+
+#### 技术原理
+
+CleanRL 刻意放弃传统模块化框架的抽象基类与回调机制，采用“以少量代码重复换取全局透明度”的设计，使每个独立脚本自顶向下完整呈现轨迹采样、GAE 优势计算、梯度裁剪与学习率退火等关键工程细节，便于直接对比算法差异或快速注入新科研想法。
+
+#### 应用场景
+
+- **深度强化学习核心原理与细节研读**：逐行阅读数百行无封装源码，彻底掌握 PPO、SAC、DQN 在 Atari 与 MuJoCo 上稳定收敛的工程关键点。
+- **新 RL 算法快速原型验证与消融**：复制对应单文件脚本直接修改损失函数或网络结构，免去在庞大模块化库中重写多层子类的调试负担。
+- **可复现学术实验与云端超参扫描**：结合 W&B 日志、自动视频录制与 Docker/AWS Batch 配置，高效管理多随机种子对照实验。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议（见仓库协议标识），核心脚本面向直接克隆修改而非作为黑盒库导入。官方建议使用 `uv` 搭配 Python 3.7.1–3.10 环境安装（`uv pip install .`），并可按需安装 `atari`、`mujoco`、`envpool`、`pettingzoo`、`jax` 等环境分组依赖。
+
+* 项目官网：https://docs.cleanrl.dev/
+* GitHub 仓库：https://github.com/vwxyzjn/cleanrl
+
+------------------------------------------------------------
+
+<a id="curated-2026-torchrl"></a>
+## TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架
+
+#### 简介
+
+TorchRL 是 PyTorch 官方维护的原生强化学习、决策优化与机器人仿真工具库。它围绕统一的 `TensorDict` 结构化张量数据模型，将环境、策略、收集器、经验回放池与损失模块拆解为可自由组合的 PyTorch 原语，支持从单机原型平滑扩展至多进程、分布式、编译加速、循环网络、多智能体、基于模型及离线强化学习工作流。
+
+#### 核心功能
+
+- **TensorDict 统一命名数据管道**：以 `TensorDict` 统一承载观测、像素、动作、奖励、掩码、循环隐状态与多智能体分组，大幅削减胶水代码。
+- **高度可插拔的 RL 核心组件体系**：提供独立可替换的环境封装与变换、同步/异步分布式 Collector、优先级与轨迹级回放池及各类可微损失模块。
+- **覆盖前沿控制、离线与序列 RL**：v0.15 原生提供 TD-MPC2、Flow Q-Learning（FQL）、Transitive RL、Transformer 策略及偏好奖励模型训练范例。
+- **生态互操作与工程部署闭环**：支持 MuJoCo Menagerie、将回放池直接转为 PyTorch DataLoader、与 LeRobot / Hugging Face Datasets 互通及策略 ONNX 导出。
+
+#### 技术原理
+
+TorchRL 以 `TensorDict` 与 `TensorDictModule` 为契约，让普通 `nn.Module` 经显式键名声明融入完整 RL 数据流；结合共享内存、memmap、延迟视图与 `torch.compile` 兼容设计，在保持 PyTorch 原生习惯下实现高吞吐并行采样训练。
+
+#### 应用场景
+
+- **通用单/多智能体强化学习系统搭建**：依托统一模块化原语快速组合 PPO、SAC、TD-MPC2、MAPPO 等方案并灵活切换底层仿真环境。
+- **机器人学习与具身数据闭环**：结合 MuJoCo Menagerie、轨迹级回放池、LeRobot 数据导出与 ONNX 策略部署，打通仿真训练到实体控制链路。
+- **离线强化学习与序列决策研究**：利用标准数据集桥接、离线 RL 算法组件及 Transformer 策略模块，高效开展大规模离线策略优化实验。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。基于 PyTorch 生态运行，通过 `pip install torchrl`（或 `torchrl-nightly` 获取最新特性）即可安装，支持 Linux、macOS 与 Windows 及 CPU/GPU 加速，配套详尽官方 API 文档、知识库与 SOTA 复现目录。
+
+* 项目官网：https://pytorch.org/rl
+* GitHub 仓库：https://github.com/pytorch/rl
+
+------------------------------------------------------------
+
+<a id="curated-2026-pettingzoo"></a>
+## PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库
+
+#### 简介
+
+PettingZoo 是 Farama 基金会维护的 Python 多智能体强化学习（MARL）标准环境库，定位相当于多智能体领域的 Gymnasium。项目提出 Agent Environment Cycle（AEC）博弈抽象，同时提供回合制 AEC API 与同步动作 Parallel API，内置多类合作、竞争与混合博弈基准环境及预处理封装，是 MARL 社区的事实接口标准。
+
+#### 核心功能
+
+- **AEC 与 Parallel 双标准接口**：针对顺序轮转博弈提供简洁防错的 AEC（`agent_iter`）接口，针对同时决策场景提供高效 Parallel API。
+- **多样化内置多智能体基准环境族**：涵盖多人 Atari 2600 游戏、高协作 Butterfly 图形环境、Classic 经典棋牌博弈以及 SISL 多智能体协作任务。
+- **严格环境版本管理与预处理工具**：采用显式 `-v0` 语义版本号确保学术实验可复现，并内置帧堆叠、色彩降维、奖励裁剪等常用环境封装器。
+- **主流 RL 框架无缝衔接**：官方配套提供与 CleanRL、Tianshou、Stable-Baselines3 等主流强化学习库的端到端训练教程与动作掩码示例。
+
+#### 技术原理
+
+PettingZoo 基于论文提出的智能体-环境循环（AEC）博弈数学模型，将多智能体交互分解为逐智能体顺序步进过程，从接口层面消除同步步进中的竞态与信息泄露等常见实现缺陷；同时为满足同步假设的环境提供并行字典式 API，并与 Gymnasium 观测/动作空间规范保持一致。
+
+#### 应用场景
+
+- **多智能体协作与博弈算法评测**：在 Atari 多人对抗、Butterfly 协作与 Classic 棋牌等标准环境中公平验证 IPPO、MAPPO、QMIX 等 MARL 算法。
+- **自定义多智能体环境标准化封装**：遵循官方自定义环境规范将企业多机调度、群体无人机或市场博弈仿真封装为通用接口，直接复用社区训练库。
+- **多智能体教学与动作掩码策略实践**：通过 Connect Four、Tic-Tac-Toe、Pistonball 等直观案例学习多智能体共享策略与合法动作屏蔽技术。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议，官方维护并测试支持 Linux 与 macOS。通过 `pip install pettingzoo` 安装基础核心库，按环境族可选安装如 `pip install 'pettingzoo[atari]'` 或 `pip install 'pettingzoo[all]'` 补全对应依赖。
+
+* 项目官网：https://pettingzoo.farama.org
+* GitHub 仓库：https://github.com/Farama-Foundation/PettingZoo
+
+------------------------------------------------------------
+
+<a id="curated-2026-mujoco-playground"></a>
+## MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件
+
+#### 简介
+
+MuJoCo Playground 是 Google DeepMind MuJoCo 团队推出的开源机器人仿真环境、强化学习任务与硬件工作流套件，构建于 MuJoCo、MuJoCo Warp 与 `reaf-sim` 之上，也是原 Brax 生态的官方演进继任者。项目将单机 GPU 上数千并行环境的高速强化学习训练、系统辨识、遥操作与实体机器人零样本迁移（Sim-to-Real）打通于统一代码库。
+
+#### 核心功能
+
+- **单 GPU 数千并行环境极速训练**：依托 MuJoCo Warp 与 PyTorch（及归档的 `rss2025` JAX/MJX 环境），可在单张 CUDA 显卡上并行运行 8,192 个仿真环境。
+- **仿真与真机成对映射的 Sim2Real 闭环**：内置 `SO-101`、`YAM` 等机器人仿真与真机配对定义，覆盖遥操作、系统辨识、视觉抓取与全身运动追踪任务。
+- **开箱即用的 RL 训练与 Web 可视化**：直接集成 RSL-RL PPO 训练命令行，并支持通过 MuJoCo Studio 浏览器查看器实时回放与检视策略表现。
+- **面向编程智能体的桌面操作桥接**：提供 `tabletop_v0` 等智能体操作任务，允许直接通过提示词在仿真或真机环境中驱动桌面机械臂执行任务。
+
+#### 技术原理
+
+MuJoCo Playground 以 `reaf-sim` 解耦任务逻辑与硬件/传感器 I/O，底层调用基于 NVIDIA Warp 的 MuJoCo Warp 实现大规模 GPU 并行物理步进，避免 CPU-GPU 数据搬运瓶颈，使同一策略可无缝切换仿真观测与真实机械臂接口完成零样本迁移。
+
+#### 应用场景
+
+- **高吞吐 GPU 机器人强化学习训练**：利用单卡数千并行环境在数分钟内完成机械臂抓取、四足/人形全身运动追踪等复杂连续控制策略训练。
+- **低成本桌面机器人 Sim-to-Real 验证**：借助 SO-101 等开源桌面臂软硬件配对流程，完整跑通仿真训练、系统辨识到真实腕部相机视觉部署。
+- **具身智能与 Agentic 操控探索**：基于多资产仿真场景与智能体操控桥接，验证大语言模型/多模态模型与底层 RL 技能的协同执行。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议，需 Python 3.12–3.15 环境，官方推荐使用 `uv` / `uvx` 一键安装运行 `playground[rl]>=1.1`。支持 CPU 轻量验证与 Linux CUDA 12/13 GPU 大规模并行加速，亦提供零本地安装的官方 Colab 快速体验笔记本。
+
+* 项目官网：https://playground.mujoco.org
+* GitHub 仓库：https://github.com/google-deepmind/mujoco_playground
+
+------------------------------------------------------------
+
+<a id="curated-2026-d3rlpy"></a>
+## d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库
+
+#### 简介
+
+d3rlpy 是一款面向研究者与工程实践者的开源离线深度强化学习（Offline Deep RL）Python 库，旨在解决机器人、医疗、推荐与工业控制等无法频繁在线试错场景下的策略学习难题。库内不仅系统实现了主流离线 RL 与离线序列决策算法，同时完整支持在线强化学习、全算法分布式 Q 函数以及多 GPU/多节点数据并行离线训练。
+
+#### 核心功能
+
+- **最全面的离线与在线 RL 算法集合**：支持 BC、CQL、IQL、Cal-QL、BCQ、BEAR、TD3+BC、ReBRAC、AWAC、CRR、Decision Transformer、QDT 及 DQN/DDPG/TD3/SAC。
+- **全算法分布式 Q 函数支持**：率先在全部算法中原生支持 Quantile Regression 与 Implicit Quantile Network 分布式值函数估计，有效提升策略稳健性。
+- **多 GPU/多节点分布式离线训练**：支持数据并行分布式离线强化学习训练，并兼容 PyTorch 图编译（`compile_graph=True`）以加速大规模轨迹数据集拟合。
+- **极简类 Scikit-Learn 接口与复现基准**：通过统一配置对象与 `fit()` / `fit_online()` / `predict()` 接口零门槛调用，并配套官方论文复现脚本与基准库。
+
+#### 技术原理
+
+d3rlpy 基于 PyTorch 2.5+ 构建，针对离线 RL 特有的分布偏移（Out-of-Distribution）与 Q 值过估计痛点，模块化封装了保守正则、隐式期望回归、行为克隆约束与分位数分布值函数等机制；底层集成数据预处理缩放器、HDF5/D4RL 轨迹加载及多卡数据并行同步优化。
+
+#### 应用场景
+
+- **高风险领域的纯离线策略学习**：在工业过程控制、医疗辅助决策、金融交易与实体机器人等在线探索成本高昂的场景中，直接从历史日志数据训练安全策略。
+- **离线预训练 + 在线微调（Offline-to-Online）**：先利用 CQL、IQL 或 Cal-QL 从静态数据集学习强初始策略，再无缝切换 `fit_online()` 持续在线提升。
+- **离线强化学习算法研究与公平基准对比**：结合 D4RL 与 Atari 离线轨迹数据集及内置评估器，快速横向对比经典离线 Q 学习与 Decision Transformer 方案。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议，支持 Linux、macOS 与 Windows。需 PyTorch 2.5+ 与 Gymnasium 1.0 等依赖，通过 `pip install d3rlpy`、Conda 或官方 GPU Docker 镜像即可安装；注意 v2.x 与 v1.x 存在破坏性 API 变更，旧项目迁移需核对版本。
+
+* 项目官网：https://takuseno.github.io/d3rlpy
+* GitHub 仓库：https://github.com/takuseno/d3rlpy
+
+------------------------------------------------------------
+
+<a id="curated-2026-envpool"></a>
+## EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎
+
+#### 简介
+
+EnvPool 是 Sea AI Lab（SAIL）开源的高性能 C++ 向量化强化学习环境引擎，借助 pybind11 与原生 C++ 线程池突破 Python 多进程环境采样瓶颈。它兼容 Gymnasium、`dm_env` 与 JAX XLA 接口，支持同步/异步执行及单/多智能体任务，在多核服务器上可达百万级 Atari 帧率与三百万级 MuJoCo 步频吞吐。
+
+#### 核心功能
+
+- **百万级步频的极致并行吞吐**：在 256 核 CPU 服务器上可达约 1M FPS（Atari）与 3M FPS（MuJoCo），吞吐约达 Python 子进程向量环境的 20 倍，低核数下亦可提速约 3 倍。
+- **30+ 主流 RL 环境族全面覆盖**：原生内置 Atari、MuJoCo、DeepMind Control Suite、Box2D、Procgen、Minigrid、Gymnasium-Robotics、PettingZoo、Craftax、MetaWorld 等。
+- **同步/异步模式与多生态 API 兼容**：默认提供批处理交互接口，支持同步与异步非阻塞步进、内置批量 `rgb_array` 渲染，并兼容 Gymnasium、`dm_env` 与 JAX `jit` XLA 接口。
+- **无缝接入主流 RL 训练框架**：官方提供 Stable-Baselines3、Tianshou、CleanRL、ACME 与 rl_games 集成示例，并开放 C++ 接口便于封装自定义高速环境。
+
+#### 技术原理
+
+EnvPool 使用 C++ 模板与无锁/低开销任务队列线程池在原生层直接驱动大批量环境实例步进，通过 pybind11 将批量观测与动作以连续内存零拷贝方式返回 Python 或 XLA 计算图，消除了 Python GIL 锁争用与跨进程 IPC 序列化开销。
+
+#### 应用场景
+
+- **大规模强化学习训练采样加速**：在 CPU 多核主机或集群上直接替换标准 Gym/Gymnasium 向量环境，将 Atari 或 MuJoCo 训练耗时从数小时缩短至数分钟。
+- **异步高吞吐 Actor-Learner 分布式训练**：利用 EnvPool 异步 `send()`/`recv()` 接口匹配多步推理延迟，让慢速物理环境与高速 GPU 策略更新充分流水线重叠。
+- **JAX 端到端编译强化学习工作流**：借助内置 XLA Interface 将高性能 C++ 环境步进直接嵌入 `jax.jit` 编译训练循环，兼顾通用环境生态与极致速度。
+
+#### 开源与使用说明
+
+采用 Apache-2.0 开源协议。已提供覆盖 Linux、macOS 与 Windows 的预编译 Python 3.12–3.15 Wheel 包，通过 `pip install envpool` 即可快速安装使用；无需专用 GPU 物理模拟器即可显著加速各类经典与现代 RL 基准环境。
+
+* 项目官网：https://envpool.readthedocs.io
+* GitHub 仓库：https://github.com/sail-sg/envpool
+
+------------------------------------------------------------
+
+<a id="curated-2026-rl-games"></a>
+## RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库
+
+#### 简介
+
+RL-Games 是一款面向 GPU 大规模向量化仿真环境的高性能 PyTorch 强化学习开源库，在 Isaac Gym、Isaac Lab、MJLab、EnvPool 与 MyoSuite 等平台久经验证。库内高效实现 PPO、SAC、非对称 Actor-Critic、RNN 策略、种群训练（PBT）与自博弈，支撑了 DeXtreme、DexPBT 等知名机器人 Sim-to-Real 成果。
+
+#### 核心功能
+
+- **面向 GPU 仿真器深度优化的 PPO 与 SAC**：单进程即可高效驱动数千个 GPU 并行环境，集成 Triton 加速 GAE、`torch.compile` 与多卡 DistributedDataParallel 训练。
+- **非对称 Actor-Critic 与循环策略支持**：支持为 Critic 提供特权仿真状态（Central Value）而 Actor 仅依赖部署传感器观测，并内置 RNN 策略应对部分可观测任务。
+- **种群训练（PBT）与自博弈机制**：原生内置 Population-Based Training 自动超参演化与 Self-Play 对抗训练能力，攻克高难度灵巧操控与博弈任务。
+- **跨仿真生态与实机部署导出**：无缝对接 Isaac Lab、MJLab、EnvPool、MyoSuite 与 Gymnasium，支持 ONNX 模型导出及带键盘指令控制的实时查看器。
+
+#### 技术原理
+
+RL-Games 针对 GPU 常驻张量环境消除 CPU 往返拷贝，采用高度向量化的经验收集与小批量更新管线；结合 Triton 融合 GAE 优势估计内核、非对称价值网络结构与 DDP 多卡梯度同步，在相同墙钟时间与算力预算下实现极高样本吞吐与快速策略收敛。
+
+#### 应用场景
+
+- **灵巧手与高自由度机器人 Sim-to-Real 训练**：利用非对称 Actor-Critic、域随机化与 PBT 在单/多 GPU 上快速训练可迁移至真实机械手与双足/四足机器人的策略。
+- **Isaac Lab 与 MJLab 高速控制基准**：直接作为大规模 GPU 物理仿真平台的默认高性能训练后端，大幅缩短复杂机器人运动与操作任务迭代周期。
+- **游戏与连续控制极速基线训练**：结合 EnvPool 在数分钟内攻克 Atari 与 MuJoCo 连续控制基准，并导出 ONNX 模型用于轻量化实时推理。
+
+#### 开源与使用说明
+
+采用 MIT 开源协议。最新 2.0 系列面向 Python 3.11–3.14 与 Gymnasium 生态，通过 `pip install rl-games` 或源码安装即可使用；大规模 GPU 仿真训练需搭配 PyTorch CUDA 环境及对应的 Isaac Lab、MJLab 或 EnvPool 仿真后端。
+
+* GitHub 仓库：https://github.com/Denys88/rl_games
 
 ------------------------------------------------------------
 
