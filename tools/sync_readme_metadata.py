@@ -41,6 +41,11 @@ try:
 except ImportError:  # pragma: no cover - optional fallback if PyYAML is absent
     yaml = None  # type: ignore[assignment]
 
+try:
+    import privacy_guard as _privacy_guard
+except ImportError:  # pragma: no cover - fallback when imported as package
+    from tools import privacy_guard as _privacy_guard  # type: ignore[no-redef]
+
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
 
@@ -466,6 +471,20 @@ def validate_repo_hygiene(
         "passed": not missing_gov and not invalid_yaml,
         "missing": missing_gov,
         "invalid_yaml": invalid_yaml,
+    }
+
+    # 6. Privacy & internal-info leakage guard across repository files.
+    privacy_report = _privacy_guard.scan_repository(resolved_root)
+    for viol in privacy_report["violations"]:
+        issues.append({
+            "check": "privacy_guard",
+            "path": str(viol["path"]),
+            "detail": f"L{viol['line']}: {viol['detail']}",
+        })
+    checks["privacy_guard"] = {
+        "passed": bool(privacy_report["passed"]),
+        "scanned_files": int(privacy_report["scanned_files"]),
+        "violation_count": int(privacy_report["violation_count"]),
     }
 
     return {

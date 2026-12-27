@@ -5,17 +5,17 @@ import { buildTechArticleJsonLd } from '../../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 
 const videos = videoPages.en_videos;
-const latestMod = videos[0]?.lastmod || '2026-12-25';
+const latestMod = videos[0]?.lastmod || '2026-12-27';
 ---
 <BaseLayout
-  title="Video Companion Text Pages (VideoDistributionMetadata v1)"
-  description="English video companion pages generated from VideoDistributionMetadata v1 and PublicationReceipt records: real embeddable players emit VideoObject + Clip chapters, while closed platforms honestly downgrade to TechArticle."
+  title="Video Breakdowns & Chapter Guides"
+  description="AI Compass engineering video archive: source-code deep dives and hands-on AI breakdowns with embedded YouTube players and direct links to YouTube, YouTube Shorts, X (Twitter), and TikTok."
   lang="en"
   relPath="/en/videos/"
   hreflangs={bilingualHreflangs('/zh/videos/', '/en/videos/', '/zh/videos/')}
   jsonLd={buildTechArticleJsonLd({
-    title: 'Video Companion Text Pages',
-    description: 'Index of AI-Compass English video companion transcripts and structured metadata.',
+    title: 'Video Breakdowns & Chapter Guides',
+    description: 'AI Compass technical video archive with chapter highlights and overseas watch links.',
     relPath: '/en/videos/',
     inLanguage: 'en',
     dateModified: latestMod,
@@ -23,30 +23,30 @@ const latestMod = videos[0]?.lastmod || '2026-12-25';
   switchLangPath="/zh/videos/"
 >
   <section class="hero">
-    <h1>Video Companion Text Pages</h1>
+    <h1>Video Breakdowns &amp; Chapter Guides</h1>
     <p class="lead">
-      Generated deterministically from <code>VideoDistributionMetadata v1</code> and <code>PublicationReceipt</code> JSON records. Pages emit <code>VideoObject</code> and appear in <code>video-sitemap.xml</code> only when a real embeddable player exists; closed platforms honestly downgrade to <code>TechArticle</code>.
+      Source-level engineering walkthroughs and hands-on AI tests from AI Compass. English pages embed the official <strong>YouTube</strong> player with direct links to <strong>YouTube, YouTube Shorts, X (Twitter), and TikTok</strong>; switch to Chinese for Bilibili and domestic channels.
     </p>
     <div class="meta-row">
-      <span class="pill ok">Embeddable VideoObject: {videoPages.stats.embeddable_video_object_count}</span>
-      <span class="pill warn">Honest TechArticle Downgrade: {videoPages.stats.honest_tech_article_downgrade_count}</span>
-      <a href={sitePath('/zh/videos/')}>中文视频伴生页 →</a>
+      <span class="pill ok">Published Videos: {videos.length}</span>
+      <span class="pill">Channels: YouTube · Shorts · X · TikTok</span>
+      <a href={sitePath('/zh/videos/')}>中文视频专栏（B 站 / 国内平台）→</a>
     </div>
   </section>
 
   <section aria-labelledby="en-video-cards">
-    <h2 id="en-video-cards">All Video Companions</h2>
+    <h2 id="en-video-cards">All Video Breakdowns</h2>
     <div class="grid">
       {videos.map((v) => (
         <article class="card">
           <h3><a href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
           <p>{v.description}</p>
           <div class="meta-row">
-            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
-              {v.schema_type}
-            </span>
+            <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 Deep Dive' : '9:16 Quick Breakdown'}</span>
             <span class="pill">{v.duration_label} · {v.chapters.length} chapters</span>
-            <a href={sitePath(`/zh/videos/${v.slug}/`)}>中文版</a>
+            {v.platform_links.map((lnk) => (
+              <span class="pill">{lnk.platform}</span>
+            ))}
           </div>
         </article>
       ))}

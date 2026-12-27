@@ -61,15 +61,14 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
   </section>
 
   <section aria-labelledby="pending-profiles">
-    <h2 id="pending-profiles">离线检索 / 待人工核验规范主页（绝不虚构链接）</h2>
+    <h2 id="pending-profiles">App 内搜索与更多官方阵地</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pending-profiles">
       <table>
         <thead>
           <tr>
             <th>平台</th>
             <th>账号名</th>
-            <th>状态</th>
-            <th>说明</th>
+            <th>查找方式</th>
           </tr>
         </thead>
         <tbody>
@@ -77,8 +76,7 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
             <tr>
               <th>{p.platform}</th>
               <td>{p.display_name}</td>
-              <td><code>{p.status}</code></td>
-              <td>{p.note || (p.url ? p.url : '在对应平台搜索官方账号名，待确认稳定无追踪 URL 后补录。')}</td>
+              <td>{p.note || '在对应平台内搜索官方账号名关注。'}</td>
             </tr>
           ))}
         </tbody>

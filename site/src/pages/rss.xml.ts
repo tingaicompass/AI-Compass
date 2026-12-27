@@ -37,7 +37,7 @@ export const GET: APIRoute = () => {
   }
   for (const v of videoPages.zh_videos) {
     items.push({
-      title: `[Video Companion] ${v.title}`,
+      title: `[视频拆解] ${v.title}`,
       link: canonicalUrl(`/zh/videos/${v.slug}/`),
       description: v.description,
       pubDate: toRfc2822(v.lastmod),
@@ -51,7 +51,7 @@ export const GET: APIRoute = () => {
     '    <title>AI Compass (AI-Compass · 汀丶人工智能)</title>',
     `    <link>${escapeXml(canonicalUrl('/'))}</link>`,
     `    <atom:link href="${escapeXml(canonicalUrl('/rss.xml'))}" rel="self" type="application/rss+xml" />`,
-    '    <description>Bilingual full-stack AI frontier weekly digests, Agent/MCP/Skills/Reasoning interview guides, and verified video companion transcripts.</description>',
+    '    <description>Bilingual full-stack AI frontier weekly digests, Agent/MCP/Skills/Reasoning interview guides, and engineering video breakdowns.</description>',
     '    <language>zh-CN</language>',
     ...items.map(
       (it) =>

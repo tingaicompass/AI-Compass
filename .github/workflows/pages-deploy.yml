@@ -1,0 +1,167 @@
+name: Build, Privacy Gate & Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+env:
+  SITE_ORIGIN: https://tingaicompass.github.io
+  SITE_BASE: /AI-Compass/
+
+jobs:
+  build_and_verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AI-Compass
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml pytest
+
+      - name: Verify README Metadata, Privacy Guard & Unit Tests
+        run: |
+          python tools/sync_readme_metadata.py --check
+          python tools/privacy_guard.py --check
+          pytest tools/ -q --tb=short --maxfail=3
+
+      - name: Prepare Astro Site Content
+        run: |
+          python tools/prepare_site_content.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install Astro Dependencies & Build Static Site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify Static Site Artifacts & Output Hygiene
+        run: |
+          test -f site/dist/index.html
+          test -f site/dist/sitemap.xml
+          test -f site/dist/video-sitemap.xml
+          test -f site/dist/rss.xml
+          test -f site/dist/llms.txt
+          test -f site/dist/zh/videos/index.html
+          test -f site/dist/en/videos/index.html
+          python tools/privacy_guard.py --scan-dir site/dist --check
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build_and_verify
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing / ChatGPT Search / Copilot)
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$INDEXNOW_KEY" ]; then
+            echo "::notice::INDEXNOW_KEY secret is not configured; skipping IndexNow notification."
+            exit 0
+          fi
+          sleep 5
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          origin = os.environ["SITE_ORIGIN"].rstrip("/")
+          base = "/" + os.environ["SITE_BASE"].strip("/") + "/"
+          key = os.environ["INDEXNOW_KEY"].strip()
+          event_name = os.environ.get("EVENT_NAME", "push")
+          host = urllib.parse.urlparse(origin).hostname
+          sitemap_url = f"{origin}{base}sitemap.xml"
+
+          data = urllib.request.urlopen(sitemap_url, timeout=20).read()
+          root = ET.fromstring(data)
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+
+          entries = []
+          for u in root.findall("sm:url", ns):
+              loc = (u.findtext("sm:loc", default="", namespaces=ns) or "").strip()
+              lm = (u.findtext("sm:lastmod", default="", namespaces=ns) or "").strip()[:10]
+              if loc.startswith(origin):
+                  entries.append((loc, lm))
+
+          core = [
+              f"{origin}/",
+              f"{origin}{base}",
+              f"{origin}{base}en/",
+              f"{origin}/llms.txt",
+              f"{origin}{base}llms.txt",
+          ]
+
+          dated = sorted({lm for _, lm in entries if len(lm) == 10})
+          if event_name == "workflow_dispatch" or not dated:
+              selected = [loc for loc, _ in entries]
+          else:
+              latest_date = datetime.date.fromisoformat(dated[-1])
+              cutoff = (latest_date - datetime.timedelta(days=7)).isoformat()
+              selected = [loc for loc, lm in entries if lm >= cutoff]
+
+          url_list = list(dict.fromkeys(core + selected))[:10000]
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": f"{origin}/{key}.txt",
+              "urlList": url_list,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  print(f"IndexNow submitted {len(url_list)} URLs -> HTTP {resp.status}")
+          except urllib.error.HTTPError as e:
+              print(f"::warning::IndexNow returned HTTP {e.code} for {len(url_list)} URLs")
+              raise
+          PY

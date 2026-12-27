@@ -118,8 +118,6 @@ export interface InterviewArticle {
 export interface VideoChapter {
   title: string;
   summary: string;
-  start_ms: number;
-  end_ms: number;
   start_sec: number;
   end_sec: number;
   timestamp: string;
@@ -127,43 +125,34 @@ export interface VideoChapter {
   watch_jump_url: string | null;
 }
 
-export interface VideoTranscriptCue {
-  start_ms: number;
-  end_ms: number;
-  start_sec: number;
-  timestamp: string;
-  text: string;
+export interface VideoPlatformLink {
+  platform: string;
+  label: string;
+  url: string;
 }
 
 export interface VideoCompanionEntry {
   slug: string;
   locale: 'zh-CN' | 'en';
+  featured_on_root: boolean;
   title: string;
   description: string;
+  duration_sec: number;
   duration_ms: number;
   duration_iso: string;
   duration_label: string;
   aspect_ratio: string;
   tags: string[];
-  source_provenance: string;
-  manual_chapters_enabled: boolean;
-  chapters: VideoChapter[];
-  transcript_cues: VideoTranscriptCue[];
-  cleaned_transcript: string;
-  has_real_embeddable_player: boolean;
-  schema_type: 'VideoObject' | 'TechArticle';
-  include_in_video_sitemap: boolean;
+  embed_platform: 'bilibili' | 'youtube';
   embed_url: string | null;
   watch_url: string | null;
   thumbnail_url: string | null;
+  platform_links: VideoPlatformLink[];
+  chapters: VideoChapter[];
+  has_real_embeddable_player: boolean;
+  schema_type: 'VideoObject' | 'TechArticle';
+  include_in_video_sitemap: boolean;
   upload_date: string;
-  downgrade_reason: string | null;
-  receipts: {
-    platform: string;
-    slot_id: string;
-    published_url: string | null;
-    published_at: string | null;
-  }[];
   lastmod: string;
   has_bilingual_twin: boolean;
 }

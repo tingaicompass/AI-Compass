@@ -26,7 +26,9 @@ if (( needs_external_router == 0 )); then
   exec python3 "$SYNC_SCRIPT" --router-timeout "$ROUTER_TIMEOUT" "$@"
 fi
 
-if python3 - "$ROUTER_HOST" 2>/dev/null <<'PY'
+if [[ -z "$ROUTER_HOST" ]]; then
+  router_mode="rules"
+elif python3 - "$ROUTER_HOST" 2>/dev/null <<'PY'
 import socket
 import sys
 

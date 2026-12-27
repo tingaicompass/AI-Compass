@@ -9,7 +9,7 @@ const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
 ---
 <BaseLayout
   title="AI Compass 双语技术知识库 · Bilingual AI Knowledge Hub"
-  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库入口：每周 AI 前沿速览 AST 拆分专题、Agent/MCP/Skills/Reasoning 面试体系、视频伴生文字页与可挂载 Coding Agent 技能生态。"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库入口：每周 AI 前沿速览专题、Agent/MCP/Skills/Reasoning 面试体系、双语视频专栏与可挂载 Coding Agent 技能生态。"
   lang="zh-CN"
   relPath="/"
   jsonLd={buildCoreEntityGraph()}
@@ -24,7 +24,7 @@ const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
       <span class="pill ok">最新周报：第 {siteMeta.latest_issue} 期</span>
       <span class="pill">AST 拆分专题页：{weeklyPages.stats.total_ast_split_subpages_zh} 篇</span>
       <span class="pill">面经指南：{interviewPages.zh_articles.length} 篇中文 / {interviewPages.en_articles.length} 篇英文</span>
-      <span class="pill">视频伴生页：{videoPages.zh_videos.length} 组双语</span>
+      <span class="pill">视频专栏：{videoPages.zh_videos.length} 期双语</span>
     </div>
   </section>
 
@@ -34,25 +34,25 @@ const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
       <article class="card">
         <h3><a href={sitePath('/zh/')}>进入中文主站（/zh/）</a></h3>
         <p>
-          完整收录第 1 至第 {siteMeta.latest_issue} 期 AI Compass 前沿速览（含第 71 期 397KB 大周报 6 专题 AST 拆分）、15 篇大模型与 Agent/MCP/Skills/Reasoning 面试专题，以及中文视频伴生文字页。
+          完整收录第 1 至第 {siteMeta.latest_issue} 期 AI Compass 前沿速览（含第 71 期大周报 6 专题拆分）、15 篇大模型与 Agent/MCP/Skills/Reasoning 面试专题，以及中文视频专栏（B 站 / 国内平台）。
         </p>
         <div class="meta-row">
           <a href={sitePath('/zh/weekly/')}>前沿周报</a>
           <a href={sitePath('/zh/interview/')}>面试知识库</a>
-          <a href={sitePath('/zh/videos/')}>视频伴生页</a>
-          <a href={sitePath('/zh/about/')}>实体与主页</a>
+          <a href={sitePath('/zh/videos/')}>视频专栏</a>
+          <a href={sitePath('/zh/about/')}>官方主页</a>
         </div>
       </article>
 
       <article class="card">
         <h3><a href={sitePath('/en/')}>Enter English Hub (/en/)</a></h3>
         <p>
-          Curated English engineering digests of recent AI Compass weekly frontier issues, bilingual production interview tracks (Agent Architecture, MCP, Agent Skills Governance, Reasoning Models), and English video companion transcripts.
+          Curated English engineering digests of recent AI Compass weekly frontier issues, bilingual production interview tracks (Agent Architecture, MCP, Agent Skills Governance, Reasoning Models), and English video breakdowns (YouTube / X / TikTok).
         </p>
         <div class="meta-row">
           <a href={sitePath('/en/weekly/')}>Weekly Digests</a>
           <a href={sitePath('/en/interview/')}>Interview Guides</a>
-          <a href={sitePath('/en/videos/')}>Video Companions</a>
+          <a href={sitePath('/en/videos/')}>Videos</a>
           <a href={sitePath('/en/about/')}>About & Profiles</a>
         </div>
       </article>
@@ -79,8 +79,8 @@ const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
         <p>涵盖 Host/Client/Server 架构、JSON-RPC 2.0、stdio vs Streamable HTTP、工具投毒防御与排障清单。</p>
       </article>
       <article class="card">
-        <h3><a href={sitePath('/zh/videos/')}>视频伴生文字页管线（条件式 VideoObject 规范）</a></h3>
-        <p>真实可嵌入播放器输出 VideoObject + Clip 时间轴；闭源不可嵌入平台诚实降级为 TechArticle。</p>
+        <h3><a href={sitePath('/zh/videos/')}>双语技术视频专栏与章节导览</a></h3>
+        <p>中文页内嵌 B 站播放器并聚合国内平台直链，英文页同步 YouTube / X / TikTok 播放入口与精选分章看点。</p>
       </article>
     </div>
   </section>

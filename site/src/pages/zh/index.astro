@@ -8,8 +8,8 @@ const recentWeekly = weeklyPages.zh_overviews.slice(0, 4);
 const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
 ---
 <BaseLayout
-  title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频伴生知识库"
-  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、AST 拆分专题、Agent/MCP/Skills/Reasoning 面试指南与视频伴生文字页。"
+  title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频专栏"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、拆分子专题、Agent/MCP/Skills/Reasoning 面试指南与技术视频专栏。"
   lang="zh-CN"
   relPath="/zh/"
   hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
@@ -62,16 +62,14 @@ const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'm
   </section>
 
   <section aria-labelledby="zh-video-sec">
-    <h2 id="zh-video-sec">视频伴生文字页（<a href={sitePath('/zh/videos/')}>查看全部伴生页</a>）</h2>
+    <h2 id="zh-video-sec">技术视频专栏（<a href={sitePath('/zh/videos/')}>查看全部 {videoPages.zh_videos.length} 期视频</a>）</h2>
     <div class="grid">
       {videoPages.zh_videos.map((v) => (
         <article class="card">
           <h3><a href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
           <p>{v.description}</p>
           <div class="meta-row">
-            <span class={v.has_real_embeddable_player ? 'pill ok' : 'pill warn'}>
-              {v.has_real_embeddable_player ? 'VideoObject（可嵌入播放器）' : 'TechArticle（不可嵌入诚实降级）'}
-            </span>
+            <span class="pill ok">{v.platform_links.map((l) => l.platform).join(' / ')}</span>
             <span>时长 {v.duration_label} · {v.chapters.length} 章节</span>
           </div>
         </article>

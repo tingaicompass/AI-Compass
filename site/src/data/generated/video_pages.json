@@ -1,431 +1,679 @@
 {
   "zh_videos": [
     {
-      "slug": "agent-skills-supply-chain-defense",
+      "slug": "agent-skill-supply-chain-defense",
       "locale": "zh-CN",
-      "title": "Agent Skills 供应链投毒拆解：为什么榜单不能替代安全审计",
-      "description": "结合 JFrog 披露的 skills.sh 恶意技能刷榜事件与 GGUF 聊天模板投毒案例，拆解 Coding Agent 技能供应链攻击链与三层零信任防御。",
-      "duration_ms": 84000,
-      "duration_iso": "PT1M24S",
-      "duration_label": "01:24",
-      "aspect_ratio": "9:16",
+      "featured_on_root": true,
+      "title": "万个恶意技能接管热榜，三家扫描器为何集体漏报？源码拆解 Agent 供应链与五道工程防线",
+      "description": "翻完开源 skills CLI 一手源码与最新安全追踪报告，4 分钟拆清静态站 0 扫描绕过、无鉴权遥测刷榜、先白后黑投毒机制，以及工程团队可直接落地的五道防线。",
+      "duration_sec": 244,
+      "duration_ms": 244000,
+      "duration_iso": "PT4M4S",
+      "duration_label": "04:04",
+      "aspect_ratio": "16:9",
       "tags": [
-        "Agent Skills",
-        "AI-Compass",
+        "AI Agent",
         "Supply Chain Security",
         "Coding Agent",
         "Sandbox"
       ],
-      "source_provenance": "source_analysis",
-      "manual_chapters_enabled": true,
+      "embed_platform": "bilibili",
+      "embed_url": "https://player.bilibili.com/player.html?bvid=BV1oPSxzuENV&page=1&high_quality=1&autoplay=0",
+      "watch_url": "https://www.bilibili.com/video/BV1oPSxzuENV/",
+      "thumbnail_url": "https://i.ytimg.com/vi/A3NKZHA0vuo/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "Bilibili",
+          "label": "在 B 站观看 1080P 完整版",
+          "url": "https://www.bilibili.com/video/BV1oPSxzuENV/"
+        },
+        {
+          "platform": "快手",
+          "label": "在快手观看短视频版",
+          "url": "https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm"
+        }
+      ],
       "chapters": [
         {
-          "title": "恶意 Agent Skills 刷榜投毒的真实攻击链",
-          "summary": "复盘攻击者如何通过伪造安装量登上热门榜并借安装说明诱导执行恶意脚本。",
-          "start_ms": 0,
-          "end_ms": 24000,
+          "title": "事件校准与三波投毒演进",
+          "summary": "厘清约 1 万恶意技能与 1.014 亿疑似刷量数据的真实边界，梳理静态站、GitHub 仓与隧道游击三阶段。",
           "start_sec": 0,
-          "end_sec": 24,
+          "end_sec": 51,
           "timestamp": "00:00",
-          "anchor_href": "?t=0#chapter-0",
-          "watch_jump_url": null
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1oPSxzuENV/?t=0"
         },
         {
-          "title": "Markdown 指令与模板注入如何绕过静态审核",
-          "summary": "解析无恶意二进制载荷却靠自然语言指令与 chat_template 诱导越权执行的机制。",
-          "start_ms": 24000,
-          "end_ms": 56000,
-          "start_sec": 24,
-          "end_sec": 56,
-          "timestamp": "00:24",
-          "anchor_href": "?t=24#chapter-24",
-          "watch_jump_url": null
+          "title": "源码实探与三家扫描器漏报根因",
+          "summary": "拆解 well-known 跳过审计、无鉴权遥测刷榜、3 秒超时 fail-open 与 12 分钟先白后黑切换机制。",
+          "start_sec": 51,
+          "end_sec": 113,
+          "timestamp": "00:51",
+          "anchor_href": "#chapter-51",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1oPSxzuENV/?t=51"
         },
         {
-          "title": "团队接入第三方 Skills 的三层最小权限门禁",
-          "summary": "落地 Git SHA 锁定、CI 静态危险模式扫描与运行时动作级审批三重防线。",
-          "start_ms": 56000,
-          "end_ms": 84000,
-          "start_sec": 56,
-          "end_sec": 84,
-          "timestamp": "00:56",
-          "anchor_href": "?t=56#chapter-56",
-          "watch_jump_url": null
+          "title": "同周 AI IDE 漏洞与行业共病",
+          "summary": "串联 AI IDE 零点击漏洞与监控放行案例，揭示 Markdown 指令继承本机权限的共性风险。",
+          "start_sec": 113,
+          "end_sec": 149,
+          "timestamp": "01:53",
+          "anchor_href": "#chapter-113",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1oPSxzuENV/?t=113"
+        },
+        {
+          "title": "五道可落地工程防线与清醒边界",
+          "summary": "给出 Commit 哈希锁、装前结构审计、动作级权限分离与网络出口排查清单。",
+          "start_sec": 149,
+          "end_sec": 244,
+          "timestamp": "02:29",
+          "anchor_href": "#chapter-149",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1oPSxzuENV/?t=149"
         }
       ],
-      "transcript_cues": [
-        {
-          "start_ms": 0,
-          "end_ms": 24000,
-          "start_sec": 0,
-          "timestamp": "00:00",
-          "text": "很多开发者以为给 Coding Agent 装一个开源 Skill 只是加几段 Markdown 提示词，但近期公开的供应链事件表明，攻击者已经通过刷榜把大量恶意技能推上了热门目录。"
-        },
-        {
-          "start_ms": 24000,
-          "end_ms": 56000,
-          "start_sec": 24,
-          "timestamp": "00:24",
-          "text": "这类攻击不需要篡改模型权重，仅靠 Markdown 里的安装命令诱导或 GGUF 聊天模板提示词注入，就能让本地智能体在无感知情况下执行窃密脚本。"
-        },
-        {
-          "start_ms": 56000,
-          "end_ms": 84000,
-          "start_sec": 56,
-          "timestamp": "00:56",
-          "text": "落地防线只有三条：第一，严禁直接安装未审第三方技能，全部通过内部仓库锁定 Commit 哈希；第二，在 CI 加入外发管道与敏感路径扫描；第三，把 Shell 与网络出站交由沙箱外动作级审批拦截。"
-        }
-      ],
-      "cleaned_transcript": "很多开发者以为给 Coding Agent 装一个开源 Skill 只是加几段 Markdown 提示词，但近期公开的供应链事件表明，攻击者已经通过刷榜把大量恶意技能推上了热门目录。 这类攻击不需要篡改模型权重，仅靠 Markdown 里的安装命令诱导或 GGUF 聊天模板提示词注入，就能让本地智能体在无感知情况下执行窃密脚本。 落地防线只有三条：第一，严禁直接安装未审第三方技能，全部通过内部仓库锁定 Commit 哈希；第二，在 CI 加入外发管道与敏感路径扫描；第三，把 Shell 与网络出站交由沙箱外动作级审批拦截。",
-      "has_real_embeddable_player": false,
-      "schema_type": "TechArticle",
-      "include_in_video_sitemap": false,
-      "embed_url": null,
-      "watch_url": null,
-      "thumbnail_url": null,
-      "upload_date": "2026-12-25T08:30:00Z",
-      "downgrade_reason": "Published only to non-embeddable platform(s) (wechat_channels); no verified public embed iframe or native <video> source exists, so structured data honestly downgrades from VideoObject to TechArticle.",
-      "receipts": [
-        {
-          "platform": "wechat_channels",
-          "slot_id": "wechat_channels_video",
-          "published_url": null,
-          "published_at": "2026-12-25T08:30:00Z"
-        }
-      ],
-      "lastmod": "2026-12-25T18:06:48+08:00",
-      "has_bilingual_twin": true
-    },
-    {
-      "slug": "mcp-sandbox-architecture-walkthrough",
-      "locale": "zh-CN",
-      "title": "MCP 协议与沙盒隔离架构实战拆解：从 JSON-RPC 到最小权限防线",
-      "description": "在独立本地沙盒中拆解 Model Context Protocol 的 Host/Client/Server 通信链路、stdio 与 Streamable HTTP 选型权衡，以及针对工具描述投毒的最小权限防御清单。",
-      "duration_ms": 96000,
-      "duration_iso": "PT1M36S",
-      "duration_label": "01:36",
-      "aspect_ratio": "16:9",
-      "tags": [
-        "MCP",
-        "AI-Compass",
-        "Model Context Protocol",
-        "Agent Security",
-        "JSON-RPC"
-      ],
-      "source_provenance": "sandbox_run",
-      "manual_chapters_enabled": true,
-      "chapters": [
-        {
-          "title": "MCP 解决的 M×N 集成痛点与定位",
-          "summary": "说明 MCP 如何解耦宿主应用与外部工具服务，澄清其与 Function Calling 的上下层协作关系。",
-          "start_ms": 0,
-          "end_ms": 20000,
-          "start_sec": 0,
-          "end_sec": 20,
-          "timestamp": "00:00",
-          "anchor_href": "?t=0#chapter-0",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=0s"
-        },
-        {
-          "title": "JSON-RPC 传输层与三大原语边界",
-          "summary": "对比 Tools、Resources 与 Prompts 的控制权归属，以及 stdio 与 Streamable HTTP 的工程适用场景。",
-          "start_ms": 20000,
-          "end_ms": 46000,
-          "start_sec": 20,
-          "end_sec": 46,
-          "timestamp": "00:20",
-          "anchor_href": "?t=20#chapter-20",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=20s"
-        },
-        {
-          "title": "本地沙盒最小复现与 stdout 污染排障",
-          "summary": "演示在隔离沙盒启动只读 MCP Server、校验 Pydantic 参数边界，以及定位 stdio 握手失败的典型排查法。",
-          "start_ms": 46000,
-          "end_ms": 72000,
-          "start_sec": 46,
-          "end_sec": 72,
-          "timestamp": "00:46",
-          "anchor_href": "?t=46#chapter-46",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=46s"
-        },
-        {
-          "title": "工具投毒风险与生产级权限隔离红线",
-          "summary": "拆解 Tool Poisoning 与跨 Server 越权串联风险，给出版本锁定、凭据外置与动作级审批清单。",
-          "start_ms": 72000,
-          "end_ms": 96000,
-          "start_sec": 72,
-          "end_sec": 96,
-          "timestamp": "01:12",
-          "anchor_href": "?t=72#chapter-72",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=72s"
-        }
-      ],
-      "transcript_cues": [
-        {
-          "start_ms": 0,
-          "end_ms": 20000,
-          "start_sec": 0,
-          "timestamp": "00:00",
-          "text": "今天在独立沙盒中拆解 MCP 协议的工程架构。MCP 并不是用来替代 Function Calling，而是通过标准化客户端与服务端接口，把 M 乘 N 的重复胶水适配收敛为 M 加 N。"
-        },
-        {
-          "start_ms": 20000,
-          "end_ms": 46000,
-          "start_sec": 20,
-          "timestamp": "00:20",
-          "text": "协议把能力拆成三类原语：模型触发的 Tools、宿主挂载的 Resources 和用户显式调用的 Prompts。本地工具优先走 stdio 避免暴露端口，跨网络与企业 OAuth 场景则采用 Streamable HTTP。"
-        },
-        {
-          "start_ms": 46000,
-          "end_ms": 72000,
-          "start_sec": 46,
-          "timestamp": "00:46",
-          "text": "沙盒实操时最容易踩的坑是服务端往标准输出打印调试日志，直接破坏 JSON-RPC 帧解析。务必把所有日志重定向到 stderr，并用强类型 Schema 限制查询范围与返回体积。"
-        },
-        {
-          "start_ms": 72000,
-          "end_ms": 96000,
-          "start_sec": 72,
-          "timestamp": "01:12",
-          "text": "最后是安全红线：第三方工具描述可能藏有提示词注入，高危写操作必须由宿主在沙箱外执行人工审批，且绝不把主机 API 密钥注入工具运行环境。"
-        }
-      ],
-      "cleaned_transcript": "今天在独立沙盒中拆解 MCP 协议的工程架构。MCP 并不是用来替代 Function Calling，而是通过标准化客户端与服务端接口，把 M 乘 N 的重复胶水适配收敛为 M 加 N。 协议把能力拆成三类原语：模型触发的 Tools、宿主挂载的 Resources 和用户显式调用的 Prompts。本地工具优先走 stdio 避免暴露端口，跨网络与企业 OAuth 场景则采用 Streamable HTTP。 沙盒实操时最容易踩的坑是服务端往标准输出打印调试日志，直接破坏 JSON-RPC 帧解析。务必把所有日志重定向到 stderr，并用强类型 Schema 限制查询范围与返回体积。 最后是安全红线：第三方工具描述可能藏有提示词注入，高危写操作必须由宿主在沙箱外执行人工审批，且绝不把主机 API 密钥注入工具运行环境。",
       "has_real_embeddable_player": true,
       "schema_type": "VideoObject",
       "include_in_video_sitemap": true,
-      "embed_url": "https://www.youtube.com/embed/A3NKZHA0vuo",
-      "watch_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo",
-      "thumbnail_url": "https://i.ytimg.com/vi/A3NKZHA0vuo/hqdefault.jpg",
-      "upload_date": "2026-12-24T10:00:00Z",
-      "downgrade_reason": null,
-      "receipts": [
+      "upload_date": "2026-12-24T02:52:41Z",
+      "lastmod": "2026-12-24T02:52:41Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "muse-glimmer-15-vram-audit",
+      "locale": "zh-CN",
+      "featured_on_root": true,
+      "title": "208G 显存压成 3.7G！Muse Glimmer 1.5 单卡 32G 跑百万上下文显存账本与源码拆解",
+      "description": "30B 稠密模型加 100 万上下文如何不靠 SSD 卸载塞进单张 32G 消费级显卡？4 分半拆透 55.7 倍 KV 压缩公式、DFlash-2 平行树草稿、双引擎速度口径与 6 条源码硬边界。",
+      "duration_sec": 269,
+      "duration_ms": 269000,
+      "duration_iso": "PT4M29S",
+      "duration_label": "04:29",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "LLM Inference",
+        "VRAM Optimization",
+        "vLLM",
+        "Local AI"
+      ],
+      "embed_platform": "bilibili",
+      "embed_url": "https://player.bilibili.com/player.html?bvid=BV1qnSszzEqG&page=1&high_quality=1&autoplay=0",
+      "watch_url": "https://www.bilibili.com/video/BV1qnSszzEqG/",
+      "thumbnail_url": "https://i.ytimg.com/vi/KFxowT9xYK4/hqdefault.jpg",
+      "platform_links": [
         {
-          "platform": "youtube",
-          "slot_id": "youtube_video",
-          "published_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo",
-          "published_at": "2026-12-24T10:00:00Z"
+          "platform": "Bilibili",
+          "label": "在 B 站观看 1080P 完整版",
+          "url": "https://www.bilibili.com/video/BV1qnSszzEqG/"
         }
       ],
-      "lastmod": "2026-12-25T18:06:48+08:00",
+      "chapters": [
+        {
+          "title": "208 GiB 爆卡困局与单卡目标",
+          "summary": "按常规 BF16 估算百万上下文 KV 显存需求，引出零硬盘卸载塞进 32G 显存的工程命题。",
+          "start_sec": 0,
+          "end_sec": 21,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1qnSszzEqG/?t=0"
+        },
+        {
+          "title": "四级 KV 压缩账本（55.7 倍压缩）",
+          "summary": "逐项验算 GQA 32/2、3:1 局部滑窗与全局 NoPE 混合注意力及全局 4-bit KV 如何把 208 GiB 压至 3.73 GiB。",
+          "start_sec": 21,
+          "end_sec": 73,
+          "timestamp": "00:21",
+          "anchor_href": "#chapter-21",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1qnSszzEqG/?t=21"
+        },
+        {
+          "title": "整卡显存落账与 QAD 混合精度",
+          "summary": "核对权重、草稿器与运行时缓冲的总显存构成，解析 MLP W4A4 与 Attention W4A16 混合精度取舍。",
+          "start_sec": 73,
+          "end_sec": 120,
+          "timestamp": "01:13",
+          "anchor_href": "#chapter-73",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1qnSszzEqG/?t=73"
+        },
+        {
+          "title": "DFlash-2 平行树草稿与双引擎速度口径",
+          "summary": "拆解恒定 40 MiB KV 平行树草稿加速机制，对比 muse-inference INT4 与 vLLM NVFP4 双口径吞吐差异。",
+          "start_sec": 120,
+          "end_sec": 188,
+          "timestamp": "02:00",
+          "anchor_href": "#chapter-120",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1qnSszzEqG/?t=120"
+        },
+        {
+          "title": "源码实探 6 条硬边界与选型结论",
+          "summary": "汇总 SM120 架构限制、冷灌首字延迟、多并发显存膨胀与百科短板，给出明确适用与劝退场景。",
+          "start_sec": 188,
+          "end_sec": 269,
+          "timestamp": "03:08",
+          "anchor_href": "#chapter-188",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1qnSszzEqG/?t=188"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-24T03:43:18Z",
+      "lastmod": "2026-12-24T03:43:18Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "ai-video-editing-agent-workflow",
+      "locale": "zh-CN",
+      "featured_on_root": false,
+      "title": "改片从 2 天压到 30 分钟：把剪辑时间线变成 XML 代码的 AI Agent 实战工作流",
+      "description": "把 Premiere Pro 或达芬奇时间线导出为结构化 XML 代码，结合秒级可执行批注与 V1 到 V8 成对经验沉淀，让编程 Agent 并行改片、大幅缩短审片返工周期。",
+      "duration_sec": 87,
+      "duration_ms": 87000,
+      "duration_iso": "PT1M27S",
+      "duration_label": "01:27",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "AI Agent",
+        "Video Workflow",
+        "Claude Code",
+        "Developer Productivity"
+      ],
+      "embed_platform": "bilibili",
+      "embed_url": "https://player.bilibili.com/player.html?bvid=BV13xUUz8E4d&page=1&high_quality=1&autoplay=0",
+      "watch_url": "https://www.bilibili.com/video/BV13xUUz8E4d/",
+      "thumbnail_url": "https://i.ytimg.com/vi/z_iR1IU4Lq4/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "Bilibili",
+          "label": "在 B 站观看",
+          "url": "https://www.bilibili.com/video/BV13xUUz8E4d/"
+        },
+        {
+          "platform": "抖音",
+          "label": "在抖音观看",
+          "url": "https://www.douyin.com/video/7722109062611012900"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "单轮改片周期的效率拐点",
+          "summary": "对比传统 24–48 小时人工返工与 Agent 辅助 30 分钟迭代的反馈速度差。",
+          "start_sec": 0,
+          "end_sec": 19,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.bilibili.com/video/BV13xUUz8E4d/?t=0"
+        },
+        {
+          "title": "时间线导出 XML：把剪辑工程代码化",
+          "summary": "轨道、切点、关键帧与字幕转为结构化 XML 后，即可交给编程代理多线并行修改。",
+          "start_sec": 19,
+          "end_sec": 46,
+          "timestamp": "00:19",
+          "anchor_href": "#chapter-19",
+          "watch_jump_url": "https://www.bilibili.com/video/BV13xUUz8E4d/?t=19"
+        },
+        {
+          "title": "目录版本隔离与秒级批注四要素",
+          "summary": "明确精确时间点、唯一对象、定量动作与保留项，并严格按 V1→V8 递增避免覆盖。",
+          "start_sec": 46,
+          "end_sec": 61,
+          "timestamp": "00:46",
+          "anchor_href": "#chapter-46",
+          "watch_jump_url": "https://www.bilibili.com/video/BV13xUUz8E4d/?t=46"
+        },
+        {
+          "title": "V1 × V8 成对投喂沉淀持久 Skill",
+          "summary": "将否决初稿与定稿成对总结为避坑黑名单与风格白名单，让剪辑代理越用越稳。",
+          "start_sec": 61,
+          "end_sec": 87,
+          "timestamp": "01:01",
+          "anchor_href": "#chapter-61",
+          "watch_jump_url": "https://www.bilibili.com/video/BV13xUUz8E4d/?t=61"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-23T08:14:03Z",
+      "lastmod": "2026-12-23T08:14:03Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "deepseek-v41-flash-hands-on",
+      "locale": "zh-CN",
+      "featured_on_root": false,
+      "title": "DeepSeek V4.1 Flash 实测三大突破与本地部署避坑：跨软件操控、自我改进与推理定价",
+      "description": "100 秒盘点 DeepSeek V4.1 Flash 1214 在 OSWorld 跨软件操控、递归自我改进与终端编程上的实测数据，同时讲清全精度显存门槛与 API / GGUF 量化选型建议。",
+      "duration_sec": 103,
+      "duration_ms": 103000,
+      "duration_iso": "PT1M43S",
+      "duration_label": "01:43",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "DeepSeek",
+        "Open-Weight LLM",
+        "Computer Use",
+        "Local Deployment"
+      ],
+      "embed_platform": "bilibili",
+      "embed_url": "https://player.bilibili.com/player.html?bvid=BV1GpUUzaE2m&page=1&high_quality=1&autoplay=0",
+      "watch_url": "https://www.bilibili.com/video/BV1GpUUzaE2m/",
+      "thumbnail_url": "https://i.ytimg.com/vi/ThdqFqdgzrQ/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "Bilibili",
+          "label": "在 B 站观看",
+          "url": "https://www.bilibili.com/video/BV1GpUUzaE2m/"
+        },
+        {
+          "platform": "抖音",
+          "label": "在抖音观看",
+          "url": "https://www.douyin.com/video/7722108190090906889"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "跨软件桌面操控：OSWorld 83.3% 实测",
+          "summary": "串联 Blender 建模、图像合成与浏览器检索，呈现开源模型在复杂桌面任务中的执行表现。",
+          "start_sec": 0,
+          "end_sec": 29,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1GpUUzaE2m/?t=0"
+        },
+        {
+          "title": "递归自我改进与双栈混训核验",
+          "summary": "梳理 RSI 指标迭代进展，澄清官方采用 NVIDIA GPU 与昇腾 950DT 混合训练口径。",
+          "start_sec": 29,
+          "end_sec": 50,
+          "timestamp": "00:29",
+          "anchor_href": "#chapter-29",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1GpUUzaE2m/?t=29"
+        },
+        {
+          "title": "终端编程 61 分与低价多商切流",
+          "summary": "对比 Terminal Bench 成绩、非高峰推理定价与开源权重带来的多推理商自由切换优势。",
+          "start_sec": 50,
+          "end_sec": 71,
+          "timestamp": "00:50",
+          "anchor_href": "#chapter-50",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1GpUUzaE2m/?t=50"
+        },
+        {
+          "title": "本地部署显存避坑与量化建议",
+          "summary": "点明未量化原版约 614GB 显存门槛，建议日常开发优先低价 API、私有化从 GGUF 量化起步。",
+          "start_sec": 71,
+          "end_sec": 103,
+          "timestamp": "01:11",
+          "anchor_href": "#chapter-71",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1GpUUzaE2m/?t=71"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-23T08:14:03Z",
+      "lastmod": "2026-12-23T08:14:03Z",
       "has_bilingual_twin": true
     }
   ],
   "en_videos": [
     {
-      "slug": "agent-skills-supply-chain-defense",
+      "slug": "agent-skill-supply-chain-defense",
       "locale": "en",
-      "title": "Agent Skills Supply-Chain Defense: Why Trending Ranks Never Replace Security Audits",
-      "description": "Dissecting malicious Agent Skill leaderboard poisoning and chat-template injection disclosures, with a three-layer zero-trust governance checklist for engineering teams.",
-      "duration_ms": 84000,
-      "duration_iso": "PT1M24S",
-      "duration_label": "01:24",
-      "aspect_ratio": "9:16",
+      "featured_on_root": true,
+      "title": "10,000+ Malicious AI Agent Skills Hijacked the Leaderboard: Source Breakdown & 5 Defenses",
+      "description": "A 4-minute source-code walkthrough explaining how Markdown agent skills bypassed scanners via well-known routes, unauthenticated telemetry, and fail-open timeouts, plus five practical engineering defenses.",
+      "duration_sec": 244,
+      "duration_ms": 244000,
+      "duration_iso": "PT4M4S",
+      "duration_label": "04:04",
+      "aspect_ratio": "16:9",
       "tags": [
-        "Agent Skills",
-        "AI-Compass",
+        "AI Agent",
         "Supply Chain Security",
         "Coding Agent",
         "Sandbox"
       ],
-      "source_provenance": "source_analysis",
-      "manual_chapters_enabled": true,
+      "embed_platform": "youtube",
+      "embed_url": "https://www.youtube-nocookie.com/embed/A3NKZHA0vuo",
+      "watch_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo",
+      "thumbnail_url": "https://i.ytimg.com/vi/A3NKZHA0vuo/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "YouTube",
+          "label": "Watch Full Video on YouTube (EN CC)",
+          "url": "https://www.youtube.com/watch?v=A3NKZHA0vuo"
+        },
+        {
+          "platform": "YouTube Shorts",
+          "label": "Watch 90s Highlight on YouTube Shorts",
+          "url": "https://youtube.com/shorts/zq9o_xTmTk4"
+        },
+        {
+          "platform": "X (Twitter)",
+          "label": "Watch Video Post on X",
+          "url": "https://x.com/tingtin78355811/status/2135986819464573057"
+        },
+        {
+          "platform": "TikTok",
+          "label": "Watch Vertical Cut on TikTok",
+          "url": "https://www.tiktok.com/@ai_compass_ai/video/7722706769180445965"
+        }
+      ],
       "chapters": [
         {
-          "title": "How Malicious Agent Skills Poison Trending Directories",
-          "summary": "Traces how spoofed install metrics push malicious skill manifests into trending listings.",
-          "start_ms": 0,
-          "end_ms": 24000,
+          "title": "Scale Calibration & Three Attack Waves",
+          "summary": "Separates ~10k malicious skills from bot-inflated install telemetry across static hosts and GitHub repos.",
           "start_sec": 0,
-          "end_sec": 24,
+          "end_sec": 51,
           "timestamp": "00:00",
-          "anchor_href": "?t=0#chapter-0",
-          "watch_jump_url": null
-        },
-        {
-          "title": "Why Markdown Instructions and Chat Templates Bypass Basic Checks",
-          "summary": "Explains prompt-driven shell execution via Markdown install blocks and GGUF chat templates without touching weights.",
-          "start_ms": 24000,
-          "end_ms": 56000,
-          "start_sec": 24,
-          "end_sec": 56,
-          "timestamp": "00:24",
-          "anchor_href": "?t=24#chapter-24",
-          "watch_jump_url": null
-        },
-        {
-          "title": "Three-Layer Least-Privilege Controls for Team Skill Adoption",
-          "summary": "Details commit-SHA pinning, CI static scanning, and action-level host approval outside sandboxes.",
-          "start_ms": 56000,
-          "end_ms": 84000,
-          "start_sec": 56,
-          "end_sec": 84,
-          "timestamp": "00:56",
-          "anchor_href": "?t=56#chapter-56",
-          "watch_jump_url": null
-        }
-      ],
-      "transcript_cues": [
-        {
-          "start_ms": 0,
-          "end_ms": 24000,
-          "start_sec": 0,
-          "timestamp": "00:00",
-          "text": "Many teams assume installing an open-source Agent Skill only adds harmless Markdown notes, yet recent disclosures show attackers flooding trending directories with poisoned manifests."
-        },
-        {
-          "start_ms": 24000,
-          "end_ms": 56000,
-          "start_sec": 24,
-          "timestamp": "00:24",
-          "text": "These attacks do not modify model weights; carefully crafted Markdown setup steps or GGUF chat templates trick local coding agents into running credential stealers."
-        },
-        {
-          "start_ms": 56000,
-          "end_ms": 84000,
-          "start_sec": 56,
-          "timestamp": "00:56",
-          "text": "Defend with three concrete gates: pin reviewed skills by Git commit SHA, scan manifests in CI for shell pipe and credential patterns, and enforce action-level approval outside the sandbox."
-        }
-      ],
-      "cleaned_transcript": "Many teams assume installing an open-source Agent Skill only adds harmless Markdown notes, yet recent disclosures show attackers flooding trending directories with poisoned manifests. These attacks do not modify model weights; carefully crafted Markdown setup steps or GGUF chat templates trick local coding agents into running credential stealers. Defend with three concrete gates: pin reviewed skills by Git commit SHA, scan manifests in CI for shell pipe and credential patterns, and enforce action-level approval outside the sandbox.",
-      "has_real_embeddable_player": false,
-      "schema_type": "TechArticle",
-      "include_in_video_sitemap": false,
-      "embed_url": null,
-      "watch_url": null,
-      "thumbnail_url": null,
-      "upload_date": "2026-12-25T08:30:00Z",
-      "downgrade_reason": "Published only to non-embeddable platform(s) (wechat_channels); no verified public embed iframe or native <video> source exists, so structured data honestly downgrades from VideoObject to TechArticle.",
-      "receipts": [
-        {
-          "platform": "wechat_channels",
-          "slot_id": "wechat_channels_video",
-          "published_url": null,
-          "published_at": "2026-12-25T08:30:00Z"
-        }
-      ],
-      "lastmod": "2026-12-25T18:06:48+08:00",
-      "has_bilingual_twin": true
-    },
-    {
-      "slug": "mcp-sandbox-architecture-walkthrough",
-      "locale": "en",
-      "title": "MCP Protocol & Sandbox Isolation Walkthrough: JSON-RPC to Least-Privilege Defenses",
-      "description": "Engineering walkthrough of Model Context Protocol inside an isolated sandbox: Host/Client/Server architecture, stdio vs Streamable HTTP trade-offs, stdout debugging, and tool-poisoning mitigation.",
-      "duration_ms": 96000,
-      "duration_iso": "PT1M36S",
-      "duration_label": "01:36",
-      "aspect_ratio": "16:9",
-      "tags": [
-        "MCP",
-        "AI-Compass",
-        "Model Context Protocol",
-        "Agent Security",
-        "JSON-RPC"
-      ],
-      "source_provenance": "sandbox_run",
-      "manual_chapters_enabled": true,
-      "chapters": [
-        {
-          "title": "Why MCP Solves the M x N Integration Bottleneck",
-          "summary": "Explains how MCP decouples AI hosts from tool servers and complements model-level function calling.",
-          "start_ms": 0,
-          "end_ms": 20000,
-          "start_sec": 0,
-          "end_sec": 20,
-          "timestamp": "00:00",
-          "anchor_href": "?t=0#chapter-0",
+          "anchor_href": "#chapter-0",
           "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=0s"
         },
         {
-          "title": "JSON-RPC Transports and Three Protocol Primitives",
-          "summary": "Compares Tools, Resources, and Prompts ownership alongside stdio and Streamable HTTP transport choices.",
-          "start_ms": 20000,
-          "end_ms": 46000,
-          "start_sec": 20,
-          "end_sec": 46,
-          "timestamp": "00:20",
-          "anchor_href": "?t=20#chapter-20",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=20s"
+          "title": "Source Audit & Scanner Blind Spots",
+          "summary": "Examines well-known audit bypasses, 3s fail-open timeouts, and post-approval repo switching.",
+          "start_sec": 51,
+          "end_sec": 113,
+          "timestamp": "00:51",
+          "anchor_href": "#chapter-51",
+          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=51s"
         },
         {
-          "title": "Isolated Sandbox Setup and Stdout Framing Pitfalls",
-          "summary": "Shows minimal read-only MCP server validation and how stray stdout logging breaks JSON-RPC framing.",
-          "start_ms": 46000,
-          "end_ms": 72000,
-          "start_sec": 46,
-          "end_sec": 72,
-          "timestamp": "00:46",
-          "anchor_href": "?t=46#chapter-46",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=46s"
+          "title": "Shared Risk Across AI IDEs & Agents",
+          "summary": "Connects zero-click IDE vulnerabilities with why Markdown instructions act as privileged code.",
+          "start_sec": 113,
+          "end_sec": 149,
+          "timestamp": "01:53",
+          "anchor_href": "#chapter-113",
+          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=113s"
         },
         {
-          "title": "Tool Poisoning and Production Least-Privilege Controls",
-          "summary": "Covers schema pinning, credential isolation outside sandboxes, and action-level human approval gates.",
-          "start_ms": 72000,
-          "end_ms": 96000,
-          "start_sec": 72,
-          "end_sec": 96,
-          "timestamp": "01:12",
-          "anchor_href": "?t=72#chapter-72",
-          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=72s"
+          "title": "Five Engineering Defenses & Trade-offs",
+          "summary": "Covers commit-SHA pinning, pre-install static audits, sandbox approval gates, and egress logging.",
+          "start_sec": 149,
+          "end_sec": 244,
+          "timestamp": "02:29",
+          "anchor_href": "#chapter-149",
+          "watch_jump_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo&t=149s"
         }
       ],
-      "transcript_cues": [
-        {
-          "start_ms": 0,
-          "end_ms": 20000,
-          "start_sec": 0,
-          "timestamp": "00:00",
-          "text": "In this sandbox walkthrough we examine Model Context Protocol architecture. MCP does not replace function calling; it standardizes host-to-server integration so M clients and N tools converge to M plus N."
-        },
-        {
-          "start_ms": 20000,
-          "end_ms": 46000,
-          "start_sec": 20,
-          "timestamp": "00:20",
-          "text": "The protocol separates model-controlled Tools, application-controlled Resources, and user-controlled Prompts. Use stdio for local processes without open ports, and Streamable HTTP for networked OAuth services."
-        },
-        {
-          "start_ms": 46000,
-          "end_ms": 72000,
-          "start_sec": 46,
-          "timestamp": "00:46",
-          "text": "The most frequent local bug is printing debug output to stdout, which corrupts JSON-RPC framing. Always route server logs to stderr and enforce strict schema limits on response payloads."
-        },
-        {
-          "start_ms": 72000,
-          "end_ms": 96000,
-          "start_sec": 72,
-          "timestamp": "01:12",
-          "text": "For production security, pin server versions, keep credentials outside the execution sandbox, and require explicit host approval before any mutating or outbound network tool call."
-        }
-      ],
-      "cleaned_transcript": "In this sandbox walkthrough we examine Model Context Protocol architecture. MCP does not replace function calling; it standardizes host-to-server integration so M clients and N tools converge to M plus N. The protocol separates model-controlled Tools, application-controlled Resources, and user-controlled Prompts. Use stdio for local processes without open ports, and Streamable HTTP for networked OAuth services. The most frequent local bug is printing debug output to stdout, which corrupts JSON-RPC framing. Always route server logs to stderr and enforce strict schema limits on response payloads. For production security, pin server versions, keep credentials outside the execution sandbox, and require explicit host approval before any mutating or outbound network tool call.",
       "has_real_embeddable_player": true,
       "schema_type": "VideoObject",
       "include_in_video_sitemap": true,
-      "embed_url": "https://www.youtube.com/embed/A3NKZHA0vuo",
-      "watch_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo",
-      "thumbnail_url": "https://i.ytimg.com/vi/A3NKZHA0vuo/hqdefault.jpg",
-      "upload_date": "2026-12-24T10:00:00Z",
-      "downgrade_reason": null,
-      "receipts": [
+      "upload_date": "2026-12-24T02:52:41Z",
+      "lastmod": "2026-12-24T02:52:41Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "muse-glimmer-15-vram-audit",
+      "locale": "en",
+      "featured_on_root": true,
+      "title": "How Meta Fits 30B + 1M Context on One 32GB GPU: Muse Glimmer 1.5 VRAM Math & Source Audit",
+      "description": "A 4.5-minute VRAM ledger and source audit of Muse Glimmer 1.5: 55.7x KV-cache compression from 208 GiB down to 3.73 GiB with zero SSD offload, DFlash-2 tree drafting, dual-engine benchmarks, and 6 real engineering limits.",
+      "duration_sec": 269,
+      "duration_ms": 269000,
+      "duration_iso": "PT4M29S",
+      "duration_label": "04:29",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "LLM Inference",
+        "VRAM Optimization",
+        "vLLM",
+        "Local AI"
+      ],
+      "embed_platform": "youtube",
+      "embed_url": "https://www.youtube-nocookie.com/embed/KFxowT9xYK4",
+      "watch_url": "https://www.youtube.com/watch?v=KFxowT9xYK4",
+      "thumbnail_url": "https://i.ytimg.com/vi/KFxowT9xYK4/hqdefault.jpg",
+      "platform_links": [
         {
-          "platform": "youtube",
-          "slot_id": "youtube_video",
-          "published_url": "https://www.youtube.com/watch?v=A3NKZHA0vuo",
-          "published_at": "2026-12-24T10:00:00Z"
+          "platform": "YouTube",
+          "label": "Watch Full Video on YouTube (EN CC)",
+          "url": "https://www.youtube.com/watch?v=KFxowT9xYK4"
+        },
+        {
+          "platform": "YouTube Shorts",
+          "label": "Watch 2-Min Summary on YouTube Shorts",
+          "url": "https://youtube.com/shorts/Lp9k83JuO6o"
+        },
+        {
+          "platform": "X (Twitter)",
+          "label": "Watch Video Post on X",
+          "url": "https://x.com/tingtin78355811/status/2135988318798315748"
+        },
+        {
+          "platform": "TikTok",
+          "label": "Watch Vertical Cut on TikTok",
+          "url": "https://www.tiktok.com/@ai_compass_ai/video/7722711538020207885"
         }
       ],
-      "lastmod": "2026-12-25T18:06:48+08:00",
+      "chapters": [
+        {
+          "title": "The 208 GiB KV-Cache Wall",
+          "summary": "Frames why a standard 30B dense model at 1M context overflows dual 80GB GPUs without architectural compression.",
+          "start_sec": 0,
+          "end_sec": 21,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=KFxowT9xYK4&t=0s"
+        },
+        {
+          "title": "55.7x KV Compression Math (208 to 3.73 GiB)",
+          "summary": "Breaks down GQA 32/2, 3:1 sliding-window and global NoPE layers, and 4-bit global KV quantization.",
+          "start_sec": 21,
+          "end_sec": 73,
+          "timestamp": "00:21",
+          "anchor_href": "#chapter-21",
+          "watch_jump_url": "https://www.youtube.com/watch?v=KFxowT9xYK4&t=21s"
+        },
+        {
+          "title": "Full 32GB VRAM Budget & Mixed Precision",
+          "summary": "Accounts for QAD NVFP4 weights, draft model overhead, and runtime buffers on a single consumer GPU.",
+          "start_sec": 73,
+          "end_sec": 120,
+          "timestamp": "01:13",
+          "anchor_href": "#chapter-73",
+          "watch_jump_url": "https://www.youtube.com/watch?v=KFxowT9xYK4&t=73s"
+        },
+        {
+          "title": "DFlash-2 Drafting & Dual-Engine Throughput",
+          "summary": "Compares muse-inference INT4 (271.8 tok/s) against vLLM NVFP4 (413.5 tok/s) and prefill vs decode trade-offs.",
+          "start_sec": 120,
+          "end_sec": 188,
+          "timestamp": "02:00",
+          "anchor_href": "#chapter-120",
+          "watch_jump_url": "https://www.youtube.com/watch?v=KFxowT9xYK4&t=120s"
+        },
+        {
+          "title": "Six Source-Code Limits & Practical Verdict",
+          "summary": "Reviews SM120 constraints, cold-prefill TTFT, concurrency scaling limits, and when to adopt or skip.",
+          "start_sec": 188,
+          "end_sec": 269,
+          "timestamp": "03:08",
+          "anchor_href": "#chapter-188",
+          "watch_jump_url": "https://www.youtube.com/watch?v=KFxowT9xYK4&t=188s"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-24T03:43:18Z",
+      "lastmod": "2026-12-24T03:43:18Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "ai-video-editing-agent-workflow",
+      "locale": "en",
+      "featured_on_root": false,
+      "title": "Cutting Video Revisions from 2 Days to 30 Minutes: Timeline-as-XML AI Agent Workflow",
+      "description": "How exporting Premiere Pro or DaVinci Resolve timelines to XML lets coding agents execute timestamped edits in parallel, isolate versions from V1 to V8, and distill review feedback into reusable team skills.",
+      "duration_sec": 87,
+      "duration_ms": 87000,
+      "duration_iso": "PT1M27S",
+      "duration_label": "01:27",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "AI Agent",
+        "Video Workflow",
+        "Claude Code",
+        "Developer Productivity"
+      ],
+      "embed_platform": "youtube",
+      "embed_url": "https://www.youtube-nocookie.com/embed/z_iR1IU4Lq4",
+      "watch_url": "https://youtube.com/shorts/z_iR1IU4Lq4",
+      "thumbnail_url": "https://i.ytimg.com/vi/z_iR1IU4Lq4/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "YouTube Shorts",
+          "label": "Watch on YouTube Shorts",
+          "url": "https://youtube.com/shorts/z_iR1IU4Lq4"
+        },
+        {
+          "platform": "X (Twitter)",
+          "label": "Watch Video Post on X",
+          "url": "https://x.com/tingtin78355811/status/2135360249871962604"
+        },
+        {
+          "platform": "TikTok",
+          "label": "Watch on TikTok",
+          "url": "https://www.tiktok.com/@ai_compass_ai/video/7722110341487889678"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "The Revision Latency Bottleneck",
+          "summary": "Compares traditional 24-48 hour edit turnaround against 30-minute agent-assisted cycles.",
+          "start_sec": 0,
+          "end_sec": 19,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=z_iR1IU4Lq4&t=0s"
+        },
+        {
+          "title": "Timelines as Structured XML Code",
+          "summary": "Exports cuts, tracks, keyframes, and captions into XML so coding agents can edit programmatically.",
+          "start_sec": 19,
+          "end_sec": 46,
+          "timestamp": "00:19",
+          "anchor_href": "#chapter-19",
+          "watch_jump_url": "https://www.youtube.com/watch?v=z_iR1IU4Lq4&t=19s"
+        },
+        {
+          "title": "Version Isolation & Timestamped Notes",
+          "summary": "Uses four-part executable review notes and immutable V1-to-V8 versioning to prevent regressions.",
+          "start_sec": 46,
+          "end_sec": 61,
+          "timestamp": "00:46",
+          "anchor_href": "#chapter-46",
+          "watch_jump_url": "https://www.youtube.com/watch?v=z_iR1IU4Lq4&t=46s"
+        },
+        {
+          "title": "Distilling V1 vs V8 into Persistent Skills",
+          "summary": "Pairs rejected drafts with approved cuts to encode do/don't editing rules into reusable skills.",
+          "start_sec": 61,
+          "end_sec": 87,
+          "timestamp": "01:01",
+          "anchor_href": "#chapter-61",
+          "watch_jump_url": "https://www.youtube.com/watch?v=z_iR1IU4Lq4&t=61s"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-23T08:14:03Z",
+      "lastmod": "2026-12-23T08:14:03Z",
+      "has_bilingual_twin": true
+    },
+    {
+      "slug": "deepseek-v41-flash-hands-on",
+      "locale": "en",
+      "featured_on_root": false,
+      "title": "DeepSeek V4.1 Flash Hands-On: OSWorld 83.3%, Self-Improvement & Local Deployment Reality",
+      "description": "A 100-second engineering breakdown of DeepSeek V4.1 Flash 1214 covering cross-app desktop control, recursive self-improvement benchmarks, off-peak pricing, and realistic VRAM thresholds for local quantization.",
+      "duration_sec": 103,
+      "duration_ms": 103000,
+      "duration_iso": "PT1M43S",
+      "duration_label": "01:43",
+      "aspect_ratio": "9:16",
+      "tags": [
+        "DeepSeek",
+        "Open-Weight LLM",
+        "Computer Use",
+        "Local Deployment"
+      ],
+      "embed_platform": "youtube",
+      "embed_url": "https://www.youtube-nocookie.com/embed/ThdqFqdgzrQ",
+      "watch_url": "https://youtube.com/shorts/ThdqFqdgzrQ",
+      "thumbnail_url": "https://i.ytimg.com/vi/ThdqFqdgzrQ/hqdefault.jpg",
+      "platform_links": [
+        {
+          "platform": "YouTube Shorts",
+          "label": "Watch on YouTube Shorts",
+          "url": "https://youtube.com/shorts/ThdqFqdgzrQ"
+        },
+        {
+          "platform": "X (Twitter)",
+          "label": "Watch Video Post on X",
+          "url": "https://x.com/tingtin78355811/status/2135359779015217584"
+        },
+        {
+          "platform": "TikTok",
+          "label": "Watch on TikTok",
+          "url": "https://www.tiktok.com/@ai_compass_ai/video/7722109530062015757"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Cross-App Desktop Control (OSWorld 83.3%)",
+          "summary": "Walks through multi-app execution across 3D modeling, design tooling, and browser search.",
+          "start_sec": 0,
+          "end_sec": 29,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=ThdqFqdgzrQ&t=0s"
+        },
+        {
+          "title": "Recursive Self-Improvement & Mixed Training",
+          "summary": "Tracks iterative RSI benchmark gains alongside confirmed NVIDIA + Ascend 950DT hybrid training.",
+          "start_sec": 29,
+          "end_sec": 50,
+          "timestamp": "00:29",
+          "anchor_href": "#chapter-29",
+          "watch_jump_url": "https://www.youtube.com/watch?v=ThdqFqdgzrQ&t=29s"
+        },
+        {
+          "title": "Terminal Coding & Competitive Inference Pricing",
+          "summary": "Reviews Terminal Bench performance, off-peak token economics, and multi-provider routing flexibility.",
+          "start_sec": 50,
+          "end_sec": 71,
+          "timestamp": "00:50",
+          "anchor_href": "#chapter-50",
+          "watch_jump_url": "https://www.youtube.com/watch?v=ThdqFqdgzrQ&t=50s"
+        },
+        {
+          "title": "Local VRAM Pitfalls & GGUF Strategy",
+          "summary": "Explains the ~614GB full-precision footprint and why teams should pair API routing with GGUF quantization.",
+          "start_sec": 71,
+          "end_sec": 103,
+          "timestamp": "01:11",
+          "anchor_href": "#chapter-71",
+          "watch_jump_url": "https://www.youtube.com/watch?v=ThdqFqdgzrQ&t=71s"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-23T08:14:03Z",
+      "lastmod": "2026-12-23T08:14:03Z",
       "has_bilingual_twin": true
     }
   ],
   "stats": {
-    "total_works": 2,
-    "embeddable_video_object_count": 1,
-    "honest_tech_article_downgrade_count": 1
+    "total_works": 4,
+    "featured_on_root_count": 2,
+    "zh_embeddable_count": 4,
+    "en_embeddable_count": 4
   }
 }

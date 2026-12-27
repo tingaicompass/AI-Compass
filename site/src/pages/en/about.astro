@@ -60,18 +60,14 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
   </section>
 
   <section aria-labelledby="en-pending-profiles">
-    <h2 id="en-pending-profiles">Planned & Pending-Verification Channels</h2>
-    <p class="lead">
-      In accordance with AI-Compass evidence hygiene, unverified or tracking-token-polluted channel URLs remain explicitly marked rather than fabricated.
-    </p>
+    <h2 id="en-pending-profiles">App-Native &amp; Additional Channels</h2>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-pending-profiles">
       <table>
         <thead>
           <tr>
             <th>Platform</th>
             <th>Account</th>
-            <th>Status</th>
-            <th>Notes</th>
+            <th>How to Find</th>
           </tr>
         </thead>
         <tbody>
@@ -79,8 +75,7 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
             <tr>
               <th>{p.platform}</th>
               <td>{p.display_name}</td>
-              <td><code>{p.status}</code></td>
-              <td>{p.note || 'Pending stable canonical desktop URL verification.'}</td>
+              <td>{p.note || 'Search the official account name inside the platform app.'}</td>
             </tr>
           ))}
         </tbody>

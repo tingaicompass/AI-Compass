@@ -87,9 +87,8 @@ export function buildTechArticleJsonLd(opts: {
 }
 
 /**
- * Conditional Video Companion JSON-LD:
- * - Real embeddable player -> VideoObject + hasPart (Clip) chapters
- * - Non-embeddable platform -> honest TechArticle downgrade (NEVER fabricates VideoObject)
+ * Video page structured data:
+ * Emits Schema.org VideoObject + Clip chapters when an official embedded player is configured.
  */
 export function buildVideoCompanionJsonLd(
   video: VideoCompanionEntry,
@@ -103,7 +102,7 @@ export function buildVideoCompanionJsonLd(
       name: ch.title,
       startOffset: ch.start_sec,
       endOffset: ch.end_sec,
-      url: `${pageUrl}?t=${ch.start_sec}`,
+      url: ch.watch_jump_url || `${pageUrl}#chapter-${ch.start_sec}`,
     }));
 
     return {
@@ -125,7 +124,6 @@ export function buildVideoCompanionJsonLd(
     };
   }
 
-  // Honest downgrade to TechArticle when no real embeddable player exists
   return buildTechArticleJsonLd({
     title: video.title,
     description: video.description,

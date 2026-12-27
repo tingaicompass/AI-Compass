@@ -354,18 +354,49 @@ tbody tr:last-child td {
   margin-block: 1.25rem;
 }
 
+.video-frame.vertical {
+  max-inline-size: 24rem;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
 .video-frame iframe {
   inline-size: 100%;
   block-size: 100%;
   border: 0;
 }
 
-.honest-notice {
-  border: 1px solid var(--badge-warn);
+.platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block: 1rem 1.75rem;
+}
+
+.platform-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-inline: 0.9rem;
+  padding-block: 0.48rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
   background: var(--surface);
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
-  margin-block: 1.25rem;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.platform-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.platform-btn.primary {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .chapter-list {

@@ -12,11 +12,11 @@ Responsibilities:
 3. Parse ``11.blog/3.LLM_Interview/*.md`` into structured Chinese interview pages
    and pair the flagship modern tracks (Agent / MCP / Skills / Reasoning) with
    native English companion interview guides.
-4. Run the Video Companion Text Page pipeline consuming
-   ``VideoDistributionMetadata v1`` + ``PublicationReceipt`` JSON files (CLI
-   ``--vdm-dir`` / ``--receipt-dir`` with built-in verified fixture fallback),
-   outputting ``/zh/videos/{slug}/`` and ``/en/videos/{slug}/`` data while
-   enforcing honest ``VideoObject`` vs ``TechArticle`` downgrade rules.
+4. Build bilingual video guide pages from the public catalog
+   ``content-meta/videos/catalog.yaml``, emitting ``/zh/videos/{slug}/`` (Bilibili
+   embedded player + domestic platform links) and ``/en/videos/{slug}/`` (YouTube
+   embedded player + overseas YouTube / Shorts / X / TikTok links) with curated
+   chapter highlights only (no full spoken transcript dumps).
 5. Collect genuine per-file ``git log`` commit ``lastmod`` W3C Datetime values
    for ``sitemap.xml``.
 """
@@ -24,6 +24,7 @@ Responsibilities:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as html_lib
 import json
 import re
@@ -37,10 +38,14 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse, urlunparse
 
 import yaml
 
+try:
+    import privacy_guard as _privacy_guard
+except ImportError:  # pragma: no cover
+    from tools import privacy_guard as _privacy_guard  # type: ignore[no-redef]
+
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT_DIR = DEFAULT_REPO_ROOT / "site" / "src" / "data" / "generated"
-DEFAULT_VDM_DIR = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "fixtures" / "vdm"
-DEFAULT_RECEIPT_DIR = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "fixtures" / "receipts"
+DEFAULT_VIDEO_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "catalog.yaml"
 GITHUB_BLOB_BASE = "https://github.com/tingaicompass/AI-Compass/blob/main"
 
 DIRTY_QUERY_PARAMS = frozenset(
@@ -60,14 +65,14 @@ DIRTY_QUERY_PARAMS = frozenset(
     }
 )
 
-EMBED_HOST_PATTERNS: tuple[tuple[str, str], ...] = (
-    ("youtube.com", "/embed/"),
-    ("www.youtube.com", "/embed/"),
-    ("youtube-nocookie.com", "/embed/"),
-    ("www.youtube-nocookie.com", "/embed/"),
-    ("player.bilibili.com", "/player.html"),
-    ("player.vimeo.com", "/video/"),
+BLOCKED_VIDEO_ID_HASHES = frozenset(
+    {
+        "6b397be52ac0f735",
+        "b360b39bb1b3a14d",
+    }
 )
+
+CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
 
 SECTION_SLUG_MAP: tuple[tuple[str, str], ...] = (
     ("模型与前沿研究", "models-frontier"),
@@ -86,13 +91,6 @@ ANCHOR_TAG_RE = re.compile(r'<a\s+id=["\']([^"\']+)["\']\s*>\s*</a>', re.IGNOREC
 URL_RE = re.compile(r"https?://[^\s<>)\"'\]\[]+")
 SOURCE_LINE_RE = re.compile(r"^\s*[-*]\s*([^：:]{1,40})[：:]\s*(https?://\S+)")
 HIGHLIGHT_ITEM_RE = re.compile(r"^\s*(\d+)\.\s+\[([^\]]+)\]\(#([^)]+)\)\s*(?:·\s*`([^`]+)`)?")
-SRT_META_RE = re.compile(
-    r"^(?:WEBVTT.*|\d+|\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}.*|"
-    r"\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}[,.]\d{3}.*|NOTE.*)$"
-)
-SRT_TIMECODE_RE = re.compile(
-    r"^(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})"
-)
 
 
 # ---------------------------------------------------------------------------
@@ -1122,8 +1120,65 @@ def prepare_interview_pages(
 
 
 # ---------------------------------------------------------------------------
-# Video Companion Page pipeline (VDM v1 + PublicationReceipt JSON)
+# Public profile whitelist sanitizer & bilingual video catalog pipeline
 # ---------------------------------------------------------------------------
+
+ALLOWED_PROFILE_FIELDS = frozenset(
+    {
+        "platform",
+        "category",
+        "display_name",
+        "url",
+        "status",
+        "note",
+        "local_asset",
+        "handle",
+        "columns",
+        "free_columns",
+        "paid_columns",
+        "channel_id",
+        "playlist_id",
+        "playlist_title",
+        "season_title",
+        "season_id",
+        "section_id",
+        "tid",
+    }
+)
+
+ALLOWED_PAID_COLUMN_FIELDS = frozenset({"url", "article_count", "note"})
+
+
+def sanitize_public_profiles(raw_profiles: dict[str, Any]) -> dict[str, Any]:
+    """Allowlist-sanitize content-meta/profiles.yaml before serializing into site_meta.json."""
+    cleaned_entries: dict[str, Any] = {}
+    profiles_map = raw_profiles.get("profiles") or {}
+    for key, val in profiles_map.items():
+        if not isinstance(val, dict):
+            continue
+        item: dict[str, Any] = {}
+        for field_name in ALLOWED_PROFILE_FIELDS:
+            if field_name not in val:
+                continue
+            field_val = val[field_name]
+            if field_name == "url" and isinstance(field_val, str):
+                field_val = clean_external_url(field_val) or None
+            elif field_name == "paid_columns" and isinstance(field_val, dict):
+                sanitized_paid: dict[str, Any] = {}
+                for col_name, col_val in field_val.items():
+                    if isinstance(col_val, dict):
+                        sanitized_paid[col_name] = {
+                            k: v for k, v in col_val.items() if k in ALLOWED_PAID_COLUMN_FIELDS
+                        }
+                field_val = sanitized_paid
+            item[field_name] = field_val
+        cleaned_entries[key] = item
+
+    return {
+        "schema_version": str(raw_profiles.get("schema_version") or "1.0"),
+        "updated_at": str(raw_profiles.get("updated_at") or ""),
+        "profiles": cleaned_entries,
+    }
 
 
 def _format_sec_timestamp(sec: int) -> str:
@@ -1135,8 +1190,8 @@ def _format_sec_timestamp(sec: int) -> str:
     return f"{m:02d}:{sec_rem:02d}"
 
 
-def _format_iso8601_duration(duration_ms: int) -> str:
-    total_sec = max(1, round(duration_ms / 1000))
+def _format_iso8601_duration(duration_sec: int) -> str:
+    total_sec = max(1, int(duration_sec))
     m, s = divmod(total_sec, 60)
     h, m = divmod(m, 60)
     parts = ["PT"]
@@ -1149,289 +1204,188 @@ def _format_iso8601_duration(duration_ms: int) -> str:
     return "".join(parts)
 
 
-def parse_srt_cues(srt_text: str) -> list[dict[str, Any]]:
-    """Parse SRT/VTT subtitles into timed cue segments with cleaned spoken text."""
-    cues: list[dict[str, Any]] = []
-    if not srt_text or not srt_text.strip():
-        return cues
-    blocks = re.split(r"\r?\n\r?\n+", srt_text.strip())
-    for block in blocks:
-        lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
-        if not lines:
-            continue
-        start_ms = 0
-        end_ms = 0
-        text_lines: list[str] = []
-        for ln in lines:
-            tm = SRT_TIMECODE_RE.match(ln)
-            if tm:
-                h1, m1, s1, ms1, h2, m2, s2, ms2 = (int(x) for x in tm.groups())
-                start_ms = ((h1 * 3600 + m1 * 60 + s1) * 1000) + ms1
-                end_ms = ((h2 * 3600 + m2 * 60 + s2) * 1000) + ms2
-                continue
-            if SRT_META_RE.match(ln):
-                continue
-            cleaned = re.sub(r"<[^>]+>", "", ln).strip()
-            if cleaned:
-                text_lines.append(cleaned)
-        if text_lines:
-            cues.append(
-                {
-                    "start_ms": start_ms,
-                    "end_ms": end_ms,
-                    "start_sec": start_ms // 1000,
-                    "timestamp": _format_sec_timestamp(start_ms // 1000),
-                    "text": " ".join(text_lines),
-                }
-            )
-    return cues
+def _assert_clean_public_url(raw_url: str, context: str) -> str:
+    cleaned = clean_external_url(raw_url)
+    if not cleaned:
+        raise ValueError(f"{context}: invalid or empty URL {raw_url!r}")
+    violations = _privacy_guard.scan_text(context, cleaned)
+    if violations:
+        raise ValueError(f"{context}: forbidden private/admin URL in public catalog: {cleaned}")
+    return cleaned
 
 
-def _is_embeddable_iframe_url(url: str) -> bool:
-    if not url:
-        return False
-    parsed = urlparse(url.strip())
-    if parsed.scheme not in {"http", "https"}:
-        return False
-    host = (parsed.hostname or "").lower()
-    path = parsed.path or ""
-    return any(host == h and path.startswith(prefix) for h, prefix in EMBED_HOST_PATTERNS)
+def _assert_not_placeholder_video_id(video_id: str, context: str) -> str:
+    vid = (video_id or "").strip()
+    if not vid:
+        raise ValueError(f"{context}: missing video embed id")
+    digest = hashlib.sha256(vid.lower().encode("utf-8")).hexdigest()[:16]
+    if digest in BLOCKED_VIDEO_ID_HASHES:
+        raise ValueError(f"{context}: placeholder demo video id is not allowed")
+    return vid
 
 
-def resolve_embed_from_receipts(receipts: list[dict[str, Any]]) -> dict[str, Any]:
-    """Deterministically check whether any receipt provides a REAL embeddable player.
-
-    Never fabricates an embed URL for closed platforms (WeChat Channels, Douyin, XHS, etc.).
-    """
-    for rcpt in receipts:
-        fields = rcpt.get("fields") or {}
-        embed_field = fields.get("embed_url") or {}
-        if embed_field.get("status") == "NOT_APPLICABLE":
-            continue
-
-        # 1. Explicit verified embed_url in receipt fields
-        candidate_embed = (
-            embed_field.get("verified")
-            or embed_field.get("submitted")
-            or embed_field.get("rendered")
-            or ""
-        )
-        if isinstance(candidate_embed, str) and _is_embeddable_iframe_url(candidate_embed):
-            watch_url = clean_external_url(str(rcpt.get("published_url") or ""))
-            thumb_field = fields.get("thumbnail_url") or {}
-            thumb_url = str(
-                thumb_field.get("verified")
-                or thumb_field.get("rendered")
-                or ""
-            ).strip()
-            if not thumb_url and "youtube.com/embed/" in candidate_embed:
-                vid = candidate_embed.rstrip("/").split("/")[-1].split("?")[0]
-                thumb_url = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
-            return {
-                "has_real_embeddable_player": True,
-                "platform": str(rcpt.get("platform") or "youtube"),
-                "embed_url": candidate_embed.strip(),
-                "watch_url": watch_url or candidate_embed.strip(),
-                "thumbnail_url": thumb_url,
-                "published_at": str(rcpt.get("published_at") or "2026-12-25T00:00:00Z"),
-                "external_id": rcpt.get("external_id"),
-                "downgrade_reason": None,
-            }
-
-        # 2. Derive real embed URL ONLY from verified YouTube / Vimeo watch URL
-        pub_url = clean_external_url(str(rcpt.get("published_url") or ""))
-        if pub_url:
-            parsed = urlparse(pub_url)
-            host = (parsed.hostname or "").lower()
-            vid = ""
-            if host in {"www.youtube.com", "youtube.com"} and parsed.path == "/watch":
-                vid = (parse_qs(parsed.query).get("v") or [""])[0]
-            elif host == "youtu.be" and parsed.path.strip("/"):
-                vid = parsed.path.strip("/").split("/")[0]
-            if vid:
-                return {
-                    "has_real_embeddable_player": True,
-                    "platform": "youtube",
-                    "embed_url": f"https://www.youtube.com/embed/{vid}",
-                    "watch_url": f"https://www.youtube.com/watch?v={vid}",
-                    "thumbnail_url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-                    "published_at": str(rcpt.get("published_at") or "2026-12-25T00:00:00Z"),
-                    "external_id": vid,
-                    "downgrade_reason": None,
-                }
-
-    platforms = sorted({str(r.get("platform") or "unknown") for r in receipts})
-    reason = (
-        f"Published only to non-embeddable platform(s) ({', '.join(platforms) or 'none'}); "
-        "no verified public embed iframe or native <video> source exists, so structured data "
-        "honestly downgrades from VideoObject to TechArticle."
-    )
-    published_at = next(
-        (str(r["published_at"]) for r in receipts if r.get("published_at")),
-        "2026-12-25T00:00:00Z",
-    )
-    return {
-        "has_real_embeddable_player": False,
-        "platform": platforms[0] if platforms else "closed_platform",
-        "embed_url": None,
-        "watch_url": None,
-        "thumbnail_url": None,
-        "published_at": published_at,
-        "external_id": receipts[0].get("external_id") if receipts else None,
-        "downgrade_reason": reason,
-    }
-
-
-def _validate_vdm_payload(payload: dict[str, Any], source_name: str) -> None:
-    """Validate VDM v1 contract using local_validator when available plus core structural checks."""
-    if payload.get("schema_version") != "video_distribution_metadata.v1":
-        raise ValueError(f"{source_name}: invalid schema_version={payload.get('schema_version')!r}")
-    for key in ("content_id", "edition_id", "cut_id", "locale", "duration_ms", "title"):
-        if not payload.get(key):
-            raise ValueError(f"{source_name}: missing required field '{key}'")
-    try:
-        from local_validator.models import Severity, validate_video_distribution_metadata
-
-        findings = validate_video_distribution_metadata(payload)
-        blocks = [f for f in findings if f.severity == Severity.BLOCK]
-        if blocks:
-            raise ValueError(f"{source_name}: VDM v1 contract blocked: {blocks[0].message}")
-    except ImportError:
-        pass
-
-
-def prepare_video_companion_pages(
+def prepare_video_pages_from_catalog(
     *,
-    vdm_dir: Path | None,
-    receipt_dir: Path | None,
     repo_root: Path,
     git_map: dict[str, str],
+    catalog_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Consume VideoDistributionMetadata v1 + PublicationReceipt JSONs and emit bilingual video pages."""
-    resolved_vdm_dir = vdm_dir if (vdm_dir and vdm_dir.is_dir()) else DEFAULT_VDM_DIR
-    resolved_receipt_dir = receipt_dir if (receipt_dir and receipt_dir.is_dir()) else DEFAULT_RECEIPT_DIR
+    """Build bilingual video pages from the clean public YAML catalog (no full transcripts)."""
+    resolved_catalog = (
+        catalog_path.resolve()
+        if catalog_path is not None
+        else (repo_root / "content-meta" / "videos" / "catalog.yaml").resolve()
+    )
+    if not resolved_catalog.is_file():
+        raise FileNotFoundError(f"Video catalog not found: {resolved_catalog}")
 
-    by_content_vdm: dict[str, dict[str, dict[str, Any]]] = {}
-    vdm_lastmod: dict[str, str] = {}
+    payload = yaml.safe_load(resolved_catalog.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("videos"), list):
+        raise ValueError(f"{resolved_catalog}: expected top-level mapping with 'videos' list")
 
-    if resolved_vdm_dir.is_dir():
-        for json_file in sorted(resolved_vdm_dir.glob("*.json")):
-            payload = json.loads(json_file.read_text(encoding="utf-8"))
-            _validate_vdm_payload(payload, json_file.name)
-            cid = str(payload["content_id"])
-            lang_key = "en" if str(payload["locale"]).lower().startswith("en") else "zh"
-            by_content_vdm.setdefault(cid, {})[lang_key] = payload
-            try:
-                rel = json_file.resolve().relative_to(repo_root.resolve()).as_posix()
-                vdm_lastmod[cid] = resolve_file_lastmod(repo_root, rel, git_map)
-            except ValueError:
-                dt = datetime.fromtimestamp(json_file.stat().st_mtime, tz=timezone.utc)
-                vdm_lastmod[cid] = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-    receipts_by_content: dict[str, list[dict[str, Any]]] = {}
-    if resolved_receipt_dir.is_dir():
-        for json_file in sorted(resolved_receipt_dir.glob("*.json")):
-            rcpt = json.loads(json_file.read_text(encoding="utf-8"))
-            if rcpt.get("schema_version") != "publication_receipt.v1":
-                raise ValueError(f"{json_file.name}: invalid publication receipt schema_version")
-            cid = str(rcpt["content_id"])
-            receipts_by_content.setdefault(cid, []).append(rcpt)
+    try:
+        rel_catalog = resolved_catalog.relative_to(repo_root.resolve()).as_posix()
+        catalog_lastmod = resolve_file_lastmod(repo_root, rel_catalog, git_map)
+    except ValueError:
+        dt = datetime.fromtimestamp(resolved_catalog.stat().st_mtime, tz=timezone.utc)
+        catalog_lastmod = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     zh_videos: list[dict[str, Any]] = []
     en_videos: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
 
-    for slug in sorted(by_content_vdm.keys()):
-        editions = by_content_vdm[slug]
-        receipts = receipts_by_content.get(slug, [])
-        embed_info = resolve_embed_from_receipts(receipts)
-        schema_type = "VideoObject" if embed_info["has_real_embeddable_player"] else "TechArticle"
+    for raw_item in payload["videos"]:
+        if not isinstance(raw_item, dict):
+            raise ValueError(f"{resolved_catalog}: each video entry must be a mapping")
+        slug = str(raw_item.get("slug") or "").strip()
+        if not slug or slug in seen_slugs:
+            raise ValueError(f"{resolved_catalog}: missing or duplicate slug {slug!r}")
+        seen_slugs.add(slug)
 
-        for lang_key, bucket in (("zh", zh_videos), ("en", en_videos)):
-            vdm = editions.get(lang_key) or next(iter(editions.values()))
-            # Build chapters with ?t=<sec> anchors
+        featured_on_root = bool(raw_item.get("featured_on_root", False))
+        published_at = str(raw_item.get("published_at") or catalog_lastmod).strip()
+        duration_sec = int(raw_item.get("duration_sec") or 0)
+        if duration_sec <= 0:
+            raise ValueError(f"{slug}: duration_sec must be > 0")
+        aspect_ratio = str(raw_item.get("aspect_ratio") or "16:9").strip()
+        tags = [str(t).strip() for t in (raw_item.get("tags") or []) if str(t).strip()]
+
+        zh_spec = raw_item.get("zh") or {}
+        en_spec = raw_item.get("en") or {}
+        if not isinstance(zh_spec, dict) or not isinstance(en_spec, dict):
+            raise ValueError(f"{slug}: both 'zh' and 'en' sections are required")
+
+        # Validate YouTube ID from EN spec (also gives a verified public thumbnail for both locales)
+        en_embed = en_spec.get("embed") or {}
+        if en_embed.get("platform") != "youtube":
+            raise ValueError(f"{slug}.en: embed.platform must be 'youtube'")
+        yt_id = _assert_not_placeholder_video_id(str(en_embed.get("youtube_id") or ""), f"{slug}.en")
+        shared_thumb_url = f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"
+
+        # Validate Bilibili BVID from ZH spec
+        zh_embed = zh_spec.get("embed") or {}
+        if zh_embed.get("platform") != "bilibili":
+            raise ValueError(f"{slug}.zh: embed.platform must be 'bilibili'")
+        bvid = str(zh_embed.get("bvid") or "").strip()
+        if not re.match(r"^BV[0-9A-Za-z]{8,14}$", bvid):
+            raise ValueError(f"{slug}.zh: invalid Bilibili bvid {bvid!r}")
+
+        for lang_key, spec, bucket in (("zh", zh_spec, zh_videos), ("en", en_spec, en_videos)):
+            title = str(spec.get("title") or "").strip()
+            summary = str(spec.get("summary") or "").strip()
+            if not title or not summary:
+                raise ValueError(f"{slug}.{lang_key}: title and summary are required")
+
+            raw_links = spec.get("links") or []
+            if not raw_links:
+                raise ValueError(f"{slug}.{lang_key}: at least one public watch link is required")
+            platform_links: list[dict[str, str]] = []
+            for link in raw_links:
+                p_name = str(link.get("platform") or "").strip()
+                p_label = str(link.get("label") or p_name).strip()
+                p_url = _assert_clean_public_url(str(link.get("url") or ""), f"{slug}.{lang_key}.{p_name}")
+                platform_links.append({"platform": p_name, "label": p_label, "url": p_url})
+
+            if lang_key == "zh":
+                embed_platform = "bilibili"
+                embed_url = (
+                    f"https://player.bilibili.com/player.html?bvid={bvid}"
+                    "&page=1&high_quality=1&autoplay=0"
+                )
+                watch_url = f"https://www.bilibili.com/video/{bvid}/"
+            else:
+                embed_platform = "youtube"
+                embed_url = f"https://www.youtube-nocookie.com/embed/{yt_id}"
+                watch_url = platform_links[0]["url"]
+
             chapters_out: list[dict[str, Any]] = []
-            for ch in vdm.get("chapters") or []:
-                start_sec = int(ch["start_ms"]) // 1000
-                end_sec = int(ch["end_ms"]) // 1000
-                watch_jump = None
-                if embed_info["watch_url"] and "youtube.com/watch" in embed_info["watch_url"]:
-                    watch_jump = f"{embed_info['watch_url']}&t={start_sec}s"
+            for ch in spec.get("chapters") or []:
+                start_sec = int(ch["start_sec"])
+                end_sec = int(ch["end_sec"])
+                ch_title = str(ch["title"]).strip()
+                ch_summary = str(ch.get("summary") or "").strip()
+                ts_label = str(ch.get("timestamp") or _format_sec_timestamp(start_sec)).strip()
+                if lang_key == "zh":
+                    watch_jump = f"https://www.bilibili.com/video/{bvid}/?t={start_sec}"
+                else:
+                    watch_jump = f"https://www.youtube.com/watch?v={yt_id}&t={start_sec}s"
                 chapters_out.append(
                     {
-                        "title": ch["title"],
-                        "summary": ch.get("summary") or "",
-                        "start_ms": int(ch["start_ms"]),
-                        "end_ms": int(ch["end_ms"]),
+                        "title": ch_title,
+                        "summary": ch_summary,
                         "start_sec": start_sec,
                         "end_sec": end_sec,
-                        "timestamp": _format_sec_timestamp(start_sec),
-                        "anchor_href": f"?t={start_sec}#chapter-{start_sec}",
+                        "timestamp": ts_label,
+                        "anchor_href": f"#chapter-{start_sec}",
                         "watch_jump_url": watch_jump,
                     }
                 )
 
-            # Parse subtitle cues into cleaned transcript paragraphs
-            cues: list[dict[str, Any]] = []
-            for sub in vdm.get("subtitles") or []:
-                if sub.get("content"):
-                    cues = parse_srt_cues(str(sub["content"]))
-                    if cues:
-                        break
-            cleaned_transcript = " ".join(c["text"] for c in cues).strip()
-            if not cleaned_transcript:
-                cleaned_transcript = str(vdm.get("description") or "").strip()
+            if lang_key == "en":
+                en_blob = " ".join(
+                    [title, summary]
+                    + [c["title"] + " " + c["summary"] for c in chapters_out]
+                    + [l["platform"] + " " + l["label"] for l in platform_links]
+                )
+                if CJK_CHAR_RE.search(en_blob):
+                    raise ValueError(f"{slug}.en: Chinese text leakage detected in English video metadata")
 
-            receipt_platforms = [
+            bucket.append(
                 {
-                    "platform": str(r.get("platform") or ""),
-                    "slot_id": str(r.get("slot_id") or ""),
-                    "published_url": clean_external_url(str(r.get("published_url") or "")) or None,
-                    "published_at": r.get("published_at"),
+                    "slug": slug,
+                    "locale": "zh-CN" if lang_key == "zh" else "en",
+                    "featured_on_root": featured_on_root,
+                    "title": title,
+                    "description": summary,
+                    "duration_sec": duration_sec,
+                    "duration_ms": duration_sec * 1000,
+                    "duration_iso": _format_iso8601_duration(duration_sec),
+                    "duration_label": _format_sec_timestamp(duration_sec),
+                    "aspect_ratio": aspect_ratio,
+                    "tags": tags,
+                    "embed_platform": embed_platform,
+                    "embed_url": embed_url,
+                    "watch_url": watch_url,
+                    "thumbnail_url": shared_thumb_url,
+                    "platform_links": platform_links,
+                    "chapters": chapters_out,
+                    "has_real_embeddable_player": True,
+                    "schema_type": "VideoObject",
+                    "include_in_video_sitemap": True,
+                    "upload_date": published_at,
+                    "lastmod": published_at,
+                    "has_bilingual_twin": True,
                 }
-                for r in receipts
-            ]
-
-            lead_desc = str(vdm.get("description") or "").split("\n\n")[0].strip()
-            entry = {
-                "slug": slug,
-                "locale": "zh-CN" if lang_key == "zh" else "en",
-                "title": vdm["title"],
-                "description": lead_desc or vdm["title"],
-                "duration_ms": int(vdm["duration_ms"]),
-                "duration_iso": _format_iso8601_duration(int(vdm["duration_ms"])),
-                "duration_label": _format_sec_timestamp(int(vdm["duration_ms"]) // 1000),
-                "aspect_ratio": vdm.get("aspect_ratio", "16:9"),
-                "tags": list(vdm.get("tags") or []),
-                "source_provenance": vdm.get("source_provenance") or "source_analysis",
-                "manual_chapters_enabled": bool(vdm.get("manual_chapters_enabled")),
-                "chapters": chapters_out,
-                "transcript_cues": cues,
-                "cleaned_transcript": cleaned_transcript,
-                "has_real_embeddable_player": embed_info["has_real_embeddable_player"],
-                "schema_type": schema_type,
-                "include_in_video_sitemap": embed_info["has_real_embeddable_player"],
-                "embed_url": embed_info["embed_url"],
-                "watch_url": embed_info["watch_url"],
-                "thumbnail_url": embed_info["thumbnail_url"],
-                "upload_date": embed_info["published_at"],
-                "downgrade_reason": embed_info["downgrade_reason"],
-                "receipts": receipt_platforms,
-                "lastmod": vdm_lastmod.get(slug, embed_info["published_at"]),
-                "has_bilingual_twin": True,
-            }
-            bucket.append(entry)
+            )
 
     return {
         "zh_videos": zh_videos,
         "en_videos": en_videos,
         "stats": {
-            "total_works": len(by_content_vdm),
-            "embeddable_video_object_count": sum(
-                1 for v in zh_videos if v["has_real_embeddable_player"]
-            ),
-            "honest_tech_article_downgrade_count": sum(
-                1 for v in zh_videos if not v["has_real_embeddable_player"]
-            ),
+            "total_works": len(zh_videos),
+            "featured_on_root_count": sum(1 for v in zh_videos if v["featured_on_root"]),
+            "zh_embeddable_count": sum(1 for v in zh_videos if v["has_real_embeddable_player"]),
+            "en_embeddable_count": sum(1 for v in en_videos if v["has_real_embeddable_player"]),
         },
     }
 
@@ -1445,8 +1399,7 @@ def prepare_site_content(
     repo_root: Path = DEFAULT_REPO_ROOT,
     *,
     out_dir: Path | None = None,
-    vdm_dir: Path | None = None,
-    receipt_dir: Path | None = None,
+    video_catalog: Path | None = None,
 ) -> dict[str, Any]:
     """Generate all deterministic JSON bundles consumed by the Astro static site."""
     resolved_root = repo_root.expanduser().resolve()
@@ -1455,7 +1408,8 @@ def prepare_site_content(
 
     meta_dir = resolved_root / "content-meta"
     entities = yaml.safe_load((meta_dir / "entities.yaml").read_text(encoding="utf-8"))
-    profiles = yaml.safe_load((meta_dir / "profiles.yaml").read_text(encoding="utf-8"))
+    raw_profiles = yaml.safe_load((meta_dir / "profiles.yaml").read_text(encoding="utf-8"))
+    profiles = sanitize_public_profiles(raw_profiles)
     topics = yaml.safe_load((meta_dir / "topics.yaml").read_text(encoding="utf-8"))
     routes = yaml.safe_load((meta_dir / "routes.yaml").read_text(encoding="utf-8"))
 
@@ -1527,12 +1481,11 @@ def prepare_site_content(
     # 2. Interview knowledge base
     interview_bundle = prepare_interview_pages(resolved_root, routes, git_map)
 
-    # 3. Video companion pages
-    video_bundle = prepare_video_companion_pages(
-        vdm_dir=vdm_dir,
-        receipt_dir=receipt_dir,
+    # 3. Bilingual video pages from public catalog.yaml
+    video_bundle = prepare_video_pages_from_catalog(
         repo_root=resolved_root,
         git_map=git_map,
+        catalog_path=video_catalog,
     )
 
     # 4. Site metadata & entity/profile/topic catalog
@@ -1593,21 +1546,15 @@ def prepare_site_content(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Prepare sidecar metadata, AST-split weekly subpages, interview pages, and video companion data for Astro."
+        description="Prepare sidecar metadata, AST-split weekly subpages, interview pages, and bilingual video data for Astro."
     )
     parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
     parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument(
-        "--vdm-dir",
+        "--video-catalog",
         type=Path,
         default=None,
-        help="Directory of VideoDistributionMetadata v1 JSON files (defaults to built-in fixtures).",
-    )
-    parser.add_argument(
-        "--receipt-dir",
-        type=Path,
-        default=None,
-        help="Directory of PublicationReceipt v1 JSON files (defaults to built-in fixtures).",
+        help="Path to public bilingual video catalog YAML (defaults to content-meta/videos/catalog.yaml).",
     )
     return parser.parse_args(argv)
 
@@ -1617,8 +1564,7 @@ def main(argv: list[str] | None = None) -> int:
     summary = prepare_site_content(
         repo_root=args.repo_root,
         out_dir=args.out_dir,
-        vdm_dir=args.vdm_dir,
-        receipt_dir=args.receipt_dir,
+        video_catalog=args.video_catalog,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
