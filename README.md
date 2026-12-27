@@ -372,7 +372,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 | [**2.0 Embedding模型**](./2.0%20Embedding模型/2.Embedding模型.md) | 11+ 系列 | 文本/多语言/多模态向量表示、Reranker 重排序、Meta/Late-Chunking 分块与 MTEB 评测 | BGE、GTE、Qwen3-Embedding、Jina Reranker、Mixedbread、GritLM |
 | [**2.1 LLM训练框架**](./2.1%20LLM训练框架/2.大模型训练框架.md) | <!-- AUTO:COUNT_ZH:2.1 -->33 条<!-- /AUTO:COUNT_ZH:2.1 --> | 预训练/SFT/PEFT、超大规模分布式训练、显存优化器、数据构造与实验监控平台 | LLaMA-Factory、ms-swift、Unsloth、Megatron-LM、DeepSpeed、VeOmni、SwanLab |
 | [**2.2 LLM推理框架+部署**](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) | <!-- AUTO:COUNT_ZH:2.2 -->81 条<!-- /AUTO:COUNT_ZH:2.2 --> | 高吞吐推理引擎、KV Cache/投机解码加速、端侧本地运行、GPU 集群调度与统一 API 网关 | vLLM、SGLang、LMDeploy、Ollama、LiteLLM、GPUStack、DeepInfer、MFlashKV |
-| [**2.3 LLM评估框架**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_ZH:2.3 -->86 条<!-- /AUTO:COUNT_ZH:2.3 --> | 通用/RAG/Agent/终端/三维物理多模态基准评测、可观测性与 PII 安全合规检测 | OpenCompass、EvalScope、RAGas、DeepEval、Presidio、PhysCapBench、gBench |
+| [**2.3 LLM评估框架**](./2.3%20LLM评估框架/2.LLM模型评估.md) | <!-- AUTO:COUNT_ZH:2.3 -->85 条<!-- /AUTO:COUNT_ZH:2.3 --> | 通用/RAG/Agent/终端/三维物理多模态基准评测、可观测性与 PII 安全合规检测 | OpenCompass、EvalScope、RAGas、DeepEval、Presidio、PhysCapBench、gBench |
 | [**2.4 RLHF**](./2.4%20RLHF/2.RLHF.md) | 6+ 对齐栈 | 人类偏好对齐、PPO/DPO/GRPO 强化学习后训练管线、奖励建模与世界偏好模型 | TRL、OpenRLHF、veRL、EasyR1、WorldPM |
 
 **[⬆ 返回目录](#目录)**
@@ -385,7 +385,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 | 模块入口 | 规模 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |
-| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->417 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台<br/>子专题：[3.2.1 编程](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) · [3.2.2 GUI/浏览器](./3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md) · [3.2.3 多智能体](./3.2%20Agent/3.2.3%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C.md) · [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) · [3.2.5 记忆/基础设施](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) · [3.2.6 研究/数据分析](./3.2%20Agent/3.2.6%20%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90Agent.md) · [3.2.7 企业办公](./3.2%20Agent/3.2.7%20%E4%BC%81%E4%B8%9A%E5%8A%9E%E5%85%AC%E5%9E%82%E7%9B%B4Agent.md) · [3.2.8 通用/个人助理](./3.2%20Agent/3.2.8%20%E9%80%9A%E7%94%A8%E8%87%AA%E4%B8%BB%E4%B8%8E%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86Agent.md) | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
+| [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->416 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台<br/>子专题：[3.2.1 编程](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) · [3.2.2 GUI/浏览器](./3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md) · [3.2.3 多智能体](./3.2%20Agent/3.2.3%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C.md) · [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) · [3.2.5 记忆/基础设施](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) · [3.2.6 研究/数据分析](./3.2%20Agent/3.2.6%20%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90Agent.md) · [3.2.7 企业办公](./3.2%20Agent/3.2.7%20%E4%BC%81%E4%B8%9A%E5%8A%9E%E5%85%AC%E5%9E%82%E7%9B%B4Agent.md) · [3.2.8 通用/个人助理](./3.2%20Agent/3.2.8%20%E9%80%9A%E7%94%A8%E8%87%AA%E4%B8%BB%E4%B8%8E%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86Agent.md) | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
 | [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->31 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
 | [**11.Skills**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_ZH:11.skills -->45 条<!-- /AUTO:COUNT_ZH:11.skills --> | `SKILL.md` 编写规范、跨 Coding Agent 技能复用、开源技能市场与科研/媒体垂直技能包 | Anthropic Skills 指南、Superpowers、Hugging Face Skills、ReelCue、SkillHubs |
 | [**3.1 RAG+workflow**](./3.1%20RAG+workflow/3.RAG+workflow.md) | <!-- AUTO:COUNT_ZH:3.1 -->32 条<!-- /AUTO:COUNT_ZH:3.1 --> | 企业级知识库问答、可视化工作流编排、高精度文档解析与全链路可观测性平台 | Dify、RAGFlow、FastGPT、MaxKB、AnythingLLM、n8n、Langfuse |
@@ -403,7 +403,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
   <img src="./picture/banners/pillar-03-apps-zh.png" alt="模块 03：AI 应用、产品与开源项目推荐" width="100%" />
 </p>
 
-> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->267 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->187 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->43 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
+> 本模块覆盖 **4.AI 应用**（<!-- AUTO:COUNT_ZH:4.apps -->267 条<!-- /AUTO:COUNT_ZH:4.apps -->）、**5.AI 产品**（<!-- AUTO:COUNT_ZH:5.products -->186 条<!-- /AUTO:COUNT_ZH:5.products -->）与 **7.AI 项目推荐**（<!-- AUTO:COUNT_ZH:7.projects -->43 条<!-- /AUTO:COUNT_ZH:7.projects -->），按真实业务子赛道拆分直达：
 
 | 细分赛道与直达入口 | 所属专题 | 核心覆盖 | 代表项目 / 前沿精选 |
 | --- | --- | --- | --- |

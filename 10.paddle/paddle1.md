@@ -46,22 +46,11 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 24. BML-IDE
 25. 云上飞桨（PaddleCloud）
 26. 8.VisualDL
-27. [PaddleOCR – 面向大模型时代的全局文档解析与多语种通用 OCR 开源引擎](#curated-2026-paddle1-paddleocr)
-28. [Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型](#curated-2026-paddle1-unlimited-ocr)
-29. [PaddlePaddle（飞桨核心框架） – 动静统一、训推一体与多芯适配的产业级开源深度学习核心框架](#curated-2026-paddle1-paddlepaddle)
-30. [PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库](#curated-2026-paddle1-paddleformers)
-31. [PaddleSpeech – 覆盖流式语音识别、语音合成与音频理解的飞桨一站式开源语音套件](#curated-2026-paddle1-paddlespeech)
-32. [PaddleX – 整合 200+ 飞桨模型与 33 条产线的多硬件低代码全流程开发工具](#curated-2026-paddle1-paddlex)
-33. [Unlimited-SVG – 仅 0.5B 激活参数即可将任意图像精准重绘为可编辑 SVG 的多模态模型](#curated-2026-paddle1-unlimited-svg)
-34. [ERNIE-Image – 擅长长文本渲染与结构化版式生成的 8B 单流 DiT 文生图开源大模型](#curated-2026-paddle1-ernie-image)
-35. [PaddleDetection – 覆盖目标检测、实例分割、多目标跟踪与关键点识别的飞桨端到端视觉检测套件](#curated-2026-paddle1-paddledetection)
-36. [PaddleSeg – 内置 45+ 算法覆盖语义分割、全景分割、交互分割与抠图的飞桨图像分割套件](#curated-2026-paddle1-paddleseg)
-37. [PaddleClas – 涵盖产业骨干网络、PP-ShiTuV2 图像识别与实用分类模型的飞桨视觉识别套件](#curated-2026-paddle1-paddleclas)
-38. [PARL（飞桨强化学习框架） – 支持千核 CPU 与多卡 GPU 高并发采样的飞桨分布式强化学习框架与算法库](#curated-2026-paddle1-parl)
-39. [PaddleHelix（螺旋桨生物计算） – 覆盖全原子生物分子结构预测（HelixFold3）与药物研发的飞桨生物计算工具集](#curated-2026-paddle1-paddlehelix)
-40. [PaddleMIX – 融合多模态理解大模型、PPDiffusers 扩散生成与 Fast-Diffusers 加速的飞桨多模态套件](#curated-2026-paddle1-paddlemix)
-41. [PaddleYOLO – 一站式汇聚 PP-YOLOE+、RT-DETR 与全系列 YOLO 检测模型的飞桨专用模型库](#curated-2026-paddle1-paddleyolo)
-42. [PaddleTS – 覆盖预测、异常检测、分类与自动调优的飞桨深度时间序列建模 Python 工具库](#curated-2026-paddle1-paddlets)
+27. [Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型](#curated-2026-paddle1-unlimited-ocr)
+28. [PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库](#curated-2026-paddle1-paddleformers)
+29. [Unlimited-SVG – 仅 0.5B 激活参数即可将任意图像精准重绘为可编辑 SVG 的多模态模型](#curated-2026-paddle1-unlimited-svg)
+30. [ERNIE-Image – 擅长长文本渲染与结构化版式生成的 8B 单流 DiT 文生图开源大模型](#curated-2026-paddle1-ernie-image)
+31. [PaddleHelix（螺旋桨生物计算） – 覆盖全原子生物分子结构预测（HelixFold3）与药物研发的飞桨生物计算工具集](#curated-2026-paddle1-paddlehelix)
 
 # 0.百度客户案例(落地应用)
 
@@ -248,7 +237,6 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 - [PaddleNLP Datasets API-2](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/docs/datasets.md)
 - [ERNIE 中文词表制作](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/model_zoo/ernie-1.0/vocab#2-%E5%85%A8%E5%AD%97%E7%AC%A6%E4%B8%AD%E6%96%87%E8%AF%8D%E8%A1%A8%E5%88%B6%E4%BD%9C)
 - [OpenWebText2](https://openwebtext2.readthedocs.io/en/latest/replication/)
-
 
 
 # 2. ERNIE
@@ -481,8 +469,6 @@ PaddleNLP主要基于**深度学习框架PaddlePaddle**。其核心技术原理�
 *   **智能问答系统**: 支撑对用户问题的语义理解和答案抽取。
 *   **信息抽取**: 自动化地从文本中识别和提取关键信息，例如命名实体识别、关系抽取、事件抽取。
 *   **文本分析与处理**: 广泛应用于情感分析、文本分类、语义匹配等各种NLP任务中。
-
-
 
 
 - [！PaddleNLP解语（Text to Knowledge）](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/examples/text_to_knowledge)
@@ -730,8 +716,6 @@ Label Studio基于Python开发，核心架构包括一个后端服务和一个�
 *   **数据质量验证：** 作为AI模型输出结果的验证工具，确保数据标注的准确性和一致性。
 
 
-
-
 - [Label Studio 文档 — Label Studio 入门](https://labelstud.io/guide/index.html#Quick-start)
 - [Label Studio – Open Source Data Labeling](https://labelstud.io/)
 - [heartexlabs/labelImg: 🖍️ LabelImg is a graphical image annotation tool and label object bounding boxes in images](https://github.com/heartexlabs/labelImg)
@@ -767,7 +751,6 @@ Label Studio ML Backend 的核心技术原理是基于一套标准的 API 接口
 *   **降低标注成本:** 自动化和智能化标注流程，减少对大量人工标注的依赖，从而降低项目成本。
 
 
-
 - [重要：使用 Label Studio 的 machine learning backend 进行辅助标注和训练 | OpenBayes 贝式计算](https://openbayes.com/docs/tutorials/use-label-studio-ml-backend-with-uie/)
 
 
@@ -797,7 +780,6 @@ PaddleLabel是一个基于飞桨（PaddlePaddle）的智能标注工具，旨在
     *   **手术规划与导航**: 为术前规划提供精确的3D解剖结构分割，辅助手术的精准实施。
     *   **医学研究**: 为医学影像组学、疾病机制研究提供高质量的分割数据。
     *   **临床教学**: 用于展示和学习人体解剖结构及病变特征。
-
 
 
 - [PaddleCV-SIG/PaddleLabel: An effective and flexible tool for data annotation](https://github.com/PaddleCV-SIG/PaddleLabel)
@@ -891,7 +873,6 @@ Doccano通常基于Python开发，并采用Web技术栈构建，提供前后端�
 ## 云上飞桨（PaddleCloud）
 
 
-
 - [飞桨PaddlePaddle-源于产业实践的开源深度学习平台](https://www.paddlepaddle.org.cn/paddle/paddlecloud)
 - [PaddleCloud：Docker 化部署和 Kubernetes 集群部署](https://github.com/PaddlePaddle/PaddleCloud)
 
@@ -932,48 +913,12 @@ VisualDL 的核心技术原理是数据日志记录与前端可视化渲染。
 *   **团队协作与结果分享**: 方便团队成员之间共享训练结果、模型结构和分析报告，促进合作与交流。
 
 
-
 - [模型可视化-使用文档-PaddlePaddle深度学习平台](https://www.paddlepaddle.org.cn/documentation/docs/zh/guides/advanced/visualdl_usage_cn.html)
 - [VisualDL/README_CN.md at develop · PaddlePaddle/VisualDL](https://github.com/PaddlePaddle/VisualDL/blob/develop/docs/components/README_CN.md)
 - [VisualDL/README_CN.md at develop · PaddlePaddle/VisualDL](https://github.com/PaddlePaddle/VisualDL/blob/develop/docs/README_CN.md)
 - [VisualDL](https://github.com/PaddlePaddle/VisualDL/blob/develop/README_CN.md)
 - [动态图模型](https://github.com/PaddlePaddle/VisualDL/blob/develop/docs/components/README_CN.md#graph--%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84%E7%BB%84%E4%BB%B6)
 - [性能分析展示](https://github.com/PaddlePaddle/VisualDL/blob/develop/docs/components/profiler/README_CN.md)
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddleocr"></a>
-## PaddleOCR – 面向大模型时代的全局文档解析与多语种通用 OCR 开源引擎
-
-#### 简介
-
-PaddleOCR 是百度飞桨开源的旗舰级文字识别与智能文档解析套件，可将 PDF 与图像高精度转化为大模型友好的 Markdown 或 JSON 结构化数据。套件集成 0.9B 文档视觉语言模型 PaddleOCR-VL-1.8、细粒度版面产线 PP-StructureV3 与多语种 PP-OCRv6，深度接入主流 AI 应用生态并支持多芯一键部署。
-
-#### 核心功能
-
-- **超轻量高精度文档 VLM（PaddleOCR-VL-1.8）**：以 0.9B 紧凑参数结合 PP-DocLayoutV4 四边形版面分析与单次前向形变矫正，实现跨页复杂文档高精度结构化解析。
-- **细粒度坐标级文档转换（PP-StructureV3）**：面向需要精确位置溯源的场景，输出包含单元格坐标与文本块坐标的结构化 Markdown 与 JSON 数据。
-- **百余语种与少数民族文字覆盖**：支持 100 多种语言识别，其中 PP-OCRv6 单模型统一支持中英日及 46 种拉丁语系语言，VL-1.8 率先支持藏、维、哈、蒙、壮、白、彝、朝 8 种少数民族文字。
-- **AI Agent 与 RAG 生态深度集成**：天然适配 Dify、RAGFlow、Pathway 与 Cherry Studio，可作为大模型微调与知识库构建的高质量文档数据飞轮。
-- **全平台多硬件高效推理部署**：支持 Linux、Windows、macOS 系统，覆盖 NVIDIA GPU、Intel CPU、昆仑芯 XPU、昇腾 NPU 等多种算力后端。
-
-#### 技术原理
-
-形成“文档 VLM + 模块化产线”双轨架构：PaddleOCR-VL 将 PP-DocLayoutV4 四边形版面检测与形变矫正融入轻量 VLM 实现多页后处理；PP-OCRv6 与 PP-StructureV3 依托飞桨优化轻量检测识别与表格模块，兼顾高吞吐与精确坐标输出。
-
-#### 应用场景
-
-- **企业 RAG 与知识库文档入库**：批量将研报、合同、手册与扫描 PDF 解析为结构保真的 Markdown/JSON，显著提升下游大模型检索与问答准确率。
-- **跨境多语种与民族古籍文献数字化**：利用统一多语种模型与 8 种少数民族文字能力，高效处理多语票据、国际单证与特色文献归档。
-- **自然场景与工业边缘文字识别**：面向证件卡证、街景招牌、物流面单与工业铭牌，在 CPU 或边缘加速卡上实现高速实时文字提取。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。支持 Python 3.9–3.13 环境，可通过 `pip` 快速安装并一键调用命令行或 Python API；提供轻量 CPU 可运行模型及面向 GPU/XPU/NPU 的高性能部署方案，PaddleOCR-VL-1.8 权重同步托管于 Hugging Face 与飞桨生态平台。
-
-* 项目官网：https://www.paddleocr.com/
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleOCR
-
 ------------------------------------------------------------
 
 <a id="curated-2026-paddle1-unlimited-ocr"></a>
@@ -1005,41 +950,6 @@ Unlimited-OCR（已演进至 Unlimited OCR 2）是百度开源的超长文档一
 采用 MIT 开源协议。原生 Transformers 推理需 Python 3.10 与 PyTorch、Transformers 环境（官方测试环境为 NVIDIA A800-80GB）；生产高吞吐服务推荐使用仓库配套的 SGLang 定制 Wheel 及 PyMuPDF 进行 PDF 转图与页窗口调度，权重托管于 Hugging Face（`baidu/Unlimited-OCR-2`）与 ModelScope。
 
 * GitHub 仓库：https://github.com/baidu/Unlimited-OCR
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddlepaddle"></a>
-## PaddlePaddle（飞桨核心框架） – 动静统一、训推一体与多芯适配的产业级开源深度学习核心框架
-
-#### 简介
-
-PaddlePaddle（飞桨）是中国首个自主研发并自 2016 年起开源的产业级深度学习平台核心框架，现已迭代至 3.x 新一代架构（最新稳定版本 3.3）。框架源自大规模产业实践，围绕“动静统一自动并行、大模型训推一体、科学计算高阶微分、神经网络编译器与异构多芯统一适配”五大核心能力演进，向下抽象各类国内外计算芯片差异，向上支撑基础模型库、端到端开发套件与企业级 AI 工业化落地。
-
-#### 核心功能
-
-- **动静统一与自动并行**：仅需在单卡代码基础上补充极少量张量切分标注，框架即可自动搜索高效分布式并行策略，兼顾动态图灵活调试与静态图高性能执行。
-- **大模型训练与推理一体化**：在同一框架内无缝贯通大模型分布式训练与在线推理，实现代码复用与平滑衔接，降低全链路开发与维护开销。
-- **科学计算高阶自动微分**：原生支持高阶自动微分、复数运算、傅里叶变换与编译优化，显著加速微分方程求解及物理、气象、材料与生物等 AI4Science 研发。
-- **一体化神经网络编译器**：结合中间表示与图算融合优化，在保证生成式与科学计算模型计算灵活性的同时大幅降低底层性能调优成本。
-- **插件化异构多芯统一适配**：通过标准化硬件抽象接口屏蔽不同芯片软件栈差异，实现 NVIDIA GPU、昆仑芯、昇腾等多元异构硬件的解耦接入。
-
-#### 技术原理
-
-新一代 3.x 架构以统一中间表示（PIR）与动静统一编译器为基座，将动态图前端编程自动转换并下沉至静态图算子融合与自动并行代价搜索；通过插件化设备抽象层隔离底层算子与通信库差异，使同一套模型代码可在多卡集群与多种国产加速芯片间平滑迁移。
-
-#### 应用场景
-
-- **千亿级大语言与多模态模型全栈研发**：作为飞桨生态底座支撑 PaddleFormers、PaddleOCR、PaddleX 等套件的大规模预训练、微调与推理部署。
-- **AI for Science 科学计算建模**：面向流体力学、气象预报、分子动力学与材料仿真等场景，高效求解高维偏微分方程与复杂物理系统。
-- **信创与多芯异构企业 AI 中台建设**：借助标准化硬件插件机制，在同一框架下统一调度英伟达与多类国产 AI 加速卡。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。支持通过官网快速安装指南以 pip、conda 或 Docker 方式在 Linux、Windows、macOS（CPU/GPU 及多种异构加速卡）部署，配套完善的中英文教程、API 参考文档与社区博客支持。
-
-* 项目官网：https://www.paddlepaddle.org.cn/
-* GitHub 仓库：https://github.com/PaddlePaddle/Paddle
-
 ------------------------------------------------------------
 
 <a id="curated-2026-paddle1-paddleformers"></a>
@@ -1072,74 +982,6 @@ PaddleFormers 是百度飞桨推出的大模型与视觉语言模型训练库，
 采用 Apache-2.0 开源协议。需 Python 3.10+ 与对应版本 PaddlePaddle 框架，支持 Linux 与 Windows 环境安装；提供针对 DeepSeek-V4、ERNIE-4.5 等重点模型的开箱最佳实践配置，轻量 LoRA 微调可在单卡/单机运行，全参超大规模 MoE 训练需多机多卡 GPU 或国产加速卡集群。
 
 * GitHub 仓库：https://github.com/PaddlePaddle/PaddleFormers
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddlespeech"></a>
-## PaddleSpeech – 覆盖流式语音识别、语音合成与音频理解的飞桨一站式开源语音套件
-
-#### 简介
-
-PaddleSpeech 是基于飞桨构建的开源语音与音频工具套件，曾获 NAACL 2022 Best Demo Award。套件统一覆盖语音识别（ASR）、语音合成（TTS）、语音翻译（ST）、标点恢复、声纹确认与关键词唤醒等核心任务，内置精细化中文文本前端规则，同时提供 CLI、HTTP 服务与生产级流式服务形态，广泛服务学术研究与工业语音落地。
-
-#### 核心功能
-
-- **全栈语音与音频核心任务覆盖**：一站式涵盖自监督语音表征、高精度语音识别、中英文及粤语语音合成、英中端到端语音翻译、标点恢复、声纹识别与关键词唤醒。
-- **生产级流式 ASR 与流式 TTS 系统**：内置低时延流式语音识别与流式语音合成服务架构，满足实时交互、字幕上屏与在线对话机器人需求。
-- **精细化中文规则文本前端**：自研面向中文语境的文本正则化（TN）与字素到音素转换（G2P）模块，准确处理数字日期、多音字、连读变调及中英混读场景。
-- **开箱即用的 CLI 与多形态服务接口**：提供极简命令行工具一键体验各项语音能力，并内置标准 HTTP Server 与流式 WebSocket 服务快速接入业务系统。
-
-#### 技术原理
-
-依托飞桨深度学习框架封装端到端声学模型、神经声码器与语言模型管线：TTS 链路将规则驱动的中文文本前端与 FastSpeech2 等声学模型及高速声码器解耦串联；ASR 与 ST 链路结合自监督预训练与流式分块注意力机制，在保障识别自然度与准确率的同时兼顾实时吞吐。
-
-#### 应用场景
-
-- **智能语音客服与实时会议转写**：组合流式 ASR 与自动标点恢复服务，将电话客服录音或实时会议音频低时延转写为带标点的可读文本。
-- **有声内容播报与中英混读配音**：利用带中文多音字与变调前端的流式 TTS，为新闻播报、教育课件与智能终端生成自然流畅的合成语音。
-- **智能硬件唤醒与声纹身份核验**：结合轻量级关键词唤醒与声纹确认模型，落地车载交互、智能家居控制与安全语音认证场景。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。支持 Python 3.8+ 及 Linux、Windows、macOS 系统，可通过 `pip` 安装 `paddlespeech` 与对应版本飞桨框架，一行 CLI 命令即可自动下载预训练模型体验推理，亦可按官方服务化文档快速部署本地流式语音接口。
-
-* 项目官网：https://paddlespeech.readthedocs.io/
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleSpeech
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddlex"></a>
-## PaddleX – 整合 200+ 飞桨模型与 33 条产线的多硬件低代码全流程开发工具
-
-#### 简介
-
-PaddleX（3.x）是基于飞桨 3.0 构建的产业级低代码 AI 全流程开发工具，将文档解析、OCR、目标检测、分割、语音与时序等领域的 200 余个模型整合为 33 条产线与 39 种模块。通过统一 Python API、命令行与云端零代码界面，开发者可一站式完成模型体验、微调、多模型串联编排到高性能及多硬件服务化部署。
-
-#### 核心功能
-
-- **33 条模型产线与 200+ 模型一键调用**：将通用 OCR、PP-StructureV3 文档解析、表格识别、文档翻译、目标检测、实例分割与时序分析封装为统一极简 Python 接口。
-- **多模型自由组合与特色大小模型联动**：支持将 39 种单功能模块灵活串联或并联（如 15 模型协同的复杂文档解析与结合文心大模型的 PP-ChatOCRv4 信息抽取），实现 1+1>2 效果。
-- **训推一体全流程与细粒度性能剖析**：全面适配飞桨 3.0 编译器训练与 PIR 中间表示，内置全产线逐层逐模块耗时 Benchmark 工具与标准化 Docker 服务化部署方案。
-- **广泛国内外芯片无缝切换**：统一支持英伟达 GPU（含 50 系）、英特尔 CPU、苹果 M 系列以及昇腾、昆仑芯、寒武纪、海光、燧原等多款国产芯片训练与推理。
-- **命令行与云端图形化低门槛体验**：同时提供本地 CLI/API 开发者工作流与 AI Studio 星河社区零代码图形产线，大幅缩短产业 AI 原型验证周期。
-
-#### 技术原理
-
-基于飞桨 3.0 的 PIR 中间表示与动静转换编译器重构底层训推链路，向上将不同视觉、文档与时序任务抽象为统一的产线配置与标准化预测接口（支持 Paddle Inference、ONNX Runtime 多推理后端及 Paddle2ONNX 导出），实现多卡多实例高稳定性 HTTP 服务化与端侧灵活交付。
-
-#### 应用场景
-
-- **企业级文档解析、翻译与关键信息抽取**：直接调用内置通用文档解析、PP-DocTranslation 与 PP-ChatOCRv4 产线，快速落地金融票据审核与复杂 PDF 翻译系统。
-- **制造业视觉检测与多任务流水线定制**：在标准目标检测、分割与分类产线上导入自有行业数据做低代码二次微调，并部署至产线 GPU 或国产加速卡。
-- **跨部门 AI 工程团队标准化交付**：统一不同算法方向的接口、配置与服务化容器规范，降低多模型组合项目的联调与运维复杂度。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。支持 Python 3.9–3.13 及 Linux、Windows、macOS 平台，需搭配飞桨框架 3.x 安装；支持从 AI Studio、ModelScope 等多平台自动拉取预训练模型，提供本地快速推理、高性能推理、开源 Docker 服务化部署及端侧部署完整文档。
-
-* 项目官网：https://paddlepaddle.github.io/PaddleX
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleX
-
 ------------------------------------------------------------
 
 <a id="curated-2026-paddle1-unlimited-svg"></a>
@@ -1204,137 +1046,6 @@ ERNIE-Image 是百度文心团队开源的高性能文生图大模型，采用�
 采用 Apache-2.0 开源协议。可在 24GB 显存的消费级 GPU 上运行，支持通过最新版 Hugging Face Diffusers（`ErnieImagePipeline`）快速调用，亦支持使用 SGLang 一键启动 `/v1/images/generations` 服务接口；权重托管于 Hugging Face（`baidu/ERNIE-Image` 与 `baidu/ERNIE-Image-Turbo`）。
 
 * GitHub 仓库：https://github.com/baidu/ERNIE-Image
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddledetection"></a>
-## PaddleDetection – 覆盖目标检测、实例分割、多目标跟踪与关键点识别的飞桨端到端视觉检测套件
-
-#### 简介
-
-PaddleDetection 是基于百度飞桨（PaddlePaddle）构建的产业级目标检测端到端开源开发套件，系统覆盖通用目标检测、小目标检测、旋转框检测、实例分割、多目标跟踪、人脸检测与 2D 人体骨骼关键点识别等核心任务。除丰富的学术前沿与产业自研模型库外，套件重点打造了 PP-YOLOE、PP-PicoDet、PP-Tracking、PP-TinyPose、PP-Human 与 PP-Vehicle 等特色工具与落地范例，并与低代码工具 PaddleX 深度打通。
-
-#### 核心功能
-
-- **覆盖广泛的产业级特色模型矩阵**：内置高精度通用检测 PP-YOLOE、旋转框检测 PP-YOLOE-R、小目标检测 PP-YOLOE-SOD、超轻量移动端 PP-PicoDet 以及实时关键点模型 PP-TinyPose。
-- **开箱即用的行业分析系统**：提供面向多目标跟踪的 PP-Tracking、实时行人分析工具 PP-Human（支持闯入、行为、属性与人流统计）和实时车辆分析工具 PP-Vehicle（支持车牌、车流、违章与属性分析）。
-- **模块化设计与全流程打通**：以配置化方式解耦骨干网络、特征金字塔、检测头与数据增强组件，完整打通数据准备、模型选型、训练压缩到服务端与端侧部署全链路。
-- **深度融合 PaddleX 低代码产线与多芯适配**：将目标检测、小目标检测与实例分割数十款模型整合为统一产线，支持极简 Python API 一键调用及英伟达 GPU、昆仑芯、昇腾、寒武纪与海光等多硬件无缝切换。
-
-#### 技术原理
-
-依托飞桨动静统一框架与 YAML 配置驱动的模块化注册机制，将多任务视觉检测算法抽象为可自由拼装的 Backbone、Neck、Head 与 PostProcess 组件；配合量化蒸馏压缩工具与 Paddle Inference / Paddle Lite 等多端推理引擎，实现从云端高吞吐服务到移动端毫秒级实时检测的一致性精度与性能表现。
-
-#### 应用场景
-
-- **智慧交通与安防视频分析**：直接复用 PP-Vehicle 与 PP-Human 产线快速落地车牌识别、违章抓拍、客流统计、区域闯入告警与多目标跨镜追踪。
-- **工业质检、遥感与航拍小目标检测**：结合 PP-YOLOE-R 旋转框检测与 PP-YOLOE-SOD 小目标检测方案精准识别电路板缺陷、航拍舰船与密集微小目标。
-- **移动端与边缘端实时视觉应用**：借助 PP-PicoDet 与 PP-TinyPose 在手机、嵌入式芯片或健身镜等低算力设备上实现高帧率目标检测与人体姿态估计。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。需预先安装适配硬件的 PaddlePaddle 框架，再克隆仓库或安装依赖即可按配置文件启动训练、评估与导出部署；也可通过飞桨低代码工具 PaddleX 的统一 Python API 或命令行一键调用其整合后的检测与实例分割产线。
-
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleDetection
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddleseg"></a>
-## PaddleSeg – 内置 45+ 算法覆盖语义分割、全景分割、交互分割与抠图的飞桨图像分割套件
-
-#### 简介
-
-PaddleSeg 是基于飞桨（PaddlePaddle）打造的端到端高性能图像分割开源开发套件，内置 45 种以上主流分割算法与 140 余个高质量预训练模型，全面覆盖语义分割、交互式分割、图像抠图（Image Matting）、全景分割、多标签分割以及 3D 医学分割与图像异常检测等任务。套件提供配置化驱动与 API 两种开发模式，打通数据标注、训练、量化蒸馏压缩到多端部署全流程，并已接入 PaddleX 低代码产线。
-
-#### 核心功能
-
-- **四大核心分割能力与丰富模型库**：涵盖 PP-LiteSeg、PP-MobileSeg、DeepLabV3+、OCRNet、SegFormer、MobileSAM 等 45+ 语义/全景/交互分割与抠图网络，以及 SFTPM 等图像异常检测算法。
-- **高性能多卡训练与量化压缩**：内置多进程异步 I/O、多卡并行训练与飞桨显存优化策略，并支持对 PP-LiteSeg、PP-MobileSeg、OCRNet、SegFormer-B0 等模型执行量化蒸馏压缩以加速部署。
-- **高度模块化与配置驱动扩展**：解耦数据预处理、骨干网络、分割头与损失函数组件，支持通过简单修改配置自由组合定制满足不同精度与时延预算的模型。
-- **接入 PaddleX 低代码与国产多硬件**：通过 PaddleX 将通用语义分割与异常检测模型整合为低代码产线，支持英伟达 GPU 及昆仑芯、昇腾、寒武纪、海光等主流国产算力无缝切换。
-
-#### 技术原理
-
-基于飞桨动态图开发与静态图导出机制构建模块化分割框架，结合多尺度特征融合解码器、轻量实时骨干设计（如 PP-LiteSeg/PP-MobileSeg 的高效上下文聚合模块）以及量化感知蒸馏压缩（ACT），在像素级密集预测任务中平衡高 mIoU 精度与边缘端实时推理速度。
-
-#### 应用场景
-
-- **工业表面缺陷检测与遥感地物解译**：应用高分辨率语义分割与异常检测算法自动定位制造瑕疵、道路裂缝、农田边界或遥感建筑分布。
-- **医疗影像病灶与器官分割**：依托多标签分割、3D 分割及 U-Net 家族网络辅助 CT、MRI 与病理切片中的精细区域勾画。
-- **视频会议人像抠图与交互式智能标注**：利用 Image Matting 与 MobileSAM 实现实时虚拟背景替换、电商商品抠图以及半自动像素级数据标注。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。安装 PaddlePaddle 后克隆仓库或通过 `pip install paddleseg` 即可按 YAML 配置文件与官方教程执行训练、压缩与端到端部署；如需低代码体验，也可直接通过 PaddleX Python API 一键调用语义分割与异常检测产线。
-
-* 项目官网：https://arxiv.org/abs/2101.06175
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleSeg
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddleclas"></a>
-## PaddleClas – 涵盖产业骨干网络、PP-ShiTuV2 图像识别与实用分类模型的飞桨视觉识别套件
-
-#### 简介
-
-PaddleClas 是飞桨面向工业界与学术界长期沉淀的开源图像分类、图像检索与视觉识别工具套件（最新正式大版本为 v2.6 系列并持续与 PaddleX 协同维护）。项目不仅汇集了大量前沿分类骨干网络与自研的 PP-HGNet、PP-LCNet 系列及 SSLD 半监督知识蒸馏方案，还推出了超轻量通用图像识别系统 PP-ShiTuV2、实用图像分类方案 PULC 以及人脸识别与多标签分类能力，助力视觉识别任务高效落地。
-
-#### 核心功能
-
-- **产业特色骨干与 SSLD 蒸馏体系**：自研并开源高精度骨干 PP-HGNet、移动端超轻量骨干 PP-LCNet/PP-LCNetv2 以及 SSLD 半监督知识蒸馏方案，在保持速度的同时显著提升分类精度。
-- **PP-ShiTuV2 超轻量图像识别系统**：集主体检测、特征提取（支持 CLIP 与轻量骨干）与向量检索库管理工具于一体，覆盖商品识别、垃圾分类、航拍识别等 20+ 业务场景并提供 Android 端侧 Demo。
-- **多标签分类、人脸识别与 PULC 实用方案**：覆盖通用单标签分类、多标签属性识别（如 PP-HGNetV2_ML）、人脸识别（MobileFaceNet/ResNet50_face）以及兼顾精度与速度的 PULC 产业分类范例。
-- **融合 PaddleX 低代码产线与多芯部署**：依托 PaddleX 将通用图像分类、多标签分类、通用图像识别与人脸识别近百个模型整合为 6 条产线，支持英伟达 GPU 与多款国产 AI 芯片无缝切换。
-
-#### 技术原理
-
-结合高效视觉骨干网络架构设计（针对 CPU/GPU 硬件特性优化卷积与算子排布）、半监督知识蒸馏与度量学习（Metric Learning）特征表征技术；在未知类别扩展的图像识别场景下，PP-ShiTuV2 采用“主体检测 + 特征嵌入 + 向量近邻检索”范式，使新增品类仅需更新特征库而无需重新训练模型。
-
-#### 应用场景
-
-- **智慧零售商品识别与拍照搜同款**：利用 PP-ShiTuV2 图像识别与库管理工具快速构建支持动态增删 SKU 的无人零售货柜与以图搜图系统。
-- **内容审核、工业分拣与多属性标注**：应用 PULC 与多标签分类模型自动识别车辆/行人属性、农作物病虫害、垃圾类别及图文违规内容。
-- **人脸核验与移动端视觉分类底座**：采用轻量级 PP-LCNet 或 MobileFaceNet 在手机、闸机与边缘摄像头上实现低延迟视觉分类与特征比对。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。需配合飞桨 PaddlePaddle 框架安装使用，既可克隆仓库按中文文档执行自定义分类/识别模型训练与部署，也可通过飞桨 PaddleX 的统一命令与 Python API 快速调用整合后的分类与识别产线。
-
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleClas
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-parl"></a>
-## PARL（飞桨强化学习框架） – 支持千核 CPU 与多卡 GPU 高并发采样的飞桨分布式强化学习框架与算法库
-
-#### 简介
-
-PARL（PaddlePaddle Reinforcement Learning）是百度飞桨开源的灵活、高效且面向大规模分布式训练的强化学习框架。项目以简洁的 `Model`、`Algorithm`、`Agent` 三层递归抽象清晰解耦网络定义、参数更新逻辑与环境交互流程，并创新提供单行装饰器 `@parl.remote_class` 实现的透明分布式并行架构，可轻松调度数千 CPU 采样节点与多 GPU 训练节点，同时稳定复现大量经典与前沿强化学习算法（含基于 GPU 的自动驾驶仿真强化学习方案 Waymax-RL）。
-
-#### 核心功能
-
-- **高可复现的经典与前沿 RL 算法库**：内置稳定复现众多具有影响力的离散/连续控制、多智能体与离线强化学习算法，并纳入面向 GPU 自动驾驶仿真的 Waymax-RL 实践。
-- **单行装饰器级大规模分布式并行**：通过 `@parl.remote_class` 与 `parl.connect()` 两个步骤即可将本地 Python 类无痛迁移至远端 CPU 集群并行执行，实现 Actor-Learner 异步解耦与千核级并发采样。
-- **三层清晰抽象与高组件复用性**：通过 `Model`（策略/价值前向网络）、`Algorithm`（梯度更新机制）与 `Agent`（环境数据桥接）抽象，只需替换前向网络即可直接复用既有算法至新任务。
-- **面向工程安全的集群通信说明**：官方文档与仓库同步提供 `xparl` 分布式集群部署、安全配置与多框架适配指南，便于大规模实验稳定运维。
-
-#### 技术原理
-
-核心采用解耦式三层抽象与分布式对象代理（xparl）：底层通过轻量 RPC 将标注 `@parl.remote_class` 的环境交互 Actor 实例调度至远端大规模 CPU 集群并行采集轨迹数据，本地或多卡 GPU 上的 Learner 节点则专注于高吞吐策略梯度更新，显著缩短仿真环境采样瓶颈导致的整体训练耗时。
-
-#### 应用场景
-
-- **自动驾驶仿真与机器人运动控制**：依托高并发仿真采样与 GPU-RL 加速能力（如 Waymax-RL），训练复杂决策规划与连续控制策略。
-- **游戏 AI、调度优化与推荐策略学习**：将已有 DQN、PPO、SAC、IMPALA 等成熟分布式算法快速迁移至物流调度、资源分配或复杂博弈环境。
-- **强化学习算法教学与大规模并行实验**：利用简洁清晰的 `Model/Algorithm/Agent` 模块边界快速实现新算法变体并在多机集群上开展消融验证。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。可通过 `pip install parl` 安装核心库与 `xparl` 分布式集群工具，结合官方中英文文档与仓库 `examples/` 下的完整算法范例快速开展单机或大规模多机分布式强化学习训练。
-
-* 项目官网：https://parl.readthedocs.io/
-* GitHub 仓库：https://github.com/PaddlePaddle/PARL
-
 ------------------------------------------------------------
 
 <a id="curated-2026-paddle1-paddlehelix"></a>
@@ -1367,103 +1078,6 @@ PaddleHelix（百度飞桨“螺旋桨”生物计算平台）是基于 PaddlePa
 
 * GitHub 仓库：https://github.com/PaddlePaddle/PaddleHelix
 * 螺旋桨在线预测平台：https://paddlehelix.baidu.com/app/all/helixfold3/forecast
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddlemix"></a>
-## PaddleMIX – 融合多模态理解大模型、PPDiffusers 扩散生成与 Fast-Diffusers 加速的飞桨多模态套件
-
-#### 简介
-
-PaddleMIX（Paddle Multimodal Integration and eXploration）是百度飞桨开源的一站式多模态大模型与扩散生成开发套件，系统整合了大规模视觉语言理解预训练模型、图像与视频扩散生成工具箱 PPDiffusers 以及多模态数据处理工具 DataCopilot。套件同步自研并开源了文档理解多模态大模型 PP-DocBee、通用可控视频生成模型 PP-VCtrl 与 Fast-Diffusers 推理加速工具包，全面支持端到端分布式训推落地。
-
-#### 核心功能
-
-- **前沿多模态理解模型库与高性能推理**：全面兼容 Qwen2/2.5-VL、DeepSeek-VL2、InternVL2 等主流多模态大模型，并开源自研端到端文档理解模型 PP-DocBee 与针对多模态模型的优化推理部署方案。
-- **PPDiffusers 生成生态与可控视频生成**：内置 PPDiffusers 扩散引擎，支持 FLUX、Stable Diffusion 3/3.5 与 ControlNet，并发布自研通用视频生成控制模型 PP-VCtrl 覆盖人物动画与视频编辑。
-- **Fast-Diffusers 扩散模型推理加速工具包**：集成 T-gate、PAB、TeaCache、TaylorSeer 及自研 SortBlock、CG-Taylor 等免训练（Training-Free）加速算法，以及 PCM、DMD2 时间步蒸馏方案（提供 FLUX-dev 4 步蒸馏模型），实现 2 倍以上端到端加速。
-- **DataCopilot 多模态数据治理**：配套多模态数据处理工具箱与自研数据质量标签模型 PP-InsCapTagger，可在保持模型精度前提下大幅精简冗余训练数据、提升预训练效率。
-
-#### 技术原理
-
-基于飞桨分布式训练框架与深度学习编译器构建，统一承载视觉语言对齐（ViT + LLM）与扩散生成（UNet/DiT + Flow Matching）两大多模态范式；在推理侧通过缓存复用、特征泰勒预测（TaylorSeer/CG-Taylor）与少步一致性蒸馏显著压缩扩散去噪步数和时延。
-
-#### 应用场景
-
-- **复杂图文文档理解与多模态问答**：基于 PP-DocBee 或 Qwen2.5-VL 方案构建面向财务报表、扫描合同、科研图表的高精度视觉文档解析系统。
-- **高效 AIGC 文生图与可控视频创作**：借助 PPDiffusers 与 Fast-Diffusers 加速工具低延迟部署 FLUX/SD3.5 图像生成，或结合 PP-VCtrl 开展人物动画与可控视频编辑。
-- **企业级多模态训练数据清洗与模型微调**：使用 DataCopilot 与 PP-InsCapTagger 自动化筛选高价值图文语料并执行高效分布式微调。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。克隆仓库后创建虚拟环境并按官方指南一键安装适配版本 PaddlePaddle 与依赖包，即可运行多模态理解微调、PPDiffusers 图像/视频生成以及 Fast-Diffusers 推理加速示例。
-
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleMIX
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddleyolo"></a>
-## PaddleYOLO – 一站式汇聚 PP-YOLOE+、RT-DETR 与全系列 YOLO 检测模型的飞桨专用模型库
-
-#### 简介
-
-PaddleYOLO 是百度飞桨基于 PaddleDetection 独立维护的 YOLO 系列目标检测专用开源模型库，专门收录并统一适配全谱系 YOLO 架构与实时检测器。由于开源协议隔离考量，仓库集中提供了 YOLOv3、PP-YOLO、PP-YOLOv2、PP-YOLOE、PP-YOLOE+、RT-DETR、YOLOX、RTMDet 以及 YOLOv5、YOLOv6、YOLOv7、YOLOv8、YOLOv10、YOLO11 等多代经典与主流 YOLO 模型的飞桨完整训练、评估、推理与导出实现。
-
-#### 核心功能
-
-- **全谱系 YOLO 与实时检测器一站式集合**：在单一代码库中统一实现 PP-YOLOE+、RT-DETR、YOLOv5/v6/v7/v8/v10/11、YOLOX、YOLOv5u/v7u、YOLOv6Lite 与 RTMDet 等十余个热门系列。
-- **统一配置驱动的训推评测流水线**：所有模型共享一致的 YAML 配置格式与 `tools/train.py`、`eval.py`、`infer.py` 命令脚本，支持单卡/多卡分布式训练、混合精度（`--amp`）与边训边评（`--eval`）。
-- **完善的 COCO 模型库与导出测速工具**：提供丰富的 COCO 预训练权重、逐类别 mAP 评估以及标准推理模型导出与端到端测速脚本。
-- **与 PaddleDetection 生态职责清晰互补**：将采用 GPL-3.0 许可的 YOLO 变体独立维护在 PaddleYOLO，而 Apache-2.0 许可的 PP-YOLO 系列最新特性亦在 PaddleDetection 同步优先演进。
-
-#### 技术原理
-
-沿用 PaddleDetection 的模块化配置引擎与飞桨动态图/静态图转换能力，统一封装不同版本 YOLO 家族的骨干网络、多尺度特征融合颈部、无锚框/有锚框检测头与标签分配策略（如 Task-Aligned Assigner、无 NMS 端到端检测等），方便在相同数据增强与评测基准下横向比较各代检测器的精度与帧率权衡。
-
-#### 应用场景
-
-- **飞桨生态内多代 YOLO 模型横向选型对比**：在自定义数据集上仅修改配置文件路径即可快速对比 PP-YOLOE+、RT-DETR 与 YOLOv8/v10/11 的精度与推理速度。
-- **实时目标检测快速迁移与工业部署**：复用丰富的 COCO 预训练权重执行混合精度微调，并一键导出静态图模型对接飞桨推理引擎部署。
-- **学术与工程 YOLO 改进实验基线**：依托统一规范的数据加载与评价脚本，快速验证自定义注意力模块、损失函数或轻量骨干的真实 mAP 提升。
-
-#### 开源与使用说明
-
-采用 GPL-3.0 开源协议（注意其强传染性许可与 Apache-2.0 协议的 PaddleDetection 有别，商用闭源项目请结合许可合规评估或优先选用 PaddleDetection 中的 Apache-2.0 模型）。需 Python 3.7+ 与 PaddlePaddle 2.4.2+ 环境，克隆仓库并 `pip install -r requirements.txt` 后即可按统一脚本启动训练与部署。
-
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleYOLO
-
-------------------------------------------------------------
-
-<a id="curated-2026-paddle1-paddlets"></a>
-## PaddleTS – 覆盖预测、异常检测、分类与自动调优的飞桨深度时间序列建模 Python 工具库
-
-#### 简介
-
-PaddleTS 是基于百度飞桨（PaddlePaddle）开发的易用且可扩展的深度时间序列建模开源 Python 库，面向领域专家与行业开发者提供涵盖统一时序数据结构（`TSDataset`）、探索性分析、数据转换、前沿深度模型、自动超参调优（AutoTS）与模型集成（Ensemble）的完整能力栈，覆盖时序预测、表征学习、异常检测与时序分类四大任务，并已与 PaddleX 低代码产线无缝融合。
-
-#### 核心功能
-
-- **紧跟前沿的深度时序模型矩阵**：内置 PatchTST、TimesNet、DLinear/NLinear/RLinear、Nonstationary、TiDE、TFT、SCINet、NBEATS、NHiTS、Informer 等预测模型，TS2Vec/CoST 表征模型，以及 AnomalyTransformer、USAD、MTAD_GAT 等异常检测与 CNN/InceptionTime 分类模型。
-- **统一时序数据结构与预处理分析算子**：通过 `TSDataset` 统一表达单目标/多目标及多类协变量，内置缺失值填充、异常值处理、归一化、时间协变量提取与统计摘要分析算子。
-- **AutoTS 自动调优与第三方生态集成**：内置支持多类超参数优化（HPO）算法的 AutoTS 模块和时序模型集成学习能力，并支持无缝集成 `scikit-learn` 与 `pyod` 等第三方机器学习库。
-- **接入 PaddleX 低代码与多芯硬件部署**：通过 PaddleX 将时序预测、异常检测与分类 13 款核心算法整合为 3 条产线，支持统一命令/API 一键调用及英伟达 GPU 与多款国产算力无缝切换。
-
-#### 技术原理
-
-构建在飞桨深度学习引擎之上，将时序滑窗切片、协变量对齐、训练回调、损失函数与 GPU 加速封装为统一抽象基类，使研发人员编写新时序网络时仅需聚焦网络前向结构本身；同时结合可插拔变换管道（Transform）与 HPO 自动调优器，形成从原始脏时序数据到高精度集成模型的自动化建模闭环。
-
-#### 应用场景
-
-- **能源电力、销量与云资源多变量预测**：应用 PatchTST、TimesNet、DLinear 或 TFT 融合已知未来协变量与历史观测，构建高精度多步预测服务。
-- **工业设备与运维监控无监督异常检测**：利用 AnomalyTransformer、USAD 或 MTAD_GAT 自动捕捉多传感器指标中的隐蔽异常波动与早期故障征兆。
-- **低代码时序分析与自动建模实验**：借助 AutoTS 自动超参寻优与 PaddleX 产线，让业务分析师或算法工程师快速交付可部署的时序预测与分类方案。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。需配合飞桨 PaddlePaddle 环境安装使用，既可作为 Python 库按官方教程灵活定制 `TSDataset`、深度模型与 AutoTS 调优流程，也可直接通过飞桨 PaddleX 的低代码产线一键体验时序预测、异常检测与分类任务。
-
-* GitHub 仓库：https://github.com/PaddlePaddle/PaddleTS
-
 ------------------------------------------------------------
 
 **[⬆ 返回README目录](../README.md#目录)**

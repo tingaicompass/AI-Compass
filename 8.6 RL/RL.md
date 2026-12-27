@@ -40,13 +40,12 @@
 29. [EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎](#curated-2026-envpool)
 30. [RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库](#curated-2026-rl-games)
 31. [PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库](#curated-2026-pufferlib)
-32. [OpenSpiel – Google DeepMind 开源的通用博弈强化学习、搜索与规划研究框架](#curated-2026-openspiel)
-33. [RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库](#curated-2026-rsl-rl)
-34. [Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集](#curated-2026-gymnasium-robotics)
-35. [skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库](#curated-2026-skrl)
-36. [JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库](#curated-2026-jaxmarl)
-37. [Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库](#curated-2026-unitree-rl-mjlab)
-38. [BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库](#curated-2026-benchmarl)
+32. [RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库](#curated-2026-rsl-rl)
+33. [Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集](#curated-2026-gymnasium-robotics)
+34. [skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库](#curated-2026-skrl)
+35. [JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库](#curated-2026-jaxmarl)
+36. [Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库](#curated-2026-unitree-rl-mjlab)
+37. [BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库](#curated-2026-benchmarl)
 
 # 强化学习库推荐
 
@@ -452,8 +451,6 @@ Unity ML-Agents的核心技术原理在于利用Unity引擎的强大模拟能力
 - [主页 · andyljones/reinforcement-learning-discord-wiki Wiki](https://github.com/andyljones/reinforcement-learning-discord-wiki/wiki)
 
 ------------------------------------------------------------
-
-
 
 
 # 0.强化学习gym案例合集--简单调用即可
@@ -1067,40 +1064,6 @@ PufferLib 通过高效率环境向量化封装与底层采样通信优化，最�
 
 * 项目官网：https://puffer.ai/
 * GitHub 仓库：https://github.com/PufferAI/PufferLib
-
-------------------------------------------------------------
-
-<a id="curated-2026-openspiel"></a>
-## OpenSpiel – Google DeepMind 开源的通用博弈强化学习、搜索与规划研究框架
-
-#### 简介
-
-OpenSpiel 是由 Google DeepMind 开源的博弈环境与算法集合，面向通用强化学习、树搜索、博弈论求解与多智能体规划研究。它以过程化扩展式博弈（Procedural Extensive-Form Games）为统一抽象，全面覆盖单人/多人、零和/合作/非零和、回合制/同时行动及完全/不完全信息博弈，并内置学习动态分析与评测工具。
-
-#### 核心功能
-
-- **全谱系博弈环境与社会困境覆盖**：统一支持两人及多人零和、合作与一般和博弈，涵盖单步与序贯博弈、回合与同时决策、完全与不完全信息棋牌（如扑克、金拉米）以及经典多智能体网格世界与社会困境。
-- **C++ 核心引擎与 Python 无缝绑定**：底层核心 API 与博弈环境使用 C++ 实现以保障搜索与模拟性能，并通过绑定完整暴露给 Python，算法与分析工具同时提供 C++ 与 Python 实现。
-- **博弈论求解、搜索与 RL 算法齐全**：内置反事实遗憾最小化（CFR）、搜索规划、强化学习基线、复制者动态（Replicator Dynamics）等经典与前沿方法及评估指标。
-- **丰富教程、Web 交互与预训练基线**：提供浏览器试玩界面、Colab 交互式教程及发布于 Google Cloud Storage（`gs://openspiel-data`）的预训练基线检查点与参考数据集。
-
-#### 技术原理
-
-OpenSpiel 以过程化扩展式博弈作为统一数学表示并做自然扩展（支持同时移动与随机机会节点），借助 C++ 高效实现状态转移、信息集查询与树遍历核心，再向 Python 暴露统一接口；上层无缝组合精确博弈求解器、蒙特卡洛树搜索与深度强化学习训练管线。
-
-#### 应用场景
-
-- **不完全信息博弈与纳什均衡求解研究**：在 Kuhn/Leduc 扑克、Gin Rummy 等标准基准上研发与评测 CFR、深度反事实遗憾与多智能体自博弈算法。
-- **多智能体合作、竞争与社会困境实验**：利用内置学习动态分析工具，研究复杂策略演化与多智能体均衡收敛性质。
-- **大模型与搜索规划结合的博弈基准评测**：以标准化 C++/Python 接口评测语言模型或混合规划智能体在复杂规则博弈中的推理水平。
-
-#### 开源与使用说明
-
-采用 Apache-2.0 开源协议。支持 Linux、macOS（及单独指南支持的 Windows）安装，可通过 Python 包或 C++ 源码编译集成，官方在 `open_spiel/colabs` 提供了免本地安装的 Google Colab 快速入门与教学 Notebook。
-
-* GitHub 仓库：https://github.com/google-deepmind/open_spiel
-* 官方论文：https://arxiv.org/abs/1908.09453
-
 ------------------------------------------------------------
 
 <a id="curated-2026-rsl-rl"></a>
