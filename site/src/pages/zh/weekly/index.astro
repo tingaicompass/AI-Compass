@@ -5,12 +5,13 @@ import { buildTechArticleJsonLd } from '../../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 
 const overviews = weeklyPages.zh_overviews;
+const latestOv = overviews[0];
 const issue71 = overviews.find((w) => w.slug === 'issue-71');
-const latestMod = overviews[0]?.lastmod || '2026-12-25';
+const latestMod = latestOv?.lastmod || '2026-12-25';
 ---
 <BaseLayout
   title="AI Compass 前沿速览周报总览与 AST 语义拆分专题"
-  description={`AI Compass 第 1 至第 ${overviews[0]?.issue || 72} 期全量前沿周报归档，将 397KB 超长周报按 Markdown AST 语义拆分为独立专题子页，附一手来源与 GitHub 原文行号回指。`}
+  description={`AI Compass 第 1 至第 ${latestOv?.issue || 72} 期全量前沿周报归档，将超长周报按 Markdown AST 语义拆分为独立专题子页，附一手来源与 GitHub 原文行号回指。`}
   lang="zh-CN"
   relPath="/zh/weekly/"
   hreflangs={bilingualHreflangs('/zh/weekly/', '/en/weekly/', '/zh/weekly/')}
@@ -24,32 +25,46 @@ const latestMod = overviews[0]?.lastmod || '2026-12-25';
   switchLangPath="/en/weekly/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">WEEKLY FRONTIER ARCHIVE</span>
+      <span class="pill ok">总期数：{overviews.length} 期</span>
+      <span class="pill indigo">AST 拆分子专题：{weeklyPages.zh_subpages.length} 篇</span>
+    </div>
     <h1>AI Compass 前沿速览（全部 {overviews.length} 期）</h1>
     <p class="lead">
-      每期大型周报（如 397KB 的第 71 期与第 72 期）均经 <code>tools/prepare_site_content.py</code> 按 Markdown AST 语义拆分为「周报总览 + 独立专题子页」，降低单页体积并保留精确到 GitHub 行号的一手实证回链。
+      每期大型周报（如第 71 期与第 {latestOv?.issue || 72} 期）均经 <code>tools/prepare_site_content.py</code> 按 Markdown AST 语义拆分为「周报总览 + 独立专题子页」，降低单页体积并保留精确到 GitHub 行号的一手实证回链。
     </p>
     <div class="meta-row">
-      <span class="pill ok">总期数：{overviews.length} 期</span>
-      <span class="pill">独立 AST 拆分子专题：{weeklyPages.zh_subpages.length} 篇</span>
-      <a href={sitePath('/en/weekly/')}>查看英文精选周报 →</a>
+      {latestOv && (
+        <a class="btn btn-accent" href={sitePath(`/zh/weekly/${latestOv.slug}/`)}>
+          精读最新第 {latestOv.issue} 期 →
+        </a>
+      )}
+      <a class="btn btn-surface" href={sitePath('/en/weekly/')}>查看英文精选周报 →</a>
     </div>
   </section>
 
-  {issue71 && issue71.subpages.length > 0 && (
-    <section aria-labelledby="issue-71-showcase">
-      <h2 id="issue-71-showcase">第 71 期（397KB）AST 语义拆分专题直达</h2>
-      <p class="lead">
-        <a href={sitePath(`/zh/weekly/${issue71.slug}/`)}>进入第 71 期总览</a>，或直接按 6 大独立专题阅读：
-      </p>
-      <div class="grid">
-        {issue71.subpages.map((sp) => (
+  {latestOv && latestOv.subpages.length > 0 && (
+    <section class="sec" aria-labelledby="latest-subpages">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">LATEST ISSUE · ISSUE #{latestOv.issue}</div>
+          <h2 class="sec-title" id="latest-subpages">第 {latestOv.issue} 期 AST 语义拆分专题直达</h2>
+          <p class="sec-desc">{latestOv.summary.slice(0, 145)}…</p>
+        </div>
+        <a class="sec-more" href={sitePath(`/zh/weekly/${latestOv.slug}/`)}>进入第 {latestOv.issue} 期总览 →</a>
+      </div>
+      <div class="grid-3">
+        {latestOv.subpages.map((sp) => (
           <article class="card">
-            <h3><a href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
-            <p>{sp.summary}</p>
-            <div class="meta-row">
+            <div class="chip-row">
               <span class="pill ok">{sp.item_count} 条内容</span>
+            </div>
+            <h3><a class="card-link" href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
+            <p>{sp.summary}</p>
+            <div class="meta-row card-foot">
               <a href={sp.github_url} rel="noopener noreferrer" target="_blank">
-                GitHub L{sp.start_line}-L{sp.end_line}
+                GitHub L{sp.start_line}-L{sp.end_line} ↗
               </a>
             </div>
           </article>
@@ -58,8 +73,41 @@ const latestMod = overviews[0]?.lastmod || '2026-12-25';
     </section>
   )}
 
-  <section aria-labelledby="all-weekly-list">
-    <h2 id="all-weekly-list">全部周报归档目录（第 {overviews[0]?.issue} 期 → 第 1 期）</h2>
+  {issue71 && issue71.subpages.length > 0 && issue71.slug !== latestOv?.slug && (
+    <section class="sec" aria-labelledby="issue-71-showcase">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">CLASSIC MEGA-ISSUE · 397KB AST SPLIT</div>
+          <h2 class="sec-title" id="issue-71-showcase">第 71 期（397KB）AST 语义拆分专题集</h2>
+        </div>
+        <a class="sec-more" href={sitePath(`/zh/weekly/${issue71.slug}/`)}>进入第 71 期总览 →</a>
+      </div>
+      <div class="grid-3">
+        {issue71.subpages.map((sp) => (
+          <article class="card">
+            <div class="chip-row">
+              <span class="pill ok">{sp.item_count} 条内容</span>
+            </div>
+            <h3><a class="card-link" href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
+            <p>{sp.summary}</p>
+            <div class="meta-row card-foot">
+              <a href={sp.github_url} rel="noopener noreferrer" target="_blank">
+                GitHub L{sp.start_line}-L{sp.end_line} ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="all-weekly-list">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">COMPLETE ARCHIVE TABLE</div>
+        <h2 class="sec-title" id="all-weekly-list">全部周报归档目录（第 {overviews[0]?.issue} 期 → 第 1 期）</h2>
+      </div>
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="all-weekly-list">
       <table>
         <thead>
@@ -80,7 +128,7 @@ const latestMod = overviews[0]?.lastmod || '2026-12-25';
                 {ov.has_en_twin && (
                   <>
                     {' '}
-                    · <a href={sitePath(`/en/weekly/${ov.slug}/`)}>EN</a>
+                    · <a class="pill blue" href={sitePath(`/en/weekly/${ov.slug}/`)} lang="en">EN</a>
                   </>
                 )}
               </td>

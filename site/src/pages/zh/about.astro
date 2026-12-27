@@ -21,19 +21,24 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
   switchLangPath="/en/about/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill ok">规范品牌：{brand.display_name_bilingual || 'AI Compass（AI-Compass · 汀丶人工智能）'}</span>
+      <span class="pill blue">已验证主页：{verifiedProfiles.length} 个</span>
+      <span class="pill indigo">sameAs 实体链：{sameAs.length} 条</span>
+    </div>
     <h1>实体图谱与跨平台官方主页总览</h1>
     <p class="lead">
       本页直接渲染仓库权威侧车元数据 <code>content-meta/entities.yaml</code> 与 <code>content-meta/profiles.yaml</code>，输出完整的 Schema.org 三层实体图谱（<code>Person</code> · <code>SoftwareSourceCode/CreativeWork</code> · <code>WebSite</code>），所有对外链接均剥离 <code>xsec_token</code>、<code>share_token</code>、<code>spm</code> 等脏追踪参数。
     </p>
-    <div class="meta-row">
-      <span class="pill ok">规范品牌：{brand.display_name_bilingual || 'AI Compass（AI-Compass · 汀丶人工智能）'}</span>
-      <span class="pill">已验证跨平台主页：{verifiedProfiles.length} 个</span>
-      <span class="pill">sameAs 实体链接：{sameAs.length} 条</span>
-    </div>
   </section>
 
-  <section aria-labelledby="verified-profiles">
-    <h2 id="verified-profiles">已核验官方平台主页（Clean Canonical URLs）</h2>
+  <section class="sec" aria-labelledby="verified-profiles">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">VERIFIED OFFICIAL DIRECTORY</div>
+        <h2 class="sec-title" id="verified-profiles">已核验官方平台主页（Clean Canonical URLs）</h2>
+      </div>
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="verified-profiles">
       <table>
         <thead>
@@ -60,8 +65,13 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
     </div>
   </section>
 
-  <section aria-labelledby="pending-profiles">
-    <h2 id="pending-profiles">App 内搜索与更多官方阵地</h2>
+  <section class="sec" aria-labelledby="pending-profiles">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">APP-NATIVE CHANNELS</div>
+        <h2 class="sec-title" id="pending-profiles">App 内搜索与更多官方阵地</h2>
+      </div>
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="pending-profiles">
       <table>
         <thead>
@@ -84,13 +94,19 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
     </div>
   </section>
 
-  <section aria-labelledby="topics-overview">
-    <h2 id="topics-overview">核心知识专题导航（来自 content-meta/topics.yaml）</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="topics-overview">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TOPIC CATALOG · CONTENT-META/TOPICS.YAML</div>
+        <h2 class="sec-title" id="topics-overview">核心知识专题导航</h2>
+      </div>
+    </div>
+    <div class="grid-3">
       {topicsCatalog.slice(0, 12).map((t) => (
         <article class="card">
-          <h3>{t.id} · {t.title_zh}</h3>
-          <p>{t.title_en} — 仓库路径 <code>{t.repo_path}</code></p>
+          <span class="pill blue mono-badge" style="align-self:flex-start;">{t.id}</span>
+          <h3>{t.title_zh}</h3>
+          <p>{t.title_en} — <code>{t.repo_path}</code></p>
         </article>
       ))}
     </div>

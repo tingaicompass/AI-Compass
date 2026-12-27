@@ -23,27 +23,38 @@ const latestMod = videos[0]?.lastmod || '2026-12-27';
   switchLangPath="/en/videos/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill ok mono-badge">VIDEO COLUMN · {videos.length} 期已上线</span>
+      <span class="pill blue">国内平台：B 站 · 抖音 · 快手</span>
+    </div>
     <h1>视频专栏与章节导览</h1>
     <p class="lead">
       聚焦 AI Agent 安全、大模型显存优化与开源工具实测的技术视频归档。中文页面默认内嵌 <strong>B 站官方播放器</strong>并聚合国内平台观看入口，海外观众可切换至英文页直接观看 <strong>YouTube / X / TikTok</strong> 版本。
     </p>
     <div class="meta-row">
-      <span class="pill ok">已上线视频：{videos.length} 期</span>
-      <span class="pill">国内平台：B 站 · 抖音 · 快手</span>
-      <a href={sitePath('/en/videos/')}>English Videos (YouTube / X / TikTok) →</a>
+      <a class="btn btn-surface" href={sitePath('/en/videos/')} lang="en">
+        English Videos (YouTube / X / TikTok) →
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="zh-video-cards">
-    <h2 id="zh-video-cards">全部视频拆解</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="zh-video-cards">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ALL EPISODES</div>
+        <h2 class="sec-title" id="zh-video-cards">全部视频拆解</h2>
+      </div>
+    </div>
+    <div class="grid-2">
       {videos.map((v) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
-          <p>{v.description}</p>
-          <div class="meta-row">
+          <div class="chip-row">
             <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 深度拆解' : '9:16 热点实测'}</span>
-            <span class="pill">时长 {v.duration_label} · {v.chapters.length} 章节</span>
+            <span class="pill mono-badge">时长 {v.duration_label} · {v.chapters.length} 章节</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row card-foot">
             {v.platform_links.map((lnk) => (
               <span class="pill">{lnk.platform}</span>
             ))}

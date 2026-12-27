@@ -6,6 +6,9 @@
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers">
     <img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=social" >
   </a>
+  <a href="https://tingaicompass.github.io/">
+    <img src="https://img.shields.io/badge/双语官网-AI%20Compass-7C3AED.svg?style=plastic&logo=astro&logoColor=white" alt="AI Compass 双语官网总入口">
+  </a>
   <a href="https://gitee.com/tingaicompass/ai-compass">
     <img src="https://img.shields.io/badge/Gitee-E52E4D.svg?style=plastic&logo=Gitee">
   </a>
@@ -29,7 +32,7 @@
 
 
 <p align="center">
-  🌐 <a href="./README.md">切换新版</a> ｜ <strong>经典旧版</strong>（当前） ｜ <a href="./README-EN.md">English</a>
+  🌐 <a href="./README.md">切换新版</a> ｜ <strong>经典旧版</strong>（当前） ｜ <a href="./README-EN.md">English</a> ｜ <a href="https://tingaicompass.github.io/">双语官网</a>
 </p>
 
 > 💡 **版本说明**：当前页面保留经典九大模块图文排版。如需体验五大模块全景导航、AI-Native 快捷入口与动态统计，欢迎切换至 [**新版中文首页 (`README.md`)**](./README.md)；本页「📅 每周精选」仍随仓库周报自动同步。

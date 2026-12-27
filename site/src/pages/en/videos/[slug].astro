@@ -34,21 +34,30 @@ const isVertical = video.aspect_ratio === '9:16';
   </nav>
 
   <section class="hero">
-    <h1>{video.title}</h1>
-    <p class="lead">{video.description}</p>
-    <div class="meta-row">
+    <div class="eyebrow-row">
       <span class="pill ok">{isVertical ? '9:16 Vertical Short' : '16:9 Deep Dive'}</span>
-      <span class="pill">Duration: {video.duration_label}</span>
+      <span class="pill mono-badge">Duration: {video.duration_label}</span>
       {video.tags.map((tag) => (
         <span class="pill">{tag}</span>
       ))}
-      <a href={sitePath(zhRelPath)}>中文版（B 站 / 国内平台）→</a>
+    </div>
+    <h1>{video.title}</h1>
+    <p class="lead">{video.description}</p>
+    <div class="meta-row">
+      <a class="pill blue" href={sitePath(zhRelPath)} lang="zh-CN">
+        中文版（B 站 / 国内平台）→
+      </a>
     </div>
   </section>
 
   {video.embed_url && (
-    <section aria-labelledby="en-player-heading">
-      <h2 id="en-player-heading">Watch on YouTube</h2>
+    <section class="sec" aria-labelledby="en-player-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">OFFICIAL EMBEDDED PLAYER</div>
+          <h2 class="sec-title" id="en-player-heading">Watch on YouTube</h2>
+        </div>
+      </div>
       <div class={isVertical ? 'video-frame vertical' : 'video-frame'}>
         <iframe
           src={video.embed_url}
@@ -75,29 +84,34 @@ const isVertical = video.aspect_ratio === '9:16';
     </section>
   )}
 
-  <section aria-labelledby="en-chapters-heading">
-    <h2 id="en-chapters-heading">Chapter Highlights ({video.chapters.length} Sections)</h2>
+  <section class="sec" aria-labelledby="en-chapters-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CHAPTER TIMELINE</div>
+        <h2 class="sec-title" id="en-chapters-heading">Chapter Highlights ({video.chapters.length} Sections)</h2>
+      </div>
+    </div>
     <ul class="chapter-list">
       {video.chapters.map((ch) => (
         <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
           <div class="meta-row">
-            <a class="pill ok" href={ch.anchor_href}>
+            <a class="pill ok mono-badge" href={ch.anchor_href}>
               {ch.timestamp}
             </a>
             <strong>{ch.title}</strong>
             {ch.watch_jump_url && (
-              <a href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+              <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
                 Jump on YouTube ({ch.timestamp}) ↗
               </a>
             )}
           </div>
-          {ch.summary && <p style="margin-block: 0.45rem 0;">{ch.summary}</p>}
+          {ch.summary && <p>{ch.summary}</p>}
         </li>
       ))}
     </ul>
   </section>
 
-  <section style="margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
-    <a href={sitePath('/en/videos/')}>← Back to Video Breakdowns</a>
-  </section>
+  <div class="back-bar">
+    <a class="btn btn-surface" href={sitePath('/en/videos/')}>← Back to Video Breakdowns</a>
+  </div>
 </BaseLayout>

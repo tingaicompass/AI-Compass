@@ -34,21 +34,30 @@ const isVertical = video.aspect_ratio === '9:16';
   </nav>
 
   <section class="hero">
-    <h1>{video.title}</h1>
-    <p class="lead">{video.description}</p>
-    <div class="meta-row">
+    <div class="eyebrow-row">
       <span class="pill ok">{isVertical ? '9:16 竖屏实测' : '16:9 横屏深拆'}</span>
-      <span class="pill">时长 {video.duration_label}</span>
+      <span class="pill mono-badge">时长 {video.duration_label}</span>
       {video.tags.map((tag) => (
         <span class="pill">{tag}</span>
       ))}
-      <a href={sitePath(enRelPath)}>English Edition (YouTube / X / TikTok) →</a>
+    </div>
+    <h1>{video.title}</h1>
+    <p class="lead">{video.description}</p>
+    <div class="meta-row">
+      <a class="pill blue" href={sitePath(enRelPath)} lang="en">
+        English Edition (YouTube / X / TikTok) →
+      </a>
     </div>
   </section>
 
   {video.embed_url && (
-    <section aria-labelledby="player-heading">
-      <h2 id="player-heading">在线播放（Bilibili）</h2>
+    <section class="sec" aria-labelledby="player-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">OFFICIAL EMBEDDED PLAYER</div>
+          <h2 class="sec-title" id="player-heading">在线播放（Bilibili）</h2>
+        </div>
+      </div>
       <div class={isVertical ? 'video-frame vertical' : 'video-frame'}>
         <iframe
           src={video.embed_url}
@@ -78,29 +87,34 @@ const isVertical = video.aspect_ratio === '9:16';
     </section>
   )}
 
-  <section aria-labelledby="chapters-heading">
-    <h2 id="chapters-heading">分章看点导览（共 {video.chapters.length} 节）</h2>
+  <section class="sec" aria-labelledby="chapters-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CHAPTER TIMELINE</div>
+        <h2 class="sec-title" id="chapters-heading">分章看点导览（共 {video.chapters.length} 节）</h2>
+      </div>
+    </div>
     <ul class="chapter-list">
       {video.chapters.map((ch) => (
         <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
           <div class="meta-row">
-            <a class="pill ok" href={ch.anchor_href}>
+            <a class="pill ok mono-badge" href={ch.anchor_href}>
               {ch.timestamp}
             </a>
             <strong>{ch.title}</strong>
             {ch.watch_jump_url && (
-              <a href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+              <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
                 在 B 站从 {ch.timestamp} 播放 ↗
               </a>
             )}
           </div>
-          {ch.summary && <p style="margin-block: 0.45rem 0;">{ch.summary}</p>}
+          {ch.summary && <p>{ch.summary}</p>}
         </li>
       ))}
     </ul>
   </section>
 
-  <section style="margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
-    <a href={sitePath('/zh/videos/')}>← 返回视频专栏列表</a>
-  </section>
+  <div class="back-bar">
+    <a class="btn btn-surface" href={sitePath('/zh/videos/')}>← 返回视频专栏列表</a>
+  </div>
 </BaseLayout>

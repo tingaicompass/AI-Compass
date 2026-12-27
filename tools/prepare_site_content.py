@@ -751,7 +751,9 @@ def render_markdown_to_html(md_text: str, *, skip_first_h1: bool = True) -> str:
                 "<tr>" + "".join(f"<td>{_render_inline_md(c)}</td>" for c in row) + "</tr>"
                 for row in rows
             )
-            out.append(f'<div class="table-wrap"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>')
+            out.append(
+                f'<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>'
+            )
             continue
 
         # Blockquote
@@ -1033,16 +1035,26 @@ def prepare_interview_pages(
         item for item in routes.get("blog", []) if item.get("group") == "llm-interview"
     ]
 
-    def _sort_key(item: dict[str, Any]) -> tuple[int, str]:
+    def _resolve_order_and_track(item: dict[str, Any]) -> tuple[int, str]:
         fname = Path(item["repo_path"]).name
-        m = re.match(r"^(\d+)", fname)
-        num = int(m.group(1)) if m else 999
-        # Put modern 12..15 first, then overview 11, then classic 1..10
-        if num >= 12:
-            return (0, f"{num:03d}")
-        if num == 11:
-            return (1, f"{num:03d}")
-        return (2, f"{num:03d}")
+        m = re.match(r"^(?:classic-)?(\d+)", fname)
+        order_num = int(m.group(1)) if m else 999
+        explicit_track = str(item.get("track") or "").strip().lower()
+        if explicit_track in {"modern", "overview", "classic"}:
+            return order_num, explicit_track
+        if fname.startswith("classic-"):
+            return order_num, "classic"
+        if order_num >= 12:
+            return order_num, "modern"
+        if order_num == 11:
+            return order_num, "overview"
+        return order_num, "classic"
+
+    def _sort_key(item: dict[str, Any]) -> tuple[int, int, str]:
+        order_num, track = _resolve_order_and_track(item)
+        # Put modern 12..15 first, then overview 11, then classic 1..25 in ascending order
+        bucket = 0 if track == "modern" else (1 if track == "overview" else 2)
+        return (bucket, order_num, str(item.get("slug") or ""))
 
     for item in sorted(interview_routes, key=_sort_key):
         rel_path = item["repo_path"]
@@ -1076,10 +1088,7 @@ def prepare_interview_pages(
         headings = [
             n.title for n in _collect_all_nodes(ast_roots) if n.level in (2, 3)
         ][:16]
-        fname = abs_path.name
-        m = re.match(r"^(\d+)", fname)
-        order_num = int(m.group(1)) if m else 99
-        track = "modern" if order_num >= 12 else ("overview" if order_num == 11 else "classic")
+        order_num, track = _resolve_order_and_track(item)
         lastmod = resolve_file_lastmod(repo_root, rel_path, git_map)
         has_en = slug in EN_INTERVIEW_GUIDES
 

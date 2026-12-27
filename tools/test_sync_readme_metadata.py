@@ -11,6 +11,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import sync_readme_metadata as mod  # noqa: E402
+import render_weekly_hero as hero_mod  # noqa: E402
 
 # Minimal valid 1x1 PNG bytes (67 bytes, < 100KB).
 MINIMAL_PNG_BYTES = (
@@ -333,3 +334,25 @@ def test_total_entries_excludes_sub_page_chrome(tmp_path: Path) -> None:
     without_subpages = mod.collect_repo_metadata(repo).total_entries_raw
 
     assert with_subpages - without_subpages == 5 + 7
+
+
+def test_weekly_hero_markers_and_render_check() -> None:
+    """Verify Plan W-A weekly hero extraction, WebP check, and README dual-mode <picture> sync."""
+    repo_root = TOOLS_DIR.parent
+    data = hero_mod.extract_weekly_hero_data(repo_root)
+    assert data.issue >= 72
+    assert len(data.tracks) == 4
+    assert len(data.light_tags) == 4
+    assert len(data.dark_tags) == 4
+    assert not data.lead.endswith("（")
+
+    check_res = hero_mod.check_weekly_hero(repo_root)
+    assert check_res["passed"] is True, check_res["issues"]
+    assert check_res["sizes_bytes"]["light"] <= hero_mod.MAX_WEBP_BYTES
+    assert check_res["sizes_bytes"]["dark"] <= hero_mod.MAX_WEBP_BYTES
+
+    meta = mod.collect_repo_metadata(repo_root)
+    repl = mod.build_simple_replacements(meta)
+    assert "weekly-latest-dark.webp" in repl["WEEKLY_HERO_ZH"]
+    assert "weekly-latest-light.webp" in repl["WEEKLY_HERO_EN"]
+    assert not mod.CJK_CHAR_PATTERN.search(repl["WEEKLY_HERO_EN"])

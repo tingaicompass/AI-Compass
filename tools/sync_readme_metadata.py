@@ -46,6 +46,11 @@ try:
 except ImportError:  # pragma: no cover - fallback when imported as package
     from tools import privacy_guard as _privacy_guard  # type: ignore[no-redef]
 
+try:
+    import render_weekly_hero as _render_weekly_hero
+except ImportError:  # pragma: no cover - fallback when imported as package
+    from tools import render_weekly_hero as _render_weekly_hero  # type: ignore[no-redef]
+
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
 
@@ -261,9 +266,32 @@ def build_simple_replacements(metadata: RepoMetadata) -> dict[str, str]:
         "</a>"
     )
 
+    weekly_hero_zh = (
+        '\n<p align="center">\n'
+        '  <a href="./weeklyHighlights/latest.md">\n'
+        "    <picture>\n"
+        '      <source media="(prefers-color-scheme: dark)" srcset="./picture/banners/weekly-latest-dark.webp" />\n'
+        f'      <img src="./picture/banners/weekly-latest-light.webp" alt="AI Compass 第 {issue} 期每周前沿速览主线杂志视觉卡" width="100%" />\n'
+        "    </picture>\n"
+        "  </a>\n"
+        "</p>\n"
+    )
+    weekly_hero_en = (
+        '\n<p align="center">\n'
+        '  <a href="./weeklyHighlights/latest.md">\n'
+        "    <picture>\n"
+        '      <source media="(prefers-color-scheme: dark)" srcset="./picture/banners/weekly-latest-dark.webp" />\n'
+        f'      <img src="./picture/banners/weekly-latest-light.webp" alt="AI Compass Weekly Frontier Digest Issue {issue} Editorial Card" width="100%" />\n'
+        "    </picture>\n"
+        "  </a>\n"
+        "</p>\n"
+    )
+
     return {
         "WEEKLY_BADGE_ZH": weekly_badge,
         "WEEKLY_BADGE_EN": weekly_badge,
+        "WEEKLY_HERO_ZH": weekly_hero_zh,
+        "WEEKLY_HERO_EN": weekly_hero_en,
         "ENTRIES_BADGE_ZH": entries_badge_zh,
         "ENTRIES_BADGE_EN": entries_badge_en,
         "LATEST_NAV_ZH": f'<a href="./weeklyHighlights/latest.md">最新周报（第 {issue} 期）</a>',
@@ -487,6 +515,35 @@ def validate_repo_hygiene(
         "violation_count": int(privacy_report["violation_count"]),
     }
 
+    # 7. Dual-mode Weekly Hero cards (enforced whenever WEEKLY_HERO_{ZH,EN} marker is used).
+    uses_weekly_hero = any(
+        (resolved_root / rel).is_file()
+        and ("AUTO:WEEKLY_HERO_ZH" in (resolved_root / rel).read_text(encoding="utf-8")
+             or "AUTO:WEEKLY_HERO_EN" in (resolved_root / rel).read_text(encoding="utf-8"))
+        for rel in target_files
+    )
+    if uses_weekly_hero:
+        try:
+            hero_check = _render_weekly_hero.check_weekly_hero(resolved_root)
+            for h_issue in hero_check["issues"]:
+                issues.append({
+                    "check": "weekly_hero_assets",
+                    "path": "picture/banners/weekly-latest-light.webp",
+                    "detail": str(h_issue),
+                })
+            checks["weekly_hero_assets"] = {
+                "passed": bool(hero_check["passed"]),
+                "issue": hero_check["issue"],
+                "sizes_bytes": hero_check["sizes_bytes"],
+            }
+        except Exception as exc:
+            issues.append({
+                "check": "weekly_hero_assets",
+                "path": "picture/banners/weekly-latest-light.webp",
+                "detail": f"Weekly hero check error: {exc}",
+            })
+            checks["weekly_hero_assets"] = {"passed": False, "error": str(exc)}
+
     return {
         "passed": len(issues) == 0,
         "issue_count": len(issues),
@@ -501,11 +558,18 @@ def sync_readme_metadata(
     issue_override: int | None = None,
     dry_run: bool = False,
     check: bool = False,
+    render_hero: bool = False,
     target_files: tuple[str, ...] = DEFAULT_TARGET_FILES,
 ) -> dict[str, object]:
     """Refresh paired AUTO markers in README files and return a structured report."""
     resolved_root = repo_root.expanduser().resolve()
     metadata = collect_repo_metadata(resolved_root, issue_override=issue_override)
+
+    hero_render_result: dict[str, object] | None = None
+    if render_hero and not dry_run and not check:
+        hero_render_result = _render_weekly_hero.render_weekly_hero(
+            resolved_root, issue_override=metadata.latest_issue
+        )
 
     file_reports: dict[str, dict[str, object]] = {}
     changed_files: list[str] = []
@@ -534,9 +598,24 @@ def sync_readme_metadata(
             "replacements": replacement_count,
         }
 
+    # Auto-refresh dual-mode weekly hero cards when invoked in write mode if stale & assets exist
+    if not dry_run and not check and not render_hero:
+        uses_hero = any(
+            (resolved_root / rel).is_file()
+            and "AUTO:WEEKLY_HERO_" in (resolved_root / rel).read_text(encoding="utf-8")
+            for rel in target_files
+        )
+        assets_ready = (resolved_root / "site" / "public" / "assets" / "editorial-frontier-loop.webp").is_file()
+        if uses_hero and assets_ready:
+            hc = _render_weekly_hero.check_weekly_hero(resolved_root, issue_override=metadata.latest_issue)
+            if not hc["passed"]:
+                hero_render_result = _render_weekly_hero.render_weekly_hero(
+                    resolved_root, issue_override=metadata.latest_issue
+                )
+
     validation = validate_repo_hygiene(resolved_root, target_files=target_files)
 
-    return {
+    report: dict[str, object] = {
         "repo_root": str(resolved_root),
         "latest_issue": metadata.latest_issue,
         "prev_issue": metadata.prev_issue,
@@ -550,6 +629,9 @@ def sync_readme_metadata(
         "dry_run": dry_run,
         "check": check,
     }
+    if hero_render_result is not None:
+        report["weekly_hero_render"] = hero_render_result
+    return report
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -580,6 +662,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Print JSON summary without writing files.",
     )
+    parser.add_argument(
+        "--render-hero",
+        action="store_true",
+        help="Force re-rendering dual-mode Plan W-A weekly hero WebP cards before syncing README markers.",
+    )
     return parser.parse_args(argv)
 
 
@@ -591,6 +678,7 @@ def main(argv: list[str] | None = None) -> int:
             issue_override=args.issue,
             dry_run=args.dry_run,
             check=args.check,
+            render_hero=args.render_hero,
         )
     except Exception as exc:  # pragma: no cover - CLI entrypoint
         print(f"Error: {exc}", file=sys.stderr)

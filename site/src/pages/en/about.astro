@@ -20,19 +20,24 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
   switchLangPath="/zh/about/"
 >
   <section class="hero">
-    <h1>Canonical Entity Graph & Official Profiles</h1>
+    <div class="eyebrow-row">
+      <span class="pill ok">Verified Profiles: {verifiedProfiles.length}</span>
+      <span class="pill blue">sameAs Links: {sameAs.length}</span>
+      <span class="pill indigo">MIT (Code) / CC BY 4.0 (Docs)</span>
+    </div>
+    <h1>Canonical Entity Graph &amp; Official Profiles</h1>
     <p class="lead">
       Generated directly from <code>content-meta/entities.yaml</code> and <code>content-meta/profiles.yaml</code>. Publishes a validated three-layer Schema.org graph (<code>Person</code>, <code>SoftwareSourceCode / CreativeWork</code>, and <code>WebSite</code>) backed by clean, tracking-parameter-free <code>sameAs</code> links.
     </p>
-    <div class="meta-row">
-      <span class="pill ok">Verified Profiles: {verifiedProfiles.length}</span>
-      <span class="pill">Schema.org sameAs Links: {sameAs.length}</span>
-      <span class="pill">License: MIT (Code) / CC BY 4.0 (Docs)</span>
-    </div>
   </section>
 
-  <section aria-labelledby="en-verified-profiles">
-    <h2 id="en-verified-profiles">Verified Official Channel Directory</h2>
+  <section class="sec" aria-labelledby="en-verified-profiles">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">VERIFIED OFFICIAL DIRECTORY</div>
+        <h2 class="sec-title" id="en-verified-profiles">Verified Official Channel Directory</h2>
+      </div>
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-verified-profiles">
       <table>
         <thead>
@@ -59,8 +64,13 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
     </div>
   </section>
 
-  <section aria-labelledby="en-pending-profiles">
-    <h2 id="en-pending-profiles">App-Native &amp; Additional Channels</h2>
+  <section class="sec" aria-labelledby="en-pending-profiles">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">APP-NATIVE CHANNELS</div>
+        <h2 class="sec-title" id="en-pending-profiles">App-Native &amp; Additional Channels</h2>
+      </div>
+    </div>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-pending-profiles">
       <table>
         <thead>
@@ -83,12 +93,18 @@ const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
     </div>
   </section>
 
-  <section aria-labelledby="en-topics">
-    <h2 id="en-topics">Repository Topic Catalog Snapshot</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-topics">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TOPIC CATALOG SNAPSHOT</div>
+        <h2 class="sec-title" id="en-topics">Repository Topic Catalog Snapshot</h2>
+      </div>
+    </div>
+    <div class="grid-3">
       {topicsCatalog.slice(0, 12).map((t) => (
         <article class="card">
-          <h3>{t.id} · {t.title_en}</h3>
+          <span class="pill blue mono-badge" style="align-self:flex-start;">{t.id}</span>
+          <h3>{t.title_en}</h3>
           <p>Source file: <code>{t.repo_path}</code></p>
         </article>
       ))}

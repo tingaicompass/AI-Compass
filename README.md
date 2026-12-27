@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
   <!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2072-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 72" /></a><!-- /AUTO:WEEKLY_BADGE_ZH -->
-  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
-  <a href="https://tingaicompass.github.io/AI-Compass/"><img src="https://img.shields.io/badge/Docs-Astro%20双语官网-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass Astro 双语官网" /></a>
+  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Curated%20Entries-4%2C100%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="4,100+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
+  <a href="https://tingaicompass.github.io/"><img src="https://img.shields.io/badge/Docs-双语官网总入口-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass 双语官网总入口" /></a>
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Discovery-llms.txt-0F766E?style=flat-square&logoColor=white" alt="llms.txt" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-64748B?style=flat-square" alt="License MIT / CC BY 4.0" /></a>
@@ -26,16 +26,16 @@
 </p>
 
 <p align="center">
-  🌐 <strong>简体中文</strong>（当前） ｜ <a href="./README-CLASSIC.md">经典旧版</a> ｜ <a href="./README-EN.md">English</a> ｜ <a href="https://tingaicompass.github.io/AI-Compass/">双语官网</a> ｜ <a href="./llms.txt">llms.txt</a> ｜ <a href="./CITATION.cff">引用 (Citation)</a>
+  🌐 <strong>简体中文</strong>（当前） ｜ <a href="./README-CLASSIC.md">经典旧版</a> ｜ <a href="./README-EN.md">English</a> ｜ <a href="https://tingaicompass.github.io/">双语官网</a> ｜ <a href="./llms.txt">llms.txt</a> ｜ <a href="./CITATION.cff">引用 (Citation)</a>
 </p>
 
 # AI-Compass
 
 **AI Compass（开源项目 AI-Compass · 汀丶人工智能） · 全栈 AI 技术导航与知识生态系统 · 可一键接入 Coding Agent 本地知识库**
 
-> **官方实体总入口**：[双语知识库官网](https://tingaicompass.github.io/AI-Compass/) · [GitHub 主仓](https://github.com/tingaicompass/AI-Compass) · [Gitee 国内镜像](https://gitee.com/tingaicompass/ai-compass) · [最新周报（第 <!-- AUTO:ISSUE_NUM -->72<!-- /AUTO:ISSUE_NUM --> 期）](./weeklyHighlights/latest.md) · [一键接入 Coding Agent Skill](./Install.md) · [全网实名主页清单](./content-meta/profiles.yaml) · [规范实体元数据](./content-meta/entities.yaml)
+> **官方实体总入口**：[双语官网总入口](https://tingaicompass.github.io/) · [Astro 知识库](https://tingaicompass.github.io/AI-Compass/zh/) · [GitHub 主仓](https://github.com/tingaicompass/AI-Compass) · [Gitee 国内镜像](https://gitee.com/tingaicompass/ai-compass) · [最新周报（第 <!-- AUTO:ISSUE_NUM -->72<!-- /AUTO:ISSUE_NUM --> 期）](./weeklyHighlights/latest.md) · [一键接入 Coding Agent Skill](./Install.md) · [全网实名主页清单](./content-meta/profiles.yaml) · [规范实体元数据](./content-meta/entities.yaml)
 
-**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->4,000+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
+**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（覆盖大模型、多模态、Agent、RAG、训推基建、应用产品与企业开源等 <!-- AUTO:TOTAL_ENTRIES -->4,100+<!-- /AUTO:TOTAL_ENTRIES --> 条精选条目）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
 
 ## 🎯 项目定位与适用人群
 
@@ -241,7 +241,19 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 </details>
 
 ### 🔭本期👇👇
-[🆕AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线](./weeklyHighlights/72.md)
+
+<!-- AUTO:WEEKLY_HERO_ZH -->
+<p align="center">
+  <a href="./weeklyHighlights/latest.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./picture/banners/weekly-latest-dark.webp" />
+      <img src="./picture/banners/weekly-latest-light.webp" alt="AI Compass 第 72 期每周前沿速览主线杂志视觉卡" width="100%" />
+    </picture>
+  </a>
+</p>
+<!-- /AUTO:WEEKLY_HERO_ZH -->
+
+[🆕AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线](./weeklyHighlights/72.md) · [官网在线精读](https://tingaicompass.github.io/AI-Compass/zh/weekly/issue-72/)
 
 > 第 72 期 · 2026-12-25 · AI Compass Weekly
 > **34** 条收录 · **14** 条精选 · **4** 个主题 · 约 **8** 分钟读完
@@ -258,6 +270,9 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 02. **端侧全双工、长程终端与跨仓库并行正在补齐智能体执行栈** · 5 条精选
 03. **长程强化学习与本地模型生态把智能体安全推向训练期与供应链双前线** · 4 条精选
 04. **原生可编辑 3D 世界模型与形式化数学库拓展 AI 在空间与科研的工程边界** · 2 条精选
+
+<details>
+<summary>📋 展开查看本期 14 条精选速览全文（支持站内检索与锚点直达）</summary>
 
 #### 精选速览
 
@@ -322,6 +337,8 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 - **[Anthropic 与数学家合作构建量子拓扑 Lean 黄金库](./weeklyHighlights/72.md#item-97e4cfbb6f)**
   - **进展**：Anthropic 与爱丁堡大学数学家合作开源量子拓扑 Lean 4 黄金库（35.6 万文件、约 7,700 万行代码、1,819 条结果及 421 条里程碑级 pinnacle）并公布批量构建、索引与公理审计工具链。
   - **价值**：展示了大模型在超大规模形式化数学中的可审计工程范式，把“陈述与文献一致性校验”和“公理依赖机械核查”变成可复用样板。
+
+</details>
 
 -----------------------
 
@@ -412,7 +429,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 | --- | --- | --- | --- |
 | [**0.AI导航工具集**](./0.AI导航工具集/0.AI导航工具集.md) | 20+ 精选导航 | AI 工具发现入口、分类导航站、开发者聚合门户与免费 Token 通道 | 通往 AGI 之路、OpenI、稀土掘金大模型子站、AIHOT、未来百科 |
 | [**11.blog / 1.coding**](./11.blog/1.coding/readme.md)（[目录](./11.blog/1.coding/)） | 126 篇原创（含导读 128 篇） | 19 篇刷题向 Python 语法速成 + 107 道 LeetCode 高频题逐题精讲 | 数组、哈希、双指针、滑窗、链表、栈、二叉树、回溯、DP、图论、Trie、堆 |
-| [**11.blog / 3.LLM_Interview**](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md) | 10 篇试读+专栏（持续翻新中） | 围绕「原理讲清、代码落地、面试表达」的大模型系统指南与高频面试题（计划增补 Agent/MCP/Skills/Reasoning） | 词表与词向量、位置编码、Encoder-Decoder、Scaling Law、持续预训练、SFT 数据筛选 |
+| [**11.blog / 3.LLM_Interview**](./11.blog/3.LLM_Interview/README.md)（[全景目录与专栏订阅](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md)） | 29 篇开源 + 50 篇完整目录 | 完整开源 **第 1–25 篇经典正篇** + **4 篇 2026 前沿硬核面经**（同步上线 [官网面经频道](https://tingaicompass.github.io/AI-Compass/zh/interview/)），含第 26–48 篇与 12 篇大厂问答全景目录 | 词表/Transformer、显存与通信精算、PPO/DPO/GRPO、长度外推、Agent/MCP/Skills/Reasoning |
 | [**11.code / milvus**](./11.code/milvus/) | 已归档参考工程（保留原路径） | 基于 Milvus / Zilliz Cloud 的端到端混合检索 RAG 问答实战代码（历史静态参考，最后更新 2026-03） | OpenAI Embedding + Gemini 改写 + 稠密/BM25 混合检索 + RRF + Cohere 精排 + 测试集 |
 | [**6.AI课程**](./6.AI课程/6.AI课程.md) · [**6.AI-LLM比赛**](./6.AI-LLM比赛/6.AI-LLM比赛.md) | 75+ 课程与赛事 | 系统化 AI 课程、官方认证体系与国内外大模型/数据科学竞赛平台 | 极客时间、阿里云 ACP、Kaggle、阿里云天池、DataFountain、Biendata |
 | [**8.0 Python**](./8.0%20Python/PY.md) · [**8.1 AI数据库**](./8.1%20AI数据库/8.AI数据库.md) · [**8.2 AI可视化**](./8.2%20AI可视化/8.AI可视.md) | 74+ 工具资源 | Python 工程生态、向量/图/时序/HTAP AI 数据库与零代码交互原型框架 | NumPy/Pandas、Infinity/PolarDB/TiDB、Gradio、Streamlit、NNI |
@@ -511,7 +528,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 ### 💬 技术博客 & 社交媒体
 
-- **双语官网与规范索引**：[Astro 双语官网](https://tingaicompass.github.io/AI-Compass/) · [实体元数据 (`entities.yaml`)](./content-meta/entities.yaml) · [全网主页清单 (`profiles.yaml`)](./content-meta/profiles.yaml) · [`llms.txt`](./llms.txt)
+- **双语官网与规范索引**：[双语官网总入口](https://tingaicompass.github.io/) · [Astro 知识库](https://tingaicompass.github.io/AI-Compass/zh/) · [实体元数据 (`entities.yaml`)](./content-meta/entities.yaml) · [全网主页清单 (`profiles.yaml`)](./content-meta/profiles.yaml) · [`llms.txt`](./llms.txt)
 - **技术博客与社区**：[CSDN](https://blog.csdn.net/sinat_39620217) · [掘金](https://juejin.cn/user/4020284493662029) · [知乎](https://www.zhihu.com/people/tingaicompass) · [百家号](https://author.baidu.com/home?app_id=1720830418670406) · [博客园](https://www.cnblogs.com/ting1) · [51CTO](https://blog.51cto.com/u_15485092) · [思否](https://segmentfault.com/u/ting_61d6d9790dee8) · [腾讯云](https://cloud.tencent.com/developer/user/9360375) · [火山引擎](https://developer.volcengine.com/user/4399591860738825) · [卡奥斯](https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0)
 - **知乎主要专栏**：[AI大模型](https://www.zhihu.com/column/c_1799759628948598785) · [Agent](https://www.zhihu.com/column/c_1384162604609253377) · [coding](https://www.zhihu.com/column/c_2020543492816925592) · [NLP](https://www.zhihu.com/column/c_1565647055070150656) · [深度学习](https://www.zhihu.com/column/c_1605978311712288768)（11 个免费与 4 个付费专栏全清单见 [`profiles.yaml`](./content-meta/profiles.yaml)）
 - **视频与社交媒体**：[B 站](https://space.bilibili.com/15273386) · [今日头条](https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/) · [搜狐号](https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz) · 微信视频号（ID `sphgZrmlWZvQiuh`） · [小红书](https://www.xiaohongshu.com/user/profile/605c395e000000000100108b) · [抖音](https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE) · [微博](https://weibo.com/u/6225151558) · [YouTube](https://www.youtube.com/@tingting-b7p) · [X](https://x.com/tingtin78355811) · [TikTok](https://www.tiktok.com/@ai_compass_ai)（其余待核验公开主页见 [`profiles.yaml`](./content-meta/profiles.yaml)）

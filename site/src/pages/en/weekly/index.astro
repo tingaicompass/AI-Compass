@@ -23,27 +23,40 @@ const latestMod = enOverviews[0]?.lastmod || '2026-12-25';
   switchLangPath="/zh/weekly/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">ENGLISH FRONTIER DIGESTS</span>
+      <span class="pill ok">Curated EN Issues: {enOverviews.length}</span>
+    </div>
     <h1>Curated English Weekly Frontier Digests</h1>
     <p class="lead">
       Concise, evidence-first English summaries of flagship AI Compass weekly issues. Each digest preserves primary-source citations and links directly to the AST-split Chinese topic sub-pages and exact GitHub line numbers.
     </p>
     <div class="meta-row">
-      <span class="pill ok">Curated EN Issues: {enOverviews.length}</span>
-      <a href={sitePath('/zh/weekly/')}>Browse Full 73-Issue Chinese Archive →</a>
+      <a class="btn btn-surface" href={sitePath('/zh/weekly/')}>
+        Browse Full {weeklyPages.zh_overviews.length}-Issue Chinese Archive →
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="en-weekly-cards">
-    <h2 id="en-weekly-cards">Featured Weekly Issues</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-weekly-cards">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">FEATURED ISSUES</div>
+        <h2 class="sec-title" id="en-weekly-cards">Featured Weekly Issues</h2>
+      </div>
+    </div>
+    <div class="grid-2">
       {enOverviews.map((ov) => (
         <article class="card">
-          <h3><a href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
-          <p>{ov.summary}</p>
-          <div class="meta-row">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">ISSUE #{ov.issue}</span>
             <span class="pill ok">{ov.total_items} items tracked</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
+          <p>{ov.summary}</p>
+          <div class="meta-row card-foot">
             <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>Chinese Overview</a>
-            <a href={ov.github_url} rel="noopener noreferrer" target="_blank">GitHub Source</a>
+            <a href={ov.github_url} rel="noopener noreferrer" target="_blank">GitHub Source ↗</a>
           </div>
         </article>
       ))}

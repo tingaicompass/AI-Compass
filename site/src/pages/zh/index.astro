@@ -6,71 +6,153 @@ import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 
 const recentWeekly = weeklyPages.zh_overviews.slice(0, 4);
 const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
+const classicInterviews = interviewPages.zh_articles.filter((a) => a.track === 'classic');
+const openInterviewCount = modernInterviews.length + classicInterviews.length;
+const latestZh = weeklyPages.zh_overviews[0];
 ---
 <BaseLayout
   title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频专栏"
-  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、拆分子专题、Agent/MCP/Skills/Reasoning 面试指南与技术视频专栏。"
+  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、拆分子专题、29 篇免费开源 LLM/Agent/MCP/Skills/Reasoning 面试指南与技术视频专栏。"
   lang="zh-CN"
   relPath="/zh/"
   hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
   jsonLd={buildCoreEntityGraph()}
   switchLangPath="/en/"
 >
-  <section class="hero">
-    <h1>AI Compass 中文技术知识库</h1>
-    <p class="lead">
-      面向工程师、算法研发与 AI 应用构建者的开源知识枢纽（开源主仓 <code>tingaicompass/AI-Compass</code> · 维护者「汀丶人工智能」）。全站输出零重框架纯静态 HTML、结构化三层 JSON-LD 实体图谱与一手实证回链。
-    </p>
-    <div class="meta-row">
-      <span class="pill ok">最新周报：第 {siteMeta.latest_issue} 期</span>
-      <span class="pill">收录周报：{weeklyPages.zh_overviews.length} 期</span>
-      <span class="pill">AST 拆分子专题：{weeklyPages.zh_subpages.length} 篇</span>
-      <span class="pill">面经指南：{interviewPages.zh_articles.length} 篇</span>
+  <section class="hero-stage">
+    <div class="hero-art-layer">
+      <img
+        class="hero-art-light"
+        src={sitePath('/assets/hero-compass-light.webp')}
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        alt="AI Compass 纯白光学玻璃 3D 罗盘雕塑"
+      />
+      <img
+        class="hero-art-dark"
+        src={sitePath('/assets/hero-compass-dark.webp')}
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        alt="AI Compass 深空曜石钛金光学玻璃 3D 罗盘雕塑"
+      />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="eyebrow-row">
+        {latestZh && (
+          <a class="live-pill" href={sitePath(`/zh/weekly/${latestZh.slug}/`)}>
+            <span class="live-dot" aria-hidden="true"></span>
+            最新第 {siteMeta.latest_issue} 期周报已上线
+          </a>
+        )}
+        <span class="live-pill">开源主仓 tingaicompass/AI-Compass</span>
+      </div>
+      <h1 class="hero-title">
+        AI Compass <span class="grad">中文技术知识库</span>
+      </h1>
+      <p class="hero-lead">
+        面向工程师、算法研发与 AI 应用构建者的开源知识枢纽（维护者「汀丶人工智能」）。全站采用零重框架纯静态 HTML、结构化三层 JSON-LD 实体图谱与 GitHub 行号级一手实证回链。
+      </p>
+      <div class="hero-ctas">
+        {latestZh && (
+          <a class="btn btn-accent" href={sitePath(`/zh/weekly/${latestZh.slug}/`)}>
+            精读第 {latestZh.issue} 期周报 →
+          </a>
+        )}
+        <a class="btn btn-surface" href={sitePath('/zh/interview/')}>
+          {openInterviewCount} 篇开源面经
+        </a>
+        <a class="btn btn-surface" href={sitePath('/zh/videos/')}>
+          技术视频专栏
+        </a>
+      </div>
+      <ul class="hero-metrics" role="list">
+        <li class="metric-item"><strong>{weeklyPages.zh_overviews.length} 期</strong><span>全量前沿周报归档</span></li>
+        <li class="metric-item"><strong>{weeklyPages.zh_subpages.length} 篇</strong><span>AST 拆分子专题</span></li>
+        <li class="metric-item"><strong>{openInterviewCount} 篇</strong><span>免费开源硬核面经</span></li>
+        <li class="metric-item"><strong>{videoPages.zh_videos.length} 期</strong><span>B 站内嵌视频拆解</span></li>
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="zh-weekly-sec">
-    <h2 id="zh-weekly-sec">最新前沿周报（<a href={sitePath('/zh/weekly/')}>查看全部 {weeklyPages.zh_overviews.length} 期</a>）</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="zh-weekly-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">WEEKLY FRONTIER DIGESTS</div>
+        <h2 class="sec-title" id="zh-weekly-sec">最新前沿周报</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/weekly/')}>查看全部 {weeklyPages.zh_overviews.length} 期 →</a>
+    </div>
+    <div class="grid-2">
       {recentWeekly.map((ov) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/weekly/${ov.slug}/`)}>第 {ov.issue} 期：{ov.title.replace(/^AI[- ]Compass前沿速览[：:]\s*/, '')}</a></h3>
-          <p>{ov.summary.slice(0, 150)}…</p>
-          <div class="meta-row">
-            <span>{ov.total_items} 条内容</span>
-            {ov.is_ast_split && <span class="pill ok">{ov.subpages.length} 个 AST 拆分子专题</span>}
+          <div class="chip-row">
+            <span class="pill blue mono-badge">ISSUE #{ov.issue}</span>
+            <span class="pill">{ov.total_items} 条内容</span>
+            {ov.is_ast_split && <span class="pill ok">{ov.subpages.length} 拆分子专题</span>}
           </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/zh/weekly/${ov.slug}/`)}>
+              第 {ov.issue} 期：{ov.title.replace(/^AI[- ]Compass前沿速览[：:]\s*/, '')}
+            </a>
+          </h3>
+          <p>{ov.summary.slice(0, 140)}…</p>
         </article>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="zh-interview-sec">
-    <h2 id="zh-interview-sec">2026 翻新硬核面经专题（<a href={sitePath('/zh/interview/')}>全部 {interviewPages.zh_articles.length} 篇</a>）</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="zh-interview-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">OPEN-SOURCE INTERVIEW TRACK · 29 篇免费开源</div>
+        <h2 class="sec-title" id="zh-interview-sec">2026 前沿硬核面经 + 1–25 经典正篇</h2>
+        <p class="sec-desc">
+          包含 {modernInterviews.length} 篇双语 2026 生产工程专题，以及全部 {classicInterviews.length} 篇开源经典 LLM 必知必会（显存/通信/PPO/DPO/GRPO/Transformer）。
+        </p>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/interview/')}>进入全部 {interviewPages.zh_articles.length} 篇面经页 →</a>
+    </div>
+    <div class="grid-2">
       {modernInterviews.map((art) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
-          <p>{art.summary}</p>
-          <div class="meta-row">
+          <div class="chip-row">
+            <span class="pill indigo mono-badge">LLM-{art.order} · 2026 前沿</span>
             <span class="pill ok">6 维技术意图全覆盖</span>
-            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English Version</a>}
           </div>
+          <h3><a class="card-link" href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          {art.has_en_twin && (
+            <div class="meta-row card-foot">
+              <a href={sitePath(`/en/interview/${art.slug}/`)} lang="en">English Version →</a>
+            </div>
+          )}
         </article>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="zh-video-sec">
-    <h2 id="zh-video-sec">技术视频专栏（<a href={sitePath('/zh/videos/')}>查看全部 {videoPages.zh_videos.length} 期视频</a>）</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="zh-video-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TECHNICAL VIDEO BREAKDOWNS</div>
+        <h2 class="sec-title" id="zh-video-sec">技术视频专栏</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/videos/')}>查看全部 {videoPages.zh_videos.length} 期视频 →</a>
+    </div>
+    <div class="grid-2">
       {videoPages.zh_videos.map((v) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <div class="chip-row">
+            <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 深度拆解' : '9:16 热点实测'}</span>
+            <span class="pill mono-badge">{v.duration_label} · {v.chapters.length} 章节</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/zh/videos/${v.slug}/`)}>{v.title}</a></h3>
           <p>{v.description}</p>
-          <div class="meta-row">
-            <span class="pill ok">{v.platform_links.map((l) => l.platform).join(' / ')}</span>
-            <span>时长 {v.duration_label} · {v.chapters.length} 章节</span>
+          <div class="meta-row card-foot">
+            <span>{v.platform_links.map((l) => l.platform).join(' · ')}</span>
           </div>
         </article>
       ))}

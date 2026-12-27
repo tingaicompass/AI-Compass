@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
+
+const latestEn = weeklyPages.en_overviews[0];
 ---
 <BaseLayout
   title="AI Compass English Hub — Open-Source AI Digests, Interview Tracks & Video Breakdowns"
@@ -13,60 +15,132 @@ import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
   jsonLd={buildCoreEntityGraph()}
   switchLangPath="/zh/"
 >
-  <section class="hero">
-    <h1>AI Compass English Knowledge Hub</h1>
-    <p class="lead">
-      Evidence-first bilingual companion site for the open-source <code>tingaicompass/AI-Compass</code> ecosystem. Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub source line references.
-    </p>
-    <div class="meta-row">
-      <span class="pill ok">Latest Issue: #{siteMeta.latest_issue}</span>
-      <span class="pill">Curated EN Weekly: {weeklyPages.en_overviews.length} issues</span>
-      <span class="pill">Bilingual Interview Tracks: {interviewPages.en_articles.length} guides</span>
-      <span class="pill">Videos: {videoPages.en_videos.length} episodes</span>
+  <section class="hero-stage">
+    <div class="hero-art-layer">
+      <img
+        class="hero-art-light"
+        src={sitePath('/assets/hero-compass-light.webp')}
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        alt="AI Compass Pure-White Optical Glass 3D Compass"
+      />
+      <img
+        class="hero-art-dark"
+        src={sitePath('/assets/hero-compass-dark.webp')}
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        alt="AI Compass Dark Titanium Optical Glass 3D Compass"
+      />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="eyebrow-row">
+        {latestEn && (
+          <a class="live-pill" href={sitePath(`/en/weekly/${latestEn.slug}/`)}>
+            <span class="live-dot" aria-hidden="true"></span>
+            Latest Digest: Issue #{siteMeta.latest_issue}
+          </a>
+        )}
+        <span class="live-pill">Open-Source · MIT / CC BY 4.0</span>
+      </div>
+      <h1 class="hero-title">
+        AI Compass <span class="grad">English Knowledge Hub</span>
+      </h1>
+      <p class="hero-lead">
+        Evidence-first bilingual companion site for the open-source <code>tingaicompass/AI-Compass</code> ecosystem. Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub line provenance.
+      </p>
+      <div class="hero-ctas">
+        {latestEn && (
+          <a class="btn btn-accent" href={sitePath(`/en/weekly/${latestEn.slug}/`)}>
+            Read Issue #{latestEn.issue} Digest →
+          </a>
+        )}
+        <a class="btn btn-surface" href={sitePath('/en/interview/')}>
+          2026 Interview Tracks
+        </a>
+        <a class="btn btn-surface" href={sitePath('/en/videos/')}>
+          Video Breakdowns
+        </a>
+      </div>
+      <ul class="hero-metrics" role="list">
+        <li class="metric-item"><strong>#{siteMeta.latest_issue}</strong><span>Latest Weekly Issue</span></li>
+        <li class="metric-item"><strong>{weeklyPages.en_overviews.length}</strong><span>Curated EN Digests</span></li>
+        <li class="metric-item"><strong>{interviewPages.en_articles.length}</strong><span>Bilingual Interview Guides</span></li>
+        <li class="metric-item"><strong>{videoPages.en_videos.length}</strong><span>YouTube / X / TikTok Videos</span></li>
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="en-weekly-sec">
-    <h2 id="en-weekly-sec">Curated Weekly Frontier Digests (<a href={sitePath('/en/weekly/')}>All English Digests</a>)</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-weekly-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">WEEKLY FRONTIER DIGESTS</div>
+        <h2 class="sec-title" id="en-weekly-sec">Curated Weekly Frontier Digests</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/en/weekly/')}>All English Digests →</a>
+    </div>
+    <div class="grid-2">
       {weeklyPages.en_overviews.map((ov) => (
         <article class="card">
-          <h3><a href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
+          <div class="chip-row">
+            <span class="pill blue mono-badge">ISSUE #{ov.issue}</span>
+            <span class="pill">{ov.total_items} source items</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/en/weekly/${ov.slug}/`)}>{ov.title}</a></h3>
           <p>{ov.summary}</p>
-          <div class="meta-row">
-            <span>{ov.total_items} source items tracked</span>
-            <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>Full Chinese Edition</a>
+          <div class="meta-row card-foot">
+            <a href={sitePath(`/zh/weekly/${ov.slug}/`)}>Full Chinese Edition →</a>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="en-interview-sec">
-    <h2 id="en-interview-sec">2026 Engineering Interview Tracks (<a href={sitePath('/en/interview/')}>View All Guides</a>)</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-interview-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">2026 ENGINEERING INTERVIEW TRACKS</div>
+        <h2 class="sec-title" id="en-interview-sec">Production AI &amp; Agent Interview Guides</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/en/interview/')}>View All Guides →</a>
+    </div>
+    <div class="grid-2">
       {interviewPages.en_articles.map((art) => (
         <article class="card">
-          <h3><a href={sitePath(`/en/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <div class="chip-row">
+            <span class="pill indigo mono-badge">6-INTENT COVERAGE</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/en/interview/${art.slug}/`)}>{art.title}</a></h3>
           <p>{art.summary}</p>
-          <div class="meta-row">
-            <a href={sitePath(`/zh/interview/${art.slug}/`)}>中文对应全文</a>
+          <div class="meta-row card-foot">
+            <a href={sitePath(`/zh/interview/${art.slug}/`)} lang="zh-CN">中文对应全文 →</a>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section aria-labelledby="en-video-sec">
-    <h2 id="en-video-sec">Video Breakdowns (<a href={sitePath('/en/videos/')}>Browse All {videoPages.en_videos.length} Videos</a>)</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-video-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">OVERSEAS VIDEO ARCHIVE</div>
+        <h2 class="sec-title" id="en-video-sec">Video Breakdowns</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/en/videos/')}>Browse All {videoPages.en_videos.length} Videos →</a>
+    </div>
+    <div class="grid-2">
       {videoPages.en_videos.map((v) => (
         <article class="card">
-          <h3><a href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <div class="chip-row">
+            <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 Deep Dive' : '9:16 Quick Breakdown'}</span>
+            <span class="pill mono-badge">{v.duration_label} · {v.chapters.length} chapters</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
           <p>{v.description}</p>
-          <div class="meta-row">
-            <span class="pill ok">{v.platform_links.map((l) => l.platform).join(' · ')}</span>
-            <span>{v.duration_label} · {v.chapters.length} chapters</span>
+          <div class="meta-row card-foot">
+            <span>{v.platform_links.map((l) => l.platform).join(' · ')}</span>
           </div>
         </article>
       ))}

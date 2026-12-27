@@ -20,6 +20,13 @@ const relPath = `/zh/interview/${article.slug}/`;
 const hreflangs = article.has_en_twin
   ? bilingualHreflangs(relPath, `/en/interview/${article.slug}/`, relPath)
   : [];
+
+const trackLabel =
+  article.track === 'modern'
+    ? '2026 前沿硬核专题'
+    : article.track === 'overview'
+      ? '全景总目录与进阶入口'
+      : `经典 LLM 必知必会 · 第 ${String(article.order).padStart(2, '0')} 篇`;
 ---
 <BaseLayout
   title={article.title}
@@ -42,24 +49,34 @@ const hreflangs = article.has_en_twin
   </nav>
 
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class={article.track === 'modern' ? 'pill ok' : article.track === 'overview' ? 'pill warn' : 'pill blue'}>
+        {trackLabel}
+      </span>
+      <span class="pill mono-badge">{article.lastmod.slice(0, 10)}</span>
+    </div>
     <h1>{article.title}</h1>
     <p class="lead">{article.summary}</p>
     <div class="meta-row">
-      <span class={article.track === 'modern' ? 'pill ok' : 'pill'}>
-        {article.track === 'modern' ? '2026 前沿硬核专题' : '经典体系专题'}
-      </span>
-      <a href={article.github_url} rel="noopener noreferrer" target="_blank">
-        GitHub 源文件 ({article.repo_path})
+      <a class="pill blue" href={article.github_url} rel="noopener noreferrer" target="_blank">
+        GitHub 源文件 ({article.repo_path}) ↗
       </a>
       {article.has_en_twin && (
-        <a href={sitePath(`/en/interview/${article.slug}/`)}>Read English Version →</a>
+        <a class="pill ok" href={sitePath(`/en/interview/${article.slug}/`)} lang="en">
+          Read English Version →
+        </a>
       )}
     </div>
   </section>
 
-  <article class="prose" set:html={article.body_html} />
+  <div class="prose-card">
+    <article class="prose" set:html={article.body_html} />
+  </div>
 
-  <section style="margin-block-start: 2.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border);">
-    <a href={sitePath('/zh/interview/')}>← 返回全部 LLM & Agent 面试知识库</a>
-  </section>
+  <div class="back-bar">
+    <a class="btn btn-surface" href={sitePath('/zh/interview/')}>← 返回全部 LLM &amp; Agent 面试知识库</a>
+    <a class="btn btn-accent" href={sitePath('/zh/interview/llm-interview-series-overview/')}>
+      查看 50 篇完整进阶目录 →
+    </a>
+  </div>
 </BaseLayout>

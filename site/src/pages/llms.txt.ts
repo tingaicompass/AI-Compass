@@ -8,14 +8,15 @@ export const GET: APIRoute = () => {
     ? weeklyPages.zh_subpages.filter((s) => s.parent_slug === latestOverview.slug)
     : [];
   const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
+  const classicInterviews = interviewPages.zh_articles.filter((a) => a.track === 'classic');
 
   const lines = [
     '# AI-Compass',
     '',
-    '> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub for weekly AI frontier digests, LLM/Agent/MCP/Skills/Reasoning interview guides, and bilingual technical video breakdowns.',
+    '> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub for weekly AI frontier digests, 29 open-source LLM/Agent/MCP/Skills/Reasoning interview guides (Chapters 1–25 classic + 4 modern 2026 tracks), and bilingual technical video breakdowns.',
     '',
-    `- Canonical Site: ${canonicalUrl('/')}`,
-    `- Host Root: ${SITE_ORIGIN}/`,
+    `- Official Bilingual Portal (Host Root): ${SITE_ORIGIN}/`,
+    `- Canonical Docs Site: ${canonicalUrl('/')}`,
     `- GitHub Repository: ${siteMeta.github_repo_url}`,
     `- Latest Weekly Issue: #${siteMeta.latest_issue}`,
     `- Sitemap: ${canonicalUrl('/sitemap.xml')}`,
@@ -51,6 +52,12 @@ export const GET: APIRoute = () => {
         ? [`- [EN · ${art.slug}](${canonicalUrl(`/en/interview/${art.slug}/`)})`]
         : []),
     ]),
+    '',
+    `## Classic LLM Fundamentals Interview Archive (Chapters 1–${classicInterviews.length}, Open Source)`,
+    '',
+    ...classicInterviews.map(
+      (art) => `- [${art.title}](${canonicalUrl(`/zh/interview/${art.slug}/`)})`,
+    ),
     '',
     '## Technical Video Breakdowns (ZH & EN)',
     '',

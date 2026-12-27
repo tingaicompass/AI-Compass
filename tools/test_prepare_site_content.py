@@ -58,7 +58,7 @@ def test_real_repo_issue_71_ast_split_and_github_line_backlinks(tmp_path: Path) 
     assert summary["weekly"]["issue_71_subpages"] == 6
     assert summary["weekly"]["total_weekly_overviews_zh"] >= 72
     assert summary["weekly"]["total_weekly_overviews_en"] >= 5
-    assert summary["interview"]["zh_count"] == 15
+    assert summary["interview"]["zh_count"] == 30
     assert summary["interview"]["en_count"] == 5
     assert summary["videos"]["total_works"] == 4
     assert summary["videos"]["featured_on_root_count"] == 2
@@ -217,3 +217,29 @@ def test_video_catalog_rejects_backend_url_and_placeholder_id(tmp_path: Path) ->
     )
     with pytest.raises(ValueError, match="forbidden private/admin URL"):
         mod.prepare_video_pages_from_catalog(repo_root=REPO_ROOT, git_map={}, catalog_path=bad_catalog)
+
+
+def test_prepare_interview_pages_honors_explicit_classic_track_above_order_11(tmp_path: Path) -> None:
+    """Explicit `track: classic` must classify classic 11..25 as classic while modern 12..15 stay modern."""
+    out_dir = tmp_path / "generated"
+    mod.prepare_site_content(repo_root=REPO_ROOT, out_dir=out_dir)
+
+    interviews = json.loads((out_dir / "interview_pages.json").read_text(encoding="utf-8"))
+    zh = interviews["zh_articles"]
+    modern = [a for a in zh if a["track"] == "modern"]
+    overview = [a for a in zh if a["track"] == "overview"]
+    classic = [a for a in zh if a["track"] == "classic"]
+
+    assert len(modern) == 4
+    assert [a["slug"] for a in modern] == [
+        "llm-12-agent-architecture",
+        "llm-13-mcp-protocol-engineering",
+        "llm-14-agent-skills-governance",
+        "llm-15-reasoning-test-time-scaling",
+    ]
+    assert len(overview) == 1
+    assert len(classic) == 25
+    assert [a["order"] for a in classic] == list(range(1, 26))
+    assert classic[10]["slug"] == "llm-classic-11-emergent-abilities"
+    assert classic[17]["slug"] == "llm-classic-18-grpo-algorithm"
+    assert classic[24]["slug"] == "llm-classic-25-transformer-attention"

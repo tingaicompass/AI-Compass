@@ -23,27 +23,38 @@ const latestMod = videos[0]?.lastmod || '2026-12-27';
   switchLangPath="/zh/videos/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill ok mono-badge">PUBLISHED VIDEOS: {videos.length}</span>
+      <span class="pill blue">YouTube · Shorts · X · TikTok</span>
+    </div>
     <h1>Video Breakdowns &amp; Chapter Guides</h1>
     <p class="lead">
       Source-level engineering walkthroughs and hands-on AI tests from AI Compass. English pages embed the official <strong>YouTube</strong> player with direct links to <strong>YouTube, YouTube Shorts, X (Twitter), and TikTok</strong>; switch to Chinese for Bilibili and domestic channels.
     </p>
     <div class="meta-row">
-      <span class="pill ok">Published Videos: {videos.length}</span>
-      <span class="pill">Channels: YouTube · Shorts · X · TikTok</span>
-      <a href={sitePath('/zh/videos/')}>中文视频专栏（B 站 / 国内平台）→</a>
+      <a class="btn btn-surface" href={sitePath('/zh/videos/')} lang="zh-CN">
+        中文视频专栏（B 站 / 国内平台）→
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="en-video-cards">
-    <h2 id="en-video-cards">All Video Breakdowns</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="en-video-cards">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ALL EPISODES</div>
+        <h2 class="sec-title" id="en-video-cards">All Video Breakdowns</h2>
+      </div>
+    </div>
+    <div class="grid-2">
       {videos.map((v) => (
         <article class="card">
-          <h3><a href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
-          <p>{v.description}</p>
-          <div class="meta-row">
+          <div class="chip-row">
             <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 Deep Dive' : '9:16 Quick Breakdown'}</span>
-            <span class="pill">{v.duration_label} · {v.chapters.length} chapters</span>
+            <span class="pill mono-badge">{v.duration_label} · {v.chapters.length} chapters</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
+          <p>{v.description}</p>
+          <div class="meta-row card-foot">
             {v.platform_links.map((lnk) => (
               <span class="pill">{lnk.platform}</span>
             ))}

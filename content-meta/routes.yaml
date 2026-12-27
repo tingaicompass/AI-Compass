@@ -1,5 +1,5 @@
 schema_version: '1.0'
-updated_at: '2026-12-24'
+updated_at: '2026-12-27'
 site_origin: https://tingaicompass.github.io
 site_base: /AI-Compass/
 note: Permanent ASCII slug sidecar mapping preserving original repository paths without
@@ -7,7 +7,7 @@ note: Permanent ASCII slug sidecar mapping preserving original repository paths 
 counts:
   topics: 68
   weekly: 72
-  blog: 144
+  blog: 159
 topics:
 - id: '1.1'
   slug: prompt-engineering
@@ -1296,65 +1296,155 @@ blog:
   repo_path: 11.blog/2.ai-project/摆烂许可证.md
   zh_url: /AI-Compass/zh/blog/ai-project-slacking-license/
 - group: llm-interview
+  track: classic
   slug: llm-10-pretraining-vs-sft
   repo_path: 11.blog/3.LLM_Interview/10.大模型训练-预训练微调.md
-  zh_url: /AI-Compass/zh/blog/llm-10-pretraining-vs-sft/
+  zh_url: /AI-Compass/zh/interview/llm-10-pretraining-vs-sft/
 - group: llm-interview
+  track: overview
   slug: llm-interview-series-overview
   repo_path: 11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md
-  zh_url: /AI-Compass/zh/blog/llm-interview-series-overview/
+  zh_url: /AI-Compass/zh/interview/llm-interview-series-overview/
 - group: llm-interview
+  track: classic
   slug: llm-01-vocabulary-overflow
   repo_path: 11.blog/3.LLM_Interview/1溢出词表.md
-  zh_url: /AI-Compass/zh/blog/llm-01-vocabulary-overflow/
+  zh_url: /AI-Compass/zh/interview/llm-01-vocabulary-overflow/
 - group: llm-interview
+  track: classic
   slug: llm-02-word-embeddings
   repo_path: 11.blog/3.LLM_Interview/2词向量.md
-  zh_url: /AI-Compass/zh/blog/llm-02-word-embeddings/
+  zh_url: /AI-Compass/zh/interview/llm-02-word-embeddings/
 - group: llm-interview
+  track: classic
   slug: llm-03-positional-encoding
   repo_path: 11.blog/3.LLM_Interview/3.编码位置.md
-  zh_url: /AI-Compass/zh/blog/llm-03-positional-encoding/
+  zh_url: /AI-Compass/zh/interview/llm-03-positional-encoding/
 - group: llm-interview
+  track: classic
   slug: llm-04-bert-embeddings
   repo_path: 11.blog/3.LLM_Interview/4.bert词嵌入.md
-  zh_url: /AI-Compass/zh/blog/llm-04-bert-embeddings/
+  zh_url: /AI-Compass/zh/interview/llm-04-bert-embeddings/
 - group: llm-interview
+  track: classic
   slug: llm-05-encoder-decoder
   repo_path: 11.blog/3.LLM_Interview/5.Encoder-Decoder.md
-  zh_url: /AI-Compass/zh/blog/llm-05-encoder-decoder/
+  zh_url: /AI-Compass/zh/interview/llm-05-encoder-decoder/
 - group: llm-interview
+  track: classic
   slug: llm-06-scaling-laws
   repo_path: 11.blog/3.LLM_Interview/6.大模型扩展法则.md
-  zh_url: /AI-Compass/zh/blog/llm-06-scaling-laws/
+  zh_url: /AI-Compass/zh/interview/llm-06-scaling-laws/
 - group: llm-interview
+  track: classic
   slug: llm-07-continual-pretraining-forgetting
   repo_path: 11.blog/3.LLM_Interview/7.持续预训练和灾难性遗忘.md
-  zh_url: /AI-Compass/zh/blog/llm-07-continual-pretraining-forgetting/
+  zh_url: /AI-Compass/zh/interview/llm-07-continual-pretraining-forgetting/
 - group: llm-interview
+  track: classic
   slug: llm-08-sft-data-selection-part1
   repo_path: 11.blog/3.LLM_Interview/8.大模型指令微调的数据筛选-上.md
-  zh_url: /AI-Compass/zh/blog/llm-08-sft-data-selection-part1/
+  zh_url: /AI-Compass/zh/interview/llm-08-sft-data-selection-part1/
 - group: llm-interview
+  track: classic
   slug: llm-09-sft-data-selection-part2
   repo_path: 11.blog/3.LLM_Interview/9.大模型指令微调的数据筛选-下.md
-  zh_url: /AI-Compass/zh/blog/llm-09-sft-data-selection-part2/
+  zh_url: /AI-Compass/zh/interview/llm-09-sft-data-selection-part2/
 - group: llm-interview
+  track: classic
+  slug: llm-classic-11-emergent-abilities
+  repo_path: 11.blog/3.LLM_Interview/classic-11-大模型涌现能力.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-11-emergent-abilities/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-12-pretraining-experiment-efficiency
+  repo_path: 11.blog/3.LLM_Interview/classic-12-大模型预训练实验提效方法.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-12-pretraining-experiment-efficiency/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-13-training-memory-optimization
+  repo_path: 11.blog/3.LLM_Interview/classic-13-大模型训练显存计算与优化.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-13-training-memory-optimization/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-14-training-communication-overhead
+  repo_path: 11.blog/3.LLM_Interview/classic-14-大模型训练通信开销计算.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-14-training-communication-overhead/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-15-alignment-data-and-ppo
+  repo_path: 11.blog/3.LLM_Interview/classic-15-大模型对齐数据构造与PPO算法.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-15-alignment-data-and-ppo/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-16-reward-model-and-ppo-stability
+  repo_path: 11.blog/3.LLM_Interview/classic-16-奖励模型训练与PPO稳定训练.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-16-reward-model-and-ppo-stability/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-17-dpo-vs-ppo
+  repo_path: 11.blog/3.LLM_Interview/classic-17-DPO算法与PPO辨析.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-17-dpo-vs-ppo/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-18-grpo-algorithm
+  repo_path: 11.blog/3.LLM_Interview/classic-18-GRPO算法详解.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-18-grpo-algorithm/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-19-alignment-stability-and-post-training
+  repo_path: 11.blog/3.LLM_Interview/classic-19-对齐训练稳定性与后训练辨析.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-19-alignment-stability-and-post-training/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-20-vertical-sft-guide
+  repo_path: 11.blog/3.LLM_Interview/classic-20-垂类监督微调实战指南.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-20-vertical-sft-guide/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-21-post-training-vocab-expansion
+  repo_path: 11.blog/3.LLM_Interview/classic-21-后训练词表扩充指南.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-21-post-training-vocab-expansion/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-22-length-extrapolation
+  repo_path: 11.blog/3.LLM_Interview/classic-22-有效长度外推方法详解.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-22-length-extrapolation/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-23-finetuning-loss-functions
+  repo_path: 11.blog/3.LLM_Interview/classic-23-大模型微调损失函数详解.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-23-finetuning-loss-functions/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-24-knowledge-injection
+  repo_path: 11.blog/3.LLM_Interview/classic-24-大模型知识注入方法详解.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-24-knowledge-injection/
+- group: llm-interview
+  track: classic
+  slug: llm-classic-25-transformer-attention
+  repo_path: 11.blog/3.LLM_Interview/classic-25-Transformer架构与注意力分数计算.md
+  zh_url: /AI-Compass/zh/interview/llm-classic-25-transformer-attention/
+- group: llm-interview
+  track: modern
   slug: llm-12-agent-architecture
   repo_path: 11.blog/3.LLM_Interview/12.Agent架构与长程执行系统高频面试题.md
   zh_url: /AI-Compass/zh/interview/llm-12-agent-architecture/
   en_url: /AI-Compass/en/interview/llm-12-agent-architecture/
 - group: llm-interview
+  track: modern
   slug: llm-13-mcp-protocol-engineering
   repo_path: 11.blog/3.LLM_Interview/13.MCP协议与工具调用工程高频面试题.md
   zh_url: /AI-Compass/zh/interview/llm-13-mcp-protocol-engineering/
   en_url: /AI-Compass/en/interview/llm-13-mcp-protocol-engineering/
 - group: llm-interview
+  track: modern
   slug: llm-14-agent-skills-governance
   repo_path: 11.blog/3.LLM_Interview/14.Agent_Skills工程化与安全治理高频面试题.md
   zh_url: /AI-Compass/zh/interview/llm-14-agent-skills-governance/
   en_url: /AI-Compass/en/interview/llm-14-agent-skills-governance/
 - group: llm-interview
+  track: modern
   slug: llm-15-reasoning-test-time-scaling
   repo_path: 11.blog/3.LLM_Interview/15.Reasoning推理模型与测试时扩展高频面试题.md
   zh_url: /AI-Compass/zh/interview/llm-15-reasoning-test-time-scaling/

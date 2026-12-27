@@ -18,6 +18,22 @@ interface Props {
 const { overview } = Astro.props;
 const relPath = `/en/weekly/${overview.slug}/`;
 const zhRelPath = `/zh/weekly/${overview.slug}/`;
+
+// Plan W-A: Build up to 4 numbered tracks from key_themes / section_refs
+const waTracks =
+  overview.section_refs.length >= 2
+    ? overview.section_refs.slice(0, 4).map((sec, idx) => ({
+        num: String(idx + 1).padStart(2, '0'),
+        title: sec.en_label,
+        sub: `${sec.item_count} curated entries · ${sec.line_range}`,
+        href: sitePath(`/zh/weekly/${sec.zh_slug}/`),
+      }))
+    : overview.key_themes.slice(0, 4).map((theme, idx) => ({
+        num: String(idx + 1).padStart(2, '0'),
+        title: theme,
+        sub: `Key Theme #${idx + 1}`,
+        href: overview.github_url,
+      }));
 ---
 <BaseLayout
   title={overview.title}
@@ -39,39 +55,110 @@ const zhRelPath = `/zh/weekly/${overview.slug}/`;
     <a href={sitePath('/en/')}>Home</a> / <a href={sitePath('/en/weekly/')}>Weekly Digests</a>
   </nav>
 
-  <section class="hero">
-    <h1>{overview.title}</h1>
-    <p class="lead">{overview.summary}</p>
-    <div class="meta-row">
-      <span class="pill ok">Issue #{overview.issue}</span>
-      <span class="pill">{overview.total_items} primary items</span>
-      <a href={overview.github_url} rel="noopener noreferrer" target="_blank">
-        GitHub Markdown ({overview.repo_path})
-      </a>
-      <a href={sitePath(zhRelPath)}>Full Chinese Overview →</a>
+  {/* Plan W-A Native HTML/CSS Magazine Hero Card */}
+  <section class="wa-hero" aria-labelledby="en-weekly-hero-title">
+    <div class="wa-left">
+      <div>
+        <div class="wa-eyebrow">
+          <span class="pill blue mono-badge">AI COMPASS WEEKLY · ISSUE #{overview.issue}</span>
+          <span class="pill mono-badge">{overview.lastmod.slice(0, 10)}</span>
+          <span class="pill ok">{overview.total_items} primary items</span>
+        </div>
+        <h1 class="wa-headline" id="en-weekly-hero-title">{overview.title}</h1>
+        <p class="wa-lead">{overview.summary}</p>
+      </div>
+
+      {waTracks.length > 0 && (
+        <div class="wa-tracks">
+          {waTracks.map((tr, i) => (
+            <div class="wa-track">
+              <span class={`wa-num n${(i % 4) + 1}`}>{tr.num}</span>
+              <div>
+                <div class="wa-track-title">
+                  <a href={tr.href}>{tr.title}</a>
+                </div>
+                <div class="wa-track-sub">{tr.sub}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div class="meta-row">
+        <a class="pill blue" href={overview.github_url} rel="noopener noreferrer" target="_blank">
+          GitHub Markdown ({overview.repo_path}) ↗
+        </a>
+        <a class="pill ok" href={sitePath(zhRelPath)} lang="zh-CN">
+          Full Chinese Overview →
+        </a>
+      </div>
+    </div>
+
+    <div class="wa-art-col">
+      <img
+        class="hero-art-light editorial-media-img"
+        src={sitePath('/assets/editorial-frontier-loop.webp')}
+        width="1120"
+        height="630"
+        fetchpriority="high"
+        alt={`AI Compass Issue #${overview.issue} Optical Glass Concept`}
+      />
+      <img
+        class="hero-art-dark editorial-media-img"
+        src={sitePath('/assets/editorial-agent-sandbox.webp')}
+        width="1120"
+        height="630"
+        fetchpriority="high"
+        alt={`AI Compass Issue #${overview.issue} Dark Titanium Concept`}
+      />
+      <div class="wa-art-overlay">
+        <div class="wa-art-kicker">WEEKLY SIGNAL SNAPSHOT · ISSUE #{overview.issue}</div>
+        <div class="wa-art-tags">
+          <span class="wa-art-tag">Issue #{overview.issue}</span>
+          <span class="wa-art-tag">{overview.total_items} Items</span>
+          <span class="wa-art-tag">{overview.section_refs.length} Clusters</span>
+          <span class="wa-art-tag">Primary Sourced</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="key-themes">
-    <h2 id="key-themes">Key Engineering Themes</h2>
-    <ul>
-      {overview.key_themes.map((theme) => (
-        <li>{theme}</li>
+  <section class="sec" aria-labelledby="key-themes">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">KEY ENGINEERING THEMES</div>
+        <h2 class="sec-title" id="key-themes">Core Signal Takeaways</h2>
+      </div>
+    </div>
+    <ul class="chapter-list">
+      {overview.key_themes.map((theme, idx) => (
+        <li class="chapter-item">
+          <div class="meta-row">
+            <span class={`wa-num n${(idx % 4) + 1}`}>{String(idx + 1).padStart(2, '0')}</span>
+            <span>{theme}</span>
+          </div>
+        </li>
       ))}
     </ul>
   </section>
 
   {overview.section_refs.length > 0 && (
-    <section aria-labelledby="ast-clusters">
-      <h2 id="ast-clusters">AST-Split Topic Clusters (Chinese Deep-Dive Sub-Pages & Source Lines)</h2>
-      <div class="grid">
+    <section class="sec" aria-labelledby="ast-clusters">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">AST-SPLIT TOPIC CLUSTERS</div>
+          <h2 class="sec-title" id="ast-clusters">Deep-Dive Topic Sub-Pages &amp; Source Lines</h2>
+        </div>
+      </div>
+      <div class="grid-3">
         {overview.section_refs.map((sec) => (
           <article class="card">
-            <h3><a href={sitePath(`/zh/weekly/${sec.zh_slug}/`)}>{sec.en_label}</a></h3>
-            <p>{sec.item_count} curated entries extracted with primary-source provenance.</p>
-            <div class="meta-row">
+            <span class="pill ok" style="align-self:flex-start;">{sec.item_count} entries</span>
+            <h3><a class="card-link" href={sitePath(`/zh/weekly/${sec.zh_slug}/`)}>{sec.en_label}</a></h3>
+            <p>Extracted from Markdown AST with primary-source provenance.</p>
+            <div class="meta-row card-foot">
               <a href={sec.github_url} rel="noopener noreferrer" target="_blank">
-                GitHub {sec.line_range}
+                GitHub {sec.line_range} ↗
               </a>
             </div>
           </article>
@@ -81,12 +168,17 @@ const zhRelPath = `/zh/weekly/${overview.slug}/`;
   )}
 
   {overview.primary_sources.length > 0 && (
-    <section aria-labelledby="primary-sources">
-      <h2 id="primary-sources">Selected Primary-Source References</h2>
+    <section class="sec" aria-labelledby="primary-sources">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">PRIMARY SOURCE PROVENANCE</div>
+          <h2 class="sec-title" id="primary-sources">Selected Primary-Source References</h2>
+        </div>
+      </div>
       <div class="source-list">
         {overview.primary_sources.map((src) => (
           <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
-            {src.label}
+            {src.label} ↗
           </a>
         ))}
       </div>

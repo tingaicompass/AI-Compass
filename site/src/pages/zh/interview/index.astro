@@ -7,11 +7,12 @@ import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 const modern = interviewPages.zh_articles.filter((a) => a.track === 'modern');
 const overview = interviewPages.zh_articles.filter((a) => a.track === 'overview');
 const classic = interviewPages.zh_articles.filter((a) => a.track === 'classic');
-const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-25';
+const openTotal = modern.length + classic.length;
+const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-27';
 ---
 <BaseLayout
   title="LLM 与 AI Agent 高频面试知识库"
-  description="AI Compass 大模型与智能体工程面试知识库：包含 2026 翻新 Agent 架构、MCP 协议、Agent Skills 安全治理与 Reasoning 推理模型 4 大硬核专题，以及 10 篇经典 Transformer 与训练基础精讲。"
+  description={`AI Compass 大模型与智能体工程面试知识库：免费开源 ${modern.length} 篇 2026 翻新 Agent/MCP/Skills/Reasoning 前沿专题 + ${classic.length} 篇经典 LLM 必知必会正篇（第 1–25 篇），并附完整 50 篇进阶体系与 12 篇大厂面试问答总目录。`}
   lang="zh-CN"
   relPath="/zh/interview/"
   hreflangs={bilingualHreflangs('/zh/interview/', '/en/interview/', '/zh/interview/')}
@@ -25,28 +26,44 @@ const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-25';
   switchLangPath="/en/interview/"
 >
   <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill ok mono-badge">OPEN SOURCE · {openTotal} 篇免费开源</span>
+      <span class="pill blue">2026 前沿：{modern.length} 篇双语</span>
+      <span class="pill indigo">经典底座：第 1–{classic.length} 篇</span>
+    </div>
     <h1>LLM 与 AI Agent 高频面试知识库</h1>
     <p class="lead">
-      完整承接 <code>11.blog/3.LLM_Interview/</code> 全部存量与翻新资产（零旧路径破坏），按「定义 → 原理 → 实践代码 → 选型权衡 → 排障清单 → 安全与边界」6 维工程意图组织。
+      完整承接 <code>11.blog/3.LLM_Interview/</code> 全部免费开源正篇（零旧路径破坏）：按顺序开源 <strong>第 1–25 篇经典正篇</strong>（词表/位置编码/Scaling Law/显存与通信计算/PPO/DPO/GRPO/外推/Transformer）与 <strong>4 篇 2026 前沿硬核专题</strong>（Agent/MCP/Skills/Reasoning）。第 26–48 篇与 12 篇大厂问答精讲见全景目录。
     </p>
     <div class="meta-row">
-      <span class="pill ok">2026 前沿专题：{modern.length} 篇（双语对照）</span>
-      <span class="pill">经典底座精讲：{classic.length} 篇</span>
-      <a href={sitePath('/en/interview/')}>English Interview Tracks →</a>
+      <a class="btn btn-accent" href={sitePath('/zh/interview/llm-interview-series-overview/')}>
+        查看 50 篇完整目录与进阶入口 →
+      </a>
+      <a class="btn btn-surface" href={sitePath('/en/interview/')} lang="en">
+        English Interview Tracks →
+      </a>
     </div>
   </section>
 
-  <section aria-labelledby="modern-tracks">
-    <h2 id="modern-tracks">2026 翻新核心专题：Agent / MCP / Skills / Reasoning</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="modern-tracks">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">2026 MODERN TRACK · 6 维工程意图</div>
+        <h2 class="sec-title" id="modern-tracks">2026 前沿硬核专题（{modern.length} 篇 · 中英双语）</h2>
+      </div>
+    </div>
+    <div class="grid-2">
       {modern.map((art) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
-          <p>{art.summary}</p>
-          <div class="meta-row">
+          <div class="chip-row">
+            <span class="pill indigo mono-badge">LLM-{art.order}</span>
             <span class="pill ok">6 维子意图完备</span>
-            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English</a>}
-            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub</a>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary}</p>
+          <div class="meta-row card-foot">
+            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)} lang="en">English Version</a>}
+            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文 ↗</a>
           </div>
         </article>
       ))}
@@ -54,16 +71,25 @@ const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-25';
   </section>
 
   {overview.length > 0 && (
-    <section aria-labelledby="series-overview">
-      <h2 id="series-overview">系列路线图与专栏说明</h2>
+    <section class="sec" aria-labelledby="series-overview">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">FULL CATALOG &amp; PROGRESSION</div>
+          <h2 class="sec-title" id="series-overview">全景总目录与完整进阶版（第 26–48 篇 + 12 篇大厂问答）</h2>
+        </div>
+      </div>
       <div class="grid">
         {overview.map((art) => (
           <article class="card">
-            <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+            <div class="chip-row">
+              <span class="pill warn mono-badge">FULL 50+4+12 CATALOG</span>
+              <span class="pill ok">知识星球 · 知乎 · CSDN</span>
+            </div>
+            <h3><a class="card-link" href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
             <p>{art.summary}</p>
-            <div class="meta-row">
-              {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)}>English</a>}
-              <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文</a>
+            <div class="meta-row card-foot">
+              {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)} lang="en">English Overview</a>}
+              <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 专栏目录 ↗</a>
             </div>
           </article>
         ))}
@@ -71,15 +97,25 @@ const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-25';
     </section>
   )}
 
-  <section aria-labelledby="classic-tracks">
-    <h2 id="classic-tracks">经典 LLM 底座与训练微调专题（1–10 篇）</h2>
-    <div class="grid">
+  <section class="sec" aria-labelledby="classic-tracks">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CLASSIC FUNDAMENTALS · 1–{classic.length} 全开源</div>
+        <h2 class="sec-title" id="classic-tracks">经典 LLM 必知必会体系（第 1–{classic.length} 篇免费开源）</h2>
+        <p class="sec-desc">从词表与词向量出发，系统覆盖预训练提效、显存与通信精算、PPO/DPO/GRPO 对齐、垂类 SFT、长度外推、知识注入与 Transformer 注意力推导。</p>
+      </div>
+    </div>
+    <div class="grid-3">
       {classic.map((art) => (
         <article class="card">
-          <h3><a href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
-          <p>{art.summary}</p>
-          <div class="meta-row">
-            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文</a>
+          <div class="chip-row">
+            <span class="pill blue mono-badge">第 {String(art.order).padStart(2, '0')} 篇</span>
+            <span class="pill ok">免费开源</span>
+          </div>
+          <h3><a class="card-link" href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
+          <p>{art.summary.slice(0, 118)}{art.summary.length > 118 ? '…' : ''}</p>
+          <div class="meta-row card-foot">
+            <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文 ↗</a>
           </div>
         </article>
       ))}

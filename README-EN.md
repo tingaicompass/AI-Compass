@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
   <!-- AUTO:WEEKLY_BADGE_EN --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2072-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 72" /></a><!-- /AUTO:WEEKLY_BADGE_EN -->
-  <!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas"><img src="https://img.shields.io/badge/Curated%20Entries-4%2C000%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="4,000+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_EN -->
-  <a href="https://tingaicompass.github.io/AI-Compass/"><img src="https://img.shields.io/badge/Docs-Astro%20Bilingual%20Hub-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass Bilingual Docs Hub" /></a>
+  <!-- AUTO:ENTRIES_BADGE_EN --><a href="#-five-pillar-atlas"><img src="https://img.shields.io/badge/Curated%20Entries-4%2C100%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="4,100+ Curated Entries" /></a><!-- /AUTO:ENTRIES_BADGE_EN -->
+  <a href="https://tingaicompass.github.io/"><img src="https://img.shields.io/badge/Docs-Official%20Bilingual%20Portal-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass Official Bilingual Portal" /></a>
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Discovery-llms.txt-0F766E?style=flat-square&logoColor=white" alt="llms.txt" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-64748B?style=flat-square" alt="License MIT / CC BY 4.0" /></a>
@@ -26,16 +26,16 @@
 </p>
 
 <p align="center">
-  🌐 <strong>English</strong> (Current) ｜ <a href="./README.md">简体中文</a> ｜ <a href="./README-CLASSIC.md">Classic Edition</a> ｜ <a href="https://tingaicompass.github.io/AI-Compass/">Bilingual Docs</a> ｜ <a href="./llms.txt">llms.txt</a> ｜ <a href="./CITATION.cff">Citation</a>
+  🌐 <strong>English</strong> (Current) ｜ <a href="./README.md">简体中文</a> ｜ <a href="./README-CLASSIC.md">Classic Edition</a> ｜ <a href="https://tingaicompass.github.io/">Official Portal</a> ｜ <a href="./llms.txt">llms.txt</a> ｜ <a href="./CITATION.cff">Citation</a>
 </p>
 
 # AI-Compass
 
 **AI Compass (`AI-Compass` · Maintained by `tingaicompass`) · Full-Stack AI Navigation & Knowledge Ecosystem · Ready for Coding Agents**
 
-> **Canonical Entity Hub**: [Bilingual Docs Site](https://tingaicompass.github.io/AI-Compass/) (Astro / GitHub Pages) · [GitHub Repository](https://github.com/tingaicompass/AI-Compass) · [Gitee Mirror](https://gitee.com/tingaicompass/ai-compass) · [Latest Weekly (Issue <!-- AUTO:ISSUE_NUM -->72<!-- /AUTO:ISSUE_NUM -->)](./weeklyHighlights/latest.md) · [Coding Agent Skill Setup](./Install.md) · [Verified Profiles](./content-meta/profiles.yaml) · [Entity Schema](./content-meta/entities.yaml)
+> **Canonical Entity Hub**: [Official Bilingual Portal](https://tingaicompass.github.io/) · [Astro Knowledge Hub](https://tingaicompass.github.io/AI-Compass/en/) · [GitHub Repository](https://github.com/tingaicompass/AI-Compass) · [Gitee Mirror](https://gitee.com/tingaicompass/ai-compass) · [Latest Weekly (Issue <!-- AUTO:ISSUE_NUM -->72<!-- /AUTO:ISSUE_NUM -->)](./weeklyHighlights/latest.md) · [Coding Agent Skill Setup](./Install.md) · [Verified Profiles](./content-meta/profiles.yaml) · [Entity Schema](./content-meta/entities.yaml)
 
-**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass gives you a clear path from fundamentals to real-world delivery. The repository evolves across three connected layers—**weekly frontier digests**, **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->4,000+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code**—equally effortless for humans to navigate and ready to mount as a local knowledge-base skill for your Coding Agent.
+**AI-Compass** is more than a static list of links—it is a systematically curated, weekly-evolving AI learning and engineering ecosystem. Whether you are taking your first steps in AI or shipping production models and agent systems, AI-Compass gives you a clear path from fundamentals to real-world delivery. The repository evolves across three connected layers—**weekly frontier digests**, **long-term curated topic hubs** (<!-- AUTO:TOTAL_ENTRIES -->4,100+<!-- /AUTO:TOTAL_ENTRIES --> primary-source entries across foundation models, multimodal AI, agents, RAG, infra, apps, products, and enterprise open source), and **original engineering tutorials plus runnable code**—equally effortless for humans to navigate and ready to mount as a local knowledge-base skill for your Coding Agent.
 
 ## 🎯 Project Positioning & Target Audiences
 
@@ -171,8 +171,19 @@ If AI-Compass is not already available on this machine, clone https://github.com
 
 ### 🔭 Latest Issue
 
+<!-- AUTO:WEEKLY_HERO_EN -->
+<p align="center">
+  <a href="./weeklyHighlights/latest.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./picture/banners/weekly-latest-dark.webp" />
+      <img src="./picture/banners/weekly-latest-light.webp" alt="AI Compass Weekly Frontier Digest Issue 72 Editorial Card" width="100%" />
+    </picture>
+  </a>
+</p>
+<!-- /AUTO:WEEKLY_HERO_EN -->
+
 <!-- AUTO:EN_LATEST_WEEKLY_START -->
-[🆕 Issue 72: GLM-5.4, Hy4.1 flash, and Agent-Venus reshape open-source cost-performance via looped architectures and sparse MoE; Thinking Machines and JFrog confront agent security](./weeklyHighlights/72.md)
+[🆕 Issue 72: GLM-5.4, Hy4.1 flash, and Agent-Venus reshape open-source cost-performance via looped architectures and sparse MoE; Thinking Machines and JFrog confront agent security](./weeklyHighlights/72.md) · [Read on Web Hub](https://tingaicompass.github.io/AI-Compass/en/weekly/issue-72/)
 
 > Issue 72 · 2026-12-25 · AI Compass Weekly
 > **34** items · **14** highlights · **4** themes · ~**8** min read
@@ -189,6 +200,9 @@ This week's open-weight releases lower inference costs through architectural eff
 02. **On-device full-duplex interaction, long-horizon terminal harnesses, and cross-repo parallelism round out the agent execution stack** · 5 highlights
 03. **Long-horizon RL and local model ecosystems push agent security to both training and supply-chain frontlines** · 4 highlights
 04. **Editable native 3D world models and formal mathematics libraries expand AI's engineering boundaries in space and research** · 2 highlights
+
+<details>
+<summary>📋 Expand all 14 curated highlights from Issue 72 (full searchable digest)</summary>
 
 #### Selected Updates
 
@@ -253,6 +267,8 @@ This week's open-weight releases lower inference costs through architectural eff
 - **[Anthropic Partners with Mathematicians to Build a Quantum Topology Lean 4 Golden Library](./weeklyHighlights/72.md#item-97e4cfbb6f)**
   - **Update**: Anthropic and University of Edinburgh mathematicians open-sourced a Lean 4 quantum topology library (356k files, ~77M lines, 1,819 results including 421 pinnacles) alongside batch formalization, indexing, and axiom-audit tooling.
   - **Why it matters**: Demonstrates an auditable workflow for AI-generated formal mathematics that turns specification fidelity and axiom-dependency checks into reusable verification templates.
+
+</details>
 <!-- AUTO:EN_LATEST_WEEKLY_END -->
 
 -----------------------
@@ -344,7 +360,7 @@ Pick your entry point based on what you want to accomplish today:
 | --- | --- | --- | --- |
 | [**0. AI Navigation Toolset**](./0.AI导航工具集/0.AI导航工具集.md) | 20+ directories | Curated AI directories, free-token trackers, developer portals, and categorized tool maps | WaytoAGI, OpenI, Juejin LLM Hub, AIHOT, HuntAGI |
 | [**11.blog · Python & 107 Problems**](./11.blog/1.coding/readme.md) ([dir](./11.blog/1.coding/)) | 126 lessons | 19 focused Python tutorials + 107 high-frequency LeetCode walkthroughs for coding interviews | Arrays, hashing, two pointers, sliding windows, trees, backtracking, DP, graphs, tries, heaps |
-| [**11.blog · LLM Interview Series**](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md) | 10 deep dives *(refresh planned)* | Systematic guides built around clear theory, runnable intuition, and interview framing *(refresh planned: Agent/MCP/Skills/Reasoning)* | Tokenizers & embeddings, positional encoding, Encoder-Decoder, Scaling Laws, CPT, SFT data curation |
+| [**11.blog · LLM Interview Series**](./11.blog/3.LLM_Interview/README.md) ([full catalog](./11.blog/3.LLM_Interview/11.LLM指南与面试题专栏订阅.md)) | 29 open-source + 50-ch catalog | Open-source **Chapters 1–25 classic LLM fundamentals** + **4 modern 2026 engineering tracks** ([Bilingual Interview Hub](https://tingaicompass.github.io/AI-Compass/en/interview/)), plus complete catalog for Ch. 26–48 & 12 Q&A editions | Transformer/Attention, memory & comms math, PPO/DPO/GRPO, length extrapolation, Agent/MCP/Skills/Reasoning |
 | [**11.code · Milvus RAG Pipeline**](./11.code/milvus/) | Archived reference *(path preserved)* | End-to-end Milvus / Zilliz Cloud hybrid RAG reference pipeline *(archived static snapshot, last updated 2026-03)* | OpenAI Embeddings + Gemini rewrite + dense/BM25 hybrid search + RRF + Cohere rerank + eval set |
 | [**6. AI Courses**](./6.AI课程/6.AI课程.md) · [**6. AI-LLM Competitions**](./6.AI-LLM比赛/6.AI-LLM比赛.md) | 75+ courses & contests | Structured AI curricula, cloud certifications, and global/domestic LLM & data-science competitions | GeekTime, Alibaba Cloud ACP, Kaggle, Tianchi, DataFountain, Biendata |
 | [**8.0 Python**](./8.0%20Python/PY.md) · [**8.1 AI Databases**](./8.1%20AI数据库/8.AI数据库.md) · [**8.2 AI Visualization**](./8.2%20AI可视化/8.AI可视.md) | 74+ resources | Python engineering stack, vector/graph/time-series/HTAP AI databases, and rapid ML prototyping UIs | NumPy/Pandas, Infinity, PolarDB, TiDB, Gradio, Streamlit, NNI |
@@ -436,7 +452,7 @@ Follow **AI-Compass** for weekly frontier briefings, hands-on engineering guides
 
 ### 📱 Official Channels & Technical Blogs
 
-- **Bilingual Docs & Metadata**: [Astro Bilingual Hub](https://tingaicompass.github.io/AI-Compass/) · [Entity Schema (`entities.yaml`)](./content-meta/entities.yaml) · [Verified Profiles (`profiles.yaml`)](./content-meta/profiles.yaml) · [`llms.txt`](./llms.txt)
+- **Official Portal & Metadata**: [Official Bilingual Portal](https://tingaicompass.github.io/) · [Astro Knowledge Hub](https://tingaicompass.github.io/AI-Compass/en/) · [Entity Schema (`entities.yaml`)](./content-meta/entities.yaml) · [Verified Profiles (`profiles.yaml`)](./content-meta/profiles.yaml) · [`llms.txt`](./llms.txt)
 - **WeChat Official Account (`汀丶人工智能`)**: [Scan QR / View Channel](./picture/main/wx.png) — curated AI updates, technical deep dives, and case studies
 - **AI Compass Knowledge Planet**: [Join Community](https://t.zsxq.com/Tj1eS) · [Discount Coupon](./picture/minor/KnowledgePlanet.md) *(3-day free refund supported)*
 - **Technical Blogs**: [CSDN](https://blog.csdn.net/sinat_39620217) · [Juejin](https://juejin.cn/user/4020284493662029) · [Zhihu](https://www.zhihu.com/people/tingaicompass) · [Baijiahao](https://author.baidu.com/home?app_id=1720830418670406) · [CNBlogs](https://www.cnblogs.com/ting1) · [51CTO](https://blog.51cto.com/u_15485092) · [SegmentFault](https://segmentfault.com/u/ting_61d6d9790dee8) · [Tencent Cloud](https://cloud.tencent.com/developer/user/9360375) · [Volcengine](https://developer.volcengine.com/user/4399591860738825)

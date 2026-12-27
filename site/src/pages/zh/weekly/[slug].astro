@@ -43,6 +43,59 @@ const siblingSubpages =
         (s) => s.parent_slug === subpage!.parent_slug && s.slug !== subpage!.slug,
       )
     : [];
+
+// Plan W-A: Build up to 4 highlight tracks for the native HTML/CSS Weekly Magazine Hero
+const waTracks =
+  kind === 'overview' && overview
+    ? (overview.highlights.length >= 4
+        ? overview.highlights.slice(0, 4).map((hl, idx) => ({
+            num: String(idx + 1).padStart(2, '0'),
+            title: hl.title,
+            sub: hl.category || `看点 #${idx + 1}`,
+            href: hl.subpage_slug
+              ? sitePath(`/zh/weekly/${hl.subpage_slug}/`)
+              : `${overview.github_url.split('#')[0]}#${hl.anchor_id}`,
+            external: !hl.subpage_slug,
+          }))
+        : overview.subpages.slice(0, 4).map((sp, idx) => ({
+            num: String(idx + 1).padStart(2, '0'),
+            title: sp.title.replace(/^第\s*\d+\s*期专题[：:]\s*/, ''),
+            sub: `${sp.item_count} 条实证动态 · L${sp.start_line}-L${sp.end_line}`,
+            href: sitePath(`/zh/weekly/${sp.slug}/`),
+            external: false,
+          })))
+    : [];
+
+const waTags =
+  kind === 'overview' && overview
+    ? [
+        `第 ${overview.issue} 期`,
+        `${overview.total_items} 条信号`,
+        overview.subpages.length > 0 ? `${overview.subpages.length} 拆分子专题` : '归档总览',
+        overview.lastmod.slice(0, 10),
+      ]
+    : [];
+
+const cleanOverviewTitle =
+  kind === 'overview' && overview
+    ? overview.title.replace(/^AI[- ]Compass前沿速览[：:]\s*/, '')
+    : title;
+
+const cleanOverviewStats =
+  kind === 'overview' && overview
+    ? (overview.overview_stats || `${overview.total_items} 条收录`)
+        .replace(/^\s*[-*•]\s*/, '')
+        .replace(/\s+-\s+/g, ' · ')
+        .trim()
+    : '';
+
+const cleanOverviewLead = (() => {
+  if (kind !== 'overview' || !overview) return '';
+  const raw = overview.summary.trim();
+  if (/[。！？.!?]$/.test(raw)) return raw;
+  const lastPeriod = raw.lastIndexOf('。');
+  return lastPeriod >= 60 ? raw.slice(0, lastPeriod + 1) : `${raw}…`;
+})();
 ---
 <BaseLayout
   title={title}
@@ -61,11 +114,10 @@ const siblingSubpages =
   switchLangPath={hasEnTwin ? `/en/weekly/${slug}/` : '/en/weekly/'}
 >
   <nav class="breadcrumb" aria-label="面包屑导航">
-    <a href={sitePath('/zh/')}>首页</a> /{' '}
+    <a href={sitePath('/zh/')}>首页</a> /
     <a href={sitePath('/zh/weekly/')}>前沿周报</a>
     {kind === 'subpage' && (
       <>
-        {' '}
         / <a href={sitePath(`/zh/weekly/${subpage!.parent_slug}/`)}>第 {subpage!.issue} 期总览</a>
       </>
     )}
@@ -73,33 +125,100 @@ const siblingSubpages =
 
   {kind === 'overview' && overview && (
     <>
-      <section class="hero">
-        <h1>{overview.title}</h1>
-        <p class="lead">{overview.summary}</p>
-        <div class="meta-row">
-          <span class="pill ok">第 {overview.issue} 期总览</span>
-          <span class="pill">{overview.overview_stats}</span>
-          <a href={overview.github_url} rel="noopener noreferrer" target="_blank">
-            GitHub 原文 ({overview.repo_path}#L{overview.start_line}-L{overview.end_line})
-          </a>
-          {overview.has_en_twin && (
-            <a href={sitePath(`/en/weekly/${overview.slug}/`)}>English Digest →</a>
+      {/* Plan W-A Native HTML/CSS Magazine Hero Card (mirrors README dual-mode WebP) */}
+      <section class="wa-hero" aria-labelledby="weekly-hero-title">
+        <div class="wa-left">
+          <div>
+            <div class="wa-eyebrow">
+              <span class="pill blue mono-badge">AI COMPASS WEEKLY · ISSUE {overview.issue}</span>
+              <span class="pill mono-badge">{overview.lastmod.slice(0, 10)}</span>
+              <span class="pill">{cleanOverviewStats}</span>
+            </div>
+            <h1 class="wa-headline" id="weekly-hero-title">{cleanOverviewTitle}</h1>
+            <p class="wa-lead">{cleanOverviewLead}</p>
+          </div>
+
+          {waTracks.length > 0 && (
+            <div class="wa-tracks">
+              {waTracks.map((tr, i) => (
+                <div class="wa-track">
+                  <span class={`wa-num n${(i % 4) + 1}`}>{tr.num}</span>
+                  <div>
+                    <div class="wa-track-title">
+                      <a
+                        href={tr.href}
+                        rel={tr.external ? 'noopener noreferrer' : undefined}
+                        target={tr.external ? '_blank' : undefined}
+                      >
+                        {tr.title}
+                      </a>
+                    </div>
+                    <div class="wa-track-sub">{tr.sub}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
           )}
+
+          <div class="meta-row">
+            <a class="pill blue" href={overview.github_url} rel="noopener noreferrer" target="_blank">
+              GitHub 原文 ({overview.repo_path}#L{overview.start_line}-L{overview.end_line}) ↗
+            </a>
+            {overview.has_en_twin && (
+              <a class="pill ok" href={sitePath(`/en/weekly/${overview.slug}/`)} lang="en">
+                English Digest →
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="wa-art-col">
+          <img
+            class="hero-art-light editorial-media-img"
+            src={sitePath('/assets/editorial-frontier-loop.webp')}
+            width="1120"
+            height="630"
+            fetchpriority="high"
+            alt={`AI Compass 第 ${overview.issue} 期前沿速览光学玻璃概念视觉`}
+          />
+          <img
+            class="hero-art-dark editorial-media-img"
+            src={sitePath('/assets/editorial-agent-sandbox.webp')}
+            width="1120"
+            height="630"
+            fetchpriority="high"
+            alt={`AI Compass 第 ${overview.issue} 期前沿速览暗黑钛金概念视觉`}
+          />
+          <div class="wa-art-overlay">
+            <div class="wa-art-kicker">WEEKLY SIGNAL SNAPSHOT · ISSUE #{overview.issue}</div>
+            <div class="wa-art-tags">
+              {waTags.map((tag) => (
+                <span class="wa-art-tag">{tag}</span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {overview.subpages.length > 0 && (
-        <section aria-labelledby="ast-subpages">
-          <h2 id="ast-subpages">AST 语义拆分独立专题子页（共 {overview.subpages.length} 篇）</h2>
-          <div class="grid">
+        <section class="sec" aria-labelledby="ast-subpages">
+          <div class="sec-head">
+            <div>
+              <div class="sec-kicker">AST SEMANTIC SUB-PAGES</div>
+              <h2 class="sec-title" id="ast-subpages">AST 语义拆分独立专题子页（共 {overview.subpages.length} 篇）</h2>
+            </div>
+          </div>
+          <div class="grid-3">
             {overview.subpages.map((sp) => (
               <article class="card">
-                <h3><a href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
-                <p>{sp.summary}</p>
-                <div class="meta-row">
+                <div class="chip-row">
                   <span class="pill ok">{sp.item_count} 项动态</span>
+                </div>
+                <h3><a class="card-link" href={sitePath(`/zh/weekly/${sp.slug}/`)}>{sp.title}</a></h3>
+                <p>{sp.summary}</p>
+                <div class="meta-row card-foot">
                   <a href={sp.github_url} rel="noopener noreferrer" target="_blank">
-                    原文 L{sp.start_line}-L{sp.end_line}
+                    原文 L{sp.start_line}-L{sp.end_line} ↗
                   </a>
                 </div>
               </article>
@@ -109,41 +228,54 @@ const siblingSubpages =
       )}
 
       {overview.highlights.length > 0 && (
-        <section aria-labelledby="highlights-sec">
-          <h2 id="highlights-sec">本期看点精选</h2>
-          <ol>
-            {overview.highlights.map((hl) => (
-              <li>
-                <strong>
-                  {hl.subpage_slug ? (
-                    <a href={sitePath(`/zh/weekly/${hl.subpage_slug}/`)}>{hl.title}</a>
-                  ) : (
-                    hl.title
-                  )}
-                </strong>
-                {hl.category && <> · <code>{hl.category}</code></>}
+        <section class="sec" aria-labelledby="highlights-sec">
+          <div class="sec-head">
+            <div>
+              <div class="sec-kicker">CURATED HIGHLIGHTS</div>
+              <h2 class="sec-title" id="highlights-sec">本期看点精选（共 {overview.highlights.length} 条）</h2>
+            </div>
+          </div>
+          <ul class="chapter-list">
+            {overview.highlights.map((hl, idx) => (
+              <li class="chapter-item">
+                <div class="meta-row">
+                  <span class={`wa-num n${(idx % 4) + 1}`}>{String(idx + 1).padStart(2, '0')}</span>
+                  <strong>
+                    {hl.subpage_slug ? (
+                      <a href={sitePath(`/zh/weekly/${hl.subpage_slug}/`)}>{hl.title}</a>
+                    ) : (
+                      hl.title
+                    )}
+                  </strong>
+                  {hl.category && <span class="pill">{hl.category}</span>}
+                </div>
                 {hl.note && <p>{hl.note}</p>}
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
       )}
 
       {overview.legacy_items.length > 0 && (
-        <section aria-labelledby="legacy-items-sec">
-          <h2 id="legacy-items-sec">本期收录项目与实证来源（{overview.legacy_items.length} 条）</h2>
-          <div class="grid">
+        <section class="sec" aria-labelledby="legacy-items-sec">
+          <div class="sec-head">
+            <div>
+              <div class="sec-kicker">PRIMARY SOURCE ITEMS</div>
+              <h2 class="sec-title" id="legacy-items-sec">本期收录项目与实证来源（{overview.legacy_items.length} 条）</h2>
+            </div>
+          </div>
+          <div class="grid-2">
             {overview.legacy_items.map((item) => (
               <article class="card" id={item.anchor_id}>
                 <h3>{item.title}</h3>
                 {item.summary && <p>{item.summary}</p>}
-                <div class="source-list">
-                  <a class="pill" href={item.github_url} rel="noopener noreferrer" target="_blank">
-                    GitHub L{item.start_line}-L{item.end_line}
+                <div class="source-list card-foot">
+                  <a class="pill blue" href={item.github_url} rel="noopener noreferrer" target="_blank">
+                    GitHub L{item.start_line}-L{item.end_line} ↗
                   </a>
                   {item.sources.map((src) => (
                     <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
-                      {src.label}
+                      {src.label} ↗
                     </a>
                   ))}
                 </div>
@@ -158,49 +290,66 @@ const siblingSubpages =
   {kind === 'subpage' && subpage && (
     <>
       <section class="hero">
+        <div class="eyebrow-row">
+          <span class="pill ok">{subpage.part_label}</span>
+          <span class="pill blue">{subpage.item_count} 条实证记录</span>
+        </div>
         <h1>{subpage.title}</h1>
         <p class="lead">{subpage.summary}</p>
         <div class="meta-row">
-          <span class="pill ok">{subpage.part_label}</span>
-          <span class="pill">{subpage.item_count} 条实证记录</span>
-          <a href={subpage.github_url} rel="noopener noreferrer" target="_blank">
-            GitHub 原文 ({subpage.repo_path}#L{subpage.start_line}-L{subpage.end_line})
+          <a class="pill blue" href={subpage.github_url} rel="noopener noreferrer" target="_blank">
+            GitHub 原文 ({subpage.repo_path}#L{subpage.start_line}-L{subpage.end_line}) ↗
           </a>
-          <a href={sitePath(`/zh/weekly/${subpage.parent_slug}/`)}>← 返回第 {subpage.issue} 期总览</a>
+          <a class="pill" href={sitePath(`/zh/weekly/${subpage.parent_slug}/`)}>
+            ← 返回第 {subpage.issue} 期总览
+          </a>
         </div>
       </section>
 
-      <section aria-labelledby="subpage-items">
-        <h2 id="subpage-items">专题条目明细与一手实证来源</h2>
-        {subpage.items.map((item) => (
-          <article class="card" id={item.anchor_id} style="margin-block-end: 1rem;">
-            <h3>{item.title}</h3>
-            {item.summary && <p><strong>简介：</strong>{item.summary}</p>}
-            {item.features && <p><strong>核心功能：</strong>{item.features}</p>}
-            {item.mechanism && <p><strong>技术原理：</strong>{item.mechanism}</p>}
-            {item.use_cases && <p><strong>应用场景：</strong>{item.use_cases}</p>}
-            <div class="source-list">
-              <a class="pill ok" href={item.github_url} rel="noopener noreferrer" target="_blank">
-                GitHub 原文行号 L{item.start_line}-L{item.end_line}
-              </a>
-              {item.sources.map((src) => (
-                <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
-                  {src.label}
+      <section class="sec" aria-labelledby="subpage-items">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">PRIMARY SOURCE BREAKDOWN</div>
+            <h2 class="sec-title" id="subpage-items">专题条目明细与一手实证来源</h2>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          {subpage.items.map((item) => (
+            <article class="card" id={item.anchor_id}>
+              <h3>{item.title}</h3>
+              {item.summary && <p><strong>简介：</strong>{item.summary}</p>}
+              {item.features && <p><strong>核心功能：</strong>{item.features}</p>}
+              {item.mechanism && <p><strong>技术原理：</strong>{item.mechanism}</p>}
+              {item.use_cases && <p><strong>应用场景：</strong>{item.use_cases}</p>}
+              <div class="source-list card-foot">
+                <a class="pill ok" href={item.github_url} rel="noopener noreferrer" target="_blank">
+                  GitHub 原文行号 L{item.start_line}-L{item.end_line} ↗
                 </a>
-              ))}
-            </div>
-          </article>
-        ))}
+                {item.sources.map((src) => (
+                  <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+                    {src.label} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       {siblingSubpages.length > 0 && (
-        <section aria-labelledby="sibling-topics">
-          <h2 id="sibling-topics">第 {subpage.issue} 期其他拆分子专题</h2>
-          <div class="grid">
+        <section class="sec" aria-labelledby="sibling-topics">
+          <div class="sec-head">
+            <div>
+              <div class="sec-kicker">MORE FROM ISSUE #{subpage.issue}</div>
+              <h2 class="sec-title" id="sibling-topics">第 {subpage.issue} 期其他拆分子专题</h2>
+            </div>
+          </div>
+          <div class="grid-3">
             {siblingSubpages.map((sib) => (
               <article class="card">
-                <h3><a href={sitePath(`/zh/weekly/${sib.slug}/`)}>{sib.title}</a></h3>
-                <p>{sib.item_count} 项动态 · 原文 L{sib.start_line}-L{sib.end_line}</p>
+                <span class="pill ok" style="align-self:flex-start;">{sib.item_count} 项动态</span>
+                <h3><a class="card-link" href={sitePath(`/zh/weekly/${sib.slug}/`)}>{sib.title}</a></h3>
+                <p>原文 L{sib.start_line}-L{sib.end_line}</p>
               </article>
             ))}
           </div>
