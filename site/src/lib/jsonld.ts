@@ -1,4 +1,4 @@
-import { siteMeta, type VideoEntry } from './content';
+import { siteMeta, type DeepDiveArticle, type DeepDiveFaqItem, type VideoEntry } from './content';
 import { SITE_ORIGIN, SITE_BASE, canonicalUrl } from './siteUrl';
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`;
@@ -84,6 +84,98 @@ export function buildTechArticleJsonLd(opts: {
     isPartOf: { '@id': WEBSITE_ID },
     ...(opts.keywords && opts.keywords.length > 0 ? { keywords: opts.keywords } : {}),
   };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; relPath: string }[],
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: it.name,
+      item: canonicalUrl(it.relPath),
+    })),
+  };
+}
+
+/**
+ * Emit FAQPage structured data only when the page visibly renders the same Q&A entries.
+ */
+export function buildFaqPageJsonLd(
+  faq: DeepDiveFaqItem[],
+  relPath: string,
+): Record<string, unknown> | null {
+  const valid = faq.filter((item) => item.question.trim() && item.answer.trim());
+  if (valid.length === 0) {
+    return null;
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: canonicalUrl(relPath),
+    mainEntity: valid.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+/**
+ * Deep-dive canonical page structured data:
+ * Always emits TechArticle + BreadcrumbList, and conditionally emits FAQPage
+ * strictly when visible FAQ entries exist for that locale.
+ */
+export function buildDeepDiveJsonLd(
+  article: DeepDiveArticle,
+  relPath: string,
+  breadcrumbs: { name: string; relPath: string }[],
+): Record<string, unknown>[] {
+  const articleSchema: Record<string, unknown> = {
+    ...buildTechArticleJsonLd({
+      title: article.title,
+      description: article.summary,
+      relPath,
+      inLanguage: article.locale,
+      datePublished: article.published_at,
+      dateModified: article.updated_at || article.lastmod,
+      keywords: article.entities,
+    }),
+    ...(article.entities.length > 0
+      ? {
+          about: article.entities.map((name) => ({
+            '@type': 'Thing',
+            name,
+          })),
+        }
+      : {}),
+    ...(article.primary_sources.length > 0
+      ? {
+          citation: article.primary_sources.map((src) => ({
+            '@type': 'CreativeWork',
+            name: src.label,
+            url: src.url,
+          })),
+        }
+      : {}),
+  };
+
+  const blocks: Record<string, unknown>[] = [
+    articleSchema,
+    buildBreadcrumbJsonLd(breadcrumbs),
+  ];
+
+  const faqSchema = buildFaqPageJsonLd(article.faq, relPath);
+  if (faqSchema) {
+    blocks.push(faqSchema);
+  }
+  return blocks;
 }
 
 /**

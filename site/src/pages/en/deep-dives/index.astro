@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { deepDivePages, weeklyPages } from '../../../lib/content';
+import { buildBreadcrumbJsonLd, buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const articles = deepDivePages.en_articles;
+const latestWeekly = weeklyPages.en_overviews[0];
+const latestMod = articles[0]?.lastmod || latestWeekly?.lastmod || '2026-12-27';
+const relPath = '/en/deep-dives/';
+const zhRelPath = '/zh/deep-dives/';
+---
+<BaseLayout
+  title="Technical Deep-Dives"
+  description="AI Compass canonical English briefs and primary-source indexes for source-audited technical deep-dives on open-weight LLMs, agents, security, and inference engineering."
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={[
+    buildTechArticleJsonLd({
+      title: 'Technical Deep-Dives',
+      description: 'AI Compass bilingual technical deep-dives index with primary-source citations and weekly digest links.',
+      relPath,
+      inLanguage: 'en',
+      dateModified: latestMod,
+      keywords: ['AI-Compass', 'Technical Deep-Dives', 'LLM Engineering'],
+    }),
+    buildBreadcrumbJsonLd([
+      { name: 'Home', relPath: '/en/' },
+      { name: 'Deep Dives', relPath },
+    ]),
+  ]}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> / <span>Deep Dives</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">CANONICAL DEEP-DIVES · {articles.length} PUBLISHED</span>
+      <span class="pill ok">Primary-Sourced · Bidirectional Weekly Links</span>
+    </div>
+    <h1>Technical Deep-Dives</h1>
+    <p class="lead">
+      Evidence-first engineering briefs and canonical source indexes for AI Compass long-form technical breakdowns. Each entry links to primary repositories, published mirrors, the corresponding weekly frontier digest, and the full Chinese edition.
+    </p>
+    <div class="meta-row">
+      <a class="btn btn-surface" href={sitePath(zhRelPath)} lang="zh-CN">
+        中文深度拆解专栏 →
+      </a>
+      {latestWeekly && (
+        <a class="btn btn-surface" href={sitePath(`/en/weekly/${latestWeekly.slug}/`)}>
+          Latest Weekly Digest (Issue #{latestWeekly.issue}) →
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="en-deep-dive-list">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ALL DEEP-DIVES</div>
+        <h2 class="sec-title" id="en-deep-dive-list">All Technical Deep-Dives</h2>
+      </div>
+    </div>
+
+    {articles.length > 0 ? (
+      <div class="grid-2">
+        {articles.map((art) => (
+          <article class="card">
+            <div class="chip-row">
+              {art.related_weekly_issue && (
+                <span class="pill blue mono-badge">ISSUE #{art.related_weekly_issue}</span>
+              )}
+              <span class="pill mono-badge">{art.lastmod.slice(0, 10)} · {art.reading_minutes} min</span>
+              {art.faq.length > 0 && <span class="pill ok">{art.faq.length} FAQs</span>}
+            </div>
+            <h3>
+              <a class="card-link" href={sitePath(`/en/deep-dives/${art.slug}/`)}>
+                {art.title}
+              </a>
+            </h3>
+            <p>{art.summary}</p>
+            <div class="meta-row card-foot">
+              {art.entities.slice(0, 4).map((ent) => (
+                <span class="pill">{ent}</span>
+              ))}
+              {art.related_weekly_url && art.related_weekly_issue && (
+                <a
+                  href={sitePath(art.related_weekly_url)}
+                  lang={art.related_weekly_url.startsWith('/zh/') ? 'zh-CN' : undefined}
+                >
+                  Issue #{art.related_weekly_issue} Digest →
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <article class="card">
+        <div class="chip-row">
+          <span class="pill blue mono-badge">EDITORIAL QUEUE</span>
+          <span class="pill">Canonical Archive Ready</span>
+        </div>
+        <h3>Initial Deep-Dive Editions Are Being Audited</h3>
+        <p>
+          This section publishes reviewed technical deep-dives after primary-source verification and public repository privacy checks. Explore our curated English weekly digests and bilingual interview guides in the meantime.
+        </p>
+        <div class="meta-row card-foot">
+          <a href={sitePath('/en/weekly/')}>Weekly Digests →</a>
+          <a href={sitePath('/en/interview/')}>Interview Guides →</a>
+          <a href={sitePath('/en/videos/')}>Video Breakdowns →</a>
+        </div>
+      </article>
+    )}
+  </section>
+</BaseLayout>

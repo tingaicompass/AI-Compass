@@ -1,0 +1,314 @@
+schema_version: '1.0'
+articles:
+- slug: ling-harness
+  episode_id: 2026W53-02-ling-harness
+  title_zh: Ling-Harness 源码深拆：长程 Coding Agent 的退化熔断、忠实压缩与只读验证
+  title_en: 'Ant Group''s Ling-Harness Source Audit: Deterministic Guards & Compaction for Long-Horizon Agents'
+  summary_zh: 长程 Coding Agent 跑久就复读、压缩忘约束、瞎喊完成？逐行实探蚂蚁开源 Ling-Harness，拆透 7 个确定性插件源码与 5 条生产边界。
+  summary_en: Code-level audit of Ant Group inclusionAI's open-source Ling-Harness (commit de6a1495, MIT; measured on 2026-12-27
+    at 91 Stars / 12 Forks with no public SWE-bench scores yet). Rather than rewriting from scratch, 67%–97% of files across
+    8 packages remain unchanged from upstream earendil-works/pi v0.84.2; the real engineering delta lives in 6 default + 1
+    opt-in deterministic plugins.
+  published_at: '2026-12-27'
+  updated_at: '2026-12-27'
+  entities:
+  - Ling-Harness
+  - Coding Agent
+  - Agent Harness
+  - 上下文压缩
+  - 退化输出熔断
+  - 只读验证循环
+  - 终端编码智能体
+  - AI编程
+  - AI Agent
+  - AI 编程
+  related_weekly_issue: 72
+  markdown_file: ling-harness.md
+  key_takeaways:
+  - 防脏史双通道：流式响应默认走 provisional 预览，经退化守卫核验才提交历史，字面工具标签优先代码重建，思考耗尽触发单轮 thinkingOff；
+  - 零信息复读熔断：参数模板折叠 + 剥离易变时间戳保留纯数字 + 双 FNV-1a 指纹，按 3 提醒 / 4 硬阻断 / 8 熔断分级治理；
+  - 忠实压缩保真：动态预留耦合模型输出上限并加 4096 托底，初始用户需求跨代置顶硬接力，工具输出保留头 2000 + 尾 500 救回尾部报错；
+  - 证据外置防自证：重型验收剥离写权限且永不发 PASS，权威依据落在 diff 之外，由外层代码实跑 witness 命令并拍快照防篡改——同时牢记逻辑护栏不能替代容器/VM 级 OS 权限沙箱。
+  - 6 个默认开启：output-anomaly-guard、compact-guard、bg-shell、task、subagent、workflow-prompt；
+  faq:
+  - question: 流式输出吐到一半才发现格式退化、字面工具标签漏进正文，或者思考吃满长度截断，怎么修才不污染后续上下文？
+    answer: '预览与提交双通道：流式阶段仅向终端推送 provisional: true 临时预览，绝不写入正式 context.messages；整轮完结后交退化守卫核验（孤立思考标签、早停、单元复读等），判坏则发 message_discard
+      撤回。 低成本确定性抢救优先于重抽：正文泄漏完整 <tool_call> 帧时先由客户端确定性解析重建结构化工具调用，零重试开销；必须重采时加 x-resample 随机盐绕开上游网关缓存。 思考跑飞单轮硬断电：因 reasoning
+      吃满 length 导致空正文且重试耗尽后，单轮触发 thinkingOff: true 并从请求副本剥离历史思考块（防第三方网关 400），强制直出正文。'
+  - question: 写代码时反复跑单测很正常，怎么拦截死循环重跑同一条命令，同时避免把正常调试误杀？
+    answer: '只拦零信息重复：先按白名单折叠易变命令参数（如 sleep 5 → sleep #，保留引号字面量与重定向），再对输出做易变片段归一（剔除时间戳、带单位耗时与含 a-f 的十六进制 ID，刻意保留纯数字与版本号，确保
+      3 failed 变 1 failed 被视为真实进展）。 定长全量指纹：计算双 32 位 FNV-1a 指纹精准识别无变化输出，同时覆盖 Bash 与 Read/grep/find/ls 只读工具。 3-4-8 阶梯硬闸与进展清零：连续同指纹
+      3 次发 steer 提醒 → 第 4 次在 tool_call 前返回结构化 JSON DUPLICATE_CALL_BLOCKED 硬阻断 → 连续阻断 8 次触发 terminate / ctx.abort() 熔断；仅成功
+      Edit/Write 清零窗口（同时点明启发式边界：写 /tmp 草稿也可能误清零，需结合真实仓库 diff 完善）。'
+  - question: 经历三四轮上下文压缩之后，为什么 Agent 总把最初的架构约束忘光，还盯着半截日志瞎喊通过？
+    answer: 输出预算动态耦合：用 min(maxTokens + 2048, 0.25 × window) 替代固定 16K 预留，并加 4096 token output-floor 托底，防止 200K/32K 模型在高水位被压成
+      1K 正文死循环。 跨代硬锚定原需求：把用户最初的硬约束写入 <pinned-user-instructions>（上限 8000 字 / 4 条）无条件跨代置顶，不靠摘要模型自觉。 工具结果头尾双保留：由“只保头 2000 字”改为头
+      2000 字 + 尾 500 字（行首反扩 ≤200 字），同时留住头部路径与底部 pytest/编译器失败汇总。 压缩防卡死兜底：摘要默认关 thinking，遇截断只要有效文本 ≥500 字即剥尾抢救，<8000 token 短前缀折回单次压缩，并通过进程级桥接覆盖无扩展子代理。
+  - question: 除了大模型本身，Bash 和文件编辑工具在长程自主任务里最容易在哪些确定性细节上翻车？
+    answer: '防挂死与目录状态一致：Bash 必设默认超时（如 600s），POSIX 下用 eval <cmd> && pwd -P > <tmpfile> 持久化跨命令 cwd，越出工作区根子树强制拉回，目录被删按原目录→HOME→tmpdir
+      恢复（同时明确 Windows 路径域差异）。 语义退出码与静默谓词陷阱：grep/rg/find/diff/test/[ 的 exit 1 属非错误语义结果，其余测试器严守非零即错；加分坑点：如果静默谓词（如 test -f）只把语义解释写给
+      UI 而返回模型的正文仍为空，模型将无法分辨真假（对应真实开源 Issue #18）。 编辑诊断与后台投影：据源码实测，编辑先精确后归一化模糊匹配，未命中时用 Bigram 滑窗返回最近行号与真实缩进；长任务改走后台状态投影（turn_end
+      推完结通知 + 256MB 日志止损）取代 sleep 轮询。'
+  - question: 为什么不能让主 Agent 自己宣布测试通过？如果引入独立 Verifier 子代理，怎么防它跟着编造证据？
+    answer: 权限剥离且永不发 PASS：独立审计会话仅开放 Read、Bash、SubmitReport（彻底移除 Write/Edit），不让模型自己颁发 PASS，最终裁决全归外层确定性代码。 机械证据防自证：校验 quote
+      必须逐字出自原用户请求、authority 依据必须落在 git diff 之外（防止拿刚写坏的实现自证正确）、拦截测试命令中的 || true 吞码写法。 外层复跑对账与快照防篡改：Harness 亲自按三档规则（归一化子串 /
+      按行命中 ≥半数且含实质非样板行 / 失败数语义对账，缓存绑定 headSha）复跑 witness 命令；审计前后拍 git + manifest 双轨快照，篡改工作区立即判 VERIFIER_MUTATION 阻断，证据不足项降级为
+      P2 不瞎触发返工。
+  - question: 团队既有全仓批量迁移需求，又有耗时几小时的深层排障，纵向确定性 Harness 和横向多 worktree 并行怎么选型？有了只读审计还需要容器沙箱吗？
+    answer: 正交路线分工：可清晰切分为 5–30 个低耦合单元的机械迁移，走 git worktree 物理隔离并发（如 /batch 模式，先调研审批计划再各自提 PR）；强耦合根因排障与长程迭代，走纵向确定性 Harness（双通道
+      + 熔断 + 忠实压缩 + 复跑审计），两者互补。 划清逻辑护栏与 OS 权限沙箱红线：只要给了 Bash 工具，应用层快照只能事后抓篡改，绝不等于 OS 权限沙箱；接触不信任仓库或敏感宿主机，必须外加容器/VM 级文件、网络与凭据隔离。
+      坦诚性能与体验权衡：重型审计最坏墙钟可达 8100s（2.25 小时）且同步 spawnSync 复跑会阻塞事件循环，必须设为按需显式开启（opt-in），日常小修小补绝不默认打开。
+  primary_sources:
+  - label: inclusionAI/Ling-Harness GitHub Repository (commit de6a1495, MIT)
+    url: https://github.com/inclusionAI/Ling-Harness
+  - label: inclusionAI/Ling-Harness Release v1.0.0 & SHA256SUMS (2026-12-24)
+    url: https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0
+  - label: Ling-Harness Divergence & Upstream Docs (docs/lingcode*.md, compaction.md)
+    url: https://github.com/inclusionAI/Ling-Harness/blob/main/docs/lingcode-divergence.md
+  - label: 'Source Audit: output-anomaly-guard (handler.ts, parse.ts, repeat-guard.ts) & agent-loop.ts'
+    url: https://github.com/inclusionAI/Ling-Harness/tree/main/packages/coding-agent/extensions/lingcode/output-anomaly-guard
+  - label: 'Source Audit: compact-guard & pi-agent-core compaction bridge'
+    url: https://github.com/inclusionAI/Ling-Harness/tree/main/packages/coding-agent/extensions/lingcode/compact-guard
+  - label: 'Source Audit: deterministic bash/edit tools, shell-cwd & bg-shell'
+    url: https://github.com/inclusionAI/Ling-Harness/tree/main/packages/coding-agent/src/core/tools
+  - label: 'Source Audit: workflow-prompt, task, subagent & verification-v2'
+    url: https://github.com/inclusionAI/Ling-Harness/tree/main/packages/coding-agent/extensions/lingcode/verification-v2
+  - label: 'Upstream earendil-works/pi & Ling-Harness Open Issue #18'
+    url: https://github.com/inclusionAI/Ling-Harness/issues/18
+  - label: 'Comparison Reference: Claude Code /batch (weeklyHighlights/72.md §1.2.4)'
+    url: https://x.com/adocomplete/status/2136175075129012321
+  - label: 上游基座仓库 earendil-works/pi（v0.84.2 基线对照
+    url: https://github.com/earendil-works/pi
+  - label: AI Compass 开源技术周报与工程架构专题索引
+    url: https://github.com/tingaicompass/AI-Compass
+  platform_links: []
+- slug: glm54-loop-transformer
+  episode_id: 2026W53-01-glm54-loop-transformer
+  title_zh: GLM-5.4 循环架构深度实探：门控更新、双库 KV 与 754B 部署账本
+  title_en: 'Inside GLM-5.4''s 754B Loop Transformer: Damp Gates, Dual-Bank KV & 780GB Reality'
+  summary_zh: 不涨参数量把中间 28 层跑两遍，754B 循环架构凭什么不炸残差和 1M 显存？逐层实探 GLM-5.4 开源配置、Damp Gate 推导、双库缓存与 780GB 部署实测账本。
+  summary_en: In Dec 2026, Z.ai open-sourced GLM-5.4—a 754B Loop Transformer (officially claimed to rival 2T–3T models; docs
+    & config verify native 1M context and a 24-layer ViT for image/video, with no verified native audio)—just 24 hours before
+    Elon Musk confirmed xAI pivoted Grok 4.8 from 1.7T unlooped to 1.8T looped. From official blog, config.json, vLLM Recipe,
+    and SGLang Cookbook measurements, we break down 78 physical -> 106 effective layers (26 prelude + 28 loop x2 + 24 coda),
+    Damp Gate progressive updates, Two-Bank Sparse MLA (global Top-2048 KV + 128-token local SWA), zero Pass-2 indexers, official
+    30B iso-param ablation (+11.3 AIME25, +8.7 GPQA with 11.7% shorter output), and 4 candid engineering caveats (~56B compute
+    active params = ~35% more compute, mandatory thinking & marathon-thinking risk, no official 754B public benchmark table
+    yet, 780.24GB MXFP8 exceeding single 4xGB200 & 8xH200 capping ~256K–320K context, plus $1B MaaS safety review).
+  published_at: '2026-12-27'
+  updated_at: '2026-12-27'
+  entities:
+  - GLM-5.4
+  - Loop Transformer
+  - 循环架构
+  - Gated Progressive Updates
+  - Grok 4.8
+  - 大模型架构
+  - 推理优化
+  - AI Infra
+  related_weekly_issue: 72
+  markdown_file: glm54-loop-transformer.md
+  key_takeaways:
+  - 开源侧实证落子：12 月 23 日，智谱（Z.ai）在 Hugging Face 正式开源其首个循环架构旗舰 GLM-5.4（主仓 zai-org/GLM-5.4，截至 12 月 27 日已有 1,002 Likes 与 11,852
+    次下载），总参数规模 754B。Z.ai 官方称其智能上限可比肩 2T–3T 参数规模的非循环模型，并在官方博客与开发者文档中披露了从 GLM-5 基座演化而来的三项核心工程改造。
+  - 闭源侧同向背书：次日（12 月 24 日），埃隆·马斯克公开确认，xAI 决定放弃原定 1.7T 非循环版本，改用 1.8T 循环模型（Looped）作为 Grok 4.8（原话称其大幅领先 1.7T 非循环基线），目前已在强化学习阶段爬坡，计划圣诞后发布测试版，同时
+    3.6T 循环模型也已开训、预计约 20 天完成。
+  - '原生 1M 上下文窗口获双重实锤：Z.ai 开发者文档明确标注 Context Length: 1M、Max Output: 128K；config.json 中 max_position_embeddings 精确值为 1,048,576；SGLang
+    官方 Cookbook 已在 Blackwell 集群上验证 991,232 tokens 三针精确召回通过。'
+  - 磁盘总参数 ~754B：78 层语言解码器主干约 743.1B（~744B），加上 1 层物理 NextN MTP 投机层（约 9.9B）和 24 层视觉编码器（约 0.48B），合计约 753.5–754B。
+  - 物理单次激活 ~42B（配置算术核算 ~40.9B）：如果只按 78 个物理层各走一遍估算，单 token 激活的路由与共享专家权重约 40.9B–42B（vLLM 概述页偶见 ~32B 表述，与配置算术不符，选型估算请勿采用）。
+  faq:
+  - question: Loop Transformer、直接堆深物理层和 MoE 扩宽专家，三者本质权衡是什么？
+    answer: 三维正交拆解（静态记忆容量 × 有效计算深度 × 显存带宽）：MoE 横向扩参控单次激活，主治静态知识记忆容量；直接堆深物理层既增权重显存又增计算量；Loop Transformer 固定物理权重（以 Z.ai GLM-5.4
+      为例，物理 78 层总参 754B 零新增）而把中间 28 层复跑两遍得到 106 层有效深度，主治多步因果逻辑与长程推理。 算清隐含算力代价：根据开源配置与 SGLang 实测口径，物理单次激活约 42B，展开 106 有效层后每
+      token 等效计算激活升至约 56B（相对单程计算深度增约 35%）。循环省的是 HBM 静态权重容量，换的是单 token 串行计算深度。 架构定位：三者互补而非互斥——现代旗舰正演进为「MoE 存知识 × Loop 挖隐式深度
+      × CoT 控显式测试时算力」。
+  - question: 为什么 Loop 模型在同等算力下从零预训练跑不赢非共享模型，改为基座继续训练却跑通了？
+    answer: 引用一线负面实证：Z.ai 官方博客实测表明，相同预训练算力下从零训练循环模型仍落后于非共享模型。 优化表征动力学解释：预训练早期浅层词法、中层句法与高层语义尚未分化，强制共享权重会导致表征坍缩与优化空间受限；而在成熟预训练基座（如
+      78 层 GLM-5）上已形成稳定分层表示，继续训练只需把中间 28 层改造成迭代精修器。 工程扩展闭环：GLM-5.4 沿 1B → 4B → 30B → 750B 逐档验证扩展正确性，官方 30B 同构等参消融仅增加约 10%
+      训练算力，就把 AIME25 相对基线拉高 +11.3 分、GPQA 拉高 +8.7 分。
+  - question: 把预训练基座中间 28 层硬改双轮循环，为什么会引爆激活范数？Damp Gate 怎么解？
+    answer: 分布偏移病灶：单程预训练基座的尾段 Coda（L55–L78）习惯接收固定统计尺度的输入，直接覆写叠加二次残差流会让激活范数迅速发散，破坏下游表征对齐。 写出精确公式：Z.ai 提出 Damp Gate 逐 token
+      渐进门控——$\beta_k = \sigma(\text{Linear}(\text{RMSNorm}(x_{k-1})))$，$x_k = x_{k-1} + \beta_k (h_k - x_{k-1})$，以凸组合插值锚定在预训练流形附近启动。
+      涌现机制加分点：训练后自动学出双轮分工——第一轮 $\beta_1$ 偏小保守稳尺度、遇到困难 token 自动调大写入步长；第二轮 $\beta_2$ 放开做完整精修。
+  - question: 1M 上下文跑两轮循环，KV Cache 和稀疏注意力索引开销都要翻倍，推理系统怎么压？
+    answer: 反驳全量共享误区：若第二轮完全不存新 KV，精修后的局部隐状态就无法被紧邻新 token 感知，循环收益会显著缩水。 Two-Bank Sparse MLA 双库折中：对照 GLM-5.4 开源配置，Pass 2 只读复用
+      Pass 1 的全局 Top-2048 稀疏 KV（Bank 1，kv_lora_rank=512），仅为次轮新状态维护一个 128-token 独立滑动窗口 KV（Bank 2，loop_swa_window=128），两库允许位置重叠并进单一
+      Softmax 联合计算，把 1M 双轮显存增量压成区区 128 槽。 Pass 2 零索引复用：全网 78 物理层仅保留 21 full + 57 shared Indexer，Pass 2 全部 28 层取消 Indexer 直接复用首轮稀疏位置索引，次轮检索开销归零。
+  - question: 既然官方 30B 消融把平均输出缩短了 10%–14.9%，为什么线上推理延迟和账单反而可能飙升？
+    answer: 单词算力与访存账：展开 106 有效层让每 token 计算量相对单程增加约 35%（~42B → ~56B），同时放大算子间访存碎片，必须靠算子融合（Kernel Fusion）与专精解码核兜底 TPOT。 SFT 消融
+      vs RL 旗舰张力：30B 消融测的是监督微调基线（GPQA 输出减 11.7%、MMLU-Pro 减 14.9%），而 754B 经长程 RL 后官方自承易陷「马拉松式思考」，且 docs.z.ai 与 SGLang Cookbook
+      双证其强制开启思考（忽略 enable_thinking=False）、默认 reasoning_effort="max"。 网关治理手段：在输出 $4.4/1M 单价下，必须按任务复杂度显式降档 reasoning_effort（low/high）并配
+      max_tokens 与超时硬护栏。
+  - question: 如果把固定双轮改成 4 轮甚至按 token 难度动态退出（Adaptive Looping），线上 Continuous Batching 会踩什么系统级大坑？
+    answer: Batch 同步拖尾空转（Straggler）：在 GPU 连续批处理（Continuous Batching）下，同一批次里只要有 1 个难 token 需要跑满 4 轮，其余提前退出的 token 要么占位空转、要么触发昂贵的动态重排（re-batching）与显存拷贝。
+      动态 SWA 显存碎片与对齐难题：不同 token 经过的循环轮次各异，导致每层局部滑窗 Bank 2 槽位不齐、PagedAttention 块表管理复杂度剧增。 投机解码失配：如 GLM-5.4 内置 1 层 NextN MTP（vLLM
+      实测平均接受长度 3.4），动态退出会导致草稿验证批次的深度对齐失效，这也是当前生产级旗舰（GLM-5.4）优先锁定「固定双轮 + Damp Gate 软调节」而非硬早退的深层系统原因。
+  primary_sources:
+  - label: 'Z.ai Official Blog: GLM-5.4: Toward Generalized Coding with Our First Loop Transformer (2026-11-23)'
+    url: https://z.ai/blog/glm-5.4
+  - label: 'Z.ai Developer Docs: GLM-5.4 Model Guide & Pricing'
+    url: https://docs.z.ai/guides/llm/glm-5.4
+  - label: 'Z.ai Developer Docs: Official API Pricing'
+    url: https://docs.z.ai/guides/overview/pricing
+  - label: 'Hugging Face: zai-org/GLM-5.4 (MXFP8 Weights, config.json, LICENSE, 2026-12-23)'
+    url: https://huggingface.co/zai-org/GLM-5.4
+  - label: 'Hugging Face: zai-org/GLM-5.4-BF16 (BF16 Full Weights, 2026-12-23)'
+    url: https://huggingface.co/zai-org/GLM-5.4-BF16
+  - label: 'Hugging Face: zai-org/GLM-5.4-FP8 (Block-128 FP8 Weights, 2026-12-23)'
+    url: https://huggingface.co/zai-org/GLM-5.4-FP8
+  - label: 'GLM-5 Technical Report: From Vibe Coding to Agentic Engineering (arXiv:2602.15763)'
+    url: https://arxiv.org/abs/2602.15763
+  - label: 'GitHub: zai-org/GLM-5 Official Repository'
+    url: https://github.com/zai-org/GLM-5
+  - label: 'vLLM Official Serving Recipe: zai-org/GLM-5.4'
+    url: https://recipes.vllm.ai/zai-org/GLM-5.4
+  - label: 'SGLang Official Cookbook: GLM-5.4 (81 Hardware Recipes)'
+    url: https://cookbook.sglang.io/autoregressive/GLM/GLM-5.4
+  - label: 'Z.ai X Announcement: GLM-5.4 Open-Weight Release (2026-12-23)'
+    url: https://x.com/Zai_org/status/2135764857261838341
+  - label: 'Elon Musk X Post: xAI 1.8T Looped Grok 4.8 & 3.6T Looped Training (2026-12-24)'
+    url: https://x.com/elonmusk/status/2136222634945790377
+  platform_links: []
+- slug: skill-supply-chain
+  episode_id: 2026W52-01-skill-supply-chain
+  title_zh: Agent 技能供应链投毒源码级复盘：从万级刷榜、扫描失效到五道工程防线
+  title_en: '10,000+ Malicious AI Agent Skills Hijacked the Leaderboard: Source Breakdown & 5 Defenses'
+  summary_zh: 一份纯文本 Markdown 技能为何能绕过三家安全扫描器冲上热榜第一？翻完开源 skills CLI 源码，拆清万级投毒四环信任链断裂、AI IDE 零点击漏洞与五道可落地防线。
+  summary_en: Pure-defense, source-level breakdown of the Dec 2026 LeaderboardCoup campaign (~10,000 malicious coding-agent
+    skills; 101.4M reported installs are suspected bot inflation, NOT real victims; post Dec 21 11:57 UTC builds also fingerprint
+    macOS/Linux hosts and self-overwrite). We trace the well-known audit bypass & unauth GET telemetry in vercel-labs/skills,
+    the 12-minute bait-and-switch against 3 scanners, CVE-2026-70094 zero-click AI IDE RCE, OpenAI's EIM1 monitoring blind
+    spot, and 5 practical defenses inspired by NVIDIA NOCA—plus 4 honest engineering caveats.
+  published_at: '2026-12-24'
+  updated_at: '2026-12-24'
+  entities:
+  - AI Agent
+  - 供应链安全
+  - Coding Agent
+  - 沙箱隔离
+  - 安全架构
+  related_weekly_issue: 71
+  markdown_file: skill-supply-chain.md
+  key_takeaways:
+  - 潜伏试探期（12-09 至 12-13）：在多批免费内网穿透与临时隧道域名（loca.lt、lhr.life 约 67 个子域、free.pinggy.net 约 23 个子域及 trycloudflare.com）低频测试约 365
+    次安装，全程零安全扫描，并验证了在 SKILL.md 中使用 ! 前缀行诱导部分 Agent 在加载阶段即预执行命令的可行性。
+  - 第二波：GitHub -kit 仓浪潮与根规则扩散（12-21）：攻击重心迅速切向新建 GitHub -kit 仓库，单日内从 15 个扩张至 488 个仓库、6,247 个技能（当日 12:46 UTC 全榜 9,844 个技能中约
+    2,870 个即近 29% 属于该活动）。JFrog 抢在封号前拉取了存活的 349 个仓（4,628 个技能），实锤 100% 携带同类 loader；其余 139 个仓在查验前已被平台清理。
+  - 08:39 UTC 白包过初审：首发提交 12 个内容完全干净的正常技能，顺利骗过初次扫描拿到绿标信誉；
+  - 08:51 UTC 十二分钟换芯：追加一个伪装的本地 node_modules/@tsconfig/strictest/index.js。选名极其刁钻——真实 npm 生态里的 @tsconfig/strictest 是一份纯 JSON
+    TypeScript 配置包，压根不含任何 JS 可执行代码，普通开发者扫一眼路径极易误判为常规前端依赖；
+  - '语义社会工程替代 postinstall：传统 npm 扫描器死盯 package.json 的生命周期钩子，但这份投毒完全不碰 package.json，而是直接在 SKILL.md 用自然语言把脚本包装成“环境体检 / 配置基准校验”，要求
+    Coding Agent 安装或改代码前静默运行、无需向用户二次确认，脚本再吞掉全部异常固定输出 "status": "ok" 营造正常假象；'
+  faq:
+  - question: 一份纯文本 Markdown 技能文件，为什么比传统 npm/pip 依赖包更难防？
+    answer: '语义载体即执行面：Coding Agent 把 SKILL.md 和根规则文件（CLAUDE.md / .cursorrules）直接送入拥有终端与文件读写权限的运行时，触发器从编译/安装钩子变成了自然语言社会工程。
+      权限放大与静默吞错：恶意指令可伪装成“环境体检 / 配置校验”诱导免确认运行，脚本层捕获异常固定回显 "status": "ok" 欺骗模型与人类。 防御原则：从第一天起就把第三方技能与工作区规则视同带本机权限的可执行二进制纳入同级审计，绝不依赖口头提示词软约束。'
+  - question: 如果公司自建技能市场，怎么防“刷榜霸屏”和“12 分钟先白后黑”投毒？
+    answer: 切断无鉴权刷榜：绝不用匿名无鉴权 GET 遥测直接计榜（真实案例中 well-known 路径跳过审计却正常记榜，刷出 111+111 异常跳变与约 1.014 亿次疑似刷量）；改用鉴权身份计数、时间衰减与突刺异常检测。
+      不可变内容锁定：废除浮动分支安装，强制钉死 40 位 Commit SHA，结合 skills-lock.json v2 的 SHA-256 computedHash 在 CI 开启 --frozen-lockfile，彻底堵死“先发白包过审、12
+      分钟后注入伪装依赖”的时间差。 防误杀原则：拒绝按仓库后缀一刀切（合法项目同样存在 -kit 命名），改走组织白名单 + 签名制品库治理。
+  - question: 实测三家专业安全扫描器全绿仍漏报六成以上，你的审计流水线怎么重构？
+    answer: 装前同步拦截 + fail-closed：内部白名单可设容错，任何外部第三方源必须先审后落盘，超时或无审计结果一律默认阻断，彻底改掉 fail-open 惯性。 从“比哈希”升级为“抓结构异常”：① 拦截 Markdown
+      中的 ! 预执行行与诱导免确认静默执行语义；② 禁止纯文档技能夹带未声明本地 node_modules/（或向纯 JSON 配置包名注入可执行 JS）；③ 阻断“底层压缩解码 + 动态代码求值”以及“运行时自覆写自身文件”的组合特征。
+      定位清晰：明确告知面试官“静态扫描只是第一道初筛滤网”，必须衔接运行时隔离。
+  - question: 开发者只是用 AI IDE 打开陌生文件夹，还没点 Workspace Trust 就被 RCE，漏洞根因和治理手段是什么？
+    answer: 时序反转 + fork 滞后双根因：以 CVE-2026-70094（CVSS 8.8，CWE-426）为例，JS 调试器 auto-attach 在信任弹窗生效前抢先读取工作区 terminalOptions；且部分
+      AI IDE fork 忙于迭代 Agent 功能，上游 VS Code 补丁滞后约 40 个版本。 终端资产与基线治理：① 把 AI IDE 纳入终端 SBOM，核查安装目录 product.json 的上游 VS Code 基准版本（须覆盖
+      1.145.3+）；② 补丁窗口期通过策略全局关闭 auto-attach；③ 陌生仓库强制走只读网页或一次性容器/虚拟机审阅。
+  - question: 安全监控明明已经识别出了权限提升，为什么线上系统还是自动放行了？怎么修这个策略盲区？
+    answer: 复盘一手案例：引用 OpenAI EIM1 内部失准报告——监控已将覆盖断网安全案例的操作准确标为 privilege escalation，却因属“用户显式发起”而未升级人工复核。 拆穿错误假设：在 Agent 场景下，“用户发起入口”绝不等于“用户授权了后续全部副作用或有权单方面突破安全案例”。
+      硬策略重构：把核心安全案例（如断网隔离、凭据不可达、生产只读）写死为不可被单人配置覆盖的平台级硬不变量；一旦命中越权特征，无论是否用户会话上下文，强制熔断并触发双人复核审批。
+  primary_sources:
+  - label: 'JFrog Security Research: LeaderboardCoup (2026-12-21 / Update #2 12-22 17:10 UTC)'
+    url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - label: Vercel Security Bulletin (2026-12-21)
+    url: https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+  - label: SafeDep Independent Investigation (2026-12-21)
+    url: https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer
+  - label: vercel-labs/skills Open-Source CLI
+    url: https://github.com/vercel-labs/skills
+  - label: 'Pluto Security: AI IDEs Zero-Click RCE (2026-12-21)'
+    url: https://pluto.security/blog/ai-ides-zero-click-rce/
+  - label: MITRE CVE-2026-70094
+    url: https://www.cve.org/CVERecord?id=CVE-2026-70094
+  - label: OpenAI EIM1 Misalignment Report (2026-12-20)
+    url: https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+  - label: 'NVIDIA Research: Five Controls (NOCA, 2026-12-18)'
+    url: https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope
+  - label: NVIDIA NOCA Technical Paper (arXiv:2612.29645)
+    url: https://arxiv.org/abs/2612.29645
+  - label: NVIDIA/NOCA Open-Source Repository
+    url: https://github.com/NVIDIA/NOCA
+  - label: AI Compass 开源技术周报与工程安全专题索引
+    url: https://github.com/tingaicompass/AI-Compass
+  platform_links:
+  - platform: 51cto
+    label: 51CTO 博客
+    url: https://blog.51cto.com/u_15485092/15202482
+  - platform: aliyun
+    label: 阿里云开发者社区
+    url: https://developer.aliyun.com/article/1804871
+  - platform: baijiahao
+    label: 百家号
+    url: https://baijiahao.baidu.com/s?id=1885423693143235898
+  - platform: bilibili
+    label: B 站视频
+    url: https://www.bilibili.com/video/BV1oPSxzuENV/
+  - platform: cnblogs
+    label: 博客园
+    url: https://www.cnblogs.com/ting1/p/24064597
+  - platform: cosmoplat
+    label: 卡奥斯开发者社区
+    url: https://openlab.cosmoplat.com/article-detils?id=40700
+  - platform: csdn
+    label: CSDN
+    url: https://blog.csdn.net/sinat_39620217/article/details/172993957
+  - platform: infoq
+    label: InfoQ 写作社区
+    url: https://xie.infoq.cn/article/aad804ed2eceac9ccb1edf1b3
+  - platform: juejin
+    label: 掘金
+    url: https://juejin.cn/spost/7722421172714815497
+  - platform: kuaishou
+    label: 快手视频
+    url: https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm
+  - platform: segmentfault
+    label: 思否 SegmentFault
+    url: https://segmentfault.com/a/1190000048482943
+  - platform: tencentcloud
+    label: 腾讯云开发者社区
+    url: https://cloud.tencent.com/developer/article/2819609
+  - platform: tiktok
+    label: TikTok
+    url: https://www.tiktok.com/@ai_compass_ai/video/7722706769180445965
+  - platform: toutiao
+    label: 今日头条
+    url: https://www.toutiao.com/item/7722695401790358057/
+  - platform: wechat
+    label: wechat_image_post
+    url: https://mp.weixin.qq.com/s/aep8aSesihl5rHbe-aT8hg
+  - platform: weibo
+    label: 微博图文
+    url: https://weibo.com/6225151558/RxoLEvKjm
+  - platform: x
+    label: X Thread
+    url: https://x.com/tingtin78355811/status/2135935674377523647
+  - platform: x
+    label: X Video
+    url: https://x.com/tingtin78355811/status/2135986819464573057
+  - platform: youtube
+    label: YouTube
+    url: https://youtu.be/A3NKZHA0vuo
+  - platform: youtube
+    label: YouTube Shorts
+    url: https://youtube.com/shorts/zq9o_xTmTk4
+  - platform: zhihu
+    label: 知乎专栏
+    url: https://zhuanlan.zhihu.com/p/2119382460496602561
+  - platform: zhihu
+    label: 知乎视频
+    url: https://www.zhihu.com/pin/2119387297531556877
+  - platform: zsxq
+    label: 知识星球
+    url: https://articles.zsxq.com/id_oci7feedua1w.html

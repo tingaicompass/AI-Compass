@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { deepDivePages, weeklyPages } from '../../../lib/content';
+import { buildBreadcrumbJsonLd, buildTechArticleJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const articles = deepDivePages.zh_articles;
+const latestWeekly = weeklyPages.zh_overviews[0];
+const latestMod = articles[0]?.lastmod || latestWeekly?.lastmod || '2026-12-27';
+const relPath = '/zh/deep-dives/';
+const enRelPath = '/en/deep-dives/';
+---
+<BaseLayout
+  title="深度拆解规范页专栏"
+  description="AI Compass（汀丶人工智能）中文技术深度拆解规范页：沉淀经一手实证与隐私校验的源码深读长文、核心结论速览、结构化 FAQ 与关联周报双向索引。"
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(relPath, enRelPath, relPath)}
+  jsonLd={[
+    buildTechArticleJsonLd({
+      title: '深度拆解规范页专栏',
+      description: 'AI Compass 源码深读与工程架构深度拆解规范页索引。',
+      relPath,
+      inLanguage: 'zh-CN',
+      dateModified: latestMod,
+      keywords: ['AI-Compass', 'Technical Deep-Dives', 'LLM Engineering'],
+    }),
+    buildBreadcrumbJsonLd([
+      { name: '首页', relPath: '/zh/' },
+      { name: '深度拆解', relPath },
+    ]),
+  ]}
+  switchLangPath={enRelPath}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href={sitePath('/zh/')}>首页</a> / <span>深度拆解</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">CANONICAL DEEP-DIVES · {articles.length} 篇已收录</span>
+      <span class="pill ok">一手实证 · 双向周报内链</span>
+    </div>
+    <h1>深度拆解规范页专栏</h1>
+    <p class="lead">
+      集中沉淀经过源码核验与公开安全校验的技术长文，每篇均包含首屏核心结论、自动生成的章节目录、关键实体标签、结构化问答与多平台发布入口，并与对应前沿周报保持双向站内互链。
+    </p>
+    <div class="meta-row">
+      <a class="btn btn-surface" href={sitePath(enRelPath)} lang="en">
+        English Deep-Dives Index →
+      </a>
+      {latestWeekly && (
+        <a class="btn btn-surface" href={sitePath(`/zh/weekly/${latestWeekly.slug}/`)}>
+          浏览最新第 {latestWeekly.issue} 期周报 →
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="zh-deep-dive-list">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ALL DEEP-DIVES</div>
+        <h2 class="sec-title" id="zh-deep-dive-list">全部深度拆解</h2>
+      </div>
+    </div>
+
+    {articles.length > 0 ? (
+      <div class="grid-2">
+        {articles.map((art) => (
+          <article class="card">
+            <div class="chip-row">
+              {art.related_weekly_issue && (
+                <span class="pill blue mono-badge">ISSUE #{art.related_weekly_issue}</span>
+              )}
+              <span class="pill mono-badge">{art.lastmod.slice(0, 10)} · 约 {art.reading_minutes} 分钟</span>
+              {art.faq.length > 0 && <span class="pill ok">{art.faq.length} 条 FAQ</span>}
+            </div>
+            <h3>
+              <a class="card-link" href={sitePath(`/zh/deep-dives/${art.slug}/`)}>
+                {art.title}
+              </a>
+            </h3>
+            <p>{art.summary}</p>
+            <div class="meta-row card-foot">
+              {art.entities.slice(0, 4).map((ent) => (
+                <span class="pill">{ent}</span>
+              ))}
+              {art.related_weekly_url && art.related_weekly_issue && (
+                <a href={sitePath(art.related_weekly_url)}>
+                  关联第 {art.related_weekly_issue} 期周报 →
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <article class="card">
+        <div class="chip-row">
+          <span class="pill blue mono-badge">EDITORIAL QUEUE</span>
+          <span class="pill">规范页已就绪 · 持续更新</span>
+        </div>
+        <h3>首批源码深读正在校对发布</h3>
+        <p>
+          本栏目用于承载 AI Compass 的规范化深度拆解文章。每篇文章需完成一手来源锚定与公开仓隐私检查后方可入驻，当前可先查阅前沿周报与开源面经专栏。
+        </p>
+        <div class="meta-row card-foot">
+          <a href={sitePath('/zh/weekly/')}>前往前沿周报 →</a>
+          <a href={sitePath('/zh/interview/')}>前往开源面经 →</a>
+          <a href={sitePath('/zh/videos/')}>前往视频专栏 →</a>
+        </div>
+      </article>
+    )}
+  </section>
+</BaseLayout>

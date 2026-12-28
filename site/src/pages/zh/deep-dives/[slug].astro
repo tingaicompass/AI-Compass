@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { deepDivePages, type DeepDiveArticle } from '../../../lib/content';
+import { buildDeepDiveJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return deepDivePages.zh_articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: DeepDiveArticle;
+}
+
+const { article } = Astro.props;
+const relPath = `/zh/deep-dives/${article.slug}/`;
+const enRelPath = `/en/deep-dives/${article.slug}/`;
+const breadcrumbs = [
+  { name: '首页', relPath: '/zh/' },
+  { name: '深度拆解', relPath: '/zh/deep-dives/' },
+  { name: article.title, relPath },
+];
+---
+<BaseLayout
+  title={article.title}
+  description={article.summary}
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(relPath, enRelPath, relPath)}
+  jsonLd={buildDeepDiveJsonLd(article, relPath, breadcrumbs)}
+  switchLangPath={enRelPath}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href={sitePath('/zh/')}>首页</a> /
+    <a href={sitePath('/zh/deep-dives/')}>深度拆解</a> /
+    <span>{article.title}</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">TECHNICAL DEEP-DIVE</span>
+      {article.related_weekly_issue && (
+        <span class="pill indigo mono-badge">ISSUE #{article.related_weekly_issue}</span>
+      )}
+      <span class="pill mono-badge">发布 {article.published_at.slice(0, 10)}</span>
+      <span class="pill mono-badge">更新 {article.lastmod.slice(0, 10)}</span>
+      <span class="pill ok">约 {article.reading_minutes} 分钟精读</span>
+    </div>
+    <h1>{article.title}</h1>
+    <p class="lead">{article.summary}</p>
+    {article.entities.length > 0 && (
+      <div class="chip-row" style="margin-block-end: 1rem;">
+        {article.entities.map((ent) => (
+          <span class="pill">{ent}</span>
+        ))}
+      </div>
+    )}
+    <div class="meta-row">
+      <a class="pill ok" href={sitePath(enRelPath)} lang="en">
+        English Summary &amp; Citations →
+      </a>
+      {article.related_weekly_url && article.related_weekly_issue && (
+        <a class="pill indigo" href={sitePath(article.related_weekly_url)}>
+          关联第 {article.related_weekly_issue} 期周报总览 →
+        </a>
+      )}
+      <a class="pill blue" href={article.github_url} rel="noopener noreferrer" target="_blank">
+        GitHub 源文件 ({article.repo_path}) ↗
+      </a>
+    </div>
+  </section>
+
+  {article.key_takeaways.length > 0 && (
+    <section class="sec" aria-labelledby="takeaways-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">KEY TAKEAWAYS</div>
+          <h2 class="sec-title" id="takeaways-heading">核心结论速览</h2>
+        </div>
+      </div>
+      <div class="card">
+        <ul style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.45rem;">
+          {article.key_takeaways.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {article.toc.length >= 2 && (
+    <section class="sec" aria-labelledby="toc-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">TABLE OF CONTENTS</div>
+          <h2 class="sec-title" id="toc-heading">文章目录</h2>
+        </div>
+      </div>
+      <nav class="card" aria-label="文章章节目录">
+        <ul style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.32rem;">
+          {article.toc.map((item) => (
+            <li style={item.level === 3 ? 'padding-inline-start: 1rem; font-size: 0.9rem;' : 'font-weight: 650;'}>
+              <a href={`#${item.id}`}>{item.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  )}
+
+  <section class="sec" aria-label="深度拆解正文">
+    <div class="prose-card">
+      <article class="prose" set:html={article.body_html} />
+    </div>
+  </section>
+
+  {article.faq.length > 0 && (
+    <section class="sec" aria-labelledby="faq-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="sec-title" id="faq-heading">高频问题解答（FAQ）</h2>
+        </div>
+      </div>
+      <div class="chapter-list">
+        {article.faq.map((item, idx) => (
+          <article class="chapter-item" id={`faq-${idx + 1}`}>
+            <h3 style="margin: 0; font-size: 1.02rem; color: var(--ink);">{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {(article.primary_sources.length > 0 || article.platform_links.length > 0) && (
+    <section class="sec" aria-labelledby="sources-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SOURCES &amp; SYNDICATION</div>
+          <h2 class="sec-title" id="sources-heading">一手来源与多平台阅读</h2>
+        </div>
+      </div>
+      {article.primary_sources.length > 0 && (
+        <div style="margin-block-end: 1.1rem;">
+          <h3 style="font-size: 0.95rem; margin: 0 0 0.5rem;">一手出处</h3>
+          <div class="source-list">
+            {article.primary_sources.map((src) => (
+              <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+                {src.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      {article.platform_links.length > 0 && (
+        <div>
+          <h3 style="font-size: 0.95rem; margin: 0 0 0.5rem;">同步发布入口</h3>
+          <div class="platform-links" style="margin-block: 0.45rem 0;">
+            {article.platform_links.map((lnk, idx) => (
+              <a
+                class={idx === 0 ? 'platform-btn primary' : 'platform-btn'}
+                href={lnk.url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {lnk.platform} · {lnk.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  {article.related_weekly_url && article.related_weekly_issue && (
+    <section class="sec" aria-labelledby="related-weekly-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">HUB-SPOKE PROVENANCE</div>
+          <h2 class="sec-title" id="related-weekly-heading">关联前沿周报</h2>
+        </div>
+      </div>
+      <article class="card">
+        <div class="chip-row">
+          <span class="pill indigo mono-badge">ISSUE #{article.related_weekly_issue}</span>
+        </div>
+        <h3>
+          <a class="card-link" href={sitePath(article.related_weekly_url)}>
+            {article.related_weekly_title || `AI Compass 前沿速览第 ${article.related_weekly_issue} 期`}
+          </a>
+        </h3>
+        <p>查看同期行业动态、AST 拆分子专题与更多一手信源。</p>
+      </article>
+    </section>
+  )}
+
+  <div class="back-bar">
+    <a class="btn btn-surface" href={sitePath('/zh/deep-dives/')}>← 返回深度拆解列表</a>
+    <a class="btn btn-surface" href={sitePath(enRelPath)} lang="en">English Edition →</a>
+  </div>
+</BaseLayout>

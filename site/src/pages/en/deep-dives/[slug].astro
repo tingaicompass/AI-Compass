@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { deepDivePages, type DeepDiveArticle } from '../../../lib/content';
+import { buildDeepDiveJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+export function getStaticPaths() {
+  return deepDivePages.en_articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: DeepDiveArticle;
+}
+
+const { article } = Astro.props;
+const relPath = `/en/deep-dives/${article.slug}/`;
+const zhRelPath = `/zh/deep-dives/${article.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', relPath: '/en/' },
+  { name: 'Deep Dives', relPath: '/en/deep-dives/' },
+  { name: article.title, relPath },
+];
+const weeklyIsZhOnly = Boolean(article.related_weekly_url?.startsWith('/zh/'));
+---
+<BaseLayout
+  title={article.title}
+  description={article.summary}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={buildDeepDiveJsonLd(article, relPath, breadcrumbs)}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> /
+    <a href={sitePath('/en/deep-dives/')}>Deep Dives</a> /
+    <span>{article.title}</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">TECHNICAL DEEP-DIVE</span>
+      {article.related_weekly_issue && (
+        <span class="pill indigo mono-badge">ISSUE #{article.related_weekly_issue}</span>
+      )}
+      <span class="pill mono-badge">Published {article.published_at.slice(0, 10)}</span>
+      <span class="pill mono-badge">Updated {article.lastmod.slice(0, 10)}</span>
+      <span class="pill ok">{article.reading_minutes} min full read (ZH)</span>
+    </div>
+    <h1>{article.title}</h1>
+    <p class="lead">{article.summary}</p>
+    {article.entities.length > 0 && (
+      <div class="chip-row" style="margin-block-end: 1rem;">
+        {article.entities.map((ent) => (
+          <span class="pill">{ent}</span>
+        ))}
+      </div>
+    )}
+    <div class="meta-row">
+      <a class="pill ok" href={sitePath(zhRelPath)} lang="zh-CN">
+        Read Full Chinese Deep-Dive →
+      </a>
+      {article.related_weekly_url && article.related_weekly_issue && (
+        <a
+          class="pill indigo"
+          href={sitePath(article.related_weekly_url)}
+          lang={weeklyIsZhOnly ? 'zh-CN' : undefined}
+        >
+          Related Weekly Issue #{article.related_weekly_issue} →
+        </a>
+      )}
+      <a class="pill blue" href={article.github_url} rel="noopener noreferrer" target="_blank">
+        GitHub Source ({article.repo_path}) ↗
+      </a>
+    </div>
+  </section>
+
+  {article.key_takeaways.length > 0 && (
+    <section class="sec" aria-labelledby="en-takeaways-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">KEY TAKEAWAYS</div>
+          <h2 class="sec-title" id="en-takeaways-heading">Executive Takeaways</h2>
+        </div>
+      </div>
+      <div class="card">
+        <ul style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.45rem;">
+          {article.key_takeaways.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="en-specs-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TECHNICAL BRIEF METADATA</div>
+        <h2 class="sec-title" id="en-specs-heading">Reference Sheet</h2>
+      </div>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="en-specs-heading">
+      <table>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Canonical Slug</th>
+            <td><code>{article.slug}</code></td>
+          </tr>
+          {article.episode_id && (
+            <tr>
+              <th>Edition ID</th>
+              <td><code>{article.episode_id}</code></td>
+            </tr>
+          )}
+          <tr>
+            <th>Published / Updated</th>
+            <td>{article.published_at.slice(0, 10)} / {article.lastmod.slice(0, 10)}</td>
+          </tr>
+          {article.entities.length > 0 && (
+            <tr>
+              <th>Key Entities</th>
+              <td>{article.entities.join(', ')}</td>
+            </tr>
+          )}
+          {article.related_weekly_issue && article.related_weekly_url && (
+            <tr>
+              <th>Weekly Digest</th>
+              <td>
+                <a
+                  href={sitePath(article.related_weekly_url)}
+                  lang={weeklyIsZhOnly ? 'zh-CN' : undefined}
+                >
+                  Issue #{article.related_weekly_issue} Digest →
+                </a>
+              </td>
+            </tr>
+          )}
+          <tr>
+            <th>Full Technical Edition</th>
+            <td>
+              <a href={sitePath(zhRelPath)} lang="zh-CN">
+                Chinese Full Breakdown ({article.reading_minutes} min) →
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {article.has_full_body && article.body_html && (
+    <section class="sec" aria-label="English deep-dive body">
+      <div class="prose-card">
+        <article class="prose" set:html={article.body_html} />
+      </div>
+    </section>
+  )}
+
+  {article.faq.length > 0 && (
+    <section class="sec" aria-labelledby="en-faq-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">FREQUENTLY ASKED QUESTIONS</div>
+          <h2 class="sec-title" id="en-faq-heading">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="chapter-list">
+        {article.faq.map((item, idx) => (
+          <article class="chapter-item" id={`faq-${idx + 1}`}>
+            <h3 style="margin: 0; font-size: 1.02rem; color: var(--ink);">{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {(article.primary_sources.length > 0 || article.platform_links.length > 0) && (
+    <section class="sec" aria-labelledby="en-sources-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">SOURCES &amp; MIRRORS</div>
+          <h2 class="sec-title" id="en-sources-heading">Primary Sources &amp; Published Links</h2>
+        </div>
+      </div>
+      {article.primary_sources.length > 0 && (
+        <div style="margin-block-end: 1.1rem;">
+          <h3 style="font-size: 0.95rem; margin: 0 0 0.5rem;">Primary References</h3>
+          <div class="source-list">
+            {article.primary_sources.map((src) => (
+              <a class="pill" href={src.url} rel="noopener noreferrer" target="_blank">
+                {src.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      {article.platform_links.length > 0 && (
+        <div>
+          <h3 style="font-size: 0.95rem; margin: 0 0 0.5rem;">Syndicated Links</h3>
+          <div class="platform-links" style="margin-block: 0.45rem 0;">
+            {article.platform_links.map((lnk, idx) => (
+              <a
+                class={idx === 0 ? 'platform-btn primary' : 'platform-btn'}
+                href={lnk.url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {lnk.platform} · {lnk.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  )}
+
+  <div class="back-bar">
+    <a class="btn btn-surface" href={sitePath('/en/deep-dives/')}>← Back to Technical Deep-Dives</a>
+    <a class="btn btn-surface" href={sitePath(zhRelPath)} lang="zh-CN">Full Chinese Edition →</a>
+  </div>
+</BaseLayout>

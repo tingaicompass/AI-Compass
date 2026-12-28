@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
+import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 
@@ -61,6 +61,9 @@ const latestZh = weeklyPages.zh_overviews[0];
             精读第 {latestZh.issue} 期周报 →
           </a>
         )}
+        <a class="btn btn-surface" href={sitePath('/zh/deep-dives/')}>
+          深度拆解专栏
+        </a>
         <a class="btn btn-surface" href={sitePath('/zh/interview/')}>
           {openInterviewCount} 篇开源面经
         </a>
@@ -102,6 +105,42 @@ const latestZh = weeklyPages.zh_overviews[0];
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="sec" aria-labelledby="zh-deep-dives-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CANONICAL TECHNICAL DEEP-DIVES</div>
+        <h2 class="sec-title" id="zh-deep-dives-sec">深度拆解规范页</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/deep-dives/')}>进入深度拆解专栏 →</a>
+    </div>
+    {deepDivePages.zh_articles.length > 0 ? (
+      <div class="grid-2">
+        {deepDivePages.zh_articles.slice(0, 4).map((art) => (
+          <article class="card">
+            <div class="chip-row">
+              {art.related_weekly_issue && (
+                <span class="pill blue mono-badge">ISSUE #{art.related_weekly_issue}</span>
+              )}
+              <span class="pill mono-badge">{art.lastmod.slice(0, 10)}</span>
+              {art.faq.length > 0 && <span class="pill ok">{art.faq.length} 条 FAQ</span>}
+            </div>
+            <h3><a class="card-link" href={sitePath(`/zh/deep-dives/${art.slug}/`)}>{art.title}</a></h3>
+            <p>{art.summary}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <article class="card">
+        <div class="chip-row">
+          <span class="pill blue mono-badge">DEEP-DIVES ARCHIVE</span>
+          <span class="pill">双语规范页 · 持续收录</span>
+        </div>
+        <h3><a class="card-link" href={sitePath('/zh/deep-dives/')}>查看深度拆解规范页专栏</a></h3>
+        <p>沉淀经过一手实证与隐私校验的源码深读长文，提供首屏核心结论、结构化 FAQ、多平台发布索引与关联周报双向回链。</p>
+      </article>
+    )}
   </section>
 
   <section class="sec" aria-labelledby="zh-interview-sec">

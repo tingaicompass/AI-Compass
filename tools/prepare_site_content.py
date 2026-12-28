@@ -46,6 +46,7 @@ except ImportError:  # pragma: no cover
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT_DIR = DEFAULT_REPO_ROOT / "site" / "src" / "data" / "generated"
 DEFAULT_VIDEO_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "catalog.yaml"
+DEFAULT_DEEP_DIVE_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "deep-dives" / "catalog.yaml"
 GITHUB_BLOB_BASE = "https://github.com/tingaicompass/AI-Compass/blob/main"
 
 DIRTY_QUERY_PARAMS = frozenset(
@@ -1400,6 +1401,536 @@ def prepare_video_pages_from_catalog(
 
 
 # ---------------------------------------------------------------------------
+# Technical deep-dive catalog pipeline (ZH + EN canonical pages + weekly links)
+# ---------------------------------------------------------------------------
+
+DEEP_DIVE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
+HTML_HEADING_RE = re.compile(r"<h([23])>(.*?)</h\1>", re.DOTALL)
+ENTITY_TOKEN_RE = re.compile(
+    r"\b(?:"
+    r"[A-Z][A-Za-z0-9.+]*(?:-[A-Za-z0-9.+]+)+(?:\s+\d+(?:\.\d+)*B?)?(?:\s+[a-z]{3,8})?"
+    r"|[A-Z][a-z]+\d+(?:\.\d+)*\s+(?:flash|Flash|pro|Pro|mini|Mini|beta|Beta|preview|Preview)"
+    r"|[A-Z][A-Za-z0-9.+]*(?:\s+[A-Z][A-Za-z0-9.+]+){0,2}\s+\d+(?:\.\d+)*B?(?:\s+(?:flash|Flash|pro|Pro|mini|Mini|beta|Beta|preview|Preview))?"
+    r"|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,1}\s+(?:Transformer|Labs?|World|Decision)"
+    r"|[A-Z][a-z]+[A-Z][A-Za-z0-9]*"
+    r"|vLLM"
+    r"|[A-Z]{4,}[A-Za-z0-9.-]*"
+    r")\b"
+)
+ENTITY_STOPWORDS = frozenset(
+    {
+        "AI",
+        "AI-Compass",
+        "API",
+        "CLI",
+        "HTML",
+        "HTTP",
+        "IDE",
+        "INT4",
+        "JSON",
+        "LLM",
+        "MIT",
+        "MoE",
+        "PDF",
+        "RL",
+        "URL",
+        "USB",
+        "VRAM",
+        "CPU",
+        "GPU",
+    }
+)
+
+
+def _strip_html_tags(fragment: str) -> str:
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def _attach_toc_ids(body_html: str) -> tuple[str, list[dict[str, Any]]]:
+    """Attach deterministic unique anchor IDs to rendered H2/H3 tags and extract TOC items."""
+    toc: list[dict[str, Any]] = []
+    used_ids: set[str] = set()
+    counter = 0
+
+    def _replace(match: re.Match[str]) -> str:
+        nonlocal counter
+        counter += 1
+        level = int(match.group(1))
+        inner_html = match.group(2)
+        plain = _strip_html_tags(inner_html)
+        base = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")[:48]
+        if not base:
+            base = f"section-{counter}"
+        elif base[0].isdigit():
+            base = f"sec-{base}"
+        hid = base
+        suffix = 2
+        while hid in used_ids:
+            hid = f"{base}-{suffix}"
+            suffix += 1
+        used_ids.add(hid)
+        toc.append({"id": hid, "level": level, "text": plain})
+        return f'<h{level} id="{hid}">{inner_html}</h{level}>'
+
+    updated = HTML_HEADING_RE.sub(_replace, body_html)
+    return updated, toc
+
+
+def _estimate_reading_minutes(text: str) -> int:
+    cjk_count = len(CJK_CHAR_RE.findall(text))
+    ascii_words = len(re.findall(r"[A-Za-z0-9]+", text))
+    # Approximate comfortable technical reading pace
+    units = cjk_count / 380.0 + ascii_words / 220.0
+    return max(1, int(round(units)))
+
+
+def _assert_privacy_clean(context: str, text: str) -> None:
+    if not text:
+        return
+    violations = _privacy_guard.scan_text(context, text)
+    if violations:
+        rules = ", ".join(sorted({v["rule"] for v in violations}))
+        raise ValueError(f"{context}: privacy_guard blocked content ({rules})")
+
+
+def _normalize_optional_issue_number(value: Any) -> int | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool):
+        raise ValueError(f"related_weekly_issue must be an integer or null, got bool {value!r}")
+    try:
+        num = int(str(value).strip())
+    except ValueError as exc:
+        raise ValueError(f"related_weekly_issue must be an integer or null, got {value!r}") from exc
+    return num if num > 0 else None
+
+
+def _normalize_link_list(raw_items: Any, context: str, *, include_platform: bool) -> list[dict[str, str]]:
+    if not raw_items:
+        return []
+    if not isinstance(raw_items, list):
+        raise ValueError(f"{context}: expected a list of link objects")
+    result: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        url = _assert_clean_public_url(str(item.get("url") or ""), context)
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        host = urlparse(url).netloc or "Source"
+        label = str(item.get("label") or host).strip()
+        _assert_privacy_clean(f"{context}.label", label)
+        entry: dict[str, str] = {"label": label, "url": url}
+        if include_platform:
+            platform = str(item.get("platform") or host).strip()
+            _assert_privacy_clean(f"{context}.platform", platform)
+            entry = {"platform": platform, "label": label, "url": url}
+        result.append(entry)
+    return result
+
+
+def _normalize_en_link_list(items: list[dict[str, str]], *, include_platform: bool) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    for item in items:
+        host = urlparse(item["url"]).netloc or "Source"
+        label = item["label"]
+        if CJK_CHAR_RE.search(label):
+            if include_platform and not CJK_CHAR_RE.search(item.get("platform", "")):
+                label = item["platform"]
+            else:
+                label = host
+        if include_platform:
+            platform = item.get("platform", host)
+            if CJK_CHAR_RE.search(platform):
+                platform = host
+            out.append({"platform": platform, "label": label, "url": item["url"]})
+        else:
+            out.append({"label": label, "url": item["url"]})
+    return out
+
+
+def _normalize_faq_list(raw_faq: Any, context: str) -> list[dict[str, str]]:
+    if not raw_faq:
+        return []
+    if not isinstance(raw_faq, list):
+        raise ValueError(f"{context}: faq must be a list of {{question, answer}} mappings")
+    out: list[dict[str, str]] = []
+    for idx, item in enumerate(raw_faq, start=1):
+        if not isinstance(item, dict):
+            continue
+        question = str(item.get("question") or "").strip()
+        answer = str(item.get("answer") or "").strip()
+        if not question or not answer:
+            raise ValueError(f"{context}[{idx}]: both question and answer are required")
+        _assert_privacy_clean(f"{context}[{idx}].question", question)
+        _assert_privacy_clean(f"{context}[{idx}].answer", answer)
+        out.append({"question": question, "answer": answer})
+    return out
+
+
+def _extract_latest_weekly_entities(
+    latest_overview: dict[str, Any] | None,
+    deep_dive_zh: list[dict[str, Any]],
+) -> list[str]:
+    """Extract a concise, deterministic list of key technical entities for llms.txt."""
+    candidates: list[str] = []
+    seen_lower: set[str] = set()
+
+    def _add(raw: str) -> None:
+        token = raw.strip(" ,.;:()[]`'\"“”《》【】·—–")
+        if len(token) < 2 or len(token) > 48:
+            return
+        low = token.lower()
+        if token in ENTITY_STOPWORDS or low in seen_lower:
+            return
+        if re.match(r"^\d+(?:\.\d+)*$", token):
+            return
+        seen_lower.add(low)
+        candidates.append(token)
+
+    if latest_overview:
+        texts = [
+            str(latest_overview.get("title") or ""),
+            str(latest_overview.get("summary") or ""),
+        ]
+        for hl in latest_overview.get("highlights") or []:
+            texts.append(str(hl.get("title") or ""))
+            texts.append(str(hl.get("note") or ""))
+        for txt in texts:
+            for match in ENTITY_TOKEN_RE.findall(txt):
+                _add(match)
+
+    for art in deep_dive_zh:
+        for ent in art.get("entities") or []:
+            _add(str(ent))
+
+    # Drop shorter tokens that are pure prefix/suffix fragments of a longer extracted entity
+    pruned: list[str] = []
+    for item in candidates:
+        low = item.lower()
+        if any(
+            other.lower() != low
+            and (
+                other.lower().startswith(f"{low} ")
+                or other.lower().endswith(f"-{low}")
+                or f"-{low} " in other.lower()
+            )
+            for other in candidates
+        ):
+            continue
+        pruned.append(item)
+
+    return pruned[:20]
+
+
+def prepare_deep_dive_pages(
+    *,
+    repo_root: Path,
+    git_map: dict[str, str],
+    catalog_path: Path | None = None,
+    zh_overviews: list[dict[str, Any]] | None = None,
+    en_overviews: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Parse content-meta/deep-dives/catalog.yaml and wire bidirectional weekly links."""
+    zh_ov_list = zh_overviews if zh_overviews is not None else []
+    en_ov_list = en_overviews if en_overviews is not None else []
+
+    zh_by_issue: dict[int, dict[str, Any]] = {}
+    for ov in zh_ov_list:
+        ov.setdefault("related_deep_dives", [])
+        raw_issue = str(ov.get("issue") or "")
+        if raw_issue.isdigit():
+            zh_by_issue[int(raw_issue)] = ov
+
+    en_by_issue: dict[int, dict[str, Any]] = {}
+    for ov in en_ov_list:
+        ov.setdefault("related_deep_dives", [])
+        raw_issue = str(ov.get("issue") or "")
+        if raw_issue.isdigit():
+            en_by_issue[int(raw_issue)] = ov
+
+    explicit_catalog = catalog_path is not None
+    resolved_catalog = (
+        catalog_path.resolve()
+        if catalog_path is not None
+        else (repo_root / "content-meta" / "deep-dives" / "catalog.yaml").resolve()
+    )
+    if not resolved_catalog.is_file():
+        if explicit_catalog:
+            raise FileNotFoundError(f"Deep-dive catalog not found: {resolved_catalog}")
+        return {
+            "zh_articles": [],
+            "en_articles": [],
+            "stats": {
+                "total_articles": 0,
+                "with_faq_count": 0,
+                "linked_weekly_count": 0,
+            },
+        }
+
+    payload = yaml.safe_load(resolved_catalog.read_text(encoding="utf-8"))
+    if payload is None:
+        payload = {"schema_version": "1.0", "articles": []}
+    if not isinstance(payload, dict) or not isinstance(payload.get("articles"), list):
+        raise ValueError(f"{resolved_catalog}: expected top-level mapping with 'articles' list")
+
+    catalog_dir = resolved_catalog.parent.resolve()
+    try:
+        rel_catalog = resolved_catalog.relative_to(repo_root.resolve()).as_posix()
+        catalog_lastmod = resolve_file_lastmod(repo_root, rel_catalog, git_map)
+    except ValueError:
+        dt = datetime.fromtimestamp(resolved_catalog.stat().st_mtime, tz=timezone.utc)
+        catalog_lastmod = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    zh_articles: list[dict[str, Any]] = []
+    en_articles: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
+
+    for raw_item in payload["articles"]:
+        if not isinstance(raw_item, dict):
+            raise ValueError(f"{resolved_catalog}: each article entry must be a mapping")
+        slug = str(raw_item.get("slug") or "").strip()
+        if not DEEP_DIVE_SLUG_RE.match(slug) or slug in seen_slugs:
+            raise ValueError(f"{resolved_catalog}: invalid or duplicate deep-dive slug {slug!r}")
+        seen_slugs.add(slug)
+
+        episode_id = str(raw_item.get("episode_id") or "").strip()
+        _assert_privacy_clean(f"{slug}.episode_id", episode_id)
+
+        title_zh = str(raw_item.get("title_zh") or "").strip()
+        summary_zh = str(raw_item.get("summary_zh") or "").strip()
+        if not title_zh or not summary_zh:
+            raise ValueError(f"{slug}: title_zh and summary_zh are required")
+        _assert_privacy_clean(f"{slug}.title_zh", title_zh)
+        _assert_privacy_clean(f"{slug}.summary_zh", summary_zh)
+
+        raw_title_en = str(raw_item.get("title_en") or "").strip()
+        raw_summary_en = str(raw_item.get("summary_en") or "").strip()
+        _assert_privacy_clean(f"{slug}.title_en", raw_title_en)
+        _assert_privacy_clean(f"{slug}.summary_en", raw_summary_en)
+        title_en = (
+            raw_title_en
+            if raw_title_en and not CJK_CHAR_RE.search(raw_title_en)
+            else slug.replace("-", " ").title()
+        )
+        summary_en = (
+            raw_summary_en
+            if raw_summary_en and not CJK_CHAR_RE.search(raw_summary_en)
+            else f"English executive brief and primary-source index for {title_en}."
+        )
+
+        md_rel_name = str(raw_item.get("markdown_file") or "").strip()
+        if not md_rel_name:
+            raise ValueError(f"{slug}: markdown_file is required")
+        md_abs = (catalog_dir / md_rel_name).resolve()
+        try:
+            md_abs.relative_to(catalog_dir)
+        except ValueError as exc:
+            raise ValueError(f"{slug}: markdown_file escapes catalog directory: {md_rel_name!r}") from exc
+        if not md_abs.is_file():
+            raise FileNotFoundError(f"{slug}: markdown_file not found: {md_abs}")
+
+        raw_md = md_abs.read_text(encoding="utf-8")
+        try:
+            repo_md_path = md_abs.relative_to(repo_root.resolve()).as_posix()
+            lastmod = resolve_file_lastmod(repo_root, repo_md_path, git_map)
+        except ValueError:
+            repo_md_path = f"content-meta/deep-dives/{md_rel_name}"
+            dt = datetime.fromtimestamp(md_abs.stat().st_mtime, tz=timezone.utc)
+            lastmod = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        _assert_privacy_clean(repo_md_path, raw_md)
+        body_html_raw = render_markdown_to_html(raw_md, skip_first_h1=True)
+        body_html_zh, toc_zh = _attach_toc_ids(body_html_raw)
+        reading_minutes = _estimate_reading_minutes(raw_md)
+
+        published_at = str(raw_item.get("published_at") or lastmod or catalog_lastmod).strip()
+        updated_at = str(raw_item.get("updated_at") or lastmod or published_at).strip()
+
+        entities = [
+            str(ent).strip() for ent in (raw_item.get("entities") or []) if str(ent).strip()
+        ]
+        for ent in entities:
+            _assert_privacy_clean(f"{slug}.entities", ent)
+        entities_en = [ent for ent in entities if not CJK_CHAR_RE.search(ent)]
+
+        key_takeaways = [
+            str(kt).strip() for kt in (raw_item.get("key_takeaways") or []) if str(kt).strip()
+        ]
+        for kt in key_takeaways:
+            _assert_privacy_clean(f"{slug}.key_takeaways", kt)
+
+        raw_kt_en = [
+            str(kt).strip() for kt in (raw_item.get("key_takeaways_en") or []) if str(kt).strip()
+        ]
+        for kt in raw_kt_en:
+            _assert_privacy_clean(f"{slug}.key_takeaways_en", kt)
+        key_takeaways_en = (
+            [kt for kt in raw_kt_en if not CJK_CHAR_RE.search(kt)]
+            if raw_kt_en
+            else [kt for kt in key_takeaways if not CJK_CHAR_RE.search(kt)]
+        )
+
+        faq_zh = _normalize_faq_list(raw_item.get("faq"), f"{slug}.faq")
+        faq_en_raw = _normalize_faq_list(raw_item.get("faq_en"), f"{slug}.faq_en")
+        faq_en = (
+            [f for f in faq_en_raw if not CJK_CHAR_RE.search(f["question"] + f["answer"])]
+            if faq_en_raw
+            else [f for f in faq_zh if not CJK_CHAR_RE.search(f["question"] + f["answer"])]
+        )
+
+        primary_sources_zh = _normalize_link_list(
+            raw_item.get("primary_sources"), f"{slug}.primary_sources", include_platform=False
+        )
+        primary_sources_en = _normalize_en_link_list(primary_sources_zh, include_platform=False)
+        platform_links_zh = _normalize_link_list(
+            raw_item.get("platform_links"), f"{slug}.platform_links", include_platform=True
+        )
+        platform_links_en = _normalize_en_link_list(platform_links_zh, include_platform=True)
+
+        # Optional native English body markdown
+        en_body_html = ""
+        en_toc: list[dict[str, Any]] = []
+        md_en_name = str(raw_item.get("markdown_file_en") or "").strip()
+        if md_en_name:
+            md_en_abs = (catalog_dir / md_en_name).resolve()
+            try:
+                md_en_abs.relative_to(catalog_dir)
+            except ValueError as exc:
+                raise ValueError(
+                    f"{slug}: markdown_file_en escapes catalog directory: {md_en_name!r}"
+                ) from exc
+            if md_en_abs.is_file():
+                raw_en_md = md_en_abs.read_text(encoding="utf-8")
+                _assert_privacy_clean(f"{slug}.markdown_file_en", raw_en_md)
+                if not CJK_CHAR_RE.search(raw_en_md):
+                    en_body_html, en_toc = _attach_toc_ids(
+                        render_markdown_to_html(raw_en_md, skip_first_h1=True)
+                    )
+
+        related_issue = _normalize_optional_issue_number(raw_item.get("related_weekly_issue"))
+        matched_zh_ov = zh_by_issue.get(related_issue) if related_issue is not None else None
+        matched_en_ov = en_by_issue.get(related_issue) if related_issue is not None else None
+
+        rel_weekly_slug = matched_zh_ov["slug"] if matched_zh_ov else None
+        rel_weekly_url_zh = f"/zh/weekly/{rel_weekly_slug}/" if rel_weekly_slug else None
+        rel_weekly_title_zh = matched_zh_ov["title"] if matched_zh_ov else None
+        rel_weekly_url_en = (
+            f"/en/weekly/{matched_en_ov['slug']}/"
+            if matched_en_ov
+            else (rel_weekly_url_zh if rel_weekly_slug else None)
+        )
+        rel_weekly_title_en = (
+            matched_en_ov["title"]
+            if matched_en_ov
+            else (f"Issue #{related_issue} (Chinese Overview)" if rel_weekly_slug else None)
+        )
+
+        gh_url = github_source_url(repo_md_path)
+
+        zh_articles.append(
+            {
+                "slug": slug,
+                "episode_id": episode_id,
+                "locale": "zh-CN",
+                "title": title_zh,
+                "summary": summary_zh,
+                "published_at": published_at,
+                "updated_at": updated_at,
+                "lastmod": lastmod,
+                "entities": entities,
+                "key_takeaways": key_takeaways,
+                "faq": faq_zh,
+                "primary_sources": primary_sources_zh,
+                "platform_links": platform_links_zh,
+                "toc": toc_zh,
+                "body_html": body_html_zh,
+                "has_full_body": True,
+                "reading_minutes": reading_minutes,
+                "related_weekly_issue": related_issue,
+                "related_weekly_slug": rel_weekly_slug,
+                "related_weekly_title": rel_weekly_title_zh,
+                "related_weekly_url": rel_weekly_url_zh,
+                "has_en_twin": True,
+                "has_zh_twin": True,
+                "repo_path": repo_md_path,
+                "github_url": gh_url,
+            }
+        )
+
+        en_articles.append(
+            {
+                "slug": slug,
+                "episode_id": episode_id,
+                "locale": "en",
+                "title": title_en,
+                "summary": summary_en,
+                "published_at": published_at,
+                "updated_at": updated_at,
+                "lastmod": lastmod,
+                "entities": entities_en,
+                "key_takeaways": key_takeaways_en,
+                "faq": faq_en,
+                "primary_sources": primary_sources_en,
+                "platform_links": platform_links_en,
+                "toc": en_toc,
+                "body_html": en_body_html,
+                "has_full_body": bool(en_body_html),
+                "reading_minutes": reading_minutes,
+                "related_weekly_issue": related_issue,
+                "related_weekly_slug": matched_en_ov["slug"] if matched_en_ov else rel_weekly_slug,
+                "related_weekly_title": rel_weekly_title_en,
+                "related_weekly_url": rel_weekly_url_en,
+                "has_en_twin": True,
+                "has_zh_twin": True,
+                "repo_path": repo_md_path,
+                "github_url": gh_url,
+            }
+        )
+
+    zh_articles.sort(key=lambda a: (a["published_at"], a["slug"]), reverse=True)
+    en_articles.sort(key=lambda a: (a["published_at"], a["slug"]), reverse=True)
+
+    # Wire reverse links (weekly overview -> deep dives) for bidirectional Hub-Spoke graph
+    for art in zh_articles:
+        issue = art["related_weekly_issue"]
+        if issue is not None and issue in zh_by_issue:
+            zh_by_issue[issue]["related_deep_dives"].append(
+                {
+                    "slug": art["slug"],
+                    "title": art["title"],
+                    "summary": art["summary"],
+                    "entities": art["entities"],
+                    "url": f"/zh/deep-dives/{art['slug']}/",
+                }
+            )
+    for art in en_articles:
+        issue = art["related_weekly_issue"]
+        if issue is not None and issue in en_by_issue:
+            en_by_issue[issue]["related_deep_dives"].append(
+                {
+                    "slug": art["slug"],
+                    "title": art["title"],
+                    "summary": art["summary"],
+                    "entities": art["entities"],
+                    "url": f"/en/deep-dives/{art['slug']}/",
+                }
+            )
+
+    return {
+        "zh_articles": zh_articles,
+        "en_articles": en_articles,
+        "stats": {
+            "total_articles": len(zh_articles),
+            "with_faq_count": sum(1 for a in zh_articles if a["faq"]),
+            "linked_weekly_count": sum(1 for a in zh_articles if a["related_weekly_url"]),
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
 # Main orchestrator
 # ---------------------------------------------------------------------------
 
@@ -1409,6 +1940,7 @@ def prepare_site_content(
     *,
     out_dir: Path | None = None,
     video_catalog: Path | None = None,
+    deep_dive_catalog: Path | None = None,
 ) -> dict[str, Any]:
     """Generate all deterministic JSON bundles consumed by the Astro static site."""
     resolved_root = repo_root.expanduser().resolve()
@@ -1497,17 +2029,31 @@ def prepare_site_content(
         catalog_path=video_catalog,
     )
 
-    # 4. Site metadata & entity/profile/topic catalog
+    # 4. Technical deep-dive canonical pages & bidirectional weekly links
+    deep_dive_bundle = prepare_deep_dive_pages(
+        repo_root=resolved_root,
+        git_map=git_map,
+        catalog_path=deep_dive_catalog,
+        zh_overviews=zh_overviews,
+        en_overviews=en_overviews,
+    )
+
+    # 5. Site metadata & entity/profile/topic catalog
     latest_issue_num = max(
         (int(m.group(1)) for w in zh_overviews if (m := re.match(r"^(\d+)", str(w["issue"])))),
         default=72,
     )
     meta_lastmod = resolve_file_lastmod(resolved_root, "content-meta/profiles.yaml", git_map)
+    latest_weekly_entities = _extract_latest_weekly_entities(
+        zh_overviews[0] if zh_overviews else None,
+        deep_dive_bundle["zh_articles"],
+    )
     site_meta = {
         "latest_issue": latest_issue_num,
         "github_repo_url": "https://github.com/tingaicompass/AI-Compass",
         "gitee_repo_url": "https://gitee.com/tingaicompass/ai-compass",
         "meta_lastmod": meta_lastmod,
+        "latest_weekly_entities": latest_weekly_entities,
         "entities": entities,
         "profiles": profiles,
         "topics_catalog": topics.get("topics_catalog") or [],
@@ -1540,6 +2086,9 @@ def prepare_site_content(
     (target_out / "video_pages.json").write_text(
         json.dumps(video_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    (target_out / "deep_dive_pages.json").write_text(
+        json.dumps(deep_dive_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
     return {
         "out_dir": str(target_out),
@@ -1550,12 +2099,13 @@ def prepare_site_content(
             "en_count": len(interview_bundle["en_articles"]),
         },
         "videos": video_bundle["stats"],
+        "deep_dives": deep_dive_bundle["stats"],
     }
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Prepare sidecar metadata, AST-split weekly subpages, interview pages, and bilingual video data for Astro."
+        description="Prepare sidecar metadata, AST-split weekly subpages, interview pages, bilingual videos, and deep-dives for Astro."
     )
     parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
     parser.add_argument("--out-dir", type=Path, default=None)
@@ -1564,6 +2114,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=None,
         help="Path to public bilingual video catalog YAML (defaults to content-meta/videos/catalog.yaml).",
+    )
+    parser.add_argument(
+        "--deep-dive-catalog",
+        type=Path,
+        default=None,
+        help="Path to public deep-dive catalog YAML (defaults to content-meta/deep-dives/catalog.yaml).",
     )
     return parser.parse_args(argv)
 
@@ -1574,6 +2130,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_root=args.repo_root,
         out_dir=args.out_dir,
         video_catalog=args.video_catalog,
+        deep_dive_catalog=args.deep_dive_catalog,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

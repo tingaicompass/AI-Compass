@@ -200,6 +200,32 @@ const cleanOverviewLead = (() => {
         </div>
       </section>
 
+      {overview.related_deep_dives && overview.related_deep_dives.length > 0 && (
+        <section class="sec" aria-labelledby="related-deep-dives">
+          <div class="sec-head">
+            <div>
+              <div class="sec-kicker">LINKED TECHNICAL DEEP-DIVES</div>
+              <h2 class="sec-title" id="related-deep-dives">关联深度拆解（共 {overview.related_deep_dives.length} 篇）</h2>
+            </div>
+            <a class="sec-more" href={sitePath('/zh/deep-dives/')}>全部深度拆解 →</a>
+          </div>
+          <div class="grid-2">
+            {overview.related_deep_dives.map((dd) => (
+              <article class="card">
+                <div class="chip-row">
+                  <span class="pill blue mono-badge">DEEP-DIVE</span>
+                  {dd.entities.slice(0, 3).map((ent) => (
+                    <span class="pill">{ent}</span>
+                  ))}
+                </div>
+                <h3><a class="card-link" href={sitePath(dd.url)}>{dd.title}</a></h3>
+                <p>{dd.summary}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {overview.subpages.length > 0 && (
         <section class="sec" aria-labelledby="ast-subpages">
           <div class="sec-head">

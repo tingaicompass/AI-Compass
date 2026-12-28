@@ -164,8 +164,44 @@
       "start_line": 1,
       "end_line": 706,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L1-L706",
-      "lastmod": "2026-12-25T10:06:21+08:00",
-      "has_en_twin": true
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": true,
+      "related_deep_dives": [
+        {
+          "slug": "ling-harness",
+          "title": "Ling-Harness 源码深拆：长程 Coding Agent 的退化熔断、忠实压缩与只读验证",
+          "summary": "长程 Coding Agent 跑久就复读、压缩忘约束、瞎喊完成？逐行实探蚂蚁开源 Ling-Harness，拆透 7 个确定性插件源码与 5 条生产边界。",
+          "entities": [
+            "Ling-Harness",
+            "Coding Agent",
+            "Agent Harness",
+            "上下文压缩",
+            "退化输出熔断",
+            "只读验证循环",
+            "终端编码智能体",
+            "AI编程",
+            "AI Agent",
+            "AI 编程"
+          ],
+          "url": "/zh/deep-dives/ling-harness/"
+        },
+        {
+          "slug": "glm54-loop-transformer",
+          "title": "GLM-5.4 循环架构深度实探：门控更新、双库 KV 与 754B 部署账本",
+          "summary": "不涨参数量把中间 28 层跑两遍，754B 循环架构凭什么不炸残差和 1M 显存？逐层实探 GLM-5.4 开源配置、Damp Gate 推导、双库缓存与 780GB 部署实测账本。",
+          "entities": [
+            "GLM-5.4",
+            "Loop Transformer",
+            "循环架构",
+            "Gated Progressive Updates",
+            "Grok 4.8",
+            "大模型架构",
+            "推理优化",
+            "AI Infra"
+          ],
+          "url": "/zh/deep-dives/glm54-loop-transformer/"
+        }
+      ]
     },
     {
       "issue": "71",
@@ -332,7 +368,22 @@
       "end_line": 3856,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/71.md#L1-L3856",
       "lastmod": "2026-12-23T11:33:12+08:00",
-      "has_en_twin": true
+      "has_en_twin": true,
+      "related_deep_dives": [
+        {
+          "slug": "skill-supply-chain",
+          "title": "Agent 技能供应链投毒源码级复盘：从万级刷榜、扫描失效到五道工程防线",
+          "summary": "一份纯文本 Markdown 技能为何能绕过三家安全扫描器冲上热榜第一？翻完开源 skills CLI 源码，拆清万级投毒四环信任链断裂、AI IDE 零点击漏洞与五道可落地防线。",
+          "entities": [
+            "AI Agent",
+            "供应链安全",
+            "Coding Agent",
+            "沙箱隔离",
+            "安全架构"
+          ],
+          "url": "/zh/deep-dives/skill-supply-chain/"
+        }
+      ]
     },
     {
       "issue": "70",
@@ -488,7 +539,8 @@
       "end_line": 828,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/70.md#L1-L828",
       "lastmod": "2026-12-14T10:22:09+08:00",
-      "has_en_twin": true
+      "has_en_twin": true,
+      "related_deep_dives": []
     },
     {
       "issue": "69",
@@ -644,7 +696,8 @@
       "end_line": 632,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/69.md#L1-L632",
       "lastmod": "2026-12-09T14:03:03+08:00",
-      "has_en_twin": true
+      "has_en_twin": true,
+      "related_deep_dives": []
     },
     {
       "issue": "68",
@@ -800,7 +853,8 @@
       "end_line": 978,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/68.md#L1-L978",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": true
+      "has_en_twin": true,
+      "related_deep_dives": []
     },
     {
       "issue": "67",
@@ -967,7 +1021,8 @@
       "end_line": 785,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/67.md#L1-L785",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "66",
@@ -1134,7 +1189,8 @@
       "end_line": 726,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/66.md#L1-L726",
       "lastmod": "2026-11-24T10:19:58+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "65",
@@ -1293,7 +1349,8 @@
       "end_line": 839,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/65.md#L1-L839",
       "lastmod": "2026-11-20T16:01:39+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "64",
@@ -1460,7 +1517,8 @@
       "end_line": 671,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/64.md#L1-L671",
       "lastmod": "2026-11-16T10:28:46+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "63",
@@ -1616,7 +1674,8 @@
       "end_line": 526,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/63.md#L1-L526",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "62",
@@ -1783,7 +1842,8 @@
       "end_line": 847,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/62.md#L1-L847",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "61",
@@ -1939,7 +1999,8 @@
       "end_line": 604,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/61.md#L1-L604",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "60",
@@ -2095,7 +2156,8 @@
       "end_line": 531,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/60.md#L1-L531",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "59",
@@ -2240,7 +2302,8 @@
       "end_line": 1522,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/59.md#L1-L1522",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "58",
@@ -2407,7 +2470,8 @@
       "end_line": 592,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/58.md#L1-L592",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "57",
@@ -2552,7 +2616,8 @@
       "end_line": 727,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/57.md#L1-L727",
       "lastmod": "2026-09-20T10:56:31+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "56",
@@ -2708,7 +2773,8 @@
       "end_line": 1006,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/56.md#L1-L1006",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "55",
@@ -2864,7 +2930,8 @@
       "end_line": 759,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/55.md#L1-L759",
       "lastmod": "2026-09-04T14:53:37+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "54",
@@ -3020,7 +3087,8 @@
       "end_line": 808,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/54.md#L1-L808",
       "lastmod": "2026-08-28T10:05:15+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "53",
@@ -3176,7 +3244,8 @@
       "end_line": 792,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/53.md#L1-L792",
       "lastmod": "2026-08-24T11:54:50+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "52",
@@ -3343,7 +3412,8 @@
       "end_line": 563,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/52.md#L1-L563",
       "lastmod": "2026-08-17T09:50:04+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "51",
@@ -3510,7 +3580,8 @@
       "end_line": 694,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/51.md#L1-L694",
       "lastmod": "2026-08-17T09:50:04+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "50",
@@ -3677,7 +3748,8 @@
       "end_line": 1199,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/50.md#L1-L1199",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "49",
@@ -3844,7 +3916,8 @@
       "end_line": 1228,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/49.md#L1-L1228",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "48",
@@ -4000,7 +4073,8 @@
       "end_line": 1202,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/48.md#L1-L1202",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "47",
@@ -4156,7 +4230,8 @@
       "end_line": 1026,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/47.md#L1-L1026",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "46",
@@ -4323,7 +4398,8 @@
       "end_line": 1232,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/46.md#L1-L1232",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "45",
@@ -4479,7 +4555,8 @@
       "end_line": 926,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/45.md#L1-L926",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "44",
@@ -4635,7 +4712,8 @@
       "end_line": 1114,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/44.md#L1-L1114",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "43",
@@ -4791,7 +4869,8 @@
       "end_line": 930,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/43.md#L1-L930",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "42",
@@ -4947,7 +5026,8 @@
       "end_line": 933,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/42.md#L1-L933",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "41",
@@ -5092,7 +5172,8 @@
       "end_line": 1600,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/41.md#L1-L1600",
       "lastmod": "2026-12-19T20:01:36+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "40",
@@ -5237,7 +5318,8 @@
       "end_line": 1148,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/40.md#L1-L1148",
       "lastmod": "2026-07-29T13:47:38+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "39",
@@ -5256,7 +5338,8 @@
       "end_line": 905,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/39.md#L1-L905",
       "lastmod": "2026-05-16T11:31:37+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "38",
@@ -5275,7 +5358,8 @@
       "end_line": 905,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/38.md#L1-L905",
       "lastmod": "2026-05-06T10:19:45+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "37",
@@ -5294,7 +5378,8 @@
       "end_line": 526,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/37.md#L1-L526",
       "lastmod": "2026-04-30T14:13:55+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "36",
@@ -5339,7 +5424,8 @@
       "end_line": 439,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/36.md#L1-L439",
       "lastmod": "2026-04-22T16:09:35+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "35",
@@ -5358,7 +5444,8 @@
       "end_line": 412,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/35.md#L1-L412",
       "lastmod": "2026-04-19T21:17:55+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "34",
@@ -5377,7 +5464,8 @@
       "end_line": 489,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/34.md#L1-L489",
       "lastmod": "2026-04-16T16:05:15+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "33",
@@ -5396,7 +5484,8 @@
       "end_line": 269,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/33.md#L1-L269",
       "lastmod": "2026-04-08T16:34:21+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "32",
@@ -5415,7 +5504,8 @@
       "end_line": 450,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/32.md#L1-L450",
       "lastmod": "2026-04-04T14:34:25+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "31",
@@ -5434,7 +5524,8 @@
       "end_line": 956,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/31.md#L1-L956",
       "lastmod": "2026-04-01T19:59:42+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "30",
@@ -5453,7 +5544,8 @@
       "end_line": 473,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/30.md#L1-L473",
       "lastmod": "2026-03-24T14:21:26+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "29",
@@ -5535,7 +5627,8 @@
       "end_line": 248,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/29.md#L1-L248",
       "lastmod": "2026-03-24T14:21:26+08:00",
-      "has_en_twin": false
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "28",
@@ -5591,8 +5684,9 @@
       "start_line": 1,
       "end_line": 565,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/28.md#L1-L565",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "27",
@@ -5648,8 +5742,9 @@
       "start_line": 1,
       "end_line": 263,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/27.md#L1-L263",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "26",
@@ -5743,8 +5838,9 @@
       "start_line": 1,
       "end_line": 416,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/26.md#L1-L416",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "25",
@@ -5821,8 +5917,9 @@
       "start_line": 1,
       "end_line": 473,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/25.md#L1-L473",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "24",
@@ -5891,8 +5988,9 @@
       "start_line": 1,
       "end_line": 470,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/24.md#L1-L470",
-      "lastmod": "2026-03-24T19:16:16+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "23",
@@ -5969,8 +6067,9 @@
       "start_line": 1,
       "end_line": 681,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/23.md#L1-L681",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "22",
@@ -6055,8 +6154,9 @@
       "start_line": 1,
       "end_line": 343,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/22.md#L1-L343",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "21",
@@ -6133,8 +6233,9 @@
       "start_line": 1,
       "end_line": 416,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/21.md#L1-L416",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "20",
@@ -6211,8 +6312,9 @@
       "start_line": 1,
       "end_line": 299,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/20.md#L1-L299",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "19",
@@ -6285,8 +6387,9 @@
       "start_line": 1,
       "end_line": 378,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/19.md#L1-L378",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "18",
@@ -6363,8 +6466,9 @@
       "start_line": 1,
       "end_line": 372,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/18.md#L1-L372",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "17",
@@ -6437,8 +6541,9 @@
       "start_line": 1,
       "end_line": 308,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/17.md#L1-L308",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "16",
@@ -6515,8 +6620,9 @@
       "start_line": 1,
       "end_line": 317,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/16.md#L1-L317",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "15",
@@ -6573,8 +6679,9 @@
       "start_line": 1,
       "end_line": 275,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/15.md#L1-L275",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "14",
@@ -6618,8 +6725,9 @@
       "start_line": 1,
       "end_line": 228,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/14.md#L1-L228",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "13",
@@ -6684,8 +6792,9 @@
       "start_line": 1,
       "end_line": 372,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/13.md#L1-L372",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "12",
@@ -6762,8 +6871,9 @@
       "start_line": 1,
       "end_line": 431,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/12.md#L1-L431",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "11",
@@ -6840,8 +6950,9 @@
       "start_line": 1,
       "end_line": 480,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/11.md#L1-L480",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "10",
@@ -6918,8 +7029,9 @@
       "start_line": 1,
       "end_line": 365,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/10.md#L1-L365",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "9",
@@ -7004,8 +7116,9 @@
       "start_line": 1,
       "end_line": 608,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/9.md#L1-L608",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "8",
@@ -7086,8 +7199,9 @@
       "start_line": 1,
       "end_line": 652,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/8.md#L1-L652",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "7",
@@ -7164,8 +7278,9 @@
       "start_line": 1,
       "end_line": 441,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/7.md#L1-L441",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "6",
@@ -7205,8 +7320,9 @@
       "start_line": 1,
       "end_line": 310,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/6.md#L1-L310",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "5",
@@ -7271,8 +7387,9 @@
       "start_line": 1,
       "end_line": 434,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/5.md#L1-L434",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "5-special",
@@ -7353,8 +7470,9 @@
       "start_line": 1,
       "end_line": 165,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/5.%E8%B6%A3%E5%91%B3%E5%BA%94%E7%94%A8.md#L1-L165",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "4",
@@ -7443,8 +7561,9 @@
       "start_line": 1,
       "end_line": 659,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/4.md#L1-L659",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "3",
@@ -7537,8 +7656,9 @@
       "start_line": 1,
       "end_line": 874,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/3.md#L1-L874",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "2",
@@ -7556,8 +7676,9 @@
       "start_line": 1,
       "end_line": 506,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/2.md#L1-L506",
-      "lastmod": "2026-03-22T21:50:32+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     },
     {
       "issue": "1",
@@ -7790,8 +7911,9 @@
       "start_line": 1,
       "end_line": 444,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/1.md#L1-L444",
-      "lastmod": "2026-03-24T19:16:16+08:00",
-      "has_en_twin": false
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "has_en_twin": false,
+      "related_deep_dives": []
     }
   ],
   "zh_subpages": [
@@ -7911,7 +8033,7 @@
       "start_line": 37,
       "end_line": 134,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L37-L134",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "72",
@@ -8123,7 +8245,7 @@
       "start_line": 135,
       "end_line": 318,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L135-L318",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "72",
@@ -8234,7 +8356,7 @@
       "start_line": 319,
       "end_line": 407,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L319-L407",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "72",
@@ -8400,7 +8522,7 @@
       "start_line": 410,
       "end_line": 567,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L410-L567",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "72",
@@ -8515,7 +8637,7 @@
       "start_line": 568,
       "end_line": 661,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L568-L661",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "72",
@@ -8550,7 +8672,7 @@
       "start_line": 662,
       "end_line": 683,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L662-L683",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00"
     },
     {
       "issue": "71",
@@ -34454,7 +34576,34 @@
       ],
       "repo_path": "weeklyHighlights/72.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L1-L706",
-      "lastmod": "2026-12-25T10:06:21+08:00"
+      "lastmod": "2026-12-27T15:13:39+08:00",
+      "related_deep_dives": [
+        {
+          "slug": "ling-harness",
+          "title": "Ant Group's Ling-Harness Source Audit: Deterministic Guards & Compaction for Long-Horizon Agents",
+          "summary": "Code-level audit of Ant Group inclusionAI's open-source Ling-Harness (commit de6a1495, MIT; measured on 2026-12-27 at 91 Stars / 12 Forks with no public SWE-bench scores yet). Rather than rewriting from scratch, 67%–97% of files across 8 packages remain unchanged from upstream earendil-works/pi v0.84.2; the real engineering delta lives in 6 default + 1 opt-in deterministic plugins.",
+          "entities": [
+            "Ling-Harness",
+            "Coding Agent",
+            "Agent Harness",
+            "AI Agent"
+          ],
+          "url": "/en/deep-dives/ling-harness/"
+        },
+        {
+          "slug": "glm54-loop-transformer",
+          "title": "Inside GLM-5.4's 754B Loop Transformer: Damp Gates, Dual-Bank KV & 780GB Reality",
+          "summary": "In Dec 2026, Z.ai open-sourced GLM-5.4—a 754B Loop Transformer (officially claimed to rival 2T–3T models; docs & config verify native 1M context and a 24-layer ViT for image/video, with no verified native audio)—just 24 hours before Elon Musk confirmed xAI pivoted Grok 4.8 from 1.7T unlooped to 1.8T looped. From official blog, config.json, vLLM Recipe, and SGLang Cookbook measurements, we break down 78 physical -> 106 effective layers (26 prelude + 28 loop x2 + 24 coda), Damp Gate progressive updates, Two-Bank Sparse MLA (global Top-2048 KV + 128-token local SWA), zero Pass-2 indexers, official 30B iso-param ablation (+11.3 AIME25, +8.7 GPQA with 11.7% shorter output), and 4 candid engineering caveats (~56B compute active params = ~35% more compute, mandatory thinking & marathon-thinking risk, no official 754B public benchmark table yet, 780.24GB MXFP8 exceeding single 4xGB200 & 8xH200 capping ~256K–320K context, plus $1B MaaS safety review).",
+          "entities": [
+            "GLM-5.4",
+            "Loop Transformer",
+            "Gated Progressive Updates",
+            "Grok 4.8",
+            "AI Infra"
+          ],
+          "url": "/en/deep-dives/glm54-loop-transformer/"
+        }
+      ]
     },
     {
       "issue": "71",
@@ -34587,7 +34736,19 @@
       ],
       "repo_path": "weeklyHighlights/71.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/71.md#L1-L3856",
-      "lastmod": "2026-12-23T11:33:12+08:00"
+      "lastmod": "2026-12-23T11:33:12+08:00",
+      "related_deep_dives": [
+        {
+          "slug": "skill-supply-chain",
+          "title": "10,000+ Malicious AI Agent Skills Hijacked the Leaderboard: Source Breakdown & 5 Defenses",
+          "summary": "Pure-defense, source-level breakdown of the Dec 2026 LeaderboardCoup campaign (~10,000 malicious coding-agent skills; 101.4M reported installs are suspected bot inflation, NOT real victims; post Dec 21 11:57 UTC builds also fingerprint macOS/Linux hosts and self-overwrite). We trace the well-known audit bypass & unauth GET telemetry in vercel-labs/skills, the 12-minute bait-and-switch against 3 scanners, CVE-2026-70094 zero-click AI IDE RCE, OpenAI's EIM1 monitoring blind spot, and 5 practical defenses inspired by NVIDIA NOCA—plus 4 honest engineering caveats.",
+          "entities": [
+            "AI Agent",
+            "Coding Agent"
+          ],
+          "url": "/en/deep-dives/skill-supply-chain/"
+        }
+      ]
     },
     {
       "issue": "70",
@@ -34713,7 +34874,8 @@
       ],
       "repo_path": "weeklyHighlights/70.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/70.md#L1-L828",
-      "lastmod": "2026-12-14T10:22:09+08:00"
+      "lastmod": "2026-12-14T10:22:09+08:00",
+      "related_deep_dives": []
     },
     {
       "issue": "69",
@@ -34838,7 +35000,8 @@
       ],
       "repo_path": "weeklyHighlights/69.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/69.md#L1-L632",
-      "lastmod": "2026-12-09T14:03:03+08:00"
+      "lastmod": "2026-12-09T14:03:03+08:00",
+      "related_deep_dives": []
     },
     {
       "issue": "68",
@@ -34963,7 +35126,8 @@
       ],
       "repo_path": "weeklyHighlights/68.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/68.md#L1-L978",
-      "lastmod": "2026-12-19T20:01:36+08:00"
+      "lastmod": "2026-12-19T20:01:36+08:00",
+      "related_deep_dives": []
     }
   ],
   "stats": {

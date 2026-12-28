@@ -123,6 +123,32 @@ const waTracks =
     </div>
   </section>
 
+  {overview.related_deep_dives && overview.related_deep_dives.length > 0 && (
+    <section class="sec" aria-labelledby="en-related-deep-dives">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">LINKED TECHNICAL DEEP-DIVES</div>
+          <h2 class="sec-title" id="en-related-deep-dives">Related Technical Deep-Dives</h2>
+        </div>
+        <a class="sec-more" href={sitePath('/en/deep-dives/')}>All Deep-Dives →</a>
+      </div>
+      <div class="grid-2">
+        {overview.related_deep_dives.map((dd) => (
+          <article class="card">
+            <div class="chip-row">
+              <span class="pill blue mono-badge">DEEP-DIVE</span>
+              {dd.entities.slice(0, 3).map((ent) => (
+                <span class="pill">{ent}</span>
+              ))}
+            </div>
+            <h3><a class="card-link" href={sitePath(dd.url)}>{dd.title}</a></h3>
+            <p>{dd.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
   <section class="sec" aria-labelledby="key-themes">
     <div class="sec-head">
       <div>

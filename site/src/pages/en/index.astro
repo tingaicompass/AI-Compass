@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
+import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 
@@ -57,6 +57,9 @@ const latestEn = weeklyPages.en_overviews[0];
             Read Issue #{latestEn.issue} Digest →
           </a>
         )}
+        <a class="btn btn-surface" href={sitePath('/en/deep-dives/')}>
+          Technical Deep-Dives
+        </a>
         <a class="btn btn-surface" href={sitePath('/en/interview/')}>
           2026 Interview Tracks
         </a>
@@ -96,6 +99,42 @@ const latestEn = weeklyPages.en_overviews[0];
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="sec" aria-labelledby="en-deep-dives-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CANONICAL TECHNICAL DEEP-DIVES</div>
+        <h2 class="sec-title" id="en-deep-dives-sec">Technical Deep-Dives</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/en/deep-dives/')}>All Deep-Dives →</a>
+    </div>
+    {deepDivePages.en_articles.length > 0 ? (
+      <div class="grid-2">
+        {deepDivePages.en_articles.slice(0, 4).map((art) => (
+          <article class="card">
+            <div class="chip-row">
+              {art.related_weekly_issue && (
+                <span class="pill blue mono-badge">ISSUE #{art.related_weekly_issue}</span>
+              )}
+              <span class="pill mono-badge">{art.lastmod.slice(0, 10)}</span>
+              {art.faq.length > 0 && <span class="pill ok">{art.faq.length} FAQs</span>}
+            </div>
+            <h3><a class="card-link" href={sitePath(`/en/deep-dives/${art.slug}/`)}>{art.title}</a></h3>
+            <p>{art.summary}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <article class="card">
+        <div class="chip-row">
+          <span class="pill blue mono-badge">DEEP-DIVES ARCHIVE</span>
+          <span class="pill">Bilingual Canonical Index</span>
+        </div>
+        <h3><a class="card-link" href={sitePath('/en/deep-dives/')}>Browse Technical Deep-Dives</a></h3>
+        <p>Curated English briefs and canonical citations for source-audited technical deep-dives, paired with weekly frontier digests and primary-source references.</p>
+      </article>
+    )}
   </section>
 
   <section class="sec" aria-labelledby="en-interview-sec">

@@ -243,3 +243,168 @@ def test_prepare_interview_pages_honors_explicit_classic_track_above_order_11(tm
     assert classic[10]["slug"] == "llm-classic-11-emergent-abilities"
     assert classic[17]["slug"] == "llm-classic-18-grpo-algorithm"
     assert classic[24]["slug"] == "llm-classic-25-transformer-attention"
+
+
+def test_deep_dive_empty_catalog_builds_cleanly(tmp_path: Path) -> None:
+    empty_catalog = tmp_path / "catalog.yaml"
+    empty_catalog.write_text('schema_version: "1.0"\narticles: []\n', encoding="utf-8")
+    out_dir = tmp_path / "generated"
+    summary = mod.prepare_site_content(
+        repo_root=REPO_ROOT, out_dir=out_dir, deep_dive_catalog=empty_catalog
+    )
+
+    assert summary["deep_dives"] == {
+        "total_articles": 0,
+        "with_faq_count": 0,
+        "linked_weekly_count": 0,
+    }
+    dd_data = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
+    assert dd_data["zh_articles"] == []
+    assert dd_data["en_articles"] == []
+
+    weekly = json.loads((out_dir / "weekly_pages.json").read_text(encoding="utf-8"))
+    assert all(ov["related_deep_dives"] == [] for ov in weekly["zh_overviews"])
+    assert all(ov["related_deep_dives"] == [] for ov in weekly["en_overviews"])
+
+    site_meta = json.loads((out_dir / "site_meta.json").read_text(encoding="utf-8"))
+    assert isinstance(site_meta["latest_weekly_entities"], list)
+    assert len(site_meta["latest_weekly_entities"]) > 0
+
+
+def test_deep_dive_catalog_with_faq_toc_and_bidirectional_weekly_links(tmp_path: Path) -> None:
+    dd_dir = tmp_path / "deep-dives"
+    dd_dir.mkdir()
+    md_file = dd_dir / "sample-loop-model.md"
+    md_file.write_text(
+        "# 示例循环架构拆解\n\n"
+        "首段直接给出核心结论：双轮循环与稀疏激活可在固定显存下扩展深度推理。\n\n"
+        "## 1. 架构原理\n\n"
+        "| 组件 | 参数规模 |\n"
+        "| --- | --- |\n"
+        "| Core | 754B |\n\n"
+        "### 1.1 门控更新\n\n"
+        "```python\n"
+        "# Not a heading\n"
+        "print('ok')\n"
+        "```\n",
+        encoding="utf-8",
+    )
+    catalog = dd_dir / "catalog.yaml"
+    catalog.write_text(
+        'schema_version: "1.0"\n'
+        "articles:\n"
+        "  - slug: sample-loop-model\n"
+        '    episode_id: "2026W53-01-sample"\n'
+        '    title_zh: "示例循环架构深度拆解"\n'
+        '    title_en: "Sample Loop Architecture Deep-Dive"\n'
+        '    summary_zh: "解析双轮循环架构与稀疏 MoE 的推理成本取舍。"\n'
+        '    summary_en: "Analyzes looped Transformer depth and sparse MoE inference trade-offs."\n'
+        '    published_at: "2026-12-27T08:00:00Z"\n'
+        '    updated_at: "2026-12-27T09:00:00Z"\n'
+        "    entities:\n"
+        '      - "GLM-5.4"\n'
+        '      - "Loop Transformer"\n'
+        "    related_weekly_issue: 72\n"
+        '    markdown_file: "sample-loop-model.md"\n'
+        "    key_takeaways:\n"
+        '      - "中文核心结论"\n'
+        '      - "Dual-loop layers increase depth without linear parameter bloat."\n'
+        "    faq:\n"
+        '      - question: "如何评估显存开销？"\n'
+        '        answer: "结合权重精度、KV 缓存与并发批次测算。"\n'
+        "    primary_sources:\n"
+        '      - label: "Official Repo"\n'
+        '        url: "https://github.com/example/sample-loop?utm_source=noise"\n'
+        "    platform_links:\n"
+        '      - platform: "知乎"\n'
+        '        label: "阅读全文"\n'
+        '        url: "https://www.zhihu.com/question/12345?spm=bad"\n',
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "generated"
+    summary = mod.prepare_site_content(
+        repo_root=REPO_ROOT, out_dir=out_dir, deep_dive_catalog=catalog
+    )
+    assert summary["deep_dives"] == {
+        "total_articles": 1,
+        "with_faq_count": 1,
+        "linked_weekly_count": 1,
+    }
+
+    dd_data = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
+    zh_art = dd_data["zh_articles"][0]
+    en_art = dd_data["en_articles"][0]
+
+    assert zh_art["slug"] == "sample-loop-model"
+    assert zh_art["related_weekly_url"] == "/zh/weekly/issue-72/"
+    assert len(zh_art["faq"]) == 1
+    assert len(zh_art["toc"]) == 2
+    assert f'id="{zh_art["toc"][0]["id"]}"' in zh_art["body_html"]
+    assert zh_art["primary_sources"][0]["url"] == "https://github.com/example/sample-loop"
+    assert zh_art["platform_links"][0]["url"] == "https://www.zhihu.com/question/12345"
+
+    # English entry stays CJK-clean and skips CJK-only FAQ so FAQPage stays honest
+    assert en_art["related_weekly_url"] == "/en/weekly/issue-72/"
+    assert en_art["faq"] == []
+    assert en_art["key_takeaways"] == [
+        "Dual-loop layers increase depth without linear parameter bloat."
+    ]
+    en_blob = " ".join(
+        [en_art["title"], en_art["summary"]]
+        + en_art["entities"]
+        + en_art["key_takeaways"]
+        + [s["label"] for s in en_art["primary_sources"]]
+        + [p["platform"] + " " + p["label"] for p in en_art["platform_links"]]
+    )
+    assert not any("\u4e00" <= ch <= "\u9fff" for ch in en_blob)
+
+    weekly = json.loads((out_dir / "weekly_pages.json").read_text(encoding="utf-8"))
+    ov_72_zh = next(o for o in weekly["zh_overviews"] if o["slug"] == "issue-72")
+    ov_72_en = next(o for o in weekly["en_overviews"] if o["slug"] == "issue-72")
+    assert ov_72_zh["related_deep_dives"][0]["url"] == "/zh/deep-dives/sample-loop-model/"
+    assert ov_72_en["related_deep_dives"][0]["url"] == "/en/deep-dives/sample-loop-model/"
+
+
+def test_deep_dive_catalog_rejects_path_traversal_and_private_urls(tmp_path: Path) -> None:
+    dd_dir = tmp_path / "deep-dives"
+    dd_dir.mkdir()
+    outside = tmp_path / "secret.md"
+    outside.write_text("# Outside\n", encoding="utf-8")
+
+    traversal_catalog = dd_dir / "traversal.yaml"
+    traversal_catalog.write_text(
+        'schema_version: "1.0"\n'
+        "articles:\n"
+        "  - slug: escape-test\n"
+        '    title_zh: "越界测试"\n'
+        '    summary_zh: "摘要"\n'
+        '    markdown_file: "../secret.md"\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="escapes catalog directory"):
+        mod.prepare_deep_dive_pages(
+            repo_root=REPO_ROOT, git_map={}, catalog_path=traversal_catalog
+        )
+
+    valid_md = dd_dir / "ok.md"
+    valid_md.write_text("# Ok\n\nContent.\n", encoding="utf-8")
+    bad_url = "https://" + "creator." + "douyin.com" + "/creator-micro/content/manage"
+    bad_catalog = dd_dir / "bad_url.yaml"
+    bad_catalog.write_text(
+        'schema_version: "1.0"\n'
+        "articles:\n"
+        "  - slug: bad-url-test\n"
+        '    title_zh: "违规链接测试"\n'
+        '    summary_zh: "摘要"\n'
+        '    markdown_file: "ok.md"\n'
+        "    platform_links:\n"
+        '      - platform: "抖音"\n'
+        '        label: "后台"\n'
+        f"        url: {bad_url}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="forbidden private/admin URL"):
+        mod.prepare_deep_dive_pages(
+            repo_root=REPO_ROOT, git_map={}, catalog_path=bad_catalog
+        )

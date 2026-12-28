@@ -2,6 +2,7 @@ import siteMetaRaw from '../data/generated/site_meta.json';
 import weeklyPagesRaw from '../data/generated/weekly_pages.json';
 import interviewPagesRaw from '../data/generated/interview_pages.json';
 import videoPagesRaw from '../data/generated/video_pages.json';
+import deepDivePagesRaw from '../data/generated/deep_dive_pages.json';
 
 export interface ExternalSource {
   label: string;
@@ -42,6 +43,14 @@ export interface WeeklyParsedItem {
   github_url: string;
 }
 
+export interface DeepDiveRef {
+  slug: string;
+  title: string;
+  summary: string;
+  entities: string[];
+  url: string;
+}
+
 export interface WeeklyOverviewZh {
   issue: string;
   slug: string;
@@ -54,6 +63,7 @@ export interface WeeklyOverviewZh {
   highlights: WeeklyHighlightItem[];
   subpages: WeeklySubpageSummary[];
   legacy_items: WeeklyParsedItem[];
+  related_deep_dives?: DeepDiveRef[];
   repo_path: string;
   start_line: number;
   end_line: number;
@@ -95,6 +105,7 @@ export interface WeeklyOverviewEn {
     github_url: string;
   }[];
   primary_sources: ExternalSource[];
+  related_deep_dives?: DeepDiveRef[];
   repo_path: string;
   github_url: string;
   lastmod: string;
@@ -179,9 +190,59 @@ export const interviewPages = interviewPagesRaw as {
   zh_articles: InterviewArticle[];
   en_articles: InterviewArticle[];
 };
+export interface DeepDiveFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface DeepDiveTocItem {
+  id: string;
+  level: number;
+  text: string;
+}
+
+export interface DeepDivePlatformLink {
+  platform: string;
+  label: string;
+  url: string;
+}
+
+export interface DeepDiveArticle {
+  slug: string;
+  episode_id: string;
+  locale: 'zh-CN' | 'en';
+  title: string;
+  summary: string;
+  published_at: string;
+  updated_at: string;
+  lastmod: string;
+  entities: string[];
+  key_takeaways: string[];
+  faq: DeepDiveFaqItem[];
+  primary_sources: ExternalSource[];
+  platform_links: DeepDivePlatformLink[];
+  toc: DeepDiveTocItem[];
+  body_html: string;
+  has_full_body: boolean;
+  reading_minutes: number;
+  related_weekly_issue: number | null;
+  related_weekly_slug: string | null;
+  related_weekly_title: string | null;
+  related_weekly_url: string | null;
+  has_en_twin: boolean;
+  has_zh_twin: boolean;
+  repo_path: string;
+  github_url: string;
+}
+
 export const videoPages = videoPagesRaw as {
   zh_videos: VideoEntry[];
   en_videos: VideoEntry[];
+  stats: Record<string, number>;
+};
+export const deepDivePages = deepDivePagesRaw as {
+  zh_articles: DeepDiveArticle[];
+  en_articles: DeepDiveArticle[];
   stats: Record<string, number>;
 };
 
@@ -214,6 +275,8 @@ export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
     { relPath: '/en/interview/', lastmod: interviewPages.en_articles[0]?.lastmod || latestMod },
     { relPath: '/zh/videos/', lastmod: videoPages.zh_videos[0]?.lastmod || latestMod },
     { relPath: '/en/videos/', lastmod: videoPages.en_videos[0]?.lastmod || latestMod },
+    { relPath: '/zh/deep-dives/', lastmod: deepDivePages.zh_articles[0]?.lastmod || latestMod },
+    { relPath: '/en/deep-dives/', lastmod: deepDivePages.en_articles[0]?.lastmod || latestMod },
   ];
 
   for (const ov of weeklyPages.zh_overviews) {
@@ -236,6 +299,12 @@ export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
   }
   for (const v of videoPages.en_videos) {
     entries.push({ relPath: `/en/videos/${v.slug}/`, lastmod: v.lastmod });
+  }
+  for (const dd of deepDivePages.zh_articles) {
+    entries.push({ relPath: `/zh/deep-dives/${dd.slug}/`, lastmod: dd.lastmod });
+  }
+  for (const dd of deepDivePages.en_articles) {
+    entries.push({ relPath: `/en/deep-dives/${dd.slug}/`, lastmod: dd.lastmod });
   }
   return entries;
 }
