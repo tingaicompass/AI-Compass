@@ -72,6 +72,10 @@ jobs:
           test -f site/dist/en/videos/index.html
           python tools/privacy_guard.py --scan-dir site/dist --check
 
+      - name: Check Static Site GEO Discoverability
+        run: |
+          node site/scripts/check-geo-discoverability.mjs site/dist --origin "$SITE_ORIGIN" --base "$SITE_BASE"
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

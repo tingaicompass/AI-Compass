@@ -7,7 +7,7 @@ authors:
     alias: "tingaicompass"
 repository-code: "https://github.com/tingaicompass/AI-Compass"
 url: "https://tingaicompass.github.io/AI-Compass/"
-abstract: "AI-Compass is a systematically curated, weekly-evolving bilingual AI knowledge ecosystem spanning foundation models, multimodal AI, agents, RAG, MCP/A2A protocols, inference/training infrastructure, original engineering guides, and a mountable Coding Agent local knowledge-base skill."
+abstract: "Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code, real benchmarks, original engineering guides, and a mountable Coding Agent local knowledge-base skill."
 keywords:
   - "artificial-intelligence"
   - "large-language-models"
@@ -18,4 +18,4 @@ keywords:
   - "coding-agent-skill"
   - "knowledge-base"
 license: MIT
-date-released: "2026-12-24"
+date-released: "2026-12-29"

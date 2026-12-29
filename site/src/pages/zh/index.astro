@@ -7,12 +7,13 @@ import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 const recentWeekly = weeklyPages.zh_overviews.slice(0, 4);
 const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
 const classicInterviews = interviewPages.zh_articles.filter((a) => a.track === 'classic');
-const openInterviewCount = modernInterviews.length + classicInterviews.length;
+const totalInterviewCount = interviewPages.zh_articles.length;
+const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
 const latestZh = weeklyPages.zh_overviews[0];
 ---
 <BaseLayout
   title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频专栏"
-  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合每周 AI 前沿速览、拆分子专题、29 篇免费开源 LLM/Agent/MCP/Skills/Reasoning 面试指南与技术视频专栏。"
+  description={`AI Compass（开源项目 AI-Compass · 汀丶人工智能）中文技术知识库主页：聚合 ${entriesLabel} 一手开源条目、每周 AI 前沿速览、${deepDivePages.zh_articles.length} 篇双语深度拆解、${totalInterviewCount} 篇开源 LLM/Agent/MCP/Skills/Reasoning 面试指南与技术视频专栏。`}
   lang="zh-CN"
   relPath="/zh/"
   hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
@@ -65,17 +66,17 @@ const latestZh = weeklyPages.zh_overviews[0];
           深度拆解专栏
         </a>
         <a class="btn btn-surface" href={sitePath('/zh/interview/')}>
-          {openInterviewCount} 篇开源面经
+          {totalInterviewCount} 篇开源面经
         </a>
         <a class="btn btn-surface" href={sitePath('/zh/videos/')}>
           技术视频专栏
         </a>
       </div>
       <ul class="hero-metrics" role="list">
+        <li class="metric-item"><strong>{entriesLabel}</strong><span>一手精选开源条目</span></li>
         <li class="metric-item"><strong>{weeklyPages.zh_overviews.length} 期</strong><span>全量前沿周报归档</span></li>
-        <li class="metric-item"><strong>{weeklyPages.zh_subpages.length} 篇</strong><span>AST 拆分子专题</span></li>
-        <li class="metric-item"><strong>{openInterviewCount} 篇</strong><span>免费开源硬核面经</span></li>
-        <li class="metric-item"><strong>{videoPages.zh_videos.length} 期</strong><span>B 站内嵌视频拆解</span></li>
+        <li class="metric-item"><strong>{totalInterviewCount} 篇</strong><span>开源硬核面经与总览</span></li>
+        <li class="metric-item"><strong>{deepDivePages.zh_articles.length} 篇</strong><span>双语源码与选型深拆</span></li>
       </ul>
     </div>
   </section>
@@ -117,7 +118,7 @@ const latestZh = weeklyPages.zh_overviews[0];
     </div>
     {deepDivePages.zh_articles.length > 0 ? (
       <div class="grid-2">
-        {deepDivePages.zh_articles.slice(0, 4).map((art) => (
+        {deepDivePages.zh_articles.slice(0, 6).map((art) => (
           <article class="card">
             <div class="chip-row">
               {art.related_weekly_issue && (
@@ -146,8 +147,8 @@ const latestZh = weeklyPages.zh_overviews[0];
   <section class="sec" aria-labelledby="zh-interview-sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">OPEN-SOURCE INTERVIEW TRACK · 29 篇免费开源</div>
-        <h2 class="sec-title" id="zh-interview-sec">2026 前沿硬核面经 + 1–25 经典正篇</h2>
+        <div class="sec-kicker">OPEN-SOURCE INTERVIEW TRACK · {totalInterviewCount} 篇开源面经与总览</div>
+        <h2 class="sec-title" id="zh-interview-sec">2026 前沿硬核面经 + 1–{classicInterviews.length} 经典正篇</h2>
         <p class="sec-desc">
           包含 {modernInterviews.length} 篇双语 2026 生产工程专题，以及全部 {classicInterviews.length} 篇开源经典 LLM 必知必会（显存/通信/PPO/DPO/GRPO/Transformer）。
         </p>

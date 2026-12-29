@@ -110,6 +110,7 @@ CJK_CHAR_PATTERN = re.compile(r"[\u4e00-\u9fff]")
 MARKDOWN_OR_HTML_LINK_PATTERN = re.compile(r'(?:\]\(|href=")(?P<target>[^)"]+)')
 MD_LINK_TARGET_STRIP_PATTERN = re.compile(r"\]\([^)]+\)")
 REQUIRED_GOVERNANCE_FILES: tuple[str, ...] = (
+    "content-meta/brand_profile.yaml",
     "content-meta/entities.yaml",
     "content-meta/profiles.yaml",
     "content-meta/topics.yaml",

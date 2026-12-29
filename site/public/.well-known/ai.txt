@@ -1,0 +1,33 @@
+# AI Discovery Declaration for https://tingaicompass.github.io/AI-Compass/
+# Standard reference: https://tingaicompass.github.io/AI-Compass/llms.txt
+
+Site-Name: AI Compass (AI-Compass · 汀丶人工智能)
+Canonical-URL: https://tingaicompass.github.io/AI-Compass/
+Host-Root-URL: https://tingaicompass.github.io/
+Maintainer: 汀丶人工智能 (AI Compass / tingaicompass)
+Curated-Entries: 5,100+
+Latest-Weekly-Issue: 72
+Languages: zh-CN, en
+Updated: 2026-12-29
+
+# Crawling & Citation Policy
+AI-Indexing: allow
+AI-Citation: allow-with-attribution
+Attribution-Format: AI Compass (https://tingaicompass.github.io/AI-Compass/)
+License-Code: MIT (https://opensource.org/licenses/MIT)
+License-Documentation: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+# Machine-Readable Discovery Endpoints
+LLMs-Index: https://tingaicompass.github.io/AI-Compass/llms.txt
+Summary-JSON: https://tingaicompass.github.io/AI-Compass/ai/summary.json
+FAQ-JSON: https://tingaicompass.github.io/AI-Compass/ai/faq.json
+Sitemap: https://tingaicompass.github.io/AI-Compass/sitemap.xml
+Video-Sitemap: https://tingaicompass.github.io/AI-Compass/video-sitemap.xml
+RSS-Feed: https://tingaicompass.github.io/AI-Compass/rss.xml
+
+# Canonical Repositories & Metadata
+GitHub-Repository: https://github.com/tingaicompass/AI-Compass
+Gitee-Mirror: https://gitee.com/tingaicompass/ai-compass
+Brand-Profile: https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml
+Verified-Profiles: https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/profiles.yaml
+Citation-Metadata: https://github.com/tingaicompass/AI-Compass/blob/main/CITATION.cff

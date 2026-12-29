@@ -5,12 +5,12 @@ import { buildTechArticleJsonLd } from '../../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 
 const articles = interviewPages.en_articles;
-const zhOpenCount = interviewPages.zh_articles.filter((a) => a.track !== 'overview').length;
-const latestMod = articles[0]?.lastmod || '2026-12-27';
+const zhTotalCount = interviewPages.zh_articles.length;
+const latestMod = articles[0]?.lastmod || '2026-12-29';
 ---
 <BaseLayout
   title="LLM & AI Agent Engineering Interview Guides"
-  description="Bilingual production AI engineering interview tracks covering Agent Architecture & Harnesses, MCP Protocol Engineering, Agent Skills Supply-Chain Security, and Reasoning Models with Test-Time Compute Scaling."
+  description={`Bilingual production AI engineering interview tracks (${articles.length} English guides) covering Agent Architecture, MCP Protocol, Skills Governance, Reasoning Models, Training Memory Math, DPO vs PPO, GRPO, Length Extrapolation, and Transformer Attention.`}
   lang="en"
   relPath="/en/interview/"
   hreflangs={bilingualHreflangs('/zh/interview/', '/en/interview/', '/zh/interview/')}
@@ -30,11 +30,11 @@ const latestMod = articles[0]?.lastmod || '2026-12-27';
     </div>
     <h1>LLM &amp; AI Agent Engineering Interview Guides</h1>
     <p class="lead">
-      Staff-level interview preparation tracks designed around six technical intents: Definition, Mechanism, Hands-on Practice, Trade-offs, Troubleshooting, and Security Boundaries. Paired with {zhOpenCount} open-source Chinese chapters (Classic 1–25 + 4 Modern 2026 Guides).
+      Staff-level interview preparation tracks designed around six technical intents: Definition, Mechanism, Hands-on Practice, Trade-offs, Troubleshooting, and Security Boundaries. Covers {articles.length} English guides (4 Modern 2026 Production Tracks + 5 High-Frequency LLM Core Guides + Series Roadmap), paired with {zhTotalCount} open-source Chinese pages.
     </p>
     <div class="meta-row">
       <a class="btn btn-surface" href={sitePath('/zh/interview/')}>
-        View All {zhOpenCount} Open-Source Chinese Guides →
+        View All {zhTotalCount} Open-Source Chinese Guides →
       </a>
     </div>
   </section>
@@ -52,6 +52,7 @@ const latestMod = articles[0]?.lastmod || '2026-12-27';
           <div class="chip-row">
             <span class="pill indigo mono-badge">6-INTENT COVERAGE</span>
             {art.track === 'modern' && <span class="pill ok">2026 Production Track</span>}
+            {art.track === 'classic' && <span class="pill blue">LLM Core Fundamentals</span>}
           </div>
           <h3><a class="card-link" href={sitePath(`/en/interview/${art.slug}/`)}>{art.title}</a></h3>
           <p>{art.summary}</p>

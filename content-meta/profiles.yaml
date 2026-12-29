@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-27"
+updated_at: "2026-12-29"
 policy:
   tracking_params_forbidden:
     - "xsec_token"
@@ -178,6 +178,30 @@ profiles:
     url: "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0"
     status: "verified"
 
+  huaweicloud:
+    platform: "华为云开发者社区（AtomGit）"
+    category: "cloud_blog"
+    display_name: "汀丶人工智能"
+    url: "https://huaweicloud.atomgit.com/u/sinat_39620217"
+    status: "active"
+    note: "Migrated from legacy bbs.huaweicloud.com to AtomGit developer community."
+
+  oschina:
+    platform: "开源中国 OSCHINA"
+    category: "tech_blog"
+    display_name: "汀丶人工智能"
+    url: "https://my.oschina.net/u/5068352"
+    status: "active"
+    note: "Verified official OSCHINA technical blog homepage."
+
+  xiaobot:
+    platform: "小报童"
+    category: "community"
+    display_name: "AI Compass 小报童专栏"
+    url: "https://xiaobot.net/p/tingnlp01"
+    status: "active"
+    note: "Official curated newsletter & engineering column on Xiaobot."
+
   bilibili:
     platform: "Bilibili"
     category: "video"
@@ -317,8 +341,32 @@ profiles:
     category: "tech_blog"
     display_name: "汀丶人工智能"
     url: null
-    status: "disabled_by_user"
-    note: "Disabled by user; excluded from public profile listings."
+    status: "active"
+    note: "Active technical writing community account (public profile URL pending verification)."
+
+  jianshu:
+    platform: "简书"
+    category: "blog"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "active"
+    note: "Active official technical writing account (public profile URL pending verification)."
+
+  woshipm:
+    platform: "人人都是产品经理"
+    category: "blog"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "active"
+    note: "Active official AI product & engineering column (public profile URL pending verification)."
+
+  douban:
+    platform: "豆瓣"
+    category: "social"
+    display_name: "汀丶人工智能"
+    url: null
+    status: "active"
+    note: "Active official notes & curated sharing account (public profile URL pending verification)."
 
   podcasts:
     platform: "AI Compass 双人技术播客（公众号 / 小红书 / 头条音频）"

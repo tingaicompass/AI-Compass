@@ -1,26 +1,35 @@
 # AI-Compass
 
-> AI Compass（开源项目 AI-Compass · 汀丶人工智能）is a bilingual, weekly-updated full-stack AI navigation and engineering knowledge ecosystem covering 3,900+ curated primary-source entries across foundation models, multimodal AI, AI agents, RAG, MCP/A2A protocols, training/inference infrastructure, original technical guides, and a mountable Coding Agent local skill.
+> AI Compass（开源项目 AI-Compass · 汀丶人工智能）is a bilingual, weekly-updated full-stack AI navigation and engineering knowledge ecosystem covering 5,100+ curated primary-source entries across foundation models, multimodal AI, AI agents, RAG, MCP/A2A protocols, training/inference infrastructure, original technical guides, 30 LLM/Agent interview pages, and a mountable Coding Agent local skill.
 
-- Canonical Site (Planned Astro Bilingual Hub): https://tingaicompass.github.io/AI-Compass/
-- Host Root: https://tingaicompass.github.io/
+- Canonical Bilingual Knowledge Hub: https://tingaicompass.github.io/AI-Compass/
+- Host Root Portal: https://tingaicompass.github.io/
 - GitHub Repository: https://github.com/tingaicompass/AI-Compass
 - Gitee Mirror: https://gitee.com/tingaicompass/ai-compass
+- Site AI Discovery (`ai.txt` / `summary.json` / `faq.json`): https://tingaicompass.github.io/AI-Compass/.well-known/ai.txt · https://tingaicompass.github.io/AI-Compass/ai/summary.json · https://tingaicompass.github.io/AI-Compass/ai/faq.json
 - Citation Metadata: https://github.com/tingaicompass/AI-Compass/blob/main/CITATION.cff
 - License: MIT (code/tools) & CC BY 4.0 (original documentation) — https://github.com/tingaicompass/AI-Compass/blob/main/LICENSE
 
 ## Core Entry Points
 
+- [Bilingual Knowledge Hub (ZH / EN)](https://tingaicompass.github.io/AI-Compass/): Live zero-framework Astro static site with weekly digests, deep-dives, 30 interview guides (10 bilingual EN), and technical video breakdowns.
 - [README (Chinese)](https://github.com/tingaicompass/AI-Compass/blob/main/README.md): Full bilingual-aware Chinese navigation atlas and latest weekly briefing.
 - [README (English)](https://github.com/tingaicompass/AI-Compass/blob/main/README-EN.md): English overview, quickstart, latest weekly digest, and five-pillar atlas.
 - [Coding Agent Skill (`SKILL.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/SKILL.md): Retrieval routing and answering contract for local Coding Agents.
 - [One-Line Skill Install (`Install.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/Install.md): Safe symlink setup for Codex, Claude Code, and compatible agents.
+- [Brand Profile & Metrics Source (`content-meta/brand_profile.yaml`)](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml): Single source of truth for canonical metrics (`5,100+` entries, Issue 72, 30 interview pages) and 5-tier maintainer bios.
 - [Canonical Entity & Profile Metadata](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/entities.yaml): Structured Schema.org entity graph (`Person` / `SoftwareSourceCode` / `WebSite`) and verified channel URLs (`content-meta/profiles.yaml`).
+
+## Featured Bilingual Technical Deep-Dives
+
+- [Agentic RAG 生产级工程实战指南 (ZH)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agentic-rag-engineering/) · [Production Engineering Guide to Agentic RAG (EN)](https://tingaicompass.github.io/AI-Compass/en/deep-dives/agentic-rag-engineering/): Architecture flow, hybrid retrieval + reranking evaluation benchmarks, and production orchestration boundaries.
+- [Qdrant vs Milvus vs pgvector 2026 生产选型基准 (ZH)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/qdrant-vs-milvus-vs-pgvector/) · [Qdrant vs Milvus vs pgvector 2026 Production Selection Benchmark (EN)](https://tingaicompass.github.io/AI-Compass/en/deep-dives/qdrant-vs-milvus-vs-pgvector/): Dimensional selection matrix, filtering selectivity, memory quantization math, and deployment topologies.
+- [GLM-5.4 Loop Transformer Source Audit (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/glm54-loop-transformer/) · [Ling-Harness Source Audit (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/ling-harness/) · [Agent Skill Supply-Chain Defense (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/skill-supply-chain/)
 
 ## Weekly Frontier Highlights
 
-- [Latest Weekly Pointer (`weeklyHighlights/latest.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/latest.md): Always points to the newest issue number, file, and title.
-- [Weekly Archive Index (`weeklyHighlights/INDEX.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/INDEX.md): Chronological catalog of all weekly issues (Issue 1 to Issue 71+).
+- [Latest Weekly Pointer (`weeklyHighlights/latest.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/latest.md): Always points to the newest issue number, file, and title (currently Issue 72).
+- [Weekly Archive Index (`weeklyHighlights/INDEX.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/INDEX.md): Chronological catalog of all weekly issues (Issue 1 to Issue 72+).
 
 ## Five-Pillar Topic Hubs
 
@@ -30,7 +39,7 @@
 - [Pillar 02 · AI Agents (Index + 8 Sub-topics)](https://github.com/tingaicompass/AI-Compass/blob/main/3.2%20Agent/3.Agent.md): Coding, GUI/browser, multi-agent, frameworks, memory/infra, research, enterprise, personal agents.
 - [Pillar 02 · MCP + A2A & Agent Skills](https://github.com/tingaicompass/AI-Compass/blob/main/3.0%20MCP+A2A/3.MCP+A2A.md): Protocol ecosystem (`3.0`), RAG & workflow (`3.1`), DeepSearch (`3.3`), GraphRAG (`3.4`), NL2SQL (`3.5`), Embodied AI (`3.7`), and `11.Skills/11.skills.md`.
 - [Pillar 03 · AI Apps, Products & Open-Source Projects](https://github.com/tingaicompass/AI-Compass/blob/main/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md): End-user applications (`4.AI 应用`), products (`5.AI产品`), and high-star open-source repositories (`7.AI项目推荐`).
-- [Pillar 04 · Original Blog & Interview Guides](https://github.com/tingaicompass/AI-Compass/blob/main/11.blog/1.coding/readme.md): Python fundamentals, 107 coding interview walkthroughs, and LLM interview guides (`11.blog/3.LLM_Interview/`).
+- [Pillar 04 · Original Blog & Interview Guides](https://github.com/tingaicompass/AI-Compass/blob/main/11.blog/1.coding/readme.md): Python fundamentals, 107 coding interview walkthroughs, and 30 LLM/Agent interview guides (`11.blog/3.LLM_Interview/`).
 - [Pillar 05 · Enterprise AI Open-Source Ecosystems](https://github.com/tingaicompass/AI-Compass/blob/main/10.%E9%98%BF%E9%87%8C%E5%BC%80%E6%BA%90/%E9%98%BF%E9%87%8C.md): Datawhale, Huawei, Tencent, Alibaba, and Baidu PaddlePaddle.
 
 ## Optional Metadata

@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-26"
+updated_at: "2026-12-29"
 
 canonical_brand:
   display_name_bilingual: "AI Compass（开源项目 AI-Compass · 汀丶人工智能）"
@@ -25,7 +25,8 @@ schema_org:
       - "Ting AI Compass"
       - "tingaicompass"
     url: "https://tingaicompass.github.io/"
-    description: "Maintainer of AI-Compass, an open-source full-stack AI navigation, weekly frontier digest, and Coding Agent knowledge-base ecosystem."
+    description: "Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
+    description_zh: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
     sameAs:
       - "https://github.com/tingaicompass"
       - "https://gitee.com/tingaicompass"
@@ -37,6 +38,11 @@ schema_org:
       - "https://segmentfault.com/u/ting_61d6d9790dee8"
       - "https://cloud.tencent.com/developer/user/9360375"
       - "https://developer.volcengine.com/user/4399591860738825"
+      - "https://huaweicloud.atomgit.com/u/sinat_39620217"
+      - "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0"
+      - "https://my.oschina.net/u/5068352"
+      - "https://xiaobot.net/p/tingnlp01"
+      - "https://t.zsxq.com/xe6tt"
       - "https://space.bilibili.com/15273386"
       - "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"
       - "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE"
@@ -94,5 +100,8 @@ schema_org:
     about:
       "@id": "https://tingaicompass.github.io/AI-Compass/#project"
     llms_txt: "https://tingaicompass.github.io/AI-Compass/llms.txt"
+    ai_txt: "https://tingaicompass.github.io/AI-Compass/.well-known/ai.txt"
+    summary_json: "https://tingaicompass.github.io/AI-Compass/ai/summary.json"
+    faq_json: "https://tingaicompass.github.io/AI-Compass/ai/faq.json"
     sitemap: "https://tingaicompass.github.io/AI-Compass/sitemap.xml"
     video_sitemap: "https://tingaicompass.github.io/AI-Compass/video-sitemap.xml"

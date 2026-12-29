@@ -5,10 +5,14 @@ import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 
 const latestEn = weeklyPages.en_overviews[0];
+const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
+const enBio =
+  siteMeta.brand_profile?.bios?.en ||
+  'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.';
 ---
 <BaseLayout
   title="AI Compass English Hub — Open-Source AI Digests, Interview Tracks & Video Breakdowns"
-  description="Bilingual static knowledge hub for AI-Compass: curated English weekly AI frontier digests, production Agent/MCP/Skills/Reasoning interview guides, and engineering video breakdowns."
+  description={`Bilingual static knowledge hub for AI-Compass (${entriesLabel} curated primary-source entries): curated English weekly AI frontier digests, ${deepDivePages.en_articles.length} technical deep-dives, ${interviewPages.en_articles.length} production LLM & Agent interview guides, and engineering video breakdowns.`}
   lang="en"
   relPath="/en/"
   hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
@@ -49,7 +53,7 @@ const latestEn = weeklyPages.en_overviews[0];
         AI Compass <span class="grad">English Knowledge Hub</span>
       </h1>
       <p class="hero-lead">
-        Evidence-first bilingual companion site for the open-source <code>tingaicompass/AI-Compass</code> ecosystem. Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub line provenance.
+        {enBio} Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub line provenance.
       </p>
       <div class="hero-ctas">
         {latestEn && (
@@ -68,10 +72,10 @@ const latestEn = weeklyPages.en_overviews[0];
         </a>
       </div>
       <ul class="hero-metrics" role="list">
-        <li class="metric-item"><strong>#{siteMeta.latest_issue}</strong><span>Latest Weekly Issue</span></li>
-        <li class="metric-item"><strong>{weeklyPages.en_overviews.length}</strong><span>Curated EN Digests</span></li>
-        <li class="metric-item"><strong>{interviewPages.en_articles.length}</strong><span>Bilingual Interview Guides</span></li>
-        <li class="metric-item"><strong>{videoPages.en_videos.length}</strong><span>YouTube / X / TikTok Videos</span></li>
+        <li class="metric-item"><strong>{entriesLabel}</strong><span>Verified Open-Source Entries</span></li>
+        <li class="metric-item"><strong>#{siteMeta.latest_issue}</strong><span>Latest Weekly Issue ({weeklyPages.en_overviews.length} EN)</span></li>
+        <li class="metric-item"><strong>{interviewPages.en_articles.length}</strong><span>English Interview Guides</span></li>
+        <li class="metric-item"><strong>{deepDivePages.en_articles.length}</strong><span>Bilingual Deep-Dives</span></li>
       </ul>
     </div>
   </section>
@@ -111,7 +115,7 @@ const latestEn = weeklyPages.en_overviews[0];
     </div>
     {deepDivePages.en_articles.length > 0 ? (
       <div class="grid-2">
-        {deepDivePages.en_articles.slice(0, 4).map((art) => (
+        {deepDivePages.en_articles.slice(0, 6).map((art) => (
           <article class="card">
             <div class="chip-row">
               {art.related_weekly_issue && (

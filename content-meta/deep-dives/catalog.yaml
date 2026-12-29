@@ -1,5 +1,127 @@
 schema_version: '1.0'
 articles:
+- slug: agentic-rag-engineering
+  episode_id: 2026W53-03-agentic-rag-engineering
+  title_zh: Agentic RAG 生产级工程实战指南：从混合检索、重排评测到可控编排边界
+  title_en: 'Production Engineering Guide to Agentic RAG: Hybrid Retrieval, Reranking Benchmarks & Bounded Orchestration'
+  summary_zh: 系统拆解生产级 Agentic RAG 的确定性检索基座与有界编排闭环：涵盖 ACL 前置过滤、Dense+BM25+RRF 混合召回、Cross-Encoder 重排评测对照表、可运行 Python 熔断骨架与五条生产边界。
+  summary_en: Production engineering blueprint for Agentic RAG pairing a deterministic retrieval foundation (ACL pre-filtered hybrid dense + BM25 recall, RRF fusion, cross-encoder reranking) with a bounded 2-hop agentic loop, evaluation benchmarks, runnable Python circuit breakers, and five production guardrails.
+  published_at: '2026-12-29'
+  updated_at: '2026-12-29'
+  entities:
+  - Agentic RAG
+  - Hybrid Retrieval
+  - Reciprocal Rank Fusion
+  - Cross-Encoder Rerank
+  - RAG
+  - AI Agent
+  - 检索增强生成
+  - 混合检索
+  related_weekly_issue: 72
+  markdown_file: agentic-rag-engineering.md
+  markdown_file_en: agentic-rag-engineering.en.md
+  key_takeaways:
+  - 默认确定性快路径、按需触发有界代理循环：70%–85% 简单查询直走单跳「混合召回 + 精排」，仅多跳对比与低置信度纠偏进入最多 2–3 跳的 Agentic 循环；
+  - 从纯 Dense（L2）升级到「Dense + BM25 + RRF + Cross-Encoder 精排（L4）」是性价比最高的跃升，Recall@10 与 MRR@10 同步提升且往往因输入块更精炼反而降低主模型 Token 成本；
+  - 权限与版本标签必须前置下推到索引层（Pre-filtering），严禁全局召回后再在应用层后置过滤，避免有效召回归零与侧信道泄露；
+  - 用确定性精排分数阈值 + 归一化查询去重集合兜底硬熔断，杜绝纯靠 LLM 自评陷入死循环改写，并建立检索/生成解耦的黄金评测集。
+  key_takeaways_en:
+  - Keep 70%–85% of single-hop queries on a deterministic hybrid-recall + rerank fast path, reserving 2–3 hop agentic retrieval strictly for multi-hop synthesis and low-confidence recovery.
+  - Upgrading from dense-only retrieval to Hybrid (Dense + BM25 + RRF) + Cross-Encoder Rerank delivers the highest predictable ROI while often reducing main-LLM prompt tokens.
+  - Enforce tenant ACL and document-version filters inside the index (pre-filtering), never via post-filtering in application code.
+  - Pair LLM query rewriting with deterministic reranker score thresholds, deduplicated query sets, hard hop limits, and decoupled retrieval vs generation golden test suites.
+  faq:
+  - question: 生产环境什么时候需要把普通 RAG 升级为 Agentic RAG，什么时候只需要混合检索加精排？
+    answer: 单跳事实问答与技术文档检索优先停留在 L4（ACL 前置过滤 + Dense/BM25 混合召回 + RRF + Cross-Encoder 精排），它能用 90–220ms 增量拿到高性价比准确率；只有存在多跳跨源对比、复杂过滤拆解或首轮证据不足需自动改写重查时，才通过前置 Router 将对应流量路由至上限 2–3 跳的 Agentic RAG 循环。
+  - question: 为什么必须把租户 ACL 权限过滤下推到向量检索前置过滤，而不能召回 Top-50 后在应用层过滤？
+    answer: 当目标租户仅占全库 1%–5% 文档时，全局召回 Top-50 再后置剔除其他租户记录会导致最终剩余 0–2 条有效结果（召回崩塌），同时不同租户耗时与返回数量差异还可能构成侧信道信息泄露；必须将租户与权限标签建为索引字段并在检索阶段前置过滤。
+  - question: 混合检索中为什么推荐使用 RRF（k=60）融合稠密向量与 BM25，而不是直接加权求和？
+    answer: 稠密向量余弦相似度（通常落在 0–1）与 BM25 词法得分（无上界、随文档长度波动）分布完全不同，直接线性加权对语料漂移极其敏感；基于排名倒数的 RRF（1 / (60 + rank)）无需手调归一化尺度，跨领域迁移更稳健，再交由 Cross-Encoder 做语义精排即可。
+  - question: 如何防止 Agentic RAG 陷入无休止的查询改写死循环或把延迟与 Token 账单打爆？
+    answer: 实施三道确定性硬护栏：① 代码层写死 max_hops <= 2–3、max_subqueries <= 3 与单跳超时上限；② 维护归一化已查查询集合 seen_queries，改写重复即刻停止；③ 用离线校准过的 Cross-Encoder Top-1 分数阈值作为早停依据，耗尽预算仍无达标证据时触发结构化拒答而非强行编造。
+  faq_en:
+  - question: When should a team upgrade from standard hybrid RAG to Agentic RAG in production?
+    answer: Keep single-hop documentation QA on pre-filtered Hybrid Recall (Dense + BM25 + RRF) plus Cross-Encoder reranking, which delivers strong recall with 90–220ms added latency. Escalate via a router into a bounded 2-hop Agentic RAG loop only for multi-hop comparisons, cross-source aggregation, or low-confidence query recovery.
+  - question: Why must tenant ACL checks use pre-filtering instead of post-filtering after Top-50 vector recall?
+    answer: When a tenant owns only 1%–5% of corpus chunks, post-filtering global Top-50 hits frequently collapses effective recall to zero results and can leak corpus statistics via side channels. Pushing ACL tags into index-level pre-filters preserves both recall and tenant isolation.
+  - question: Why is Reciprocal Rank Fusion (k=60) preferred over raw weighted score sums for hybrid search?
+    answer: Cosine similarity and unbounded BM25 scores operate on incompatible distributions that shift across corpora. Rank-based RRF (1 / (60 + rank)) fuses both lists cleanly without brittle score calibration before passing top candidates to a cross-encoder reranker.
+  - question: How do you stop Agentic RAG from entering infinite query-rewrite loops or blowing up latency budgets?
+    answer: 'Enforce deterministic host-side circuit breakers: cap max_hops at 2–3 and max_subqueries at 3, deduplicate normalized queries in a seen_queries set, gate early stopping on calibrated cross-encoder score thresholds, and return a structured abstention when evidence remains insufficient.'
+  primary_sources:
+  - label: 'BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models'
+    url: https://github.com/beir-cellar/beir
+  - label: 'RAGAS: Evaluation Framework for Retrieval Augmented Generation'
+    url: https://github.com/explodinggradients/ragas
+  - label: 'Cormack et al.: Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods'
+    url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+  - label: 'AI-Compass RAG & Workflow Topic Hub (3.1 RAG+workflow)'
+    url: https://github.com/tingaicompass/AI-Compass/blob/main/3.1%20RAG%2Bworkflow/3.RAG%2Bworkflow.md
+  - label: 'AI-Compass Archived Hybrid RAG Reference Pipeline (11.code/milvus)'
+    url: https://github.com/tingaicompass/AI-Compass/tree/main/11.code/milvus
+  platform_links: []
+- slug: qdrant-vs-milvus-vs-pgvector
+  episode_id: 2026W53-04-qdrant-vs-milvus-vs-pgvector
+  title_zh: Qdrant vs Milvus vs pgvector 2026 生产选型基准：过滤性能、成本拓扑与迁移边界
+  title_en: 'Qdrant vs Milvus vs pgvector (2026 Production Selection Benchmark): Filtering, Cost & Deployment Topology'
+  summary_zh: 面向 2026 生产环境的三大主流向量数据库硬核横评：拆清 1M/10M/100M 向量 FP32/SQ8/BQ 内存账本、高选择性元数据过滤与混合检索权衡、三种部署拓扑与四条避坑反模式。
+  summary_en: 2026 production selection benchmark comparing Qdrant, Milvus, and pgvector (+ pgvectorscale) across high-selectivity metadata filtering, native hybrid dense+sparse search, 1M/10M/100M FP32/SQ8/BQ RAM sizing math, three deployment topologies, and four migration anti-patterns.
+  published_at: '2026-12-29'
+  updated_at: '2026-12-29'
+  entities:
+  - Qdrant
+  - Milvus
+  - pgvector
+  - pgvectorscale
+  - Vector Database
+  - HNSW
+  - DiskANN
+  - 向量数据库
+  related_weekly_issue: 72
+  markdown_file: qdrant-vs-milvus-vs-pgvector.md
+  markdown_file_en: qdrant-vs-milvus-vs-pgvector.en.md
+  key_takeaways:
+  - 分规模务实选型：< 200 万向量且强依赖 Postgres ACID 事务直选 pgvector（可叠 pgvectorscale）；100 万–5,000 万且高过滤/混合检索密集、追求低运维首选 Qdrant；5,000 万–10 亿+ 需存算分离与独立扩缩容选 Milvus；
+  - 内存才是第一成本瓶颈：1,000 万条 1536 维 FP32 + HNSW 约占 ~81GB RAM，开启 SQ8 标量量化可压至 ~23GB（Recall 损失 < 1%），二值量化 BQ + NVMe 磁盘重算可将常驻内存压至 ~4GB；
+  - 拒绝只看无过滤峰值 QPS：企业多租户场景必须压测 1% / 10% / 50% 过滤选择率 + 边写边查的 P99 延迟与 Recall@10 帕累托前沿；
+  - 多租户切忌每用户建独立 Collection，应采用共享集合 + 租户键索引（Qdrant is_tenant=true / Milvus Partition Key），并把向量库视为可蓝绿重建的派生索引层。
+  key_takeaways_en:
+  - 'Match engine to scale and ops budget: pgvector (+ pgvectorscale) for < 2M vectors with strict Postgres ACID joins; Qdrant for 1M–50M filter-heavy hybrid workloads on lean ops; Milvus for 50M–1B+ disaggregated clusters.'
+  - 'RAM dominates total cost: 10M 1536-dim FP32 vectors with HNSW need ~81 GB RAM, whereas SQ8 cuts that to ~23 GB (< 1% recall drop) and BQ + NVMe rescoring compresses resident RAM to ~4 GB.'
+  - Benchmark realistic mixed workloads (concurrent writes plus 1% / 10% / 50% filter selectivity) on P99 latency vs Recall@10 rather than unfiltered read-only peaks.
+  - Avoid collection-per-tenant sprawl; use shared collections with tenant indexes (Qdrant is_tenant=true or Milvus Partition Key) and treat vector stores as rebuildable derived indexes.
+  faq:
+  - question: 2026 年做中小规模企业知识库（200 万条向量以内），选 pgvector 还是直接上 Qdrant 或 Milvus？
+    answer: 如果团队生产环境已深度使用 PostgreSQL，且强依赖业务表与向量索引的 ACID 同事务一致性，200 万向量以内直接用 pgvector 0.8+（开启 halfvec 与 hnsw.iterative_scan）运维成本最低；如果团队没有历史 Postgres 包袱，或需要原生 Dense+Sparse 混合检索与复杂多租户过滤，单节点或 3 节点 Qdrant 的过滤性能与内存效率更优，无需在早期引入分布式 Milvus 集群。
+  - question: 1,000 万条 1536 维向量大约需要多少内存？如何把硬件成本降下来？
+    answer: 原始 FP32 向量单条占 6 KB，叠加 HNSW 图边与元数据（按 1.35x 估算）1,000 万条约需 ~81 GB RAM。开启 SQ8（INT8 标量量化）可将常驻内存压缩至 ~23 GB 且召回率损失通常小于 1%；若底层配备高 IOPS NVMe SSD，可进一步采用二值量化（BQ）配合 3x–4x 过采样磁盘原向量重算，将常驻内存压至 ~4 GB 级别。
+  - question: 多租户 SaaS 平台应该为每个租户建独立 Collection，还是共享一个 Collection 加租户过滤？
+    answer: 强烈建议共享 Collection 并对 tenant_id 建立专用租户索引（Qdrant 开启 is_tenant=true 构建局部子图，Milvus 配置 Partition Key 物理分桶），仅对体量极大的头部 VIP 租户单独分集合。为成千上万中小租户各自建独立 Collection 会导致元数据膨胀、文件句柄耗尽与内存碎片化。
+  - question: 为什么官网基准跑分很高的向量库，一到企业生产环境做带过滤查询就超时或结果变少？
+    answer: 当过滤条件选择率极低（如仅 1% 文档符合权限或时间范围）时，普通 HNSW 图遍历会在不满足条件的邻居中陷入死胡同，导致返回不足或退化为全量暴力扫描。选型前务必使用真实业务过滤比例（1% / 10% / 50%）与并发写入负载压测 P99 延迟与 Recall@10。
+  faq_en:
+  - question: For a production knowledge base under 2M vectors in 2026, should teams pick pgvector, Qdrant, or Milvus?
+    answer: If your stack already runs PostgreSQL and requires strict ACID joins between business rows and embeddings, pgvector 0.8+ (with halfvec and hnsw.iterative_scan) minimizes operational overhead under 2M vectors. If you need native dense+sparse hybrid search and heavy multi-tenant filtering without distributed-cluster complexity, Qdrant is typically the strongest fit; reserve distributed Milvus for 50M+ scale.
+  - question: How much RAM do 10M 1536-dimensional vectors require, and how can teams reduce memory cost?
+    answer: Raw FP32 vectors plus HNSW graph overhead (~1.35x factor) require roughly 81 GB RAM for 10M 1536d vectors. Enabling SQ8 scalar quantization cuts resident RAM to ~23 GB with under 1% Recall@10 impact, while Binary Quantization (BQ) with 3x–4x oversampling and NVMe on-disk rescoring compresses resident RAM to ~4 GB.
+  - question: Should multi-tenant SaaS apps create one vector collection per tenant or share a collection with tenant keys?
+    answer: Share a collection with indexed tenant keys—Qdrant is_tenant=true localized subgraphs or Milvus Partition Keys—and isolate only very large outlier enterprise tenants. Creating thousands of tiny collections causes metadata bloat, file-descriptor exhaustion, and memory fragmentation.
+  - question: Why do vector engines with high unfiltered QPS stall or under-return under 1% metadata filter selectivity?
+    answer: Standard HNSW graph traversal dead-ends among filtered-out neighbors when selectivity is very low, either returning fewer than K hits or falling back to slow full scans. Always benchmark your target engine under realistic 1% / 10% / 50% filter selectivity plus concurrent writes.
+  primary_sources:
+  - label: 'Qdrant Documentation: Indexing, Filtering, Quantization & Multi-Tenancy'
+    url: https://qdrant.tech/documentation/
+  - label: 'Milvus Documentation: Architecture, Indexes, Partition Key & Hybrid Search'
+    url: https://milvus.io/docs
+  - label: 'pgvector Official Repository (HNSW, halfvec, iterative scans)'
+    url: https://github.com/pgvector/pgvector
+  - label: 'pgvectorscale Official Repository (StreamingDiskANN & SBQ for PostgreSQL)'
+    url: https://github.com/timescale/pgvectorscale
+  - label: 'VectorDBBench: Open-Source Vector Database Benchmark Suite'
+    url: https://github.com/zilliztech/VectorDBBench
+  - label: 'AI-Compass AI Database Topic Hub (8.1 AI数据库)'
+    url: https://github.com/tingaicompass/AI-Compass/blob/main/8.1%20AI%E6%95%B0%E6%8D%AE%E5%BA%93/8.AI%E6%95%B0%E6%8D%AE%E5%BA%93.md
+  platform_links: []
 - slug: ling-harness
   episode_id: 2026W53-02-ling-harness
   title_zh: Ling-Harness 源码深拆：长程 Coding Agent 的退化熔断、忠实压缩与只读验证

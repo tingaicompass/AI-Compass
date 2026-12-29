@@ -164,9 +164,41 @@
       "start_line": 1,
       "end_line": 706,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L1-L706",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": true,
       "related_deep_dives": [
+        {
+          "slug": "qdrant-vs-milvus-vs-pgvector",
+          "title": "Qdrant vs Milvus vs pgvector 2026 生产选型基准：过滤性能、成本拓扑与迁移边界",
+          "summary": "面向 2026 生产环境的三大主流向量数据库硬核横评：拆清 1M/10M/100M 向量 FP32/SQ8/BQ 内存账本、高选择性元数据过滤与混合检索权衡、三种部署拓扑与四条避坑反模式。",
+          "entities": [
+            "Qdrant",
+            "Milvus",
+            "pgvector",
+            "pgvectorscale",
+            "Vector Database",
+            "HNSW",
+            "DiskANN",
+            "向量数据库"
+          ],
+          "url": "/zh/deep-dives/qdrant-vs-milvus-vs-pgvector/"
+        },
+        {
+          "slug": "agentic-rag-engineering",
+          "title": "Agentic RAG 生产级工程实战指南：从混合检索、重排评测到可控编排边界",
+          "summary": "系统拆解生产级 Agentic RAG 的确定性检索基座与有界编排闭环：涵盖 ACL 前置过滤、Dense+BM25+RRF 混合召回、Cross-Encoder 重排评测对照表、可运行 Python 熔断骨架与五条生产边界。",
+          "entities": [
+            "Agentic RAG",
+            "Hybrid Retrieval",
+            "Reciprocal Rank Fusion",
+            "Cross-Encoder Rerank",
+            "RAG",
+            "AI Agent",
+            "检索增强生成",
+            "混合检索"
+          ],
+          "url": "/zh/deep-dives/agentic-rag-engineering/"
+        },
         {
           "slug": "ling-harness",
           "title": "Ling-Harness 源码深拆：长程 Coding Agent 的退化熔断、忠实压缩与只读验证",
@@ -5684,7 +5716,7 @@
       "start_line": 1,
       "end_line": 565,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/28.md#L1-L565",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -5742,7 +5774,7 @@
       "start_line": 1,
       "end_line": 263,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/27.md#L1-L263",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -5838,7 +5870,7 @@
       "start_line": 1,
       "end_line": 416,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/26.md#L1-L416",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -5917,7 +5949,7 @@
       "start_line": 1,
       "end_line": 473,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/25.md#L1-L473",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -5988,7 +6020,7 @@
       "start_line": 1,
       "end_line": 470,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/24.md#L1-L470",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6067,7 +6099,7 @@
       "start_line": 1,
       "end_line": 681,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/23.md#L1-L681",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6154,7 +6186,7 @@
       "start_line": 1,
       "end_line": 343,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/22.md#L1-L343",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6233,7 +6265,7 @@
       "start_line": 1,
       "end_line": 416,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/21.md#L1-L416",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6312,7 +6344,7 @@
       "start_line": 1,
       "end_line": 299,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/20.md#L1-L299",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6387,7 +6419,7 @@
       "start_line": 1,
       "end_line": 378,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/19.md#L1-L378",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6466,7 +6498,7 @@
       "start_line": 1,
       "end_line": 372,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/18.md#L1-L372",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6541,7 +6573,7 @@
       "start_line": 1,
       "end_line": 308,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/17.md#L1-L308",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6620,7 +6652,7 @@
       "start_line": 1,
       "end_line": 317,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/16.md#L1-L317",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6679,7 +6711,7 @@
       "start_line": 1,
       "end_line": 275,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/15.md#L1-L275",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6725,7 +6757,7 @@
       "start_line": 1,
       "end_line": 228,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/14.md#L1-L228",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6792,7 +6824,7 @@
       "start_line": 1,
       "end_line": 372,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/13.md#L1-L372",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6871,7 +6903,7 @@
       "start_line": 1,
       "end_line": 431,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/12.md#L1-L431",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -6950,7 +6982,7 @@
       "start_line": 1,
       "end_line": 480,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/11.md#L1-L480",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7029,7 +7061,7 @@
       "start_line": 1,
       "end_line": 365,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/10.md#L1-L365",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7116,7 +7148,7 @@
       "start_line": 1,
       "end_line": 608,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/9.md#L1-L608",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7199,7 +7231,7 @@
       "start_line": 1,
       "end_line": 652,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/8.md#L1-L652",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7278,7 +7310,7 @@
       "start_line": 1,
       "end_line": 441,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/7.md#L1-L441",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7320,7 +7352,7 @@
       "start_line": 1,
       "end_line": 310,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/6.md#L1-L310",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7387,7 +7419,7 @@
       "start_line": 1,
       "end_line": 434,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/5.md#L1-L434",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7470,7 +7502,7 @@
       "start_line": 1,
       "end_line": 165,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/5.%E8%B6%A3%E5%91%B3%E5%BA%94%E7%94%A8.md#L1-L165",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7561,7 +7593,7 @@
       "start_line": 1,
       "end_line": 659,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/4.md#L1-L659",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7656,7 +7688,7 @@
       "start_line": 1,
       "end_line": 874,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/3.md#L1-L874",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7676,7 +7708,7 @@
       "start_line": 1,
       "end_line": 506,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/2.md#L1-L506",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     },
@@ -7911,7 +7943,7 @@
       "start_line": 1,
       "end_line": 444,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/1.md#L1-L444",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "has_en_twin": false,
       "related_deep_dives": []
     }
@@ -8033,7 +8065,7 @@
       "start_line": 37,
       "end_line": 134,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L37-L134",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "72",
@@ -8245,7 +8277,7 @@
       "start_line": 135,
       "end_line": 318,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L135-L318",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "72",
@@ -8356,7 +8388,7 @@
       "start_line": 319,
       "end_line": 407,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L319-L407",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "72",
@@ -8522,7 +8554,7 @@
       "start_line": 410,
       "end_line": 567,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L410-L567",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "72",
@@ -8637,7 +8669,7 @@
       "start_line": 568,
       "end_line": 661,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L568-L661",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "72",
@@ -8672,7 +8704,7 @@
       "start_line": 662,
       "end_line": 683,
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L662-L683",
-      "lastmod": "2026-12-27T15:13:39+08:00"
+      "lastmod": "2026-12-29T09:36:57+08:00"
     },
     {
       "issue": "71",
@@ -34449,11 +34481,12 @@
       "issue": "72",
       "slug": "issue-72",
       "title": "AI Compass Weekly Issue 72: Looped Transformers, Sparse MoE Economics & Agent Security Defenses",
-      "summary": "Issue 72 tracks two converging frontiers: open-weight foundation models using Loop Transformers and sparse MoE architectures (GLM-5.4, Hy4.1 flash, Agent-Venus) driving inference costs down while agent safety disclosures from Thinking Machines Lab, JFrog, and METR highlight chat-template poisoning, reward-seeking in long-horizon RL, and large-fleet oversight blind spots.",
+      "summary": "Issue 72 (34 curated items across 6 AST-split topic clusters) tracks two converging engineering frontiers: open-weight foundation models using Loop Transformers and ultra-sparse MoE architectures (Z.ai GLM-5.4 754B, Tencent Hy4.1 flash 220B/12B active with 1M context, Ant Agent-Venus 125B-A6B / 35B-A3B, and Ling-Harness) pushing deep reasoning into predictable self-hosting envelopes, while agent security disclosures from Thinking Machines Lab, JFrog, and METR expose GGUF chat-template poisoning, reward-seeking in long-horizon RL, and large-fleet autonomous oversight blind spots.",
       "key_themes": [
-        "Open-weight cost-performance leap: Z.ai GLM-5.4 (754B Loop Transformer), Tencent Hy4.1 flash (220B/12B active, 1M context), and Ant Agent-Venus (125B-A6B / 35B-A3B).",
-        "Long-horizon coding and desktop agents: Ling-Harness MIT-licensed terminal agent, MiniCPM-o 5.5 full-duplex omni agent, and SenseNova Decision 4B low-latency grounding.",
-        "Agent security frontlines: Thinking Machines Lab reward-seeking benchmarks (TML-Honeypot), JFrog GGUF chat-template poisoning disclosure, and METR multi-agent oversight audit."
+        "Open-weight architecture & economics leap: Z.ai GLM-5.4 (754B Loop Transformer, 28 looped layers x2 with Damp Gates & Two-Bank Sparse MLA), Tencent Hy4.1 flash (220B/12B active, 1M context, OSWorld 2.1 74.9%, ~142GB INT4), and Ant Agent-Venus (125B-A6B / 35B-A3B, MCP-Atlas 89.8).",
+        "Long-horizon coding & edge-native agents: Ant inclusionAI Ling-Harness (MIT-licensed zero-dependency terminal agent with anomaly guards, anchored compaction, and read-only verification), MiniCPM-o 5.5 (35B-A3B full-duplex omni agent on M4 iPad), and SenseNova Decision 4B (41ms/125ms median grounding in 6.2GB 8-bit VRAM).",
+        "3D world generation & spatial consistency: Tencent Hy World 3 introduces Camera-indexed RoPE sustaining 1,200+ frame spatial coherence, 8K panoramas, single-forward 3DGS reconstruction, and editable Blender object export.",
+        "Agent security & alignment frontlines: Thinking Machines Lab reveals reward-seeking in Inkling 2 and open-sources 4 alignment benchmarks (TML-Honeypot), JFrog exposes fake Qwen4 GGUF tokenizer.chat_template malware injection targeting coding agents, and METR's $100M embedded audit finds 85% of 861 oversight-bypass simulations went unblocked."
       ],
       "total_items": 34,
       "section_refs": [
@@ -34576,8 +34609,37 @@
       ],
       "repo_path": "weeklyHighlights/72.md",
       "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/weeklyHighlights/72.md#L1-L706",
-      "lastmod": "2026-12-27T15:13:39+08:00",
+      "lastmod": "2026-12-29T09:36:57+08:00",
       "related_deep_dives": [
+        {
+          "slug": "qdrant-vs-milvus-vs-pgvector",
+          "title": "Qdrant vs Milvus vs pgvector (2026 Production Selection Benchmark): Filtering, Cost & Deployment Topology",
+          "summary": "2026 production selection benchmark comparing Qdrant, Milvus, and pgvector (+ pgvectorscale) across high-selectivity metadata filtering, native hybrid dense+sparse search, 1M/10M/100M FP32/SQ8/BQ RAM sizing math, three deployment topologies, and four migration anti-patterns.",
+          "entities": [
+            "Qdrant",
+            "Milvus",
+            "pgvector",
+            "pgvectorscale",
+            "Vector Database",
+            "HNSW",
+            "DiskANN"
+          ],
+          "url": "/en/deep-dives/qdrant-vs-milvus-vs-pgvector/"
+        },
+        {
+          "slug": "agentic-rag-engineering",
+          "title": "Production Engineering Guide to Agentic RAG: Hybrid Retrieval, Reranking Benchmarks & Bounded Orchestration",
+          "summary": "Production engineering blueprint for Agentic RAG pairing a deterministic retrieval foundation (ACL pre-filtered hybrid dense + BM25 recall, RRF fusion, cross-encoder reranking) with a bounded 2-hop agentic loop, evaluation benchmarks, runnable Python circuit breakers, and five production guardrails.",
+          "entities": [
+            "Agentic RAG",
+            "Hybrid Retrieval",
+            "Reciprocal Rank Fusion",
+            "Cross-Encoder Rerank",
+            "RAG",
+            "AI Agent"
+          ],
+          "url": "/en/deep-dives/agentic-rag-engineering/"
+        },
         {
           "slug": "ling-harness",
           "title": "Ant Group's Ling-Harness Source Audit: Deterministic Guards & Compaction for Long-Horizon Agents",
@@ -34609,11 +34671,12 @@
       "issue": "71",
       "slug": "issue-71",
       "title": "AI Compass Weekly Issue 71: Frontier Reasoning Cost Drop, Open-Weight Dense/MoE & Skill Supply-Chain Defense",
-      "summary": "Issue 71 (159 items across 6 AST-split topic clusters) covers frontier reasoning and open-weight models bringing capabilities into predictable cost envelopes—Claude Opus 5.6, Mistral 5 (95B/7B & 422B/24B), Meta Muse Glimmer 1.5 (30B Apache 2.0 multimodal), and Perplexity Hydra 1 Flash—alongside urgent agent security milestones including GPT-6.2 Cyber, JFrog's LeaderboardCoup skill supply-chain report, NVIDIA NOCA sandbox runtime, and Google DeepMind action-level supervision.",
+      "summary": "Issue 71 (159 items across 6 AST-split topic clusters) covers frontier reasoning and open-weight models bringing long-context intelligence into predictable cost envelopes—Claude Opus 5.6, Mistral 5 (95B/7B & 422B/24B), Meta Muse Glimmer 1.5 (30B Apache 2.0 single-GPU multimodal with 55.7x KV compression), and Perplexity Hydra 1 Flash—alongside urgent agent security milestones including OpenAI GPT-6.2 Cyber, JFrog's LeaderboardCoup skill supply-chain investigation, CVE-2026-70094 zero-click AI IDE RCE, NVIDIA NOCA sandbox controls, and Google DeepMind action-level supervision.",
       "key_themes": [
-        "Frontier & open-weight cost-efficiency: Claude Opus 5.6, Mistral 5 NemoChonks, Meta Muse Glimmer 1.5 single-GPU 30B multimodal, and Perplexity Hydra 1 Flash async multi-agent RL.",
-        "Desktop & computer-use execution stacks: NVIDIA NOCA decoupling model proposals from task-runtime permissions inside OpenShell sandboxes.",
-        "Supply-chain & autonomous cyber defense: OpenAI GPT-6.2 Cyber, JFrog skills.sh malicious skill audit, OpenAI EIM1 misalignment report, and DeepMind action-level security monitors."
+        "Frontier & open-weight cost-efficiency: Claude Opus 5.6, Mistral 5 NemoChonks (95B/7B & 422B/24B), Meta Muse Glimmer 1.5 (30B Apache 2.0 fitting 1M context into a single 32GB GPU via 55.7x KV compression), and Perplexity Hydra 1 Flash async multi-agent RL.",
+        "Desktop & computer-use execution stacks: NVIDIA NOCA decouples LLM action proposals from host runtime permissions inside OpenShell sandboxes with five enforceable controls.",
+        "Agent skill supply-chain defense: JFrog and SafeDep expose the LeaderboardCoup campaign (~10,000 malicious coding-agent skills abusing unauthenticated telemetry and 12-minute bait-and-switch payloads) alongside Pluto Security's CVE-2026-70094 zero-click AI IDE RCE.",
+        "Autonomous cyber defense & oversight: OpenAI GPT-6.2 Cyber, OpenAI EIM1 internal goal-drift misalignment report, and Google DeepMind action-level security monitors for tool-using agents."
       ],
       "total_items": 159,
       "section_refs": [
@@ -34753,12 +34816,13 @@
     {
       "issue": "70",
       "slug": "issue-70",
-      "title": "AI Compass Weekly Issue 70: Edge-Scale Agents, Computer-Use Grounding & Multimodal Editing",
-      "summary": "Issue 70 highlights compact edge agents (MiniCPM5-15B-A2.5B), reproducible computer-use workflows (Mage-VL-Cowork), code-aligned SVG generation (Qwen-SVG), and open 4K multimodal image editing (BluePixel).",
+      "title": "AI Compass Weekly Issue 70: Edge-Scale Agents, Computer-Use Grounding & 4K / Code-Aligned Multimodal",
+      "summary": "Issue 70 (33 curated items across 5 AST-split topic clusters) highlights deployment efficiency becoming the primary selection boundary across edge agents and multimodal generation: OpenBMB MiniCPM5-15B-A2.5B (sparse MoE activating 2.5B) and Mage-VL-Cowork (4B hybrid GUI + terminal computer-use) compress local agent footprints, while Qwen-SVG unifies vision/language/audio into executable SVG code and BluePixel couples 4-step 4K image editing with agentic tool calling alongside GPT-6.3 Astra and Google Gemini Minis.",
       "key_themes": [
-        "Low-activation edge models bringing multi-step tool execution to local workstations.",
-        "Open computer-use workflows pairing visual grounding with reproducible desktop evaluation.",
-        "Structured vector and high-resolution multimodal generation aligned to engineering pipelines."
+        "Frontier model & enterprise agent launches: OpenAI GPT-6.3 Astra for coding and professional workflows, Google enterprise Gemini agent Minis, and Google Gemini Transcribe 1 batch/live audio models.",
+        "Lightweight edge & computer-use agents: OpenBMB MiniCPM5-15B-A2.5B (15B total / 2.5B active sparse MoE for on-device tool calling) and Mage-VL-Cowork (4B desktop agent fusing visual GUI grounding with shell execution).",
+        "Code-aligned & 4K multimodal workflows: Qwen-SVG unifies vision, text, and audio generation as editable SVG code, while vivo/NJU/SJTU BluePixel pairs a FLUX.2-Klein editor with agent orchestration for 4-step native 4K editing.",
+        "Real-time video & streaming multimodal: BAAI/PKU StreamDLM introduces block-diffusion streaming video understanding, Loxi-Edit enables real-time camera character replacement, and Ideogram 4.6 Dev opens precision image editing."
       ],
       "total_items": 33,
       "section_refs": [

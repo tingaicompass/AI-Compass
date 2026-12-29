@@ -1,14 +1,14 @@
 schema_version: "1.0"
-updated_at: "2026-12-24"
+updated_at: "2026-12-29"
 
 github_repository_metadata:
   owner: "tingaicompass"
   repo: "AI-Compass"
   homepage_target: "https://tingaicompass.github.io/AI-Compass/"
-  homepage_note: "Switch GitHub repo homepage from legacy CSDN ?spm= URL once GitHub Pages is live."
+  homepage_note: "Live bilingual Astro knowledge hub on GitHub Pages (https://tingaicompass.github.io/AI-Compass/)."
   description_bilingual: "AI-Compass — Full-Stack AI Navigation, Weekly Frontier Digests & Coding Agent Knowledge Skill | 全栈 AI 技术导航、每周前沿速览与可挂载本地知识库"
-  description_zh: "全栈 AI 技术导航与知识生态系统：周度前沿速览、3,900+ 一手精选专题、原创博客与可挂载 Coding Agent 本地知识库"
-  description_en: "Full-stack AI navigation & knowledge ecosystem: weekly frontier digests, 3,900+ curated primary-source entries, original engineering guides, and a mountable Coding Agent skill."
+  description_zh: "全栈 AI 技术导航与知识生态系统：周度前沿速览、5,100+ 一手精选专题、原创博客与可挂载 Coding Agent 本地知识库"
+  description_en: "Full-stack AI navigation & knowledge ecosystem: weekly frontier digests, 5,100+ curated primary-source entries, original engineering guides, and a mountable Coding Agent skill."
   recommended_features:
     has_pages: true
     has_discussions: true

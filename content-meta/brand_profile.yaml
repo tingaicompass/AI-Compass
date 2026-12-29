@@ -1,0 +1,146 @@
+schema_version: "1.0"
+updated_at: "2026-12-29"
+version: "version-a-clean"
+
+brand:
+  project_name: "AI-Compass"
+  display_name_bilingual: "AI Compass（开源项目 AI-Compass · 汀丶人工智能）"
+  display_name_zh: "AI Compass（汀丶人工智能）"
+  display_name_en: "AI Compass (AI-Compass)"
+  maintainer_handle: "tingaicompass"
+  maintainer_brand_zh: "汀丶人工智能"
+  maintainer_brand_en: "Ting AI Compass"
+  canonical_portal_url: "https://tingaicompass.github.io/"
+  canonical_docs_url: "https://tingaicompass.github.io/AI-Compass/"
+  github_repo_url: "https://github.com/tingaicompass/AI-Compass"
+  gitee_mirror_url: "https://gitee.com/tingaicompass/ai-compass"
+
+# Single source of truth for ecosystem-wide metrics
+metrics:
+  curated_entries_label: "5,100+"
+  latest_weekly_issue: 72
+  interview_guides_total: 30
+  interview_guides_classic: 25
+  interview_guides_modern: 4
+  interview_guides_overview: 1
+  interview_guides_en: 10
+  deep_dive_guides_total: 5
+  core_topics: 68
+  active_main_slots: 59
+  total_slots: 61
+  independent_platforms: 34
+
+# Locked Version A-Clean 5-tier maintainer bios
+bios:
+  long: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
+  medium: "AI Compass 作者｜一线 AI 工程实践者。持续分享大模型与 Agent 开源项目、架构源码拆解及大厂高频工程面经。"
+  short: "AI Compass 作者｜大模型与 Agent 开源拆解与工程实战"
+  showcase: "AI Compass 作者严选｜大模型与 Agent 实战手册、经典技术书与效率工具箱"
+  en: "Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
+
+# Tier constraints & recommended channel assignment
+bio_tiers:
+  long:
+    max_chars_hint: 120
+    platforms:
+      - github_readme_zh
+      - astro_about_zh
+      - zhihu
+      - csdn
+      - juejin
+      - cnblogs
+      - cto51
+      - segmentfault
+      - tencentcloud
+      - aliyun
+      - volcengine
+      - cosmoplat
+      - infoq
+      - huaweicloud
+      - oschina
+      - xiaobot
+      - zsxq
+  medium:
+    max_chars_hint: 65
+    platforms:
+      - wechat_official_account
+      - xiaohongshu
+      - bilibili
+      - toutiao
+      - baijiahao
+      - weibo
+      - qq_om
+      - sohu
+      - netease
+      - dayu
+      - jianshu
+      - woshipm
+      - douban
+  short:
+    max_chars_hint: 40
+    platforms:
+      - douyin
+      - wechat_channels
+      - kuaishou
+  showcase:
+    max_chars_hint: 45
+    platforms:
+      - xiaohongshu_showcase
+      - douyin_showcase
+      - kuaishou_shop
+  en:
+    max_chars_hint: 200
+    platforms:
+      - github_readme_en
+      - astro_about_en
+      - youtube
+      - x_twitter
+      - tiktok
+      - kofi
+      - beehiiv
+
+# Flat lookup table: platform_key -> bio tier
+platform_bio_mapping:
+  github_readme_zh: long
+  astro_about_zh: long
+  zhihu: long
+  csdn: long
+  juejin: long
+  cnblogs: long
+  cto51: long
+  segmentfault: long
+  tencentcloud: long
+  aliyun: long
+  volcengine: long
+  cosmoplat: long
+  infoq: long
+  huaweicloud: long
+  oschina: long
+  xiaobot: long
+  zsxq: long
+  wechat_official_account: medium
+  xiaohongshu: medium
+  bilibili: medium
+  toutiao: medium
+  baijiahao: medium
+  weibo: medium
+  qq_om: medium
+  sohu: medium
+  netease: medium
+  dayu: medium
+  jianshu: medium
+  woshipm: medium
+  douban: medium
+  douyin: short
+  wechat_channels: short
+  kuaishou: short
+  xiaohongshu_showcase: showcase
+  douyin_showcase: showcase
+  kuaishou_shop: showcase
+  github_readme_en: en
+  astro_about_en: en
+  youtube: en
+  x_twitter: en
+  tiktok: en
+  kofi: en
+  beehiiv: en

@@ -7,12 +7,13 @@ import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 const modern = interviewPages.zh_articles.filter((a) => a.track === 'modern');
 const overview = interviewPages.zh_articles.filter((a) => a.track === 'overview');
 const classic = interviewPages.zh_articles.filter((a) => a.track === 'classic');
-const openTotal = modern.length + classic.length;
-const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-27';
+const totalGuides = interviewPages.zh_articles.length;
+const enTotal = interviewPages.en_articles.length;
+const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-29';
 ---
 <BaseLayout
   title="LLM 与 AI Agent 高频面试知识库"
-  description={`AI Compass 大模型与智能体工程面试知识库：免费开源 ${modern.length} 篇 2026 翻新 Agent/MCP/Skills/Reasoning 前沿专题 + ${classic.length} 篇经典 LLM 必知必会正篇（第 1–25 篇），并附完整 50 篇进阶体系与 12 篇大厂面试问答总目录。`}
+  description={`AI Compass 大模型与智能体工程面试知识库：免费开源 ${totalGuides} 篇页面（含 ${modern.length} 篇 2026 前沿专题、${classic.length} 篇经典 LLM 必知必会正篇与 1 篇全景总目录，其中 ${enTotal} 篇配备英文双语版）。`}
   lang="zh-CN"
   relPath="/zh/interview/"
   hreflangs={bilingualHreflangs('/zh/interview/', '/en/interview/', '/zh/interview/')}
@@ -27,8 +28,8 @@ const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-27';
 >
   <section class="hero">
     <div class="eyebrow-row">
-      <span class="pill ok mono-badge">OPEN SOURCE · {openTotal} 篇免费开源</span>
-      <span class="pill blue">2026 前沿：{modern.length} 篇双语</span>
+      <span class="pill ok mono-badge">OPEN SOURCE · {totalGuides} 篇开源面经与总览</span>
+      <span class="pill blue">中英双语：{enTotal} 篇</span>
       <span class="pill indigo">经典底座：第 1–{classic.length} 篇</span>
     </div>
     <h1>LLM 与 AI Agent 高频面试知识库</h1>
@@ -115,6 +116,7 @@ const latestMod = interviewPages.zh_articles[0]?.lastmod || '2026-12-27';
           <h3><a class="card-link" href={sitePath(`/zh/interview/${art.slug}/`)}>{art.title}</a></h3>
           <p>{art.summary.slice(0, 118)}{art.summary.length > 118 ? '…' : ''}</p>
           <div class="meta-row card-foot">
+            {art.has_en_twin && <a href={sitePath(`/en/interview/${art.slug}/`)} lang="en">English Version</a>}
             <a href={art.github_url} rel="noopener noreferrer" target="_blank">GitHub 原文 ↗</a>
           </div>
         </article>

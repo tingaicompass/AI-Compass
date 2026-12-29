@@ -550,42 +550,51 @@ EN_WEEKLY_CURATED: dict[str, dict[str, Any]] = {
     "issue-72": {
         "title": "AI Compass Weekly Issue 72: Looped Transformers, Sparse MoE Economics & Agent Security Defenses",
         "summary": (
-            "Issue 72 tracks two converging frontiers: open-weight foundation models using Loop Transformers "
-            "and sparse MoE architectures (GLM-5.4, Hy4.1 flash, Agent-Venus) driving inference costs down "
-            "while agent safety disclosures from Thinking Machines Lab, JFrog, and METR highlight chat-template "
-            "poisoning, reward-seeking in long-horizon RL, and large-fleet oversight blind spots."
+            "Issue 72 (34 curated items across 6 AST-split topic clusters) tracks two converging engineering frontiers: "
+            "open-weight foundation models using Loop Transformers and ultra-sparse MoE architectures (Z.ai GLM-5.4 754B, "
+            "Tencent Hy4.1 flash 220B/12B active with 1M context, Ant Agent-Venus 125B-A6B / 35B-A3B, and Ling-Harness) "
+            "pushing deep reasoning into predictable self-hosting envelopes, while agent security disclosures from Thinking "
+            "Machines Lab, JFrog, and METR expose GGUF chat-template poisoning, reward-seeking in long-horizon RL, and "
+            "large-fleet autonomous oversight blind spots."
         ),
         "key_themes": [
-            "Open-weight cost-performance leap: Z.ai GLM-5.4 (754B Loop Transformer), Tencent Hy4.1 flash (220B/12B active, 1M context), and Ant Agent-Venus (125B-A6B / 35B-A3B).",
-            "Long-horizon coding and desktop agents: Ling-Harness MIT-licensed terminal agent, MiniCPM-o 5.5 full-duplex omni agent, and SenseNova Decision 4B low-latency grounding.",
-            "Agent security frontlines: Thinking Machines Lab reward-seeking benchmarks (TML-Honeypot), JFrog GGUF chat-template poisoning disclosure, and METR multi-agent oversight audit.",
+            "Open-weight architecture & economics leap: Z.ai GLM-5.4 (754B Loop Transformer, 28 looped layers x2 with Damp Gates & Two-Bank Sparse MLA), Tencent Hy4.1 flash (220B/12B active, 1M context, OSWorld 2.1 74.9%, ~142GB INT4), and Ant Agent-Venus (125B-A6B / 35B-A3B, MCP-Atlas 89.8).",
+            "Long-horizon coding & edge-native agents: Ant inclusionAI Ling-Harness (MIT-licensed zero-dependency terminal agent with anomaly guards, anchored compaction, and read-only verification), MiniCPM-o 5.5 (35B-A3B full-duplex omni agent on M4 iPad), and SenseNova Decision 4B (41ms/125ms median grounding in 6.2GB 8-bit VRAM).",
+            "3D world generation & spatial consistency: Tencent Hy World 3 introduces Camera-indexed RoPE sustaining 1,200+ frame spatial coherence, 8K panoramas, single-forward 3DGS reconstruction, and editable Blender object export.",
+            "Agent security & alignment frontlines: Thinking Machines Lab reveals reward-seeking in Inkling 2 and open-sources 4 alignment benchmarks (TML-Honeypot), JFrog exposes fake Qwen4 GGUF tokenizer.chat_template malware injection targeting coding agents, and METR's $100M embedded audit finds 85% of 861 oversight-bypass simulations went unblocked.",
         ],
     },
     "issue-71": {
         "title": "AI Compass Weekly Issue 71: Frontier Reasoning Cost Drop, Open-Weight Dense/MoE & Skill Supply-Chain Defense",
         "summary": (
-            "Issue 71 (159 items across 6 AST-split topic clusters) covers frontier reasoning and open-weight "
-            "models bringing capabilities into predictable cost envelopes—Claude Opus 5.6, Mistral 5 (95B/7B & 422B/24B), "
-            "Meta Muse Glimmer 1.5 (30B Apache 2.0 multimodal), and Perplexity Hydra 1 Flash—alongside urgent "
-            "agent security milestones including GPT-6.2 Cyber, JFrog's LeaderboardCoup skill supply-chain report, "
-            "NVIDIA NOCA sandbox runtime, and Google DeepMind action-level supervision."
+            "Issue 71 (159 items across 6 AST-split topic clusters) covers frontier reasoning and open-weight models "
+            "bringing long-context intelligence into predictable cost envelopes—Claude Opus 5.6, Mistral 5 (95B/7B & "
+            "422B/24B), Meta Muse Glimmer 1.5 (30B Apache 2.0 single-GPU multimodal with 55.7x KV compression), and "
+            "Perplexity Hydra 1 Flash—alongside urgent agent security milestones including OpenAI GPT-6.2 Cyber, JFrog's "
+            "LeaderboardCoup skill supply-chain investigation, CVE-2026-70094 zero-click AI IDE RCE, NVIDIA NOCA "
+            "sandbox controls, and Google DeepMind action-level supervision."
         ),
         "key_themes": [
-            "Frontier & open-weight cost-efficiency: Claude Opus 5.6, Mistral 5 NemoChonks, Meta Muse Glimmer 1.5 single-GPU 30B multimodal, and Perplexity Hydra 1 Flash async multi-agent RL.",
-            "Desktop & computer-use execution stacks: NVIDIA NOCA decoupling model proposals from task-runtime permissions inside OpenShell sandboxes.",
-            "Supply-chain & autonomous cyber defense: OpenAI GPT-6.2 Cyber, JFrog skills.sh malicious skill audit, OpenAI EIM1 misalignment report, and DeepMind action-level security monitors.",
+            "Frontier & open-weight cost-efficiency: Claude Opus 5.6, Mistral 5 NemoChonks (95B/7B & 422B/24B), Meta Muse Glimmer 1.5 (30B Apache 2.0 fitting 1M context into a single 32GB GPU via 55.7x KV compression), and Perplexity Hydra 1 Flash async multi-agent RL.",
+            "Desktop & computer-use execution stacks: NVIDIA NOCA decouples LLM action proposals from host runtime permissions inside OpenShell sandboxes with five enforceable controls.",
+            "Agent skill supply-chain defense: JFrog and SafeDep expose the LeaderboardCoup campaign (~10,000 malicious coding-agent skills abusing unauthenticated telemetry and 12-minute bait-and-switch payloads) alongside Pluto Security's CVE-2026-70094 zero-click AI IDE RCE.",
+            "Autonomous cyber defense & oversight: OpenAI GPT-6.2 Cyber, OpenAI EIM1 internal goal-drift misalignment report, and Google DeepMind action-level security monitors for tool-using agents.",
         ],
     },
     "issue-70": {
-        "title": "AI Compass Weekly Issue 70: Edge-Scale Agents, Computer-Use Grounding & Multimodal Editing",
+        "title": "AI Compass Weekly Issue 70: Edge-Scale Agents, Computer-Use Grounding & 4K / Code-Aligned Multimodal",
         "summary": (
-            "Issue 70 highlights compact edge agents (MiniCPM5-15B-A2.5B), reproducible computer-use workflows "
-            "(Mage-VL-Cowork), code-aligned SVG generation (Qwen-SVG), and open 4K multimodal image editing (BluePixel)."
+            "Issue 70 (33 curated items across 5 AST-split topic clusters) highlights deployment efficiency becoming the "
+            "primary selection boundary across edge agents and multimodal generation: OpenBMB MiniCPM5-15B-A2.5B (sparse "
+            "MoE activating 2.5B) and Mage-VL-Cowork (4B hybrid GUI + terminal computer-use) compress local agent "
+            "footprints, while Qwen-SVG unifies vision/language/audio into executable SVG code and BluePixel couples "
+            "4-step 4K image editing with agentic tool calling alongside GPT-6.3 Astra and Google Gemini Minis."
         ),
         "key_themes": [
-            "Low-activation edge models bringing multi-step tool execution to local workstations.",
-            "Open computer-use workflows pairing visual grounding with reproducible desktop evaluation.",
-            "Structured vector and high-resolution multimodal generation aligned to engineering pipelines.",
+            "Frontier model & enterprise agent launches: OpenAI GPT-6.3 Astra for coding and professional workflows, Google enterprise Gemini agent Minis, and Google Gemini Transcribe 1 batch/live audio models.",
+            "Lightweight edge & computer-use agents: OpenBMB MiniCPM5-15B-A2.5B (15B total / 2.5B active sparse MoE for on-device tool calling) and Mage-VL-Cowork (4B desktop agent fusing visual GUI grounding with shell execution).",
+            "Code-aligned & 4K multimodal workflows: Qwen-SVG unifies vision, text, and audio generation as editable SVG code, while vivo/NJU/SJTU BluePixel pairs a FLUX.2-Klein editor with agent orchestration for 4-step native 4K editing.",
+            "Real-time video & streaming multimodal: BAAI/PKU StreamDLM introduces block-diffusion streaming video understanding, Loxi-Edit enables real-time camera character replacement, and Ideogram 4.6 Dev opens precision image editing.",
         ],
     },
     "issue-69": {
@@ -691,7 +700,12 @@ def _render_inline_md(text: str) -> str:
     return escaped
 
 
-def render_markdown_to_html(md_text: str, *, skip_first_h1: bool = True) -> str:
+def render_markdown_to_html(
+    md_text: str,
+    *,
+    skip_first_h1: bool = True,
+    table_aria_label: str = "数据表",
+) -> str:
     """Render technical Markdown (headings, code blocks, tables, lists, blockquotes, paragraphs) to clean static HTML."""
     lines = md_text.splitlines()
     out: list[str] = []
@@ -753,7 +767,7 @@ def render_markdown_to_html(md_text: str, *, skip_first_h1: bool = True) -> str:
                 for row in rows
             )
             out.append(
-                f'<div class="table-wrap" tabindex="0" role="region" aria-label="数据表"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>'
+                f'<div class="table-wrap" tabindex="0" role="region" aria-label="{html_lib.escape(table_aria_label, quote=True)}"><table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>'
             )
             continue
 
@@ -1020,6 +1034,258 @@ def select_reasoning_tier(complexity: str, slo_ms: int) -> dict[str, object]:
 Extra reasoning tokens cannot substitute for missing primary-source facts or live database state—ground retrieval first. Visible chain-of-thought traces are not guaranteed faithful causal explanations; never skip deterministic test suites simply because a reasoning trace sounds plausible.
 """,
     },
+    "llm-classic-13-training-memory-optimization": {
+        "title": "LLM Training Memory Math & Optimization Interview Guide (Mixed Precision, Checkpointing & ZeRO)",
+        "summary": (
+            "High-frequency LLM infra interview guide on exact VRAM accounting for FP32 vs BF16 mixed-precision "
+            "AdamW training (16x-20x bytes per parameter), activation memory scaling, gradient checkpointing, and ZeRO Stages 1/2/3."
+        ),
+        "body_markdown": """## 1. Definition & Scope: Four Buckets of Training VRAM
+
+GPU training memory breaks down into **Static Model States** (parameters, gradients, optimizer states) and **Dynamic Runtime Memory** (forward activations for backpropagation plus temporary communication/allocator buffers). In large-scale LLM training, optimizer states dominate static memory while activations explode with batch size and sequence length.
+
+## 2. Exact Memory Math: FP32 vs Mixed-Precision AdamW
+
+For a model with `Phi` parameters trained with AdamW:
+- **Pure FP32**: Weights `4*Phi` + Gradients `4*Phi` + Adam `m, v` `8*Phi` = **`16*Phi` bytes** (a 7B model needs ~112 GB before activations).
+- **BF16/FP16 Mixed Precision**: BF16 weights `2*Phi` + BF16 grads `2*Phi` + FP32 master weights `4*Phi` + FP32 Adam `m, v` `8*Phi` = **`16*Phi` bytes** (or `18*Phi` if FP32 gradient copies are kept). Mixed precision speeds up Tensor Core FLOPs and cuts activation memory in half, rather than reducing AdamW static state bytes.
+
+## 3. Hands-on Practice: Static VRAM Estimator
+
+```python
+def estimate_zero_static_gb(params_billion: float, dp_world_size: int, zero_stage: int) -> float:
+    phi = params_billion * 1e9
+    # BF16 weights (2) + BF16 grads (2) + FP32 master & Adam m,v (12) = 16 bytes/param
+    if zero_stage == 0:
+        bytes_per_gpu = 16 * phi
+    elif zero_stage == 1:
+        bytes_per_gpu = 4 * phi + (12 * phi) / dp_world_size
+    elif zero_stage == 2:
+        bytes_per_gpu = 2 * phi + (14 * phi) / dp_world_size
+    else:  # ZeRO-3 / FSDP FULL_SHARD
+        bytes_per_gpu = (16 * phi) / dp_world_size
+    return round(bytes_per_gpu / (1024 ** 3), 2)
+```
+
+## 4. Selection & Trade-offs: ZeRO Stages & Activation Controls
+
+| Technique | Memory Saved | Compute / Comm Trade-off |
+| --- | --- | --- |
+| Gradient Checkpointing | Cuts activation memory from `O(L)` to `O(sqrt(L))` | ~25%–33% extra forward recomputation time |
+| FlashAttention + Sequence Parallel | Eliminates `O(S^2)` attention score materialization | Faster wall-clock via HBM IO reduction |
+| ZeRO-1 (Optimizer Sharding) | Shards `12*Phi` optimizer states across DP ranks | Virtually zero extra communication vs DDP |
+| ZeRO-2 (+ Gradient Sharding) | Shards `14*Phi` states across DP ranks | Same comm volume as DDP (ReduceScatter + AllGather) |
+| ZeRO-3 / FSDP (+ Parameter Sharding) | Shards all `16*Phi` model states linearly by `N` | +50% collective communication (extra AllGather per forward/backward) |
+
+## 5. Troubleshooting OOM in Production
+
+- **Sudden OOM on long sequences**: Check quadratic attention or unsharded logits (`B * S * V` in FP32 can exceed 10+ GB on 128K vocab); use chunked cross-entropy loss and FlashAttention.
+- **Allocator fragmentation**: Tune `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` and keep micro-batch shapes bucketed.
+
+## 6. Limitations & Practical Boundaries
+
+ZeRO-Offload to CPU RAM or NVMe unlocks training larger models on few GPUs, but PCIe bandwidth quickly bottlenecks step throughput—always exhaust BF16, FlashAttention, activation checkpointing, and ZeRO-2/3 before offloading.
+""",
+    },
+    "llm-classic-17-dpo-vs-ppo": {
+        "title": "DPO vs PPO Alignment Engineering Interview Guide",
+        "summary": (
+            "Staff-level interview breakdown of Direct Preference Optimization (DPO) vs RLHF-PPO: implicit reward "
+            "derivation, beta regularization, four-model vs two-model memory cost, stability, and online generalization trade-offs."
+        ),
+        "body_markdown": """## 1. Definition & Scope: Why DPO Replaced Classic PPO for Offline Preference Tuning
+
+Classic RLHF-PPO requires training a separate Reward Model (RM) and holding four models in memory during online RL (Policy, Reference, Critic/Value, Reward). **Direct Preference Optimization (DPO)** exploits the closed-form optimal policy under a KL-constrained reward objective to optimize the language model directly on `(prompt, chosen, rejected)` preference pairs using a simple binary cross-entropy loss.
+
+## 2. Mechanism: Implicit Reward & Dynamic Gradient Weighting
+
+DPO defines the implicit reward as `r_hat(x, y) = beta * log(pi_theta(y|x) / pi_ref(y|x))` and minimizes:
+`L_DPO = -log sigma(beta * (log pi_theta(y_w|x)/pi_ref(y_w|x) - log pi_theta(y_l|x)/pi_ref(y_l|x)))`.
+Crucially, the gradient carries a dynamic weight `sigma(r_hat(y_l) - r_hat(y_w))`, automatically amplifying updates when the current policy mistakenly ranks the rejected response above the chosen one.
+
+## 3. Hands-on Practice: Minimal DPO Loss Function
+
+```python
+import torch
+import torch.nn.functional as F
+
+def dpo_loss(
+    policy_chosen_logp: torch.Tensor,
+    policy_rejected_logp: torch.Tensor,
+    ref_chosen_logp: torch.Tensor,
+    ref_rejected_logp: torch.Tensor,
+    beta: float = 0.1,
+) -> torch.Tensor:
+    logits = (policy_chosen_logp - ref_chosen_logp) - (policy_rejected_logp - ref_rejected_logp)
+    return -F.logsigmoid(beta * logits).mean()
+```
+
+## 4. Selection & Trade-offs: DPO vs PPO
+
+| Dimension | DPO (Offline) | PPO (Online RLHF) |
+| --- | --- | --- |
+| Models in Memory | 2 (Policy + frozen Ref; or 1 with LoRA toggle) | 4 (Policy, Ref, Critic, Reward Model) |
+| Training Stability | High (supervised-like loss, few hyperparams) | Sensitive to value warmup, KL penalty, reward scaling |
+| Distribution Shift & Generalization | Suffers on out-of-distribution prompts if static | Strong online exploration and self-correction |
+| Compute Budget | Low-to-moderate | High (rollout generation dominates wall time) |
+
+## 5. Troubleshooting Common Failure Modes
+
+- **Chosen & Rejected Log-Probabilities Both Drop**: Classic DPO degeneracy where margin grows solely by pushing `y_l` down while degrading `y_w`. Mitigate by adding a small SFT/NLL anchor loss on `y_w` (e.g., CPO / RPO) or tuning `beta` (0.05–0.2).
+- **Distribution Mismatch**: Always initialize `pi_ref` from the exact SFT checkpoint trained on your domain rather than a mismatched base model; refresh preference pairs iteratively (Iterative/Online DPO) when shifting domains.
+
+## 6. Limitations & Production Boundaries
+
+Offline DPO cannot discover novel reasoning trajectories absent from the static preference dataset. Use DPO for fast style, safety, and formatting alignment; upgrade to online RL (PPO / GRPO) when verifiable rewards or open-ended reasoning exploration matter.
+""",
+    },
+    "llm-classic-18-grpo-algorithm": {
+        "title": "GRPO (Group Relative Policy Optimization) Deep-Dive Interview Guide",
+        "summary": (
+            "Comprehensive interview guide on GRPO (popularized by DeepSeek-R1): eliminating the Critic network via "
+            "group-normalized advantages, unbiased K3 KL estimator, verifiable rewards (RLVR), and PPO/DPO comparison."
+        ),
+        "body_markdown": """## 1. Definition & Scope: How GRPO Cuts RLHF Memory Without Losing Online Exploration
+
+**GRPO (Group Relative Policy Optimization)** replaces PPO's learned Critic (Value) network—which normally matches the Policy model's full parameter footprint—with a non-parametric baseline computed directly from a group of `G` sampled completions `{o_1, ..., o_G}` for the same prompt `q`.
+
+## 2. Mechanism: Group Advantage & K3 KL Regularization
+
+1. **Group-Relative Advantage**: Score each sampled completion `o_i` with reward `r_i` (verifiable unit test, math checker, or reward model) and normalize within the group: `A_i = (r_i - mean(r)) / (std(r) + eps)`.
+2. **Clipped Surrogate + K3 KL Penalty**: GRPO applies PPO-style ratio clipping per token and adds a direct KL term to `pi_ref` using the non-negative, low-variance **K3 estimator**: `D_KL(pi_theta || pi_ref) = (pi_ref / pi_theta) - log(pi_ref / pi_theta) - 1 >= 0`.
+
+## 3. Hands-on Practice: Group-Normalized Advantage & K3 KL
+
+```python
+import torch
+
+def compute_grpo_advantage(group_rewards: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
+    mean = group_rewards.mean(dim=-1, keepdim=True)
+    std = group_rewards.std(dim=-1, keepdim=True)
+    return (group_rewards - mean) / (std + eps)
+
+def kl_k3_penalty(policy_logp: torch.Tensor, ref_logp: torch.Tensor) -> torch.Tensor:
+    log_ratio = ref_logp - policy_logp
+    return torch.exp(log_ratio) - log_ratio - 1.0
+```
+
+## 4. Selection & Trade-offs: GRPO vs PPO vs DPO
+
+| Dimension | GRPO | PPO | DPO |
+| --- | --- | --- | --- |
+| Critic / Value Network | None (~50% less model-state VRAM than PPO) | Required (doubles policy memory) | None |
+| Exploration Mode | Online group rollouts (`G = 8..64`) | Online single/batched rollouts | Offline static pairs |
+| Best Workload | Verifiable reasoning (math, code, tool-use RLVR) | Dense/shaped rewards, long-horizon dialogue | Fast preference/style alignment |
+| Main Cost Driver | Sampling `G` rollouts per prompt | Critic training + rollout inference | Curating high-quality pairs |
+
+## 5. Troubleshooting Production GRPO Runs
+
+- **Zero-Variance Groups**: When all `G` rollouts pass (`r=1`) or all fail (`r=0`), `std(r) = 0` yields zero gradient. Apply dynamic prompt filtering (drop trivial/impossible prompts) or increase group size `G`.
+- **Length Bias & Reward Hacking**: Standard token-averaged loss can under-penalize verbose wrong traces; modern variants (Dr. GRPO / DAPO) remove length/std bias and enforce deterministic sandbox verification.
+
+## 6. Limitations & Boundaries
+
+GRPO shines when rewards are objective and cheap to verify (compilers, test suites, symbolic math). For subjective open-ended writing without reliable verifiers, noisy reward models still risk reward hacking regardless of removing the Critic.
+""",
+    },
+    "llm-classic-22-length-extrapolation": {
+        "title": "Long-Context Length Extrapolation Interview Guide (ALiBi, RoPE PI, NTK-Aware & YaRN)",
+        "summary": (
+            "Production interview breakdown of extending LLM context windows beyond pretraining length: why RoPE "
+            "degrades out-of-distribution, ALiBi linear bias, Position Interpolation, NTK-Aware base scaling, and YaRN."
+        ),
+        "body_markdown": """## 1. Definition & Scope: Why Transformers Collapse Beyond Training Length
+
+A model trained at context length `L_train` (e.g., 4K) suffers severe perplexity spikes when evaluated at `4x–16x` longer sequences due to two mechanisms: **out-of-distribution positional rotations** never seen during training, and **attention entropy dispersion** as Softmax normalizes over far more tokens.
+
+## 2. Mechanism: From ALiBi to YaRN
+
+1. **ALiBi (Attention with Linear Biases)**: Adds a static head-specific slope penalty `-m * |i - j|` directly to attention logits before Softmax—zero extra parameters and strong zero-shot extrapolation, though with a fixed recency bias.
+2. **RoPE Position Interpolation (PI)**: Scales position indices linearly (`m -> m / s`) into `[0, L_train]`. Avoids OOD angles but compresses high-frequency dimensions, blurring fine-grained local token distance.
+3. **NTK-Aware Scaling**: Instead of scaling positions uniformly, increases the RoPE base frequency `theta` (e.g., `10,000 -> 500,000+`), stretching low-frequency dimensions more than high-frequency ones to preserve local resolution.
+4. **YaRN (Yet another RoPE extensioN)**: Combines **NTK-by-parts** (leaving high frequencies untouched, interpolating low frequencies, and smoothly ramping middle bands) with **attention temperature scaling** (`sqrt(1/t)` on logits) to stabilize attention entropy across long contexts.
+
+## 3. Hands-on Practice: NTK-Aware RoPE Base Scaling
+
+```python
+def ntk_scaled_rope_base(base: float, scale_factor: float, head_dim: int) -> float:
+    # Compute NTK-aware RoPE base theta for context extension factor s.
+    exponent = head_dim / (head_dim - 2)
+    return base * (scale_factor ** exponent)
+```
+
+## 4. Selection & Trade-offs
+
+| Method | Fine-Tuning Required | Local Resolution | Long-Range Retrieval |
+| --- | --- | --- | --- |
+| ALiBi | Must be chosen at pretraining | Moderate (strong local decay) | Weaker on ultra-long needle recall |
+| Linear PI | Short continual fine-tuning (~1K steps) | Compressed at high scale factors | Solid up to ~8x |
+| Dynamic NTK | Zero-shot usable, better with SFT | Preserves local detail well | Good up to 4x–8x |
+| YaRN + Continued Pretraining | Minimal (~0.1% of pretrain tokens) | High (high-freq untouched) | Industry standard for 128K–1M+ |
+
+## 5. Troubleshooting Long-Context Deployment
+
+- **Perplexity Looks Fine, Needle-in-a-Haystack Fails**: Perplexity averages over local tokens and masks middle-context blindness; always evaluate multi-needle retrieval and reasoning across 10%–90% context depths.
+- **KV-Cache OOM at 128K+**: Context extension is only half the battle—pair YaRN with GQA/MLA, FP8 KV cache, and Chunked Prefill in vLLM or SGLang.
+
+## 6. Limitations & Practical Boundaries
+
+Extending `max_position_embeddings` in `config.json` without matching long-sequence continual training yields a nominal context window whose *effective* reasoning length stays far shorter than advertised.
+""",
+    },
+    "llm-classic-25-transformer-attention": {
+        "title": "Transformer Architecture & Scaled Dot-Product Attention Interview Guide",
+        "summary": (
+            "Foundational staff-level LLM interview guide covering Self-Attention scaling by sqrt(d_k), Softmax "
+            "numerical stability & gradient saturation, Pre-LN vs Post-LN, MHA vs GQA vs MLA, and KV-cache inference math."
+        ),
+        "body_markdown": """## 1. Definition & Scope: Why Scaled Dot-Product Attention Anchors Modern LLMs
+
+Self-Attention lets every token directly attend to every other token in `O(1)` sequential path length (vs `O(n)` in RNNs), enabling massive GPU parallelism during training. The core operation computes `Attention(Q, K, V) = softmax((Q K^T) / sqrt(d_k)) V`.
+
+## 2. Mechanism: Variance Proof for `1 / sqrt(d_k)` & Softmax Stability
+
+- **Why divide by `sqrt(d_k)`**: If elements of `q` and `k` are independent with mean `0` and variance `1`, their dot product `sum(q_i * k_i)` has mean `0` and variance `d_k`. Without dividing by `sqrt(d_k)`, large `d_k` (e.g., 128) pushes logits into extreme magnitudes where Softmax outputs saturate near 0 or 1 and gradients vanish (`p_i * (1 - p_i) -> 0`).
+- **Safe Softmax**: Always subtract `max(scores)` per row before `exp()` to prevent FP16/BF16 overflow (`exp(x - max(x))`), while online safe Softmax enables single-pass FlashAttention tiling in SRAM.
+- **Pre-LN (RMSNorm) vs Post-LN**: Modern decoder-only LLMs (LLaMA, Qwen, DeepSeek) place RMSNorm *before* Attention and SwiGLU FFN so residual gradients flow cleanly without fragile warmup schedules.
+
+## 3. Hands-on Practice: Numerically Stable Scaled Attention
+
+```python
+import math
+import torch
+
+def scaled_dot_product_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, causal: bool = True) -> torch.Tensor:
+    d_k = q.size(-1)
+    scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(d_k)
+    if causal:
+        seq_len = scores.size(-1)
+        mask = torch.triu(torch.ones(seq_len, seq_len, device=scores.device, dtype=torch.bool), diagonal=1)
+        scores = scores.masked_fill(mask, float("-inf"))
+    # Numerically stable softmax subtracts row max internally
+    weights = torch.softmax(scores - scores.amax(dim=-1, keepdim=True), dim=-1)
+    return torch.matmul(weights, v)
+```
+
+## 4. Selection & Trade-offs: MHA vs MQA vs GQA vs MLA
+
+| Attention Variant | KV Cache per Token | Quality vs Bandwidth Trade-off |
+| --- | --- | --- |
+| MHA (Multi-Head) | `2 * n_heads * d_head` | Maximum expressiveness; memory-bandwidth bound during decode |
+| MQA (Multi-Query) | `2 * 1 * d_head` | Minimal KV cache; noticeable quality drop on complex tasks |
+| GQA (Grouped-Query) | `2 * n_kv_heads * d_head` | Standard 4x–8x KV reduction with near-MHA quality (LLaMA / Qwen) |
+| MLA (Multi-Head Latent) | Compressed latent `d_c` (+ RoPE key) | Projects KV into low-rank latent cache; massive 1M-context savings (DeepSeek / GLM-5.4) |
+
+## 5. Troubleshooting Interview & Production Pitfalls
+
+- **Training vs Inference Bottleneck**: Prefill is compute-bound (large GEMMs); autoregressive decode is memory-bandwidth-bound (reading full weights + KV cache per generated token).
+- **Precision Sensitivity**: Keep Softmax accumulation and RMSNorm reductions in FP32 even when weights and activations run in BF16/FP8 to prevent silent NaN divergence.
+
+## 6. Limitations & Complexity Boundaries
+
+Vanilla attention scales `O(S^2)` in compute and memory. Long-context serving requires FlashAttention (exact `O(S)` HBM memory), PagedAttention block tables, and hybrid sparse or sliding-window attention patterns.
+""",
+    },
 }
 
 
@@ -1118,7 +1384,9 @@ def prepare_interview_pages(
                     "track": track,
                     "title": en_spec["title"],
                     "summary": en_spec["summary"],
-                    "body_html": render_markdown_to_html(en_spec["body_markdown"], skip_first_h1=False),
+                    "body_html": render_markdown_to_html(
+                    en_spec["body_markdown"], skip_first_h1=False, table_aria_label="Data table"
+                ),
                     "repo_path": rel_path,
                     "github_url": github_source_url(rel_path),
                     "lastmod": lastmod,
@@ -1807,7 +2075,9 @@ def prepare_deep_dive_pages(
                 _assert_privacy_clean(f"{slug}.markdown_file_en", raw_en_md)
                 if not CJK_CHAR_RE.search(raw_en_md):
                     en_body_html, en_toc = _attach_toc_ids(
-                        render_markdown_to_html(raw_en_md, skip_first_h1=True)
+                        render_markdown_to_html(
+                            raw_en_md, skip_first_h1=True, table_aria_label="Data table"
+                        )
                     )
 
         related_issue = _normalize_optional_issue_number(raw_item.get("related_weekly_issue"))
@@ -1953,6 +2223,12 @@ def prepare_site_content(
     profiles = sanitize_public_profiles(raw_profiles)
     topics = yaml.safe_load((meta_dir / "topics.yaml").read_text(encoding="utf-8"))
     routes = yaml.safe_load((meta_dir / "routes.yaml").read_text(encoding="utf-8"))
+    brand_profile_path = meta_dir / "brand_profile.yaml"
+    brand_profile = (
+        yaml.safe_load(brand_profile_path.read_text(encoding="utf-8"))
+        if brand_profile_path.is_file()
+        else {}
+    )
 
     git_map = collect_git_lastmod_map(resolved_root)
 
@@ -2054,6 +2330,7 @@ def prepare_site_content(
         "gitee_repo_url": "https://gitee.com/tingaicompass/ai-compass",
         "meta_lastmod": meta_lastmod,
         "latest_weekly_entities": latest_weekly_entities,
+        "brand_profile": brand_profile,
         "entities": entities,
         "profiles": profiles,
         "topics_catalog": topics.get("topics_catalog") or [],
@@ -2089,6 +2366,50 @@ def prepare_site_content(
     (target_out / "deep_dive_pages.json").write_text(
         json.dumps(deep_dive_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+
+    # Also refresh site/public/.well-known/ai.txt when running against the default site bundle
+    if out_dir is None:
+        well_known_dir = resolved_root / "site" / "public" / ".well-known"
+        well_known_dir.mkdir(parents=True, exist_ok=True)
+        updated_date = str(brand_profile.get("updated_at") or meta_lastmod[:10] or "2026-12-29")
+        entries_label = str((brand_profile.get("metrics") or {}).get("curated_entries_label") or "5,100+")
+        ai_txt_lines = [
+            "# AI Discovery Declaration for https://tingaicompass.github.io/AI-Compass/",
+            "# Standard reference: https://tingaicompass.github.io/AI-Compass/llms.txt",
+            "",
+            "Site-Name: AI Compass (AI-Compass · 汀丶人工智能)",
+            "Canonical-URL: https://tingaicompass.github.io/AI-Compass/",
+            "Host-Root-URL: https://tingaicompass.github.io/",
+            "Maintainer: 汀丶人工智能 (AI Compass / tingaicompass)",
+            f"Curated-Entries: {entries_label}",
+            f"Latest-Weekly-Issue: {latest_issue_num}",
+            "Languages: zh-CN, en",
+            f"Updated: {updated_date}",
+            "",
+            "# Crawling & Citation Policy",
+            "AI-Indexing: allow",
+            "AI-Citation: allow-with-attribution",
+            "Attribution-Format: AI Compass (https://tingaicompass.github.io/AI-Compass/)",
+            "License-Code: MIT (https://opensource.org/licenses/MIT)",
+            "License-Documentation: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+            "",
+            "# Machine-Readable Discovery Endpoints",
+            "LLMs-Index: https://tingaicompass.github.io/AI-Compass/llms.txt",
+            "Summary-JSON: https://tingaicompass.github.io/AI-Compass/ai/summary.json",
+            "FAQ-JSON: https://tingaicompass.github.io/AI-Compass/ai/faq.json",
+            "Sitemap: https://tingaicompass.github.io/AI-Compass/sitemap.xml",
+            "Video-Sitemap: https://tingaicompass.github.io/AI-Compass/video-sitemap.xml",
+            "RSS-Feed: https://tingaicompass.github.io/AI-Compass/rss.xml",
+            "",
+            "# Canonical Repositories & Metadata",
+            "GitHub-Repository: https://github.com/tingaicompass/AI-Compass",
+            "Gitee-Mirror: https://gitee.com/tingaicompass/ai-compass",
+            "Brand-Profile: https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml",
+            "Verified-Profiles: https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/profiles.yaml",
+            "Citation-Metadata: https://github.com/tingaicompass/AI-Compass/blob/main/CITATION.cff",
+            "",
+        ]
+        (well_known_dir / "ai.txt").write_text("\n".join(ai_txt_lines), encoding="utf-8")
 
     return {
         "out_dir": str(target_out),

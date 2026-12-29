@@ -59,7 +59,8 @@ def test_real_repo_issue_71_ast_split_and_github_line_backlinks(tmp_path: Path) 
     assert summary["weekly"]["total_weekly_overviews_zh"] >= 72
     assert summary["weekly"]["total_weekly_overviews_en"] >= 5
     assert summary["interview"]["zh_count"] == 30
-    assert summary["interview"]["en_count"] == 5
+    assert summary["interview"]["en_count"] == 10
+    assert summary["deep_dives"]["total_articles"] >= 5
     assert summary["videos"]["total_works"] == 4
     assert summary["videos"]["featured_on_root_count"] == 2
     assert summary["videos"]["zh_embeddable_count"] == 4
@@ -408,3 +409,47 @@ def test_deep_dive_catalog_rejects_path_traversal_and_private_urls(tmp_path: Pat
         mod.prepare_deep_dive_pages(
             repo_root=REPO_ROOT, git_map={}, catalog_path=bad_catalog
         )
+
+
+def test_brand_profile_new_bilingual_deep_dives_and_ten_en_interviews(tmp_path: Path) -> None:
+    """Verify brand_profile single source of truth, 2 new bilingual deep-dives, and 10 CJK-clean EN interviews."""
+    out_dir = tmp_path / "generated"
+    summary = mod.prepare_site_content(repo_root=REPO_ROOT, out_dir=out_dir)
+    assert summary["interview"]["en_count"] == 10
+    assert summary["deep_dives"]["total_articles"] >= 5
+
+    site_meta = json.loads((out_dir / "site_meta.json").read_text(encoding="utf-8"))
+    bp = site_meta["brand_profile"]
+    assert bp["metrics"]["curated_entries_label"] == "5,100+"
+    assert bp["metrics"]["latest_weekly_issue"] == 72
+    assert bp["metrics"]["interview_guides_total"] == 30
+    for tier in ("long", "medium", "short", "showcase", "en"):
+        assert bp["bios"][tier]
+
+    gh_meta = site_meta["github_repository_metadata"]
+    assert "5,100+" in gh_meta["description_zh"]
+    assert "5,100+" in gh_meta["description_en"]
+    assert "3,900+" not in json.dumps(site_meta, ensure_ascii=False)
+
+    profiles = site_meta["profiles"]["profiles"]
+    assert profiles["huaweicloud"]["url"] == "https://huaweicloud.atomgit.com/u/sinat_39620217"
+    assert profiles["huaweicloud"]["status"] == "active"
+    assert profiles["infoq"]["status"] == "active"
+    for key in ("xiaobot", "oschina", "jianshu", "woshipm", "douban", "cosmoplat", "zsxq"):
+        assert key in profiles
+
+    dd = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
+    en_dd_by_slug = {a["slug"]: a for a in dd["en_articles"]}
+    for slug in ("agentic-rag-engineering", "qdrant-vs-milvus-vs-pgvector"):
+        assert slug in en_dd_by_slug
+        art = en_dd_by_slug[slug]
+        assert art["has_full_body"] is True
+        assert len(art["faq"]) >= 3
+        blob = art["title"] + " " + art["summary"] + " " + art["body_html"]
+        assert not any("\u4e00" <= ch <= "\u9fff" for ch in blob), f"Chinese leak in EN deep-dive {slug}"
+
+    iv = json.loads((out_dir / "interview_pages.json").read_text(encoding="utf-8"))
+    assert len(iv["en_articles"]) == 10
+    for art in iv["en_articles"]:
+        blob = art["title"] + " " + art["summary"] + " " + art["body_html"]
+        assert not any("\u4e00" <= ch <= "\u9fff" for ch in blob), f"Chinese leak in EN interview {art['slug']}"

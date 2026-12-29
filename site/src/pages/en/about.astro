@@ -5,10 +5,14 @@ import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs } from '../../lib/siteUrl';
 
 const profiles = getProfilesList();
-const verifiedProfiles = profiles.filter((p) => p.status === 'verified' && p.url);
-const pendingProfiles = profiles.filter((p) => !(p.status === 'verified' && p.url) && p.status !== 'disabled_by_user');
+const isVerifiedOrActive = (s: string) => s === 'verified' || s === 'active';
+const verifiedProfiles = profiles.filter((p) => isVerifiedOrActive(p.status) && p.url);
+const pendingProfiles = profiles.filter((p) => !(isVerifiedOrActive(p.status) && p.url) && p.status !== 'disabled_by_user');
 const sameAs: string[] = siteMeta.entities?.schema_org?.person?.sameAs || [];
 const topicsCatalog = (siteMeta.topics_catalog || []) as any[];
+const enBio =
+  siteMeta.brand_profile?.bios?.en ||
+  'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.';
 
 const EN_PROFILE_LABELS: Record<string, { platform: string; displayName?: string; note?: string }> = {
   github_repo: { platform: 'GitHub', displayName: 'tingaicompass/AI-Compass' },
@@ -31,6 +35,29 @@ const EN_PROFILE_LABELS: Record<string, { platform: string; displayName?: string
   tencentcloud: { platform: 'Tencent Cloud Developer', displayName: 'tingaicompass' },
   volcengine: { platform: 'Volcengine Developer', displayName: 'tingaicompass' },
   cosmoplat: { platform: 'COSMOPlat OpenLab', displayName: 'tingaicompass' },
+  huaweicloud: { platform: 'Huawei Cloud Developer (AtomGit)', displayName: 'tingaicompass' },
+  oschina: { platform: 'OSCHINA', displayName: 'tingaicompass' },
+  xiaobot: { platform: 'Xiaobot Newsletter', displayName: 'AI Compass Column' },
+  infoq: {
+    platform: 'InfoQ China Writing Community',
+    displayName: 'tingaicompass',
+    note: 'Active technical writing community account (public profile URL pending verification).',
+  },
+  jianshu: {
+    platform: 'Jianshu',
+    displayName: 'tingaicompass',
+    note: 'Active technical blog account (public profile URL pending verification).',
+  },
+  woshipm: {
+    platform: 'Woshipm',
+    displayName: 'tingaicompass',
+    note: 'Active AI product & engineering column (public profile URL pending verification).',
+  },
+  douban: {
+    platform: 'Douban',
+    displayName: 'tingaicompass',
+    note: 'Active curated notes account (public profile URL pending verification).',
+  },
   bilibili: { platform: 'Bilibili', displayName: 'tingaicompass' },
   xiaohongshu: { platform: 'Xiaohongshu (RedNote)', displayName: 'tingaicompass' },
   douyin: { platform: 'Douyin', displayName: 'tingaicompass' },
@@ -76,7 +103,7 @@ function enNote(p: { key: string; note?: string }): string {
 ---
 <BaseLayout
   title="Canonical Entity Graph & Verified Cross-Platform Profiles"
-  description="Structured three-layer Schema.org identity graph (Person, SoftwareSourceCode/CreativeWork, WebSite) and tracking-parameter-free official channel registry for AI-Compass."
+  description={`${enBio} Verified three-layer Schema.org identity graph and tracking-parameter-free official channel registry.`}
   lang="en"
   relPath="/en/about/"
   hreflangs={bilingualHreflangs('/zh/about/', '/en/about/', '/zh/about/')}
@@ -91,7 +118,10 @@ function enNote(p: { key: string; note?: string }): string {
     </div>
     <h1>Canonical Entity Graph &amp; Official Profiles</h1>
     <p class="lead">
-      Generated directly from <code>content-meta/entities.yaml</code> and <code>content-meta/profiles.yaml</code>. Publishes a validated three-layer Schema.org graph (<code>Person</code>, <code>SoftwareSourceCode / CreativeWork</code>, and <code>WebSite</code>) backed by clean, tracking-parameter-free <code>sameAs</code> links.
+      {enBio}
+    </p>
+    <p style="margin-top: 0.75rem; color: var(--muted); font-size: 0.94rem;">
+      Generated directly from <code>content-meta/brand_profile.yaml</code>, <code>content-meta/entities.yaml</code>, and <code>content-meta/profiles.yaml</code>. Publishes a validated three-layer Schema.org graph (<code>Person</code>, <code>SoftwareSourceCode / CreativeWork</code>, and <code>WebSite</code>) backed by clean, tracking-parameter-free <code>sameAs</code> links.
     </p>
   </section>
 

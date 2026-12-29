@@ -8,11 +8,12 @@ const latestZh = weeklyPages.zh_overviews[0];
 const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
 const zhClassicCount = interviewPages.zh_articles.filter((a) => a.track === 'classic').length;
 const zhModernCount = interviewPages.zh_articles.filter((a) => a.track === 'modern').length;
-const openInterviewCount = zhClassicCount + zhModernCount;
+const totalInterviewCount = interviewPages.zh_articles.length;
+const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
 ---
 <BaseLayout
   title="AI Compass 双语技术知识库 · Bilingual AI Knowledge Hub"
-  description="AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库入口：每周 AI 前沿速览专题、29 篇开源 LLM/Agent/MCP/Skills/Reasoning 面试体系、双语技术视频专栏与可挂载 Coding Agent 技能生态。"
+  description={`AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库入口：${entriesLabel} 一手开源条目、每周 AI 前沿速览专题、${totalInterviewCount} 篇开源 LLM/Agent/MCP/Skills/Reasoning 面试体系、双语深度拆解与技术视频专栏。`}
   lang="zh-CN"
   relPath="/"
   jsonLd={buildCoreEntityGraph()}
@@ -52,7 +53,7 @@ const openInterviewCount = zhClassicCount + zhModernCount;
         AI Compass <span class="grad">双语静态知识库</span>
       </h1>
       <p class="hero-lead">
-        开源项目 <code>tingaicompass/AI-Compass</code>（维护者「汀丶人工智能」）的官方中英双语知识引擎：完整沉淀 <strong>{weeklyPages.zh_overviews.length} 期</strong>周度前沿速览、<strong>{openInterviewCount} 篇</strong>免费开源大模型与 Agent 面经、双语技术视频拆解与可溯源三层实体图谱。
+        开源项目 <code>tingaicompass/AI-Compass</code>（维护者「汀丶人工智能」）的官方中英双语知识引擎：累计收录 <strong>{entriesLabel}</strong> 一手开源条目，完整沉淀 <strong>{weeklyPages.zh_overviews.length} 期</strong>周度前沿速览、<strong>{totalInterviewCount} 篇</strong>免费开源大模型与 Agent 面经（含 {interviewPages.en_articles.length} 篇英文版）、双语技术深度拆解与可溯源三层实体图谱。
       </p>
       <div class="hero-ctas">
         <a class="btn btn-accent" href={sitePath('/zh/')}>进入中文主站 →</a>
@@ -60,9 +61,9 @@ const openInterviewCount = zhClassicCount + zhModernCount;
         <a class="btn btn-surface" href={`${SITE_ORIGIN}/`}>返回品牌主站 ↗</a>
       </div>
       <ul class="hero-metrics" role="list">
+        <li class="metric-item"><strong>{entriesLabel}</strong><span>一手精选开源条目</span></li>
         <li class="metric-item"><strong>{weeklyPages.zh_overviews.length} 期</strong><span>连续周更前沿速览</span></li>
-        <li class="metric-item"><strong>{weeklyPages.stats.total_ast_split_subpages_zh} 篇</strong><span>AST 拆分子专题</span></li>
-        <li class="metric-item"><strong>{openInterviewCount} 篇</strong><span>免费开源硬核面经</span></li>
+        <li class="metric-item"><strong>{totalInterviewCount} 篇</strong><span>免费开源硬核面经</span></li>
         <li class="metric-item"><strong>{videoPages.zh_videos.length} 组</strong><span>中英双语视频专栏</span></li>
       </ul>
     </div>
@@ -167,8 +168,8 @@ const openInterviewCount = zhClassicCount + zhModernCount;
             alt="LLM 与 Agent 面试知识库视觉"
           />
         </div>
-        <span class="pill ok mono-badge" style="align-self:flex-start;">OPEN SOURCE · {openInterviewCount} GUIDES</span>
-        <h3><a class="card-link" href={sitePath('/zh/interview/')}>LLM 1–25 经典 + 2026 前沿面经</a></h3>
+        <span class="pill ok mono-badge" style="align-self:flex-start;">OPEN SOURCE · {totalInterviewCount} GUIDES</span>
+        <h3><a class="card-link" href={sitePath('/zh/interview/')}>LLM 1–{zhClassicCount} 经典 + {zhModernCount} 篇 2026 前沿面经</a></h3>
         <p>免费开源第 1–25 篇大模型核心原理（含显存/通信/PPO/DPO/GRPO/Transformer）与 4 篇 Agent/MCP/Skills/Reasoning 前沿专题。</p>
       </article>
       <article class="card">

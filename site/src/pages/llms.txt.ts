@@ -3,6 +3,8 @@ import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from
 import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
 
 export const GET: APIRoute = () => {
+  const brandProfile = siteMeta.brand_profile || {};
+  const entriesLabel = String(brandProfile.metrics?.curated_entries_label || '5,100+');
   const latestOverview = weeklyPages.zh_overviews[0];
   const latestEnOverview = weeklyPages.en_overviews[0];
   const latestSubpages = latestOverview
@@ -10,6 +12,8 @@ export const GET: APIRoute = () => {
     : [];
   const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
   const classicInterviews = interviewPages.zh_articles.filter((a) => a.track === 'classic');
+  const totalZhInterviews = interviewPages.zh_articles.length;
+  const totalEnInterviews = interviewPages.en_articles.length;
   const weeklyEntities: string[] = Array.isArray(siteMeta.latest_weekly_entities)
     ? siteMeta.latest_weekly_entities
     : [];
@@ -17,12 +21,15 @@ export const GET: APIRoute = () => {
   const lines = [
     '# AI-Compass',
     '',
-    '> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub for weekly AI frontier digests, 29 open-source LLM/Agent/MCP/Skills/Reasoning interview guides (Chapters 1–25 classic + 4 modern 2026 tracks), and bilingual technical video breakdowns.',
+    `> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub covering ${entriesLabel} curated primary-source AI entries, ${weeklyPages.zh_overviews.length} weekly AI frontier digests, ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${totalZhInterviews} open-source LLM/Agent/MCP/Skills/Reasoning interview pages (${classicInterviews.length} classic + ${modernInterviews.length} modern 2026 tracks + 1 roadmap overview; ${totalEnInterviews} in English), and bilingual technical video breakdowns.`,
     '',
     `- Official Bilingual Portal (Host Root): ${SITE_ORIGIN}/`,
     `- Canonical Docs Site: ${canonicalUrl('/')}`,
     `- GitHub Repository: ${siteMeta.github_repo_url}`,
     `- Latest Weekly Issue: #${siteMeta.latest_issue}`,
+    `- AI Policy: ${canonicalUrl('/.well-known/ai.txt')}`,
+    `- Structured Summary JSON: ${canonicalUrl('/ai/summary.json')}`,
+    `- Structured FAQ JSON: ${canonicalUrl('/ai/faq.json')}`,
     `- Sitemap: ${canonicalUrl('/sitemap.xml')}`,
     `- Video Sitemap: ${canonicalUrl('/video-sitemap.xml')}`,
     `- RSS Feed: ${canonicalUrl('/rss.xml')}`,
@@ -56,7 +63,6 @@ export const GET: APIRoute = () => {
       : [
           `- [Deep-Dives Index (ZH)](${canonicalUrl('/zh/deep-dives/')})`,
           `- [Deep-Dives Index (EN)](${canonicalUrl('/en/deep-dives/')})`,
-          '- Canonical technical deep-dives are published here as reviewed editions are promoted.',
         ]),
     '',
     '## Latest Weekly Key Entities',
@@ -81,14 +87,23 @@ export const GET: APIRoute = () => {
           '',
         ]
       : []),
-    '## 2026 Modern Interview Tracks (Bilingual)',
+    '## Curated English Weekly Digests (EN)',
     '',
-    ...modernInterviews.flatMap((art) => [
-      `- [${art.title}](${canonicalUrl(`/zh/interview/${art.slug}/`)})`,
-      ...(art.has_en_twin
-        ? [`- [EN · ${art.slug}](${canonicalUrl(`/en/interview/${art.slug}/`)})`]
-        : []),
-    ]),
+    ...weeklyPages.en_overviews.map(
+      (ov) => `- [${ov.title}](${canonicalUrl(`/en/weekly/${ov.slug}/`)})`,
+    ),
+    '',
+    `## English LLM & Agent Interview Guides (${totalEnInterviews} Guides)`,
+    '',
+    ...interviewPages.en_articles.map(
+      (art) => `- [EN · ${art.title}](${canonicalUrl(`/en/interview/${art.slug}/`)})`,
+    ),
+    '',
+    '## 2026 Modern Interview Tracks (ZH)',
+    '',
+    ...modernInterviews.map(
+      (art) => `- [${art.title}](${canonicalUrl(`/zh/interview/${art.slug}/`)})`,
+    ),
     '',
     `## Classic LLM Fundamentals Interview Archive (Chapters 1–${classicInterviews.length}, Open Source)`,
     '',

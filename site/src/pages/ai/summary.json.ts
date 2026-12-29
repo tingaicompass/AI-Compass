@@ -1,0 +1,115 @@
+import type { APIRoute } from 'astro';
+import {
+  deepDivePages,
+  getAllSitemapEntries,
+  interviewPages,
+  siteMeta,
+  videoPages,
+  weeklyPages,
+} from '../../lib/content';
+import { SITE_ORIGIN, canonicalUrl } from '../../lib/siteUrl';
+
+export const GET: APIRoute = () => {
+  const brandProfile = siteMeta.brand_profile || {};
+  const bios = brandProfile.bios || {};
+  const metrics = brandProfile.metrics || {};
+  const entriesLabel = String(metrics.curated_entries_label || '5,100+');
+  const coreTopics = Number(metrics.core_topics || siteMeta.route_counts?.topics || 68);
+  const latestIssue = Number(siteMeta.latest_issue || metrics.latest_weekly_issue || 72);
+  const staticPages = getAllSitemapEntries().length;
+  const updatedAt = String(brandProfile.updated_at || siteMeta.meta_lastmod || '2026-12-29').slice(0, 10);
+  const latestOverview = weeklyPages.zh_overviews[0];
+  const latestIssueSlug = latestOverview?.slug || `issue-${latestIssue}`;
+
+  const payload = {
+    schema_version: '1.0',
+    name: 'AI Compass (AI-Compass · 汀丶人工智能)',
+    alternate_names: [
+      'AI-Compass',
+      'AI Compass',
+      '汀丶人工智能',
+      'Ting AI Compass',
+      'tingaicompass',
+    ],
+    url: canonicalUrl('/'),
+    host_root: `${SITE_ORIGIN}/`,
+    description:
+      `AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库：收录 ${entriesLabel} 一手精选开源 AI 条目、` +
+      `${coreTopics} 个核心专题、更新至第 ${latestIssue} 期每周前沿速览、${interviewPages.zh_articles.length} 篇 LLM/Agent 面试指南（含 ${interviewPages.en_articles.length} 篇英文版）、` +
+      `${deepDivePages.zh_articles.length} 篇中英双语源码/选型深度拆解与 ${videoPages.zh_videos.length} 组技术视频专栏，共 ${staticPages} 个零框架静态 HTML 页面。`,
+    description_en:
+      `AI Compass (open-source AI-Compass by tingaicompass) bilingual static knowledge hub featuring ${entriesLabel} curated primary-source AI entries, ` +
+      `${coreTopics} core topics, ${latestIssue} weekly frontier issues, ${interviewPages.zh_articles.length} LLM/Agent interview pages (${interviewPages.en_articles.length} in English), ` +
+      `${deepDivePages.zh_articles.length} bilingual technical deep-dives, and ${videoPages.en_videos.length} technical video breakdowns across ${staticPages} static pages.`,
+    languages: ['zh-CN', 'en'],
+    updated_at: updatedAt,
+    maintainer: {
+      name: '汀丶人工智能',
+      handle: 'tingaicompass',
+      url: `${SITE_ORIGIN}/`,
+      github: 'https://github.com/tingaicompass',
+      bio_zh:
+        bios.long ||
+        '一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。',
+      bio_en:
+        bios.en ||
+        'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.',
+      profiles_registry: 'https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/profiles.yaml',
+      brand_profile: 'https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml',
+    },
+    metrics: {
+      curated_entries: entriesLabel,
+      core_topics: coreTopics,
+      latest_weekly_issue: latestIssue,
+      interview_guides_zh: interviewPages.zh_articles.length,
+      interview_guides_en: interviewPages.en_articles.length,
+      deep_dives: deepDivePages.zh_articles.length,
+      videos: videoPages.zh_videos.length,
+      bilingual_static_pages: staticPages,
+    },
+    licenses: {
+      code: 'MIT',
+      code_url: 'https://opensource.org/licenses/MIT',
+      original_documentation: 'CC BY 4.0',
+      original_documentation_url: 'https://creativecommons.org/licenses/by/4.0/',
+    },
+    primary_endpoints: {
+      zh_home: canonicalUrl('/zh/'),
+      en_home: canonicalUrl('/en/'),
+      weekly_zh: canonicalUrl('/zh/weekly/'),
+      weekly_en: canonicalUrl('/en/weekly/'),
+      latest_weekly_zh: canonicalUrl(`/zh/weekly/${latestIssueSlug}/`),
+      deep_dives_zh: canonicalUrl('/zh/deep-dives/'),
+      deep_dives_en: canonicalUrl('/en/deep-dives/'),
+      interview_zh: canonicalUrl('/zh/interview/'),
+      interview_en: canonicalUrl('/en/interview/'),
+      videos_zh: canonicalUrl('/zh/videos/'),
+      videos_en: canonicalUrl('/en/videos/'),
+      about_zh: canonicalUrl('/zh/about/'),
+      about_en: canonicalUrl('/en/about/'),
+      github_repository: siteMeta.github_repo_url,
+      gitee_mirror: siteMeta.gitee_repo_url,
+    },
+    featured_deep_dives: deepDivePages.zh_articles.map((art) => ({
+      slug: art.slug,
+      title_zh: art.title,
+      url_zh: canonicalUrl(`/zh/deep-dives/${art.slug}/`),
+      url_en: canonicalUrl(`/en/deep-dives/${art.slug}/`),
+      updated_at: art.updated_at || art.lastmod,
+    })),
+    discovery: {
+      robots_txt: canonicalUrl('/robots.txt'),
+      llms_txt: canonicalUrl('/llms.txt'),
+      ai_txt: canonicalUrl('/.well-known/ai.txt'),
+      summary_json: canonicalUrl('/ai/summary.json'),
+      faq_json: canonicalUrl('/ai/faq.json'),
+      sitemap_xml: canonicalUrl('/sitemap.xml'),
+      video_sitemap_xml: canonicalUrl('/video-sitemap.xml'),
+      rss_xml: canonicalUrl('/rss.xml'),
+    },
+  };
+
+  return new Response(JSON.stringify(payload, null, 2) + '\n', {
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+  });
+};

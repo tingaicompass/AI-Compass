@@ -1,6 +1,250 @@
 {
   "zh_articles": [
     {
+      "slug": "qdrant-vs-milvus-vs-pgvector",
+      "episode_id": "2026W53-04-qdrant-vs-milvus-vs-pgvector",
+      "locale": "zh-CN",
+      "title": "Qdrant vs Milvus vs pgvector 2026 生产选型基准：过滤性能、成本拓扑与迁移边界",
+      "summary": "面向 2026 生产环境的三大主流向量数据库硬核横评：拆清 1M/10M/100M 向量 FP32/SQ8/BQ 内存账本、高选择性元数据过滤与混合检索权衡、三种部署拓扑与四条避坑反模式。",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-29",
+      "lastmod": "2026-12-29T06:21:22Z",
+      "entities": [
+        "Qdrant",
+        "Milvus",
+        "pgvector",
+        "pgvectorscale",
+        "Vector Database",
+        "HNSW",
+        "DiskANN",
+        "向量数据库"
+      ],
+      "key_takeaways": [
+        "分规模务实选型：< 200 万向量且强依赖 Postgres ACID 事务直选 pgvector（可叠 pgvectorscale）；100 万–5,000 万且高过滤/混合检索密集、追求低运维首选 Qdrant；5,000 万–10 亿+ 需存算分离与独立扩缩容选 Milvus；",
+        "内存才是第一成本瓶颈：1,000 万条 1536 维 FP32 + HNSW 约占 ~81GB RAM，开启 SQ8 标量量化可压至 ~23GB（Recall 损失 < 1%），二值量化 BQ + NVMe 磁盘重算可将常驻内存压至 ~4GB；",
+        "拒绝只看无过滤峰值 QPS：企业多租户场景必须压测 1% / 10% / 50% 过滤选择率 + 边写边查的 P99 延迟与 Recall@10 帕累托前沿；",
+        "多租户切忌每用户建独立 Collection，应采用共享集合 + 租户键索引（Qdrant is_tenant=true / Milvus Partition Key），并把向量库视为可蓝绿重建的派生索引层。"
+      ],
+      "faq": [
+        {
+          "question": "2026 年做中小规模企业知识库（200 万条向量以内），选 pgvector 还是直接上 Qdrant 或 Milvus？",
+          "answer": "如果团队生产环境已深度使用 PostgreSQL，且强依赖业务表与向量索引的 ACID 同事务一致性，200 万向量以内直接用 pgvector 0.8+（开启 halfvec 与 hnsw.iterative_scan）运维成本最低；如果团队没有历史 Postgres 包袱，或需要原生 Dense+Sparse 混合检索与复杂多租户过滤，单节点或 3 节点 Qdrant 的过滤性能与内存效率更优，无需在早期引入分布式 Milvus 集群。"
+        },
+        {
+          "question": "1,000 万条 1536 维向量大约需要多少内存？如何把硬件成本降下来？",
+          "answer": "原始 FP32 向量单条占 6 KB，叠加 HNSW 图边与元数据（按 1.35x 估算）1,000 万条约需 ~81 GB RAM。开启 SQ8（INT8 标量量化）可将常驻内存压缩至 ~23 GB 且召回率损失通常小于 1%；若底层配备高 IOPS NVMe SSD，可进一步采用二值量化（BQ）配合 3x–4x 过采样磁盘原向量重算，将常驻内存压至 ~4 GB 级别。"
+        },
+        {
+          "question": "多租户 SaaS 平台应该为每个租户建独立 Collection，还是共享一个 Collection 加租户过滤？",
+          "answer": "强烈建议共享 Collection 并对 tenant_id 建立专用租户索引（Qdrant 开启 is_tenant=true 构建局部子图，Milvus 配置 Partition Key 物理分桶），仅对体量极大的头部 VIP 租户单独分集合。为成千上万中小租户各自建独立 Collection 会导致元数据膨胀、文件句柄耗尽与内存碎片化。"
+        },
+        {
+          "question": "为什么官网基准跑分很高的向量库，一到企业生产环境做带过滤查询就超时或结果变少？",
+          "answer": "当过滤条件选择率极低（如仅 1% 文档符合权限或时间范围）时，普通 HNSW 图遍历会在不满足条件的邻居中陷入死胡同，导致返回不足或退化为全量暴力扫描。选型前务必使用真实业务过滤比例（1% / 10% / 50%）与并发写入负载压测 P99 延迟与 Recall@10。"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Qdrant Documentation: Indexing, Filtering, Quantization & Multi-Tenancy",
+          "url": "https://qdrant.tech/documentation/"
+        },
+        {
+          "label": "Milvus Documentation: Architecture, Indexes, Partition Key & Hybrid Search",
+          "url": "https://milvus.io/docs"
+        },
+        {
+          "label": "pgvector Official Repository (HNSW, halfvec, iterative scans)",
+          "url": "https://github.com/pgvector/pgvector"
+        },
+        {
+          "label": "pgvectorscale Official Repository (StreamingDiskANN & SBQ for PostgreSQL)",
+          "url": "https://github.com/timescale/pgvectorscale"
+        },
+        {
+          "label": "VectorDBBench: Open-Source Vector Database Benchmark Suite",
+          "url": "https://github.com/zilliztech/VectorDBBench"
+        },
+        {
+          "label": "AI-Compass AI Database Topic Hub (8.1 AI数据库)",
+          "url": "https://github.com/tingaicompass/AI-Compass/blob/main/8.1%20AI%E6%95%B0%E6%8D%AE%E5%BA%93/8.AI%E6%95%B0%E6%8D%AE%E5%BA%93.md"
+        }
+      ],
+      "platform_links": [],
+      "toc": [
+        {
+          "id": "sec-1-2026",
+          "level": 2,
+          "text": "1. 2026 核心维度选型对比矩阵"
+        },
+        {
+          "id": "sec-2-1536",
+          "level": 2,
+          "text": "2. 显存与内存成本精算账本（1536 维为例）"
+        },
+        {
+          "id": "sec-3",
+          "level": 2,
+          "text": "3. 过滤性能与混合检索的关键差异"
+        },
+        {
+          "id": "sec-4",
+          "level": 2,
+          "text": "4. 三种典型生产部署拓扑"
+        },
+        {
+          "id": "a-postgresql-first-200",
+          "level": 3,
+          "text": "拓扑 A：PostgreSQL-First 一体化栈（< 200 万向量）"
+        },
+        {
+          "id": "b-filter-heavy-agent-100-5-000",
+          "level": 3,
+          "text": "拓扑 B：Filter-Heavy 混合检索与 Agent 记忆中枢（100 万 – 5,000 万向量）"
+        },
+        {
+          "id": "c-5-000-10",
+          "level": 3,
+          "text": "拓扑 C：超大规模云原生向量底座（5,000 万 – 10 亿+ 向量）"
+        },
+        {
+          "id": "sec-5-4",
+          "level": 2,
+          "text": "5. 迁移边界与 4 个常见选型反模式"
+        }
+      ],
+      "body_html": "<p><strong>核心结论</strong>：2026 年生产级向量检索选型已经告别「只比纯向量 ANN 跑分」的阶段，真正决定成败的是<strong>高选择性元数据过滤性能、混合检索（Dense + Sparse）原生能力、量化显存账本与团队运维带宽</strong>。一句话选型口诀：<strong>数据量 &lt; 200 万且强依赖 PostgreSQL ACID 事务，直接用 <code>pgvector</code>（配合 <code>pgvectorscale</code>）；100 万–5,000 万且多租户过滤/混合检索密集、追求低运维与高性价比，优先选 <code>Qdrant</code>；5,000 万–数十亿级超大规模、需要存算分离与独立扩缩容集群，选择 <code>Milvus</code></strong>。</p>\n<blockquote><p><strong>说明</strong>：本文替代早期第三方云博客已失效的历史选型旧文，所有架构特性与配置口径均直接核对三方官方 2026 文档、开源仓库源码与公开基准方法论，并完整列出选型边界与反模式。</p></blockquote>\n<h2 id=\"sec-1-2026\">1. 2026 核心维度选型对比矩阵</h2>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"数据表\"><table><thead><tr><th>评估维度</th><th><strong>pgvector (+ pgvectorscale)</strong></th><th><strong>Qdrant</strong></th><th><strong>Milvus</strong></th></tr></thead><tbody><tr><td><strong>实现语言与运行形态</strong></td><td>C / Rust 扩展，内嵌 PostgreSQL 单体或主从实例</td><td>Rust 单二进制 / 分布式 Raft 集群（低内存占用、无 GC 抖动）</td><td>Go + C++（Knowhere），支持 Lite / Standalone / 分布式 K8s 存算分离</td></tr><tr><td><strong>核心索引能力</strong></td><td>IVFFlat、HNSW；叠加 <code>pgvectorscale</code> 支持 StreamingDiskANN</td><td>Filterable HNSW（支持 Payload 图边补全）、mmap 磁盘映射</td><td>HNSW、IVF_FLAT/PQ/SQ8、DiskANN、SCANN、GPU CAGRA</td></tr><tr><td><strong>元数据过滤（高选择性 1%–20%）</strong></td><td>依赖 PG 规划器 + <code>hnsw.iterative_scan</code>（pgvector 0.8+ 显著改善，但超大规模混合过滤仍弱于专用引擎）</td><td><strong>强项</strong>：Filterable HNSW + 丰富 Payload 索引（Keyword/Int/Range/Geo/Full-Text），过滤与图遍历深度融合</td><td>成熟标量倒排/位图索引 + Partition Key / 过滤下推，大规模多租户分区表现稳健</td></tr><tr><td><strong>混合检索（Dense + Sparse）</strong></td><td>需结合 PG <code>tsvector</code> / <code>pg_search</code>（BM25）手动 RRF 融合</td><td><strong>原生支持</strong> Named Vectors + Sparse Vectors（BM25/SPLADE/MiniCOIL）+ 内置 RRF/DBSF 融合</td><td><strong>原生支持</strong> Multi-Vector + 内置 BM25 全文稀疏向量 + RRF/Weighted Reranker</td></tr><tr><td><strong>内存压缩与量化</strong></td><td><code>halfvec</code>（FP16）、<code>bit</code>（二值量化）；<code>pgvectorscale</code> 支持 SBQ</td><td>原生标量量化（SQ8，省 ~4x）、二值量化（BQ，省 ~32x）、乘积量化（PQ）+ 磁盘回查重算</td><td>SQ8 / PQ / BQ / FP16 / BF16 及磁盘型 DiskANN，按集合/字段灵活配置</td></tr><tr><td><strong>多租户与 ACID 事务</strong></td><td><strong>最强 ACID 事务与 JOIN</strong>；向量与业务表零双写同步开销</td><td>单集合 <code>tenant_id</code> Payload 索引 + <code>is_tenant=true</code> 局部化磁盘/内存布局（适合万级租户）</td><td>Partition Key / Database / Collection 多层隔离，适合大规模租户分片</td></tr><tr><td><strong>运维复杂度（1–5 越低越省心）</strong></td><td><strong>1 / 5</strong>（复用既有 PostgreSQL 备份、监控与连接池）</td><td><strong>2 / 5</strong>（单二进制或轻量 3 节点集群，无外部对象存储强依赖）</td><td><strong>4 / 5</strong>（分布式模式需维护 etcd + MinIO/S3 + Pulsar/Woodpecker + 多类 Node）</td></tr><tr><td><strong>推荐甜点规模</strong></td><td><strong>&lt; 200 万向量</strong>（配 <code>pgvectorscale</code> 可探至 1,000 万级）</td><td><strong>100 万 – 5,000 万向量</strong>（过滤密集 / 混合检索 / 多租户 SaaS）</td><td><strong>5,000 万 – 10 亿+ 向量</strong>（超大规模高吞吐 / GPU 加速 / 存算分离）</td></tr></tbody></table></div>\n<h2 id=\"sec-2-1536\">2. 显存与内存成本精算账本（1536 维为例）</h2>\n<p>在生产上，向量库最常爆掉的不是 CPU，而是 <strong>RAM 账单</strong>。以最常见的 <code>1536</code> 维稠密向量为例，单条原始 FP32 向量体积为 <code>1536 × 4 Bytes = 6,144 Bytes ≈ 6 KB</code>。叠加 HNSW 图边开销（<code>M=16</code> 时每条约增 15%–25% 内存与 ID/Payload 开销，工程估算按 <strong>1.35x</strong> 安全系数）：</p>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"数据表\"><table><thead><tr><th>向量规模（1536 维）</th><th>原始 FP32 + HNSW 内存估算</th><th>SQ8（INT8 标量量化）估算</th><th>二值量化 BQ（+ 磁盘 FP32 重算）内存估算</th><th>典型单机/集群选型建议</th></tr></thead><tbody><tr><td><strong>100 万条（1M）</strong></td><td>~8.1 GB</td><td>~2.3 GB</td><td>~0.4 GB（索引常驻内存）</td><td>单机 16GB RAM：<code>pgvector</code> 或单节点 <code>Qdrant</code> 轻松扛住</td></tr><tr><td><strong>1,000 万条（10M）</strong></td><td>~81 GB</td><td>~23 GB</td><td>~4 GB（+ NVMe SSD 存原向量）</td><td><code>Qdrant</code>（SQ8/BQ + mmap，32–64GB RAM）或 <code>pgvectorscale</code></td></tr><tr><td><strong>1 亿条（100M）</strong></td><td>~810 GB</td><td>~230 GB</td><td>~40 GB（+ 高 IOPS NVMe / DiskANN）</td><td><code>Milvus</code> 分布式集群（DiskANN/SQ8）或 <code>Qdrant</code> 多分片集群</td></tr></tbody></table></div>\n<blockquote><p><strong>关键优化实操</strong>： - 对高维归一化向量（如 OpenAI <code>text-embedding-3-large</code>、Cohere Embed、BGE/Qwen3 Embedding 1024+ 维），开启 <strong>SQ8（标量量化）</strong> 通常可省下 <strong>~70% 内存</strong>，Recall@10 损失可控在 1% 以内； - 开启 <strong>二值量化（BQ）+ 过采样 3x–4x + 磁盘原向量重算（Rescore）</strong> 可将常驻内存压低一个数量级，但要求底层磁盘具备足够随机读 IOPS（推荐本地 NVMe SSD，避免高延迟网络盘）。</p></blockquote>\n<h2 id=\"sec-3\">3. 过滤性能与混合检索的关键差异</h2>\n<p>在真实企业 RAG 与 Agent 记忆系统（如按 <code>tenant_id</code>、<code>project_id</code>、<code>updated_at &gt;= T</code> 与 ACL 角色过滤）中，纯无过滤 QPS 跑分几乎没有参考价值：</p>\n<ol><li><strong>为什么普通 HNSW 遇到 1% 选择性过滤会“召回崩塌”？</strong></li></ol>\n<ul><li>当满足过滤条件的文档只占全库 1% 时，在全局 HNSW 图上做前向漫游很容易陷入不满足条件的邻居死胡同，要么返回条数不足（under-fill），要么被迫退化为全表暴力扫描导致 P99 飙升至秒级。</li></ul>\n<ol><li><strong>三者如何化解过滤难题</strong>：</li></ol>\n<ul><li><strong>Qdrant</strong>：为 <code>is_tenant: true</code> 的租户字段建立局部 HNSW 子图，并在构建图时针对 Payload 索引补加连通边，同时在过滤率极低时自动切换有序/精确扫描；Rust 原生实现避免了 JVM/Go GC 长尾毛刺。</li><li><strong>Milvus</strong>：推荐对多租户高频隔离字段启用 <strong>Partition Key</strong>（物理哈希分桶），结合标量倒排索引与迭代过滤器；在千万至十亿级并发读场景下，可通过独立扩充 QueryNode 水平扩展 QPS。</li><li><strong>pgvector（0.8+）</strong>：引入 <code>hnsw.iterative_scan = relaxed_order / strict_order</code>，解决了早期版本 <code>LIMIT 10</code> 因后置过滤只吐出 2 条结果的老大难问题；但当表膨胀至千万级且并发写入密集时，PostgreSQL 的 VACUUM、WAL 与共享缓存竞争会成为瓶颈。</li></ul>\n<h2 id=\"sec-4\">4. 三种典型生产部署拓扑</h2>\n<h3 id=\"a-postgresql-first-200\">拓扑 A：PostgreSQL-First 一体化栈（&lt; 200 万向量）</h3>\n<ul><li><strong>适用团队</strong>：已有生产 PostgreSQL，希望零新增运维组件、强要求业务数据与向量索引在同一事务内提交/回滚。</li><li><strong>推荐配置</strong>：PostgreSQL 16/17 + <code>pgvector 0.8+</code>（启用 <code>halfvec</code> 省一半空间 + <code>hnsw.iterative_scan</code>）；若向量接近 500 万–1,000 万，叠加开源 <code>pgvectorscale</code>（StreamingDiskANN + SBQ）。</li></ul>\n<h3 id=\"b-filter-heavy-agent-100-5-000\">拓扑 B：Filter-Heavy 混合检索与 Agent 记忆中枢（100 万 – 5,000 万向量）</h3>\n<ul><li><strong>适用团队</strong>：多租户 SaaS 知识库、Coding Agent / 企业 Agent 长期记忆服务，高频使用「稠密 + 稀疏混合检索 + 复杂 JSON Payload 过滤」，追求极简运维与低内存成本。</li><li><strong>推荐配置</strong>：<code>Qdrant</code>（生产推荐 3 节点集群 + 分片副本，单集合开启 <code>tenant_id</code> 的 <code>is_tenant=true</code> Payload 索引 + SQ8 量化 + <code>on_disk: true</code> mmap 策略，配合 NVMe SSD）。</li></ul>\n<h3 id=\"c-5-000-10\">拓扑 C：超大规模云原生向量底座（5,000 万 – 10 亿+ 向量）</h3>\n<ul><li><strong>适用团队</strong>：具备 K8s 平台运维能力的大型搜索、推荐、多模态素材库或超大规模知识图谱，需读写分离、独立弹性扩缩容及可选 GPU 加速建索引。</li><li><strong>推荐配置</strong>：<code>Milvus</code> 分布式集群（K8s Operator 管理，S3/OSS 对象存储持久化段文件，冷热分层结合 DiskANN 与 SQ8，高频隔离维使用 Partition Key）。</li></ul>\n<h2 id=\"sec-5-4\">5. 迁移边界与 4 个常见选型反模式</h2>\n<ol><li><strong>反模式 1：不到 10 万条文档就硬上分布式 Milvus 集群</strong></li></ol>\n<ul><li>运维成本（etcd + 对象存储 + 消息队列 + 监控告警）远超业务收益；中小规模优先用 <code>pgvector</code> 或单机 <code>Qdrant</code> / <code>Milvus Standalone</code>，等数据量或 QPS 触发清晰阈值再平滑迁移。</li></ul>\n<ol><li><strong>反模式 2：多租户场景为每个用户建一个独立 Collection</strong></li></ol>\n<ul><li>无论 Qdrant 还是 Milvus，创建数万个微小 Collection 都会导致元数据膨胀、文件句柄耗尽与内存碎片；正确做法是<strong>共享 Collection + 租户字段索引（Qdrant <code>is_tenant=true</code> / Milvus Partition Key）</strong>，仅对超大 VIP 客户独立分集合。</li></ul>\n<ol><li><strong>反模式 3：不压测“边写边查 + 高过滤”直接看官网峰值 QPS</strong></li></ol>\n<ul><li>向量检索基准必须覆盖真实写入速率（upsert/delete 带来的段合并与 tombstone 清理）、1% / 10% / 50% 三档过滤选择率，以及 P99 延迟与 Recall@10 的帕累托前沿。</li></ul>\n<ol><li><strong>反模式 4：跳过 Embedding 模型解耦与重建策略</strong></li></ol>\n<ul><li>Embedding 模型通常 6–12 个月就会迭代升级；上线第一天就把原文与元数据持久化在主数据库/对象存储中，向量库仅视为<strong>可重建的派生索引层</strong>（支持双写蓝绿集合切换，如 <code>docs_v1</code> → <code>docs_v2</code> 别名原子切换）。</li></ul>",
+      "has_full_body": true,
+      "reading_minutes": 7,
+      "related_weekly_issue": 72,
+      "related_weekly_slug": "issue-72",
+      "related_weekly_title": "AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线",
+      "related_weekly_url": "/zh/weekly/issue-72/",
+      "has_en_twin": true,
+      "has_zh_twin": true,
+      "repo_path": "content-meta/deep-dives/qdrant-vs-milvus-vs-pgvector.md",
+      "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/deep-dives/qdrant-vs-milvus-vs-pgvector.md"
+    },
+    {
+      "slug": "agentic-rag-engineering",
+      "episode_id": "2026W53-03-agentic-rag-engineering",
+      "locale": "zh-CN",
+      "title": "Agentic RAG 生产级工程实战指南：从混合检索、重排评测到可控编排边界",
+      "summary": "系统拆解生产级 Agentic RAG 的确定性检索基座与有界编排闭环：涵盖 ACL 前置过滤、Dense+BM25+RRF 混合召回、Cross-Encoder 重排评测对照表、可运行 Python 熔断骨架与五条生产边界。",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-29",
+      "lastmod": "2026-12-29T06:21:22Z",
+      "entities": [
+        "Agentic RAG",
+        "Hybrid Retrieval",
+        "Reciprocal Rank Fusion",
+        "Cross-Encoder Rerank",
+        "RAG",
+        "AI Agent",
+        "检索增强生成",
+        "混合检索"
+      ],
+      "key_takeaways": [
+        "默认确定性快路径、按需触发有界代理循环：70%–85% 简单查询直走单跳「混合召回 + 精排」，仅多跳对比与低置信度纠偏进入最多 2–3 跳的 Agentic 循环；",
+        "从纯 Dense（L2）升级到「Dense + BM25 + RRF + Cross-Encoder 精排（L4）」是性价比最高的跃升，Recall@10 与 MRR@10 同步提升且往往因输入块更精炼反而降低主模型 Token 成本；",
+        "权限与版本标签必须前置下推到索引层（Pre-filtering），严禁全局召回后再在应用层后置过滤，避免有效召回归零与侧信道泄露；",
+        "用确定性精排分数阈值 + 归一化查询去重集合兜底硬熔断，杜绝纯靠 LLM 自评陷入死循环改写，并建立检索/生成解耦的黄金评测集。"
+      ],
+      "faq": [
+        {
+          "question": "生产环境什么时候需要把普通 RAG 升级为 Agentic RAG，什么时候只需要混合检索加精排？",
+          "answer": "单跳事实问答与技术文档检索优先停留在 L4（ACL 前置过滤 + Dense/BM25 混合召回 + RRF + Cross-Encoder 精排），它能用 90–220ms 增量拿到高性价比准确率；只有存在多跳跨源对比、复杂过滤拆解或首轮证据不足需自动改写重查时，才通过前置 Router 将对应流量路由至上限 2–3 跳的 Agentic RAG 循环。"
+        },
+        {
+          "question": "为什么必须把租户 ACL 权限过滤下推到向量检索前置过滤，而不能召回 Top-50 后在应用层过滤？",
+          "answer": "当目标租户仅占全库 1%–5% 文档时，全局召回 Top-50 再后置剔除其他租户记录会导致最终剩余 0–2 条有效结果（召回崩塌），同时不同租户耗时与返回数量差异还可能构成侧信道信息泄露；必须将租户与权限标签建为索引字段并在检索阶段前置过滤。"
+        },
+        {
+          "question": "混合检索中为什么推荐使用 RRF（k=60）融合稠密向量与 BM25，而不是直接加权求和？",
+          "answer": "稠密向量余弦相似度（通常落在 0–1）与 BM25 词法得分（无上界、随文档长度波动）分布完全不同，直接线性加权对语料漂移极其敏感；基于排名倒数的 RRF（1 / (60 + rank)）无需手调归一化尺度，跨领域迁移更稳健，再交由 Cross-Encoder 做语义精排即可。"
+        },
+        {
+          "question": "如何防止 Agentic RAG 陷入无休止的查询改写死循环或把延迟与 Token 账单打爆？",
+          "answer": "实施三道确定性硬护栏：① 代码层写死 max_hops <= 2–3、max_subqueries <= 3 与单跳超时上限；② 维护归一化已查查询集合 seen_queries，改写重复即刻停止；③ 用离线校准过的 Cross-Encoder Top-1 分数阈值作为早停依据，耗尽预算仍无达标证据时触发结构化拒答而非强行编造。"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+          "url": "https://github.com/beir-cellar/beir"
+        },
+        {
+          "label": "RAGAS: Evaluation Framework for Retrieval Augmented Generation",
+          "url": "https://github.com/explodinggradients/ragas"
+        },
+        {
+          "label": "Cormack et al.: Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+          "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"
+        },
+        {
+          "label": "AI-Compass RAG & Workflow Topic Hub (3.1 RAG+workflow)",
+          "url": "https://github.com/tingaicompass/AI-Compass/blob/main/3.1%20RAG%2Bworkflow/3.RAG%2Bworkflow.md"
+        },
+        {
+          "label": "AI-Compass Archived Hybrid RAG Reference Pipeline (11.code/milvus)",
+          "url": "https://github.com/tingaicompass/AI-Compass/tree/main/11.code/milvus"
+        }
+      ],
+      "platform_links": [],
+      "toc": [
+        {
+          "id": "sec-1-naive-rag",
+          "level": 2,
+          "text": "1. 为什么 Naive RAG 在生产环境中必然撞墙？"
+        },
+        {
+          "id": "sec-2-agentic-rag",
+          "level": 2,
+          "text": "2. 生产级 Agentic RAG 架构全链路"
+        },
+        {
+          "id": "section-3",
+          "level": 3,
+          "text": "关键架构设计原则"
+        },
+        {
+          "id": "sec-3-agentic",
+          "level": 2,
+          "text": "3. 混合检索、重排与 Agentic 编排评测对照表"
+        },
+        {
+          "id": "sec-4-rrf-agentic",
+          "level": 2,
+          "text": "4. 核心代码落地：RRF 融合与有界 Agentic 检索循环"
+        },
+        {
+          "id": "section-6",
+          "level": 3,
+          "text": "生产实现细节清单"
+        },
+        {
+          "id": "sec-5",
+          "level": 2,
+          "text": "5. 五条必须守住的生产边界与排障指南"
+        },
+        {
+          "id": "sec-6-agentic-rag",
+          "level": 2,
+          "text": "6. 什么时候不该用 Agentic RAG？"
+        }
+      ],
+      "body_html": "<p><strong>核心结论</strong>：把普通 Naive RAG 升级为 Agentic RAG，核心不是给模型套一个无限循环的 ReAct 外壳，而是用<strong>「确定性检索基座（混合召回 + RRF + 交叉编码器精排）+ 有界代理决策环（意图路由、查询改写、证据充分性校验与早停熔断）」</strong>解决多跳推理、低召回纠偏与复杂过滤问题。在生产线上，凡是单轮混合检索 + 精排就能满足 90%+ 召回的查询，应走确定性快速路径；仅当证据评分不足或任务需要跨源分解时，才进入上限 2–3 跳的 Agentic 检索循环。</p>\n<h2 id=\"sec-1-naive-rag\">1. 为什么 Naive RAG 在生产环境中必然撞墙？</h2>\n<p>典型 Naive RAG 的链路是「固定分块 → 单路稠密向量 Top-K → 拼接 Prompt → 一次生成」。这套原型在 Demo 阶段跑得很快，但进入企业知识库、技术文档和客服工单等真实生产场景后，通常会暴露四类结构性短板：</p>\n<ol><li><strong>词汇精确匹配失效</strong>：报错码（如 <code>ERR_CONNECTION_REFUSED</code>）、接口参数名、型号编号、合同条款号在稠密向量空间中容易被语义近似词稀释，单路 Dense 检索极易漏召回。</li><li><strong>多跳与对比型问题断裂</strong>：例如「对比框架 A 与框架 B 在 100 万向量过滤查询下的内存开销，并结合我们内部的 SLA 给出建议」，单次原始问句无法同时覆盖两个实体的文档块与内部 SLA 规范。</li><li><strong>固定 Top-K 噪声污染（Lost in the Middle）</strong>：召回 15–20 段未精排的文本直接塞进上下文，低相关片段不仅拉高 TTFT 与 Token 账单，还会稀释注意力导致模型编造或忽略关键数字。</li><li><strong>缺少证据门控与拒答机制</strong>：检索结果为空或与问题无关时，Naive RAG 依然强行生成「看似流畅实则幻觉」的回答，缺乏「改写重查 → 仍无证据则显式拒答」的闭环。</li></ol>\n<h2 id=\"sec-2-agentic-rag\">2. 生产级 Agentic RAG 架构全链路</h2>\n<p>生产可落地的 Agentic RAG 必须坚持<strong>「默认走确定性快路径，按需触发有界代理循环」</strong>的分层架构：</p>\n<pre><code class=\"language-text\">用户查询 (Query + Tenant ACL Context)\n  │\n  ▼\n[1. 意图路由与查询改写 Router / Query Planner]\n  ├── 简单事实/单跳查询 ──▶ 直接进入单轮混合检索快路径（1 跳，低延迟）\n  ├── 多跳/对比/聚合查询 ──▶ 拆解为 2–3 个并行子查询（Sub-queries）\n  └── 强过滤/结构化查询 ──▶ 抽取元数据过滤条件（时间范围、版本号、租户权限）\n  │\n  ▼\n[2. 权限前置过滤 + 双路混合召回 Hybrid Recall (Pre-filtered)]\n  ├── 稠密向量检索 (Dense ANN, Top-50)\n  └── 稀疏/词法检索 (BM25 / SPLADE, Top-50)\n  │\n  ▼\n[3. 倒数排名融合 RRF + 交叉编码器精排 Cross-Encoder Rerank]\n  └── 压缩至 Top-5~8 高置信证据块（附文档 ID、页码/行号、版本时间戳）\n  │\n  ▼\n[4. 证据充分性校验 Evidence Grader (有界循环门控)]\n  ├── 证据充分 (score &gt;= threshold) ──▶ 进入 [5. 带引用生成 + 忠实度校验]\n  ├── 证据不足且 hop &lt; MAX_HOPS (&lt;= 2) ──▶ 查询改写 / 放宽过滤 / 切换数据源重查\n  └── 达到预算上限仍无可靠证据 ──▶ 触发结构化拒答（说明已检索范围与缺失信息）\n  │\n  ▼\n[5. 严格溯源生成 Grounded Synthesis]\n  └── 强制句级引用标注 [doc_id#chunk] + 可选轻量 NLI 幻觉复核 + 全链路 Trace 落盘</code></pre>\n<h3 id=\"section-3\">关键架构设计原则</h3>\n<ul><li><strong>ACL 权限必须前置过滤（Pre-filtering）</strong>：租户隔离、部门权限与密级标签必须在向量/倒排索引检索阶段下推过滤，严禁先召回全局 Top-50 再在应用层后置过滤（否则会导致有效召回骤降至 0 条甚至通过侧信道泄露信息）。</li><li><strong>分块策略与上下文还原解耦</strong>：索引时采用小粒度（如 256–400 tokens，保留标题层级路径作为前缀），精排命中后向父节点扩展（Small-to-Big / Parent Document Retrieval），兼顾检索精度与生成所需的完整上下文。</li><li><strong>元数据索引与文档版本化</strong>：技术文档与政策库必须写入 <code>effective_date</code>、<code>doc_version</code> 与 <code>is_deprecated</code>，避免历史废弃文档凭更高语义相似度盖过最新版规范。</li></ul>\n<h2 id=\"sec-3-agentic\">3. 混合检索、重排与 Agentic 编排评测对照表</h2>\n<p>以下对照基于公开 RAG 评测方法论（BEIR / RAGAS 评测范式与常见企业技术文档库 500 题黄金评测集典型区间，使用 1024–1536 维 Embedding + BM25 + 轻量交叉编码器重排，具体数值会随语料分布、切分策略与硬件波动，选型时务必在自有黄金集上复测）：</p>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"数据表\"><table><thead><tr><th>检索与编排层级</th><th>典型 Recall@10</th><th>典型 MRR@10 / NDCG@10</th><th>端到端 P95 延迟增量</th><th>相对 Token 成本</th><th>最适用的生产场景</th></tr></thead><tbody><tr><td><strong>L1 · 纯 BM25 词法检索</strong></td><td>0.62 – 0.72</td><td>0.48 – 0.58</td><td>10 – 25 ms</td><td>1.0x</td><td>错误码、API 名称、法条编号精确匹配</td></tr><tr><td><strong>L2 · 单路 Dense 向量检索</strong></td><td>0.68 – 0.78</td><td>0.54 – 0.65</td><td>15 – 40 ms</td><td>1.0x</td><td>泛语义问答、口语化描述查询</td></tr><tr><td><strong>L3 · Dense + BM25 + RRF 混合召回</strong></td><td>0.80 – 0.88</td><td>0.66 – 0.75</td><td>25 – 60 ms</td><td>1.0x</td><td>通用企业知识库最低生产基线</td></tr><tr><td><strong>L4 · 混合召回 + Cross-Encoder 精排</strong></td><td>0.84 – 0.92</td><td>0.76 – 0.85</td><td>90 – 220 ms</td><td>0.85x – 1.0x（输入块更精炼）</td><td>单跳高准确率 QA、研发文档助手（性价比最高）</td></tr><tr><td><strong>L5 · 有界 Agentic RAG（路由 + 最多 2 跳改写/分解）</strong></td><td>0.89 – 0.95</td><td>0.81 – 0.90</td><td>600 – 1,800 ms</td><td>1.8x – 3.2x</td><td>多跳对比、跨库关联排障、复杂调研与合规核验</td></tr></tbody></table></div>\n<blockquote><p><strong>工程判断</strong>：从 L2 升级到 L4（混合召回 + 交叉编码器精排）往往带来最稳定、最具性价比的准确率跃升，而且因为精排后只需送入 Top-5 块而非 Top-15 块，反而能降低主 LLM 的输入 Token 费用。L5（Agentic 多跳编排）应通过前置 Router <strong>按需路由</strong>（例如仅 15%–30% 的复杂查询触发多跳），切忌把 100% 流量无差别送进多轮 Agent 循环。</p></blockquote>\n<h2 id=\"sec-4-rrf-agentic\">4. 核心代码落地：RRF 融合与有界 Agentic 检索循环</h2>\n<p>下面给出可直接迁入生产服务的最小骨架，包含确定性 RRF（Reciprocal Rank Fusion）融合、查询预算硬熔断以及证据不足时的受控重试：</p>\n<pre><code class=\"language-python\">from dataclasses import dataclass\nfrom typing import Callable\n\n\n@dataclass(frozen=True)\nclass Chunk:\n    chunk_id: str\n    doc_id: str\n    text: str\n    score: float\n\n\ndef reciprocal_rank_fusion(\n    dense_hits: list[Chunk],\n    sparse_hits: list[Chunk],\n    *,\n    k: int = 60,\n    top_n: int = 20,\n) -&gt; list[Chunk]:\n    &quot;&quot;&quot;Deterministic RRF fusion combining dense vector and BM25 rankings.&quot;&quot;&quot;\n    fused_scores: dict[str, float] = {}\n    by_id: dict[str, Chunk] = {}\n\n    for ranking in (dense_hits, sparse_hits):\n        for rank, chunk in enumerate(ranking, start=1):\n            fused_scores[chunk.chunk_id] = fused_scores.get(chunk.chunk_id, 0.0) + 1.0 / (k + rank)\n            by_id.setdefault(chunk.chunk_id, chunk)\n\n    ranked_ids = sorted(fused_scores, key=lambda cid: fused_scores[cid], reverse=True)[:top_n]\n    return [\n        Chunk(\n            chunk_id=cid,\n            doc_id=by_id[cid].doc_id,\n            text=by_id[cid].text,\n            score=fused_scores[cid],\n        )\n        for cid in ranked_ids\n    ]\n\n\ndef bounded_agentic_retrieve(\n    user_query: str,\n    *,\n    hybrid_search_fn: Callable[[str], list[Chunk]],\n    rerank_fn: Callable[[str, list[Chunk]], list[Chunk]],\n    rewrite_fn: Callable[[str, list[Chunk]], str],\n    min_top_score: float = 0.62,\n    max_hops: int = 2,\n) -&gt; tuple[list[Chunk], dict[str, object]]:\n    &quot;&quot;&quot;Bounded agentic retrieval loop with hard hop limit and evidence threshold.&quot;&quot;&quot;\n    current_query = user_query\n    seen_queries: set[str] = set()\n    best_chunks: list[Chunk] = []\n\n    for hop in range(1, max_hops + 1):\n        norm_q = current_query.strip().lower()\n        if norm_q in seen_queries:\n            break\n        seen_queries.add(norm_q)\n\n        candidates = hybrid_search_fn(current_query)\n        reranked = rerank_fn(user_query, candidates)\n        if reranked and (not best_chunks or reranked[0].score &gt; best_chunks[0].score):\n            best_chunks = reranked\n\n        if best_chunks and best_chunks[0].score &gt;= min_top_score:\n            return best_chunks[:6], {&quot;status&quot;: &quot;grounded&quot;, &quot;hops&quot;: hop, &quot;final_query&quot;: current_query}\n\n        if hop &lt; max_hops:\n            current_query = rewrite_fn(user_query, best_chunks[:3])\n\n    status = &quot;grounded_low_confidence&quot; if best_chunks else &quot;insufficient_evidence&quot;\n    return best_chunks[:6], {&quot;status&quot;: status, &quot;hops&quot;: len(seen_queries), &quot;final_query&quot;: current_query}</code></pre>\n<h3 id=\"section-6\">生产实现细节清单</h3>\n<ul><li><strong>RRF 的 <code>k=60</code> 参数</strong>：对单路排名异常值不敏感，跨不同分数分布（Cosine vs BM25 无界得分）时无需手工标定归一化权重，是工程默认最稳健的起点。</li><li><strong>精排分数阈值校准</strong>：Cross-Encoder 的 logit / sigmoid 分数随模型而异（如 BGE-Reranker、Qwen3-Reranker、Cohere Rerank），必须在自有标注集上绘制 Precision-Recall 曲线确定 <code>min_top_score</code>，不要盲抄经验常量。</li><li><strong>子查询并行执行</strong>：当 Query Planner 拆出多个子问题时，使用 <code>asyncio.gather</code> 并发检索，再用文档 ID 去重合并后统一送精排，避免串行放大尾延迟。</li></ul>\n<h2 id=\"sec-5\">5. 五条必须守住的生产边界与排障指南</h2>\n<ol><li><strong>延迟与预算硬熔断（Hard Budget Guardrails）</strong>：</li></ol>\n<ul><li>明确约束 <code>max_hops &lt;= 2~3</code>、<code>max_subqueries &lt;= 3</code>、<code>retrieval_timeout_ms &lt;= 2500</code>，以及单次请求总 Token 上限；对交互式对话优先流式返回「正在检索哪些来源」的状态事件，避免用户干等。</li></ul>\n<ol><li><strong>禁止让模型自己判断是否“检索失败”而不看分数</strong>：</li></ol>\n<ul><li>仅靠 LLM 自评「上下文是否足够」容易出现过度乐观或无休止改写死循环；必须将<strong>精排 Top-1/Top-3 分数阈值 + 重复查询去重集合</strong>作为确定性硬门控。</li></ul>\n<ol><li><strong>离线黄金评测集必须先于调优上线</strong>：</li></ol>\n<ul><li>上线前至少沉淀 100–300 条覆盖单跳、多跳、否定/不存在问题（应拒答）与权限边界的黄金集，将检索指标（Recall@K、MRR@K、NDCG@K）与生成指标（Faithfulness、Answer Relevancy、Citation Precision）解耦评测——否则你无法判断回答出错是「没搜到」还是「搜到了没用对」。</li></ul>\n<ol><li><strong>文档解析 ETL 决定天花板，模型调参救不了脏切片</strong>：</li></ol>\n<ul><li>PDF 多栏排版错乱、跨页表格被拦腰切断、Markdown 代码块被拆散是生产 RAG 最大的隐形杀手。优先使用版面感知解析器（如 MinerU / Docling / Marker）保留表格 Markdown 结构与标题层级，再做语义边界分块。</li></ul>\n<ol><li><strong>间接提示词注入防御（Indirect Prompt Injection）</strong>：</li></ol>\n<ul><li>外部抓取的网页、Issue 与用户上传文档均视为<strong>不可信数据</strong>；在生成 Prompt 中显式隔离 <code>&lt;retrieved_evidence&gt;</code> 数据边界，严禁检索内容直接触发写工具调用或覆盖系统级安全策略。</li></ul>\n<h2 id=\"sec-6-agentic-rag\">6. 什么时候不该用 Agentic RAG？</h2>\n<ul><li><strong>文档总量 &lt; 5 万 Token 且更新频率低</strong>：直接利用长上下文模型 + <strong>Prompt Prefix Caching</strong>（前缀缓存）往往更简单、准确度更高，无需维护分块与向量库整套基建。</li><li><strong>严格确定性合规/金融查数</strong>：结构化报表与账务明细应优先走受控 SQL / 语义层查询（Text-to-SQL + 视图白名单），而不是把 Excel 硬切文本块丢进向量库碰运气。</li><li><strong>毫秒级 SLA 实时搜索</strong>：P99 &lt; 150ms 的搜索推荐入口只适合「混合召回 + 轻量精排」，绝不能在主链路中插入多轮 LLM 推理。</li></ul>",
+      "has_full_body": true,
+      "reading_minutes": 8,
+      "related_weekly_issue": 72,
+      "related_weekly_slug": "issue-72",
+      "related_weekly_title": "AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线",
+      "related_weekly_url": "/zh/weekly/issue-72/",
+      "has_en_twin": true,
+      "has_zh_twin": true,
+      "repo_path": "content-meta/deep-dives/agentic-rag-engineering.md",
+      "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/deep-dives/agentic-rag-engineering.md"
+    },
+    {
       "slug": "ling-harness",
       "episode_id": "2026W53-02-ling-harness",
       "locale": "zh-CN",
@@ -742,6 +986,247 @@
   ],
   "en_articles": [
     {
+      "slug": "qdrant-vs-milvus-vs-pgvector",
+      "episode_id": "2026W53-04-qdrant-vs-milvus-vs-pgvector",
+      "locale": "en",
+      "title": "Qdrant vs Milvus vs pgvector (2026 Production Selection Benchmark): Filtering, Cost & Deployment Topology",
+      "summary": "2026 production selection benchmark comparing Qdrant, Milvus, and pgvector (+ pgvectorscale) across high-selectivity metadata filtering, native hybrid dense+sparse search, 1M/10M/100M FP32/SQ8/BQ RAM sizing math, three deployment topologies, and four migration anti-patterns.",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-29",
+      "lastmod": "2026-12-29T06:21:22Z",
+      "entities": [
+        "Qdrant",
+        "Milvus",
+        "pgvector",
+        "pgvectorscale",
+        "Vector Database",
+        "HNSW",
+        "DiskANN"
+      ],
+      "key_takeaways": [
+        "Match engine to scale and ops budget: pgvector (+ pgvectorscale) for < 2M vectors with strict Postgres ACID joins; Qdrant for 1M–50M filter-heavy hybrid workloads on lean ops; Milvus for 50M–1B+ disaggregated clusters.",
+        "RAM dominates total cost: 10M 1536-dim FP32 vectors with HNSW need ~81 GB RAM, whereas SQ8 cuts that to ~23 GB (< 1% recall drop) and BQ + NVMe rescoring compresses resident RAM to ~4 GB.",
+        "Benchmark realistic mixed workloads (concurrent writes plus 1% / 10% / 50% filter selectivity) on P99 latency vs Recall@10 rather than unfiltered read-only peaks.",
+        "Avoid collection-per-tenant sprawl; use shared collections with tenant indexes (Qdrant is_tenant=true or Milvus Partition Key) and treat vector stores as rebuildable derived indexes."
+      ],
+      "faq": [
+        {
+          "question": "For a production knowledge base under 2M vectors in 2026, should teams pick pgvector, Qdrant, or Milvus?",
+          "answer": "If your stack already runs PostgreSQL and requires strict ACID joins between business rows and embeddings, pgvector 0.8+ (with halfvec and hnsw.iterative_scan) minimizes operational overhead under 2M vectors. If you need native dense+sparse hybrid search and heavy multi-tenant filtering without distributed-cluster complexity, Qdrant is typically the strongest fit; reserve distributed Milvus for 50M+ scale."
+        },
+        {
+          "question": "How much RAM do 10M 1536-dimensional vectors require, and how can teams reduce memory cost?",
+          "answer": "Raw FP32 vectors plus HNSW graph overhead (~1.35x factor) require roughly 81 GB RAM for 10M 1536d vectors. Enabling SQ8 scalar quantization cuts resident RAM to ~23 GB with under 1% Recall@10 impact, while Binary Quantization (BQ) with 3x–4x oversampling and NVMe on-disk rescoring compresses resident RAM to ~4 GB."
+        },
+        {
+          "question": "Should multi-tenant SaaS apps create one vector collection per tenant or share a collection with tenant keys?",
+          "answer": "Share a collection with indexed tenant keys—Qdrant is_tenant=true localized subgraphs or Milvus Partition Keys—and isolate only very large outlier enterprise tenants. Creating thousands of tiny collections causes metadata bloat, file-descriptor exhaustion, and memory fragmentation."
+        },
+        {
+          "question": "Why do vector engines with high unfiltered QPS stall or under-return under 1% metadata filter selectivity?",
+          "answer": "Standard HNSW graph traversal dead-ends among filtered-out neighbors when selectivity is very low, either returning fewer than K hits or falling back to slow full scans. Always benchmark your target engine under realistic 1% / 10% / 50% filter selectivity plus concurrent writes."
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Qdrant Documentation: Indexing, Filtering, Quantization & Multi-Tenancy",
+          "url": "https://qdrant.tech/documentation/"
+        },
+        {
+          "label": "Milvus Documentation: Architecture, Indexes, Partition Key & Hybrid Search",
+          "url": "https://milvus.io/docs"
+        },
+        {
+          "label": "pgvector Official Repository (HNSW, halfvec, iterative scans)",
+          "url": "https://github.com/pgvector/pgvector"
+        },
+        {
+          "label": "pgvectorscale Official Repository (StreamingDiskANN & SBQ for PostgreSQL)",
+          "url": "https://github.com/timescale/pgvectorscale"
+        },
+        {
+          "label": "VectorDBBench: Open-Source Vector Database Benchmark Suite",
+          "url": "https://github.com/zilliztech/VectorDBBench"
+        },
+        {
+          "label": "github.com",
+          "url": "https://github.com/tingaicompass/AI-Compass/blob/main/8.1%20AI%E6%95%B0%E6%8D%AE%E5%BA%93/8.AI%E6%95%B0%E6%8D%AE%E5%BA%93.md"
+        }
+      ],
+      "platform_links": [],
+      "toc": [
+        {
+          "id": "sec-1-2026-dimensional-selection-matrix",
+          "level": 2,
+          "text": "1. 2026 Dimensional Selection Matrix"
+        },
+        {
+          "id": "sec-2-memory-ram-sizing-ledger-1536-dimensional-vect",
+          "level": 2,
+          "text": "2. Memory & RAM Sizing Ledger (1536-Dimensional Vectors)"
+        },
+        {
+          "id": "sec-3-filtering-selectivity-hybrid-search-trade-offs",
+          "level": 2,
+          "text": "3. Filtering Selectivity & Hybrid Search Trade-Offs"
+        },
+        {
+          "id": "sec-4-three-production-deployment-topologies",
+          "level": 2,
+          "text": "4. Three Production Deployment Topologies"
+        },
+        {
+          "id": "topology-a-postgresql-first-unified-stack-2m-vec",
+          "level": 3,
+          "text": "Topology A: PostgreSQL-First Unified Stack (< 2M Vectors)"
+        },
+        {
+          "id": "topology-b-filter-heavy-hybrid-rag-agent-memory-",
+          "level": 3,
+          "text": "Topology B: Filter-Heavy Hybrid RAG & Agent Memory Hub (1M – 50M Vectors)"
+        },
+        {
+          "id": "topology-c-cloud-native-disaggregated-scale-50m-",
+          "level": 3,
+          "text": "Topology C: Cloud-Native Disaggregated Scale (50M – 1B+ Vectors)"
+        },
+        {
+          "id": "sec-5-migration-boundaries-four-anti-patterns-to-avo",
+          "level": 2,
+          "text": "5. Migration Boundaries & Four Anti-Patterns to Avoid"
+        }
+      ],
+      "body_html": "<p><strong>Bottom line</strong>: Production vector database selection in 2026 is no longer decided by unfiltered ANN leaderboards. The real differentiators are <strong>high-selectivity metadata filtering, native hybrid (dense + sparse) search, quantization memory math, and operational overhead</strong>. Rule of thumb: <strong>under 2M vectors with strict PostgreSQL ACID joins -&gt; <code>pgvector</code> (plus <code>pgvectorscale</code>); 1M–50M vectors with heavy multi-tenant filtering and hybrid retrieval on lean ops -&gt; <code>Qdrant</code>; 50M–1B+ vectors requiring disaggregated storage/compute and independent cluster scaling -&gt; <code>Milvus</code></strong>.</p>\n<blockquote><p><strong>Provenance note</strong>: This guide replaces deprecated third-party cloud blog comparisons with an evidence-first benchmark framework aligned to official 2026 documentation, open-source index implementations, and explicit operational boundaries.</p></blockquote>\n<h2 id=\"sec-1-2026-dimensional-selection-matrix\">1. 2026 Dimensional Selection Matrix</h2>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Data table\"><table><thead><tr><th>Dimension</th><th><strong>pgvector (+ pgvectorscale)</strong></th><th><strong>Qdrant</strong></th><th><strong>Milvus</strong></th></tr></thead><tbody><tr><td><strong>Runtime &amp; Architecture</strong></td><td>C / Rust extensions inside PostgreSQL</td><td>Rust single binary or Raft cluster (low RAM footprint, zero GC pauses)</td><td>Go + C++ (Knowhere); Lite, Standalone, or disaggregated K8s cluster</td></tr><tr><td><strong>Core Index Families</strong></td><td>IVFFlat, HNSW; <code>pgvectorscale</code> adds StreamingDiskANN</td><td>Filterable HNSW with payload graph links + mmap disk storage</td><td>HNSW, IVF_FLAT/PQ/SQ8, DiskANN, SCANN, GPU CAGRA</td></tr><tr><td><strong>Metadata Filtering (1%–20% selectivity)</strong></td><td>Improved via PG planner + <code>hnsw.iterative_scan</code> (pgvector 0.8+), still trails dedicated engines at high scale</td><td><strong>Standout</strong>: Filterable HNSW tightly coupled with typed payload indexes (keyword, int, range, geo, full-text)</td><td>Mature scalar inverted/bitmap indexes + Partition Key isolation for large multi-tenant clusters</td></tr><tr><td><strong>Hybrid Search (Dense + Sparse)</strong></td><td>Manual fusion combining vector queries with PG <code>tsvector</code> / <code>pg_search</code> (BM25)</td><td><strong>Native</strong> Named Vectors + Sparse Vectors (BM25/SPLADE/MiniCOIL) + built-in RRF/DBSF</td><td><strong>Native</strong> Multi-Vector + built-in BM25 full-text sparse vectors + RRF/Weighted rerankers</td></tr><tr><td><strong>Quantization &amp; Memory Savings</strong></td><td><code>halfvec</code> (FP16), <code>bit</code> (binary); <code>pgvectorscale</code> adds SBQ</td><td>Native SQ8 (~4x smaller), Binary Quantization (~32x smaller), PQ + disk rescoring</td><td>SQ8, PQ, BQ, FP16/BF16, and DiskANN configurable per collection/field</td></tr><tr><td><strong>Multi-Tenancy &amp; ACID</strong></td><td><strong>Strongest ACID &amp; relational JOINs</strong>; zero dual-write sync</td><td>Single collection with <code>tenant_id</code> payload index (<code>is_tenant=true</code>) for tens of thousands of tenants</td><td>Partition Key, Database, and Collection tiers built for massive tenant sharding</td></tr><tr><td><strong>Ops Complexity (1–5, lower is simpler)</strong></td><td><strong>1 / 5</strong> (reuses existing Postgres backups, pooling, and observability)</td><td><strong>2 / 5</strong> (single binary or compact 3-node cluster, no external object store required)</td><td><strong>4 / 5</strong> (distributed mode requires etcd + S3/MinIO + log broker + multi-role pods)</td></tr><tr><td><strong>Sweet-Spot Scale</strong></td><td><strong>&lt; 2M vectors</strong> (up to ~10M with <code>pgvectorscale</code>)</td><td><strong>1M – 50M vectors</strong> (filter-heavy RAG &amp; Agent memory SaaS)</td><td><strong>50M – 1B+ vectors</strong> (high-throughput, disaggregated, or GPU-accelerated search)</td></tr></tbody></table></div>\n<h2 id=\"sec-2-memory-ram-sizing-ledger-1536-dimensional-vect\">2. Memory &amp; RAM Sizing Ledger (1536-Dimensional Vectors)</h2>\n<p>In production, RAM cost—not CPU—is the primary scaling wall. A raw 1536-dim FP32 vector takes <code>1536 * 4 bytes = 6,144 bytes (~6 KB)</code>. Accounting for HNSW graph edges (<code>M=16</code>) and ID/payload overhead using a <strong>1.35x</strong> safety factor:</p>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Data table\"><table><thead><tr><th>Scale (1536d)</th><th>Raw FP32 + HNSW RAM</th><th>SQ8 (INT8 Scalar Quantization)</th><th>Binary Quantization (BQ + Disk FP32 Rescore)</th><th>Practical Deployment Sizing</th></tr></thead><tbody><tr><td><strong>1M vectors</strong></td><td>~8.1 GB</td><td>~2.3 GB</td><td>~0.4 GB resident index</td><td>Single 16 GB node: <code>pgvector</code> or single-node <code>Qdrant</code> handles comfortably</td></tr><tr><td><strong>10M vectors</strong></td><td>~81 GB</td><td>~23 GB</td><td>~4 GB (+ NVMe SSD for raw vectors)</td><td><code>Qdrant</code> (SQ8/BQ + mmap on 32–64 GB RAM) or <code>pgvectorscale</code></td></tr><tr><td><strong>100M vectors</strong></td><td>~810 GB</td><td>~230 GB</td><td>~40 GB (+ high-IOPS NVMe / DiskANN)</td><td>Distributed <code>Milvus</code> cluster (DiskANN/SQ8) or sharded <code>Qdrant</code> cluster</td></tr></tbody></table></div>\n<blockquote><p><strong>Quantization takeaways</strong>: - For high-dimensional normalized embeddings (1024–1536d+), <strong>SQ8</strong> typically cuts RAM by <strong>~70%</strong> with under 1% Recall@10 loss. - <strong>Binary Quantization (BQ)</strong> with 3x–4x oversampling and on-disk FP32 rescoring shrinks resident RAM by an order of magnitude, provided raw vectors sit on low-latency NVMe SSDs rather than high-latency network volumes.</p></blockquote>\n<h2 id=\"sec-3-filtering-selectivity-hybrid-search-trade-offs\">3. Filtering Selectivity &amp; Hybrid Search Trade-Offs</h2>\n<p>Enterprise RAG and Agent memory workloads almost always filter by <code>tenant_id</code>, ACL roles, and <code>updated_at</code> timestamps. Unfiltered ANN QPS benchmarks hide the real bottleneck:</p>\n<ol><li><strong>Why naive HNSW collapses at 1% filter selectivity</strong>: When only 1% of vectors pass the filter, standard graph traversal dead-ends in filtered-out neighborhoods—returning too few results (under-filling <code>LIMIT K</code>) or falling back to full scans that spike P99 latency into seconds.</li><li><strong>How each engine handles high-selectivity filters</strong>:</li></ol>\n<ul><li><strong>Qdrant</strong> builds tenant-localized HNSW subgraphs (<code>is_tenant: true</code>) and adds payload-aware graph links, switching cleanly to exact indexed scans when filter cardinality is tiny, without GC tail latency.</li><li><strong>Milvus</strong> uses <strong>Partition Key</strong> physical bucketing plus scalar inverted indexes and iterative filtering, allowing QueryNodes to scale horizontally under heavy concurrent reads.</li><li><strong>pgvector (0.8+)</strong> adds <code>hnsw.iterative_scan</code> (<code>relaxed_order</code> / <code>strict_order</code>) to prevent under-filled result sets, though multi-million-row write-heavy tables still contend with Postgres <code>VACUUM</code>, WAL, and shared buffer pressure.</li></ul>\n<h2 id=\"sec-4-three-production-deployment-topologies\">4. Three Production Deployment Topologies</h2>\n<h3 id=\"topology-a-postgresql-first-unified-stack-2m-vec\">Topology A: PostgreSQL-First Unified Stack (&lt; 2M Vectors)</h3>\n<ul><li><strong>Best for</strong>: Teams already running Postgres that require atomic relational + vector transactions and zero new infrastructure.</li><li><strong>Recommended setup</strong>: PostgreSQL 16/17 + <code>pgvector 0.8+</code> (<code>halfvec</code> for 50% storage reduction + <code>hnsw.iterative_scan</code>), adding <code>pgvectorscale</code> (StreamingDiskANN + SBQ) if scaling toward 5M–10M vectors.</li></ul>\n<h3 id=\"topology-b-filter-heavy-hybrid-rag-agent-memory-\">Topology B: Filter-Heavy Hybrid RAG &amp; Agent Memory Hub (1M – 50M Vectors)</h3>\n<ul><li><strong>Best for</strong>: Multi-tenant SaaS knowledge bases and long-horizon Agent memory services running dense + sparse hybrid queries with strict tenant ACL filtering and lean ops teams.</li><li><strong>Recommended setup</strong>: 3-node <code>Qdrant</code> cluster on NVMe instances, shared collection with <code>tenant_id</code> (<code>is_tenant=true</code>), SQ8 quantization, and <code>on_disk: true</code> mmap for raw vectors.</li></ul>\n<h3 id=\"topology-c-cloud-native-disaggregated-scale-50m-\">Topology C: Cloud-Native Disaggregated Scale (50M – 1B+ Vectors)</h3>\n<ul><li><strong>Best for</strong>: Platform engineering teams running Kubernetes that need read/write disaggregation, S3-backed durability, cold/hot tiering, or GPU-accelerated index builds.</li><li><strong>Recommended setup</strong>: Distributed <code>Milvus</code> via Kubernetes Operator, S3/OSS object storage, DiskANN / SQ8 tiered collections, and Partition Keys on high-cardinality tenant columns.</li></ul>\n<h2 id=\"sec-5-migration-boundaries-four-anti-patterns-to-avo\">5. Migration Boundaries &amp; Four Anti-Patterns to Avoid</h2>\n<ol><li><strong>Running distributed Milvus for under 100K documents</strong>: Operational overhead (etcd, object storage, message log, multi-role pods) dwarfs any performance gain. Start with <code>pgvector</code> or single-node <code>Qdrant</code> / <code>Milvus Standalone</code> and migrate on measured triggers.</li><li><strong>One collection per tenant in multi-tenant SaaS</strong>: Creating tens of thousands of tiny collections fragments memory and file descriptors in both Qdrant and Milvus. Use shared collections with indexed tenant keys (<code>is_tenant=true</code> or Partition Key), isolating only outlier enterprise whales.</li><li><strong>Benchmarking read-only unfiltered QPS</strong>: Always benchmark realistic mixed workloads (concurrent upserts/deletes + 1% / 10% / 50% filter selectivity) and measure the <strong>P99 latency vs Recall@10 Pareto frontier</strong>.</li><li><strong>Treating the vector store as the system of record</strong>: Embedding models change every 6–12 months. Keep canonical documents and metadata in your primary database or object store, treat the vector database as a <strong>rebuildable derived index</strong>, and switch versions atomically via collection aliases (<code>docs_v1</code> -&gt; <code>docs_v2</code>).</li></ol>",
+      "has_full_body": true,
+      "reading_minutes": 7,
+      "related_weekly_issue": 72,
+      "related_weekly_slug": "issue-72",
+      "related_weekly_title": "AI Compass Weekly Issue 72: Looped Transformers, Sparse MoE Economics & Agent Security Defenses",
+      "related_weekly_url": "/en/weekly/issue-72/",
+      "has_en_twin": true,
+      "has_zh_twin": true,
+      "repo_path": "content-meta/deep-dives/qdrant-vs-milvus-vs-pgvector.md",
+      "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/deep-dives/qdrant-vs-milvus-vs-pgvector.md"
+    },
+    {
+      "slug": "agentic-rag-engineering",
+      "episode_id": "2026W53-03-agentic-rag-engineering",
+      "locale": "en",
+      "title": "Production Engineering Guide to Agentic RAG: Hybrid Retrieval, Reranking Benchmarks & Bounded Orchestration",
+      "summary": "Production engineering blueprint for Agentic RAG pairing a deterministic retrieval foundation (ACL pre-filtered hybrid dense + BM25 recall, RRF fusion, cross-encoder reranking) with a bounded 2-hop agentic loop, evaluation benchmarks, runnable Python circuit breakers, and five production guardrails.",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-29",
+      "lastmod": "2026-12-29T06:21:22Z",
+      "entities": [
+        "Agentic RAG",
+        "Hybrid Retrieval",
+        "Reciprocal Rank Fusion",
+        "Cross-Encoder Rerank",
+        "RAG",
+        "AI Agent"
+      ],
+      "key_takeaways": [
+        "Keep 70%–85% of single-hop queries on a deterministic hybrid-recall + rerank fast path, reserving 2–3 hop agentic retrieval strictly for multi-hop synthesis and low-confidence recovery.",
+        "Upgrading from dense-only retrieval to Hybrid (Dense + BM25 + RRF) + Cross-Encoder Rerank delivers the highest predictable ROI while often reducing main-LLM prompt tokens.",
+        "Enforce tenant ACL and document-version filters inside the index (pre-filtering), never via post-filtering in application code.",
+        "Pair LLM query rewriting with deterministic reranker score thresholds, deduplicated query sets, hard hop limits, and decoupled retrieval vs generation golden test suites."
+      ],
+      "faq": [
+        {
+          "question": "When should a team upgrade from standard hybrid RAG to Agentic RAG in production?",
+          "answer": "Keep single-hop documentation QA on pre-filtered Hybrid Recall (Dense + BM25 + RRF) plus Cross-Encoder reranking, which delivers strong recall with 90–220ms added latency. Escalate via a router into a bounded 2-hop Agentic RAG loop only for multi-hop comparisons, cross-source aggregation, or low-confidence query recovery."
+        },
+        {
+          "question": "Why must tenant ACL checks use pre-filtering instead of post-filtering after Top-50 vector recall?",
+          "answer": "When a tenant owns only 1%–5% of corpus chunks, post-filtering global Top-50 hits frequently collapses effective recall to zero results and can leak corpus statistics via side channels. Pushing ACL tags into index-level pre-filters preserves both recall and tenant isolation."
+        },
+        {
+          "question": "Why is Reciprocal Rank Fusion (k=60) preferred over raw weighted score sums for hybrid search?",
+          "answer": "Cosine similarity and unbounded BM25 scores operate on incompatible distributions that shift across corpora. Rank-based RRF (1 / (60 + rank)) fuses both lists cleanly without brittle score calibration before passing top candidates to a cross-encoder reranker."
+        },
+        {
+          "question": "How do you stop Agentic RAG from entering infinite query-rewrite loops or blowing up latency budgets?",
+          "answer": "Enforce deterministic host-side circuit breakers: cap max_hops at 2–3 and max_subqueries at 3, deduplicate normalized queries in a seen_queries set, gate early stopping on calibrated cross-encoder score thresholds, and return a structured abstention when evidence remains insufficient."
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+          "url": "https://github.com/beir-cellar/beir"
+        },
+        {
+          "label": "RAGAS: Evaluation Framework for Retrieval Augmented Generation",
+          "url": "https://github.com/explodinggradients/ragas"
+        },
+        {
+          "label": "Cormack et al.: Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+          "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"
+        },
+        {
+          "label": "AI-Compass RAG & Workflow Topic Hub (3.1 RAG+workflow)",
+          "url": "https://github.com/tingaicompass/AI-Compass/blob/main/3.1%20RAG%2Bworkflow/3.RAG%2Bworkflow.md"
+        },
+        {
+          "label": "AI-Compass Archived Hybrid RAG Reference Pipeline (11.code/milvus)",
+          "url": "https://github.com/tingaicompass/AI-Compass/tree/main/11.code/milvus"
+        }
+      ],
+      "platform_links": [],
+      "toc": [
+        {
+          "id": "sec-1-why-naive-rag-fails-in-production",
+          "level": 2,
+          "text": "1. Why Naive RAG Fails in Production"
+        },
+        {
+          "id": "sec-2-production-agentic-rag-reference-architecture",
+          "level": 2,
+          "text": "2. Production Agentic RAG Reference Architecture"
+        },
+        {
+          "id": "non-negotiable-architectural-invariants",
+          "level": 3,
+          "text": "Non-Negotiable Architectural Invariants"
+        },
+        {
+          "id": "sec-3-retrieval-orchestration-evaluation-benchmark-t",
+          "level": 2,
+          "text": "3. Retrieval & Orchestration Evaluation Benchmark Table"
+        },
+        {
+          "id": "sec-4-production-implementation-pattern-rrf-bounded-",
+          "level": 2,
+          "text": "4. Production Implementation Pattern: RRF & Bounded Loop"
+        },
+        {
+          "id": "practical-calibration-notes",
+          "level": 3,
+          "text": "Practical Calibration Notes"
+        },
+        {
+          "id": "sec-5-five-production-guardrails-failure-playbooks",
+          "level": 2,
+          "text": "5. Five Production Guardrails & Failure Playbooks"
+        },
+        {
+          "id": "sec-6-when-not-to-use-agentic-rag",
+          "level": 2,
+          "text": "6. When NOT to Use Agentic RAG"
+        }
+      ],
+      "body_html": "<p><strong>Bottom line</strong>: Upgrading Naive RAG to production Agentic RAG is not about wrapping an LLM in an unbounded ReAct loop. It is about pairing a <strong>deterministic retrieval foundation (pre-filtered hybrid dense + BM25 recall, RRF fusion, and cross-encoder reranking)</strong> with a <strong>bounded agentic control loop (intent routing, query decomposition/rewriting, evidence grading, and hard circuit breakers)</strong>. Keep 70%–85% of straightforward queries on a single-hop fast path, and reserve 2–3 hop agentic retrieval strictly for multi-hop reasoning, cross-source comparison, and low-confidence recovery.</p>\n<h2 id=\"sec-1-why-naive-rag-fails-in-production\">1. Why Naive RAG Fails in Production</h2>\n<p>A typical Naive RAG prototype runs fixed-size chunking, single-path dense vector search, and one-shot prompt stuffing. In real engineering knowledge bases, API documentation, and enterprise ticket archives, four failure modes surface quickly:</p>\n<ol><li><strong>Exact lexical mismatch</strong>: Error codes (<code>ERR_CONNECTION_REFUSED</code>), CLI flags, SKU IDs, and clause numbers get diluted in dense embedding spaces, causing silent recall misses.</li><li><strong>Multi-hop and comparative blind spots</strong>: Queries such as *&quot;Compare Qdrant and Milvus filtering latency at 10M vectors against our internal SLA&quot;* cannot be satisfied by a single raw query embedding.</li><li><strong>Context pollution (Lost in the Middle)</strong>: Stuffing 15–20 unranked chunks inflates TTFT and token cost while degrading numeric faithfulness.</li><li><strong>No evidence gate or abstention</strong>: When retrieval returns empty or irrelevant passages, Naive RAG still hallucinates fluent answers instead of rewriting the query or abstaining explicitly.</li></ol>\n<h2 id=\"sec-2-production-agentic-rag-reference-architecture\">2. Production Agentic RAG Reference Architecture</h2>\n<p>A resilient architecture defaults to a deterministic fast path and escalates into bounded multi-hop orchestration only when needed:</p>\n<pre><code class=\"language-text\">User Query (+ Tenant &amp; ACL Context)\n  │\n  ▼\n[1. Intent Router &amp; Query Planner]\n  ├── Single-hop factual query     ──▶ Deterministic 1-hop hybrid fast path\n  ├── Multi-hop / comparative      ──▶ Decompose into 2–3 parallel sub-queries\n  └── Filtered / versioned lookup  ──▶ Extract structured metadata filters (date, version, tenant)\n  │\n  ▼\n[2. Pre-Filtered Hybrid Recall]\n  ├── Dense ANN Search (Top-50, ACL pre-filtered)\n  └── Sparse / Lexical Search (BM25 / SPLADE, Top-50, ACL pre-filtered)\n  │\n  ▼\n[3. Reciprocal Rank Fusion (RRF) + Cross-Encoder Rerank]\n  └── Narrow to Top-5..8 grounded evidence chunks with doc_id, version, and span metadata\n  │\n  ▼\n[4. Bounded Evidence Grader]\n  ├── Score &gt;= threshold           ──▶ [5. Grounded Synthesis with Inline Citations]\n  ├── Insufficient &amp; hop &lt; MAX_HOPS (&lt;= 2) ──▶ Rewrite query / broaden filter / retry\n  └── Budget exhausted             ──▶ Structured abstention listing searched scope &amp; gaps\n  │\n  ▼\n[5. Grounded Generation &amp; Telemetry]\n  └── Mandatory [doc_id#chunk] citations + optional NLI faithfulness check + trace logging</code></pre>\n<h3 id=\"non-negotiable-architectural-invariants\">Non-Negotiable Architectural Invariants</h3>\n<ul><li><strong>Push ACL filters into the index (pre-filtering)</strong>: Never fetch global Top-50 chunks and drop unauthorized rows in application code; post-filtering collapses effective recall and risks side-channel leakage.</li><li><strong>Decouple index granularity from generation context (Small-to-Big)</strong>: Embed concise 256–400 token child chunks prefixed with heading breadcrumbs, then expand winning hits to parent sections before generation.</li><li><strong>Version-aware metadata</strong>: Index <code>doc_version</code>, <code>effective_date</code>, and <code>is_deprecated</code> so superseded specs do not outrank current documentation via higher lexical similarity.</li></ul>\n<h2 id=\"sec-3-retrieval-orchestration-evaluation-benchmark-t\">3. Retrieval &amp; Orchestration Evaluation Benchmark Table</h2>\n<p>The ranges below summarize standard BEIR-style and enterprise technical-docs golden-set evaluations (500-query test suites using 1024–1536d embeddings, BM25, and a lightweight cross-encoder reranker; actual numbers vary by corpus and chunking quality, so always re-benchmark on your own golden dataset):</p>\n<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Data table\"><table><thead><tr><th>Pipeline Tier</th><th>Typical Recall@10</th><th>Typical MRR@10 / NDCG@10</th><th>Added P95 Latency</th><th>Relative Token Cost</th><th>Best-Fit Production Workload</th></tr></thead><tbody><tr><td><strong>L1 · BM25 Lexical Only</strong></td><td>0.62 – 0.72</td><td>0.48 – 0.58</td><td>10 – 25 ms</td><td>1.0x</td><td>Exact error codes, identifiers, regulatory clause numbers</td></tr><tr><td><strong>L2 · Dense Vector Only</strong></td><td>0.68 – 0.78</td><td>0.54 – 0.65</td><td>15 – 40 ms</td><td>1.0x</td><td>Broad semantic paraphrases and natural-language FAQs</td></tr><tr><td><strong>L3 · Hybrid (Dense + BM25 + RRF)</strong></td><td>0.80 – 0.88</td><td>0.66 – 0.75</td><td>25 – 60 ms</td><td>1.0x</td><td>Minimum viable production baseline for technical corpora</td></tr><tr><td><strong>L4 · Hybrid + Cross-Encoder Rerank</strong></td><td>0.84 – 0.92</td><td>0.76 – 0.85</td><td>90 – 220 ms</td><td>0.85x – 1.0x (fewer chunks sent)</td><td>Highest ROI for single-hop docs QA &amp; developer assistants</td></tr><tr><td><strong>L5 · Bounded Agentic RAG (Router + &lt;= 2 Hops)</strong></td><td>0.89 – 0.95</td><td>0.81 – 0.90</td><td>600 – 1,800 ms</td><td>1.8x – 3.2x</td><td>Multi-hop synthesis, cross-repo debugging, compliance audits</td></tr></tbody></table></div>\n<blockquote><p><strong>Engineering takeaway</strong>: Moving from L2 to L4 delivers the largest predictable quality gain and often *reduces* main-LLM prompt cost because you pass 5 high-precision reranked chunks instead of 15 noisy ones. Gate L5 behind a fast router so only complex queries pay the multi-hop latency and token overhead.</p></blockquote>\n<h2 id=\"sec-4-production-implementation-pattern-rrf-bounded-\">4. Production Implementation Pattern: RRF &amp; Bounded Loop</h2>\n<p>A minimal, production-ready retrieval controller combining deterministic RRF fusion, deduplicated query rewriting, and hard hop caps:</p>\n<pre><code class=\"language-python\">from dataclasses import dataclass\nfrom typing import Callable\n\n\n@dataclass(frozen=True)\nclass Chunk:\n    chunk_id: str\n    doc_id: str\n    text: str\n    score: float\n\n\ndef reciprocal_rank_fusion(\n    dense_hits: list[Chunk],\n    sparse_hits: list[Chunk],\n    *,\n    k: int = 60,\n    top_n: int = 20,\n) -&gt; list[Chunk]:\n    &quot;&quot;&quot;Deterministic RRF fusion combining dense vector and BM25 rankings.&quot;&quot;&quot;\n    fused_scores: dict[str, float] = {}\n    by_id: dict[str, Chunk] = {}\n\n    for ranking in (dense_hits, sparse_hits):\n        for rank, chunk in enumerate(ranking, start=1):\n            fused_scores[chunk.chunk_id] = fused_scores.get(chunk.chunk_id, 0.0) + 1.0 / (k + rank)\n            by_id.setdefault(chunk.chunk_id, chunk)\n\n    ranked_ids = sorted(fused_scores, key=lambda cid: fused_scores[cid], reverse=True)[:top_n]\n    return [\n        Chunk(\n            chunk_id=cid,\n            doc_id=by_id[cid].doc_id,\n            text=by_id[cid].text,\n            score=fused_scores[cid],\n        )\n        for cid in ranked_ids\n    ]\n\n\ndef bounded_agentic_retrieve(\n    user_query: str,\n    *,\n    hybrid_search_fn: Callable[[str], list[Chunk]],\n    rerank_fn: Callable[[str, list[Chunk]], list[Chunk]],\n    rewrite_fn: Callable[[str, list[Chunk]], str],\n    min_top_score: float = 0.62,\n    max_hops: int = 2,\n) -&gt; tuple[list[Chunk], dict[str, object]]:\n    &quot;&quot;&quot;Bounded agentic retrieval loop with hard hop limit and evidence threshold.&quot;&quot;&quot;\n    current_query = user_query\n    seen_queries: set[str] = set()\n    best_chunks: list[Chunk] = []\n\n    for hop in range(1, max_hops + 1):\n        norm_q = current_query.strip().lower()\n        if norm_q in seen_queries:\n            break\n        seen_queries.add(norm_q)\n\n        candidates = hybrid_search_fn(current_query)\n        reranked = rerank_fn(user_query, candidates)\n        if reranked and (not best_chunks or reranked[0].score &gt; best_chunks[0].score):\n            best_chunks = reranked\n\n        if best_chunks and best_chunks[0].score &gt;= min_top_score:\n            return best_chunks[:6], {&quot;status&quot;: &quot;grounded&quot;, &quot;hops&quot;: hop, &quot;final_query&quot;: current_query}\n\n        if hop &lt; max_hops:\n            current_query = rewrite_fn(user_query, best_chunks[:3])\n\n    status = &quot;grounded_low_confidence&quot; if best_chunks else &quot;insufficient_evidence&quot;\n    return best_chunks[:6], {&quot;status&quot;: status, &quot;hops&quot;: len(seen_queries), &quot;final_query&quot;: current_query}</code></pre>\n<h3 id=\"practical-calibration-notes\">Practical Calibration Notes</h3>\n<ul><li><strong>Why <code>k=60</code> in RRF</strong>: Cosine similarity and unbounded BM25 scores live on incompatible scales; rank-based RRF avoids brittle score normalization hacks.</li><li><strong>Calibrate <code>min_top_score</code> per reranker</strong>: Calibrate thresholds on a labeled validation set using precision-recall curves whenever you swap rerankers (e.g., BGE-Reranker, Qwen3-Reranker, Cohere Rerank).</li><li><strong>Parallel sub-query fan-out</strong>: Execute decomposed sub-queries concurrently (<code>asyncio.gather</code>), deduplicate by <code>chunk_id</code>, and run a single batched rerank pass to keep P95 latency bounded.</li></ul>\n<h2 id=\"sec-5-five-production-guardrails-failure-playbooks\">5. Five Production Guardrails &amp; Failure Playbooks</h2>\n<ol><li><strong>Enforce hard latency and token budgets</strong>: Cap <code>max_hops &lt;= 2..3</code>, <code>max_subqueries &lt;= 3</code>, and per-hop timeouts (<code>&lt;= 2.5s</code>). Stream progress events to interactive UIs while retrieval runs.</li><li><strong>Pair LLM judgment with deterministic thresholds</strong>: Never rely solely on an LLM self-critique to decide whether to loop; combine reranker score cutoffs with a normalized query-seen set to prevent infinite rewrite loops.</li><li><strong>Decouple retrieval evaluation from generation evaluation</strong>: Build a 100–300 item golden dataset covering single-hop, multi-hop, unanswerable (must abstain), and ACL-restricted cases. Track Recall@K / NDCG@K separately from Faithfulness and Citation Precision so regressions pinpoint the exact broken stage.</li><li><strong>Fix document ETL before tuning prompts</strong>: Broken multi-column PDFs, split tables, and severed code fences cap accuracy regardless of model quality. Use layout-aware parsers (MinerU, Docling, Marker) that preserve Markdown tables and section headers.</li><li><strong>Defend against indirect prompt injection</strong>: Treat all retrieved web pages, tickets, and user uploads as untrusted data inside delimited <code>&lt;retrieved_evidence&gt;</code> blocks; never allow retrieved text to directly trigger mutating tools or override host policy.</li></ol>\n<h2 id=\"sec-6-when-not-to-use-agentic-rag\">6. When NOT to Use Agentic RAG</h2>\n<ul><li><strong>Small, slow-changing corpora (&lt; 50K tokens)</strong>: Long-context models with <strong>Prompt Prefix Caching</strong> are simpler, cheaper to operate, and avoid chunking loss altogether.</li><li><strong>Deterministic financial or analytical queries</strong>: Route structured aggregations to governed Text-to-SQL / semantic layers instead of embedding spreadsheets into vector chunks.</li><li><strong>Strict sub-150ms search SLAs</strong>: Keep real-time search bars on pre-filtered hybrid recall + lightweight reranking without multi-step LLM orchestration on the hot path.</li></ul>",
+      "has_full_body": true,
+      "reading_minutes": 8,
+      "related_weekly_issue": 72,
+      "related_weekly_slug": "issue-72",
+      "related_weekly_title": "AI Compass Weekly Issue 72: Looped Transformers, Sparse MoE Economics & Agent Security Defenses",
+      "related_weekly_url": "/en/weekly/issue-72/",
+      "has_en_twin": true,
+      "has_zh_twin": true,
+      "repo_path": "content-meta/deep-dives/agentic-rag-engineering.md",
+      "github_url": "https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/deep-dives/agentic-rag-engineering.md"
+    },
+    {
       "slug": "ling-harness",
       "episode_id": "2026W53-02-ling-harness",
       "locale": "en",
@@ -1093,8 +1578,8 @@
     }
   ],
   "stats": {
-    "total_articles": 3,
-    "with_faq_count": 3,
-    "linked_weekly_count": 3
+    "total_articles": 5,
+    "with_faq_count": 5,
+    "linked_weekly_count": 5
   }
 }

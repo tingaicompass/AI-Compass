@@ -30,6 +30,7 @@ def _seed_governance_assets(repo: Path) -> None:
     (repo / "picture" / "main" / "wx.png").write_bytes(MINIMAL_PNG_BYTES)
     meta_dir = repo / "content-meta"
     meta_dir.mkdir(parents=True, exist_ok=True)
+    (meta_dir / "brand_profile.yaml").write_text("schema_version: '1.0'\n", encoding="utf-8")
     (meta_dir / "entities.yaml").write_text("schema_version: '1.0'\n", encoding="utf-8")
     (meta_dir / "profiles.yaml").write_text("schema_version: '1.0'\nprofiles: {}\n", encoding="utf-8")
     (meta_dir / "topics.yaml").write_text("schema_version: '1.0'\ntopics_catalog: []\n", encoding="utf-8")
