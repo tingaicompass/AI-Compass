@@ -1147,7 +1147,7 @@ graph TB
 
 如果你想继续系统攻克 **第 26–48 篇完整进阶正篇**（含 **RoPE / ALiBi 位置编码、MHA / MQA / GQA、MoE 混合专家、RAG 全链路、Agent 智能体架构与框架、LoRA / PEFT、FlashAttention、PagedAttention 与模型量化、多维并行训练、DeepSeek-V3 / DeepSeek-R1 架构与训练流程**）、两篇补充专篇（`18b` 其他偏好对齐综述、`25b` 词元化算法区别）、**12 篇大厂高频面试问答精讲** 及 **网易大模型面经答案整理**，可查看 [本系列全景总目录](./README.md) 或按习惯选择下方订阅入口：
 
-- **知识星球（推荐·内容最全，含完整资料包与持续答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券直达](https://t.zsxq.com/Tj1eS)
+- **知识星球（推荐·内容最全，含完整资料包与持续答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券直达](https://t.zsxq.com/xe6tt)
 - **知乎专栏**：[LLM 指南与面试题](https://www.zhihu.com/column/c_1964419775628312859)
 - **CSDN 专栏**：[LLM 指南与面试题](https://blog.csdn.net/sinat_39620217/category_12620122.html)
 - **公众号专栏**：[LLM 指南与面试题合集](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkzNDI1Mzc1Nw==&action=getalbum&album_id=4481317948334538752#wechat_redirect)

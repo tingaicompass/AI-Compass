@@ -1,7 +1,8 @@
 # Draft funding configuration for tingaicompass/AI-Compass.
-# Uncomment the relevant lines once the corresponding sponsorship accounts are enabled.
+# Uncomment the relevant lines once the corresponding international sponsorship accounts are enabled.
 #
-# github: [tingaicompass]
-# ko_fi: # <your_kofi_handle>
-# buy_me_a_coffee: # <your_bmac_handle>
-# custom: ["https://t.zsxq.com/Tj1eS", "https://tingaicompass.github.io/AI-Compass/"]
+# Recommended for international supporters (matches "Buy Me a Coffee" in README-EN.md):
+# ko_fi: <your_kofi_handle>            # 0% platform fee, supports PayPal payout
+# buy_me_a_coffee: <your_bmac_handle>  # Popular "Buy Me a Coffee" option
+# github: [tingaicompass]              # Native GitHub Sponsors (optional)
+# custom: ["https://t.zsxq.com/xe6tt", "https://tingaicompass.github.io/AI-Compass/"]

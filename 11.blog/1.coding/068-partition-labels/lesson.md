@@ -685,7 +685,7 @@ print(lengthOfLongestSubstring("pwwkew"))  # 期望输出:3 ("wke")
 🎯 **更深入的内容** - 独家教程、项目实战、面试指导  
 ⚡ **更高的更新频率** - 高频资讯推送、专家答疑、技术交流  
 🎁 **限时优惠** - 与数千名AI学习者一起成长！
-  * [AI Compass知识星球](https://t.zsxq.com/Tj1eS)
+  * [AI Compass知识星球](https://t.zsxq.com/xe6tt)
   * [🎫 AI Compass知识星球优惠券](https://github.com/tingaicompass/AI-Compass/blob/main/picture/minor/KnowledgePlanet.md)
 >星球支持三天内免费退款，请放心订阅。
 

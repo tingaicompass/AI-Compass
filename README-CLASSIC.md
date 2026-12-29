@@ -798,9 +798,10 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 🎯 **更深入的内容** - 独家教程、项目实战、面试指导<br/>
 ⚡ **更高的更新频率** - 高频资讯推送、专家答疑、技术交流<br/>
 🎁 **限时优惠** - 与数千名AI学习者一起成长！
-  * [AI Compass知识星球](https://t.zsxq.com/Tj1eS)
-  * [🎫 AI Compass知识星球优惠券](./picture/minor/KnowledgePlanet.md)
->星球支持三天内免费退款，请放心订阅。
+  * [🎫 新人立减 ¥25 加入 AI Compass 知识星球](https://t.zsxq.com/xe6tt)
+  * [🔄 老球友续期（7.8 折基础上再减 ¥14）](https://t.zsxq.com/WtwAy)
+  * [📱 查看知识星球优惠二维码](./picture/minor/KnowledgePlanet.md)
+>星球支持三天内免费退款，请放心订阅；优惠券有效期至 2027/12/31。
 
 
 <table>

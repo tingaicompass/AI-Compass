@@ -23,6 +23,7 @@
   <a href="https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"><img src="https://img.shields.io/badge/Xiaohongshu-AI%20Compass-FF2442?style=flat-square&logoColor=white" alt="Xiaohongshu" /></a>
   <a href="https://www.youtube.com/@tingting-b7p"><img src="https://img.shields.io/badge/YouTube-AI%20Compass-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
   <a href="https://x.com/tingtin78355811"><img src="https://img.shields.io/badge/X-AI%20Compass-000000?style=flat-square&logo=x&logoColor=white" alt="X" /></a>
+  <a href="#-support-ai-compass-buy-me-a-coffee"><img src="https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-F59E0B?style=flat-square&logo=buymeacoffee&logoColor=white" alt="Support AI-Compass — Buy Me a Coffee" /></a>
 </p>
 
 <p align="center">
@@ -87,6 +88,7 @@ If AI-Compass is not already available on this machine, clone https://github.com
 - [📮 Submit a Resource](#-submit-a-resource)
 - [🌐 Vision](#-vision)
 - [🤝 Community and Channels](#-community-and-channels)
+- [☕ Support AI-Compass (Buy Me a Coffee)](#-support-ai-compass-buy-me-a-coffee)
 - [Star History](#star-history)
 
 ## 📅 Weekly Highlights
@@ -454,7 +456,7 @@ Follow **AI-Compass** for weekly frontier briefings, hands-on engineering guides
 
 - **Official Portal & Metadata**: [Official Bilingual Portal](https://tingaicompass.github.io/) · [Astro Knowledge Hub](https://tingaicompass.github.io/AI-Compass/en/) · [Entity Schema (`entities.yaml`)](./content-meta/entities.yaml) · [Verified Profiles (`profiles.yaml`)](./content-meta/profiles.yaml) · [`llms.txt`](./llms.txt)
 - **WeChat Official Account (`汀丶人工智能`)**: [Scan QR / View Channel](./picture/main/wx.png) — curated AI updates, technical deep dives, and case studies
-- **AI Compass Knowledge Planet**: [Join Community](https://t.zsxq.com/Tj1eS) · [Discount Coupon](./picture/minor/KnowledgePlanet.md) *(3-day free refund supported)*
+- **AI Compass Knowledge Planet**: [Join with ¥25 Off (New Members)](https://t.zsxq.com/xe6tt) · [Renewal Extra ¥14 Off (on 22% Renewal Discount)](https://t.zsxq.com/WtwAy) · [Coupon QR Codes](./picture/minor/KnowledgePlanet.md) *(3-day free refund supported; valid through 2027-12-31)*
 - **Technical Blogs**: [CSDN](https://blog.csdn.net/sinat_39620217) · [Juejin](https://juejin.cn/user/4020284493662029) · [Zhihu](https://www.zhihu.com/people/tingaicompass) · [Baijiahao](https://author.baidu.com/home?app_id=1720830418670406) · [CNBlogs](https://www.cnblogs.com/ting1) · [51CTO](https://blog.51cto.com/u_15485092) · [SegmentFault](https://segmentfault.com/u/ting_61d6d9790dee8) · [Tencent Cloud](https://cloud.tencent.com/developer/user/9360375) · [Volcengine](https://developer.volcengine.com/user/4399591860738825)
 - **Zhihu Key Columns**: [AI LLMs](https://www.zhihu.com/column/c_1799759628948598785) · [Agent](https://www.zhihu.com/column/c_1384162604609253377) · [Coding](https://www.zhihu.com/column/c_2020543492816925592) · [NLP](https://www.zhihu.com/column/c_1565647055070150656) · [Deep Learning](https://www.zhihu.com/column/c_1605978311712288768) *(full list of 11 free & 4 paid columns in [`profiles.yaml`](./content-meta/profiles.yaml))*
 
@@ -470,6 +472,39 @@ Follow **AI-Compass** for weekly frontier briefings, hands-on engineering guides
 </td>
 </tr>
 </table>
+
+## ☕ Support AI-Compass (Buy Me a Coffee)
+
+**AI-Compass** is completely free, open-source, and updated weekly—curating **<!-- AUTO:TOTAL_ENTRIES -->5,100+<!-- /AUTO:TOTAL_ENTRIES -->** verified AI resources, weekly frontier briefings, original engineering guides, and runnable code built for both human learners and Coding Agents.
+
+If this project has saved you research time or helped your learning and engineering workflow, leaving a **Star** is already the greatest encouragement! If you'd like to buy the maintainer a coffee ☕ to fuel ongoing weekly curation and documentation hosting, your support is **completely optional and deeply appreciated**.
+
+<!-- RESERVED: International sponsorship buttons — uncomment once your Ko-fi / Buy Me a Coffee handles are live.
+<p align="center">
+  <a href="https://ko-fi.com/<your_kofi_handle>"><img src="https://img.shields.io/badge/Ko--fi-Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support AI-Compass on Ko-fi" /></a>
+  &nbsp;
+  <a href="https://buymeacoffee.com/<your_bmac_handle>"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" /></a>
+</p>
+-->
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="260">
+        <img src="./picture/sponsor/wechat-reward.png" alt="WeChat Pay Appreciation QR Code for AI-Compass" height="220" /><br/>
+        <strong>WeChat Pay</strong><br/>
+        <sub>Scan with WeChat to buy me a coffee</sub>
+      </td>
+      <td align="center" width="260">
+        <img src="./picture/sponsor/alipay-reward.jpg" alt="Alipay QR Code for AI-Compass" height="220" /><br/>
+        <strong>Alipay</strong><br/>
+        <sub>Scan with Alipay to support ongoing updates</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+> 🌍 **International Supporters**: **Ko-fi** (0% platform fee, PayPal-friendly) and **Buy Me a Coffee** links are pre-configured in [`.github/FUNDING.yml`](./.github/FUNDING.yml) and coming soon. In the meantime, starring the repository, sharing it with your team, or recommending new resources via GitHub Issues is the best way to support **AI-Compass**!
 
 ## Star History
 

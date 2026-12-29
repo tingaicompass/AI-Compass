@@ -8,7 +8,7 @@
       "summary": "长程 Coding Agent 跑久就复读、压缩忘约束、瞎喊完成？逐行实探蚂蚁开源 Ling-Harness，拆透 7 个确定性插件源码与 5 条生产边界。",
       "published_at": "2026-12-27",
       "updated_at": "2026-12-27",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "Ling-Harness",
         "Coding Agent",
@@ -213,7 +213,7 @@
       "summary": "不涨参数量把中间 28 层跑两遍，754B 循环架构凭什么不炸残差和 1M 显存？逐层实探 GLM-5.4 开源配置、Damp Gate 推导、双库缓存与 780GB 部署实测账本。",
       "published_at": "2026-12-27",
       "updated_at": "2026-12-27",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "GLM-5.4",
         "Loop Transformer",
@@ -430,7 +430,7 @@
       "summary": "一份纯文本 Markdown 技能为何能绕过三家安全扫描器冲上热榜第一？翻完开源 skills CLI 源码，拆清万级投毒四环信任链断裂、AI IDE 零点击漏洞与五道可落地防线。",
       "published_at": "2026-12-24",
       "updated_at": "2026-12-24",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "AI Agent",
         "供应链安全",
@@ -749,7 +749,7 @@
       "summary": "Code-level audit of Ant Group inclusionAI's open-source Ling-Harness (commit de6a1495, MIT; measured on 2026-12-27 at 91 Stars / 12 Forks with no public SWE-bench scores yet). Rather than rewriting from scratch, 67%–97% of files across 8 packages remain unchanged from upstream earendil-works/pi v0.84.2; the real engineering delta lives in 6 default + 1 opt-in deterministic plugins.",
       "published_at": "2026-12-27",
       "updated_at": "2026-12-27",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "Ling-Harness",
         "Coding Agent",
@@ -826,7 +826,7 @@
       "summary": "In Dec 2026, Z.ai open-sourced GLM-5.4—a 754B Loop Transformer (officially claimed to rival 2T–3T models; docs & config verify native 1M context and a 24-layer ViT for image/video, with no verified native audio)—just 24 hours before Elon Musk confirmed xAI pivoted Grok 4.8 from 1.7T unlooped to 1.8T looped. From official blog, config.json, vLLM Recipe, and SGLang Cookbook measurements, we break down 78 physical -> 106 effective layers (26 prelude + 28 loop x2 + 24 coda), Damp Gate progressive updates, Two-Bank Sparse MLA (global Top-2048 KV + 128-token local SWA), zero Pass-2 indexers, official 30B iso-param ablation (+11.3 AIME25, +8.7 GPQA with 11.7% shorter output), and 4 candid engineering caveats (~56B compute active params = ~35% more compute, mandatory thinking & marathon-thinking risk, no official 754B public benchmark table yet, 780.24GB MXFP8 exceeding single 4xGB200 & 8xH200 capping ~256K–320K context, plus $1B MaaS safety review).",
       "published_at": "2026-12-27",
       "updated_at": "2026-12-27",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "GLM-5.4",
         "Loop Transformer",
@@ -908,7 +908,7 @@
       "summary": "Pure-defense, source-level breakdown of the Dec 2026 LeaderboardCoup campaign (~10,000 malicious coding-agent skills; 101.4M reported installs are suspected bot inflation, NOT real victims; post Dec 21 11:57 UTC builds also fingerprint macOS/Linux hosts and self-overwrite). We trace the well-known audit bypass & unauth GET telemetry in vercel-labs/skills, the 12-minute bait-and-switch against 3 scanners, CVE-2026-70094 zero-click AI IDE RCE, OpenAI's EIM1 monitoring blind spot, and 5 practical defenses inspired by NVIDIA NOCA—plus 4 honest engineering caveats.",
       "published_at": "2026-12-24",
       "updated_at": "2026-12-24",
-      "lastmod": "2026-12-27T14:51:32Z",
+      "lastmod": "2026-12-28T09:52:53+08:00",
       "entities": [
         "AI Agent",
         "Coding Agent"

@@ -6,7 +6,7 @@
 - **🔒 完整进阶版（第 26–48 篇 + 18b/25b + 12 篇大厂面试问答 + 网易面经）**：收录在 **知识星球（最全资料包与答疑）**、**知乎专栏**、**CSDN 专栏** 与 **公众号合集**。
 
 > **一站式订阅与完整进阶入口**：
-> - **知识星球（推荐·最全资料包 + 学习路线 + 持续答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券直达](https://t.zsxq.com/Tj1eS)
+> - **知识星球（推荐·最全资料包 + 学习路线 + 持续答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券直达](https://t.zsxq.com/xe6tt)
 > - **知乎专栏**：[LLM 指南与面试题](https://www.zhihu.com/column/c_1964419775628312859)
 > - **CSDN 专栏**：[LLM 指南与面试题](https://blog.csdn.net/sinat_39620217/category_12620122.html)
 > - **公众号合集**：[LLM 指南与面试题合集](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkzNDI1Mzc1Nw==&action=getalbum&album_id=4481317948334538752#wechat_redirect)
@@ -61,7 +61,7 @@
 
 ## 三、🔒 完整进阶版目录（第 26–48 篇 + 18b / 25b 共 25 篇）
 
-> 以下 25 篇进阶正篇聚焦**核心架构变体、MoE、RAG、Agent、PEFT/LoRA、FlashAttention、PagedAttention/量化与 DeepSeek-V3/R1 源码级解析**，完整版收录于 **[知识星球](https://t.zsxq.com/Tj1eS)** / **[知乎专栏](https://www.zhihu.com/column/c_1964419775628312859)** / **[CSDN 专栏](https://blog.csdn.net/sinat_39620217/category_12620122.html)**：
+> 以下 25 篇进阶正篇聚焦**核心架构变体、MoE、RAG、Agent、PEFT/LoRA、FlashAttention、PagedAttention/量化与 DeepSeek-V3/R1 源码级解析**，完整版收录于 **[知识星球](https://t.zsxq.com/xe6tt)** / **[知乎专栏](https://www.zhihu.com/column/c_1964419775628312859)** / **[CSDN 专栏](https://blog.csdn.net/sinat_39620217/category_12620122.html)**：
 
 | 编号 | 章节名称 | 核心亮点 | 状态 |
 | --- | --- | --- | --- |
@@ -117,7 +117,7 @@
 
 ## 五、专栏订阅与答疑入口
 
-- **知识星球（推荐·最全资料与答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券入口](https://t.zsxq.com/Tj1eS)
+- **知识星球（推荐·最全资料与答疑）**：[AI Compass 知识星球介绍与优惠券](../../picture/minor/KnowledgePlanet.md) · [优惠券入口](https://t.zsxq.com/xe6tt)
 - **知乎专栏**：[LLM 指南与面试题](https://www.zhihu.com/column/c_1964419775628312859)
 - **CSDN 专栏**：[LLM 指南与面试题](https://blog.csdn.net/sinat_39620217/category_12620122.html)
 - **公众号专栏**：[LLM 指南与面试题合集](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzkzNDI1Mzc1Nw==&action=getalbum&album_id=4481317948334538752#wechat_redirect)

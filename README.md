@@ -23,6 +23,7 @@
   <a href="https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"><img src="https://img.shields.io/badge/小红书-汀丶人工智能-FF2442?style=flat-square&logoColor=white" alt="小红书 汀丶人工智能" /></a>
   <a href="https://www.youtube.com/@tingting-b7p"><img src="https://img.shields.io/badge/YouTube-AI%20Compass-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube AI Compass" /></a>
   <a href="https://x.com/tingtin78355811"><img src="https://img.shields.io/badge/X-AI%20Compass-000000?style=flat-square&logo=x&logoColor=white" alt="X AI Compass" /></a>
+  <a href="#-支持项目请作者喝杯咖啡"><img src="https://img.shields.io/badge/支持项目-请作者喝杯咖啡-F59E0B?style=flat-square&logo=buymeacoffee&logoColor=white" alt="支持项目 · 请作者喝杯咖啡" /></a>
 </p>
 
 <p align="center">
@@ -85,6 +86,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 - [📮 资源收录申请与社区共建](#-资源收录申请与社区共建)
 - [🌐 未来愿景](#-未来愿景)
 - [🤝 关注与加入社区](#-关注与加入社区)
+- [☕ 支持项目（请作者喝杯咖啡）](#-支持项目请作者喝杯咖啡)
 - [Star History](#star-history)
 
 ## 📅每周精选👇👇👇
@@ -519,9 +521,9 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 - **微信公众号「汀丶人工智能」**：[点击查看公众号二维码](./picture/main/wx.png)<br/>
   精选 AI 前沿资讯 · 深度技术解读 · 实战案例分享
-- **AI Compass 知识星球**：[立即加入星球](https://t.zsxq.com/Tj1eS) · [🎫 领取星球优惠券](./picture/minor/KnowledgePlanet.md)<br/>
-  独家教程与 LLM 面试专栏 · 项目实战 · 高频资讯与专家答疑<br/>
-  <sub>* 星球支持三天内免费退款，请放心订阅。</sub>
+- **AI Compass 知识星球**：[🎫 新人立减 ¥25 加入](https://t.zsxq.com/xe6tt) · [🔄 老球友续期（7.8 折基础上再减 ¥14）](https://t.zsxq.com/WtwAy) · [查看优惠二维码](./picture/minor/KnowledgePlanet.md)<br/>
+  独家教程与 LLM 完整进阶面试专栏 · 项目实战 · 高频资讯与专家答疑<br/>
+  <sub>* 星球支持三天内免费退款，请放心订阅；优惠券有效期至 2027/12/31。</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -537,6 +539,31 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 </td>
 </tr>
 </table>
+
+## ☕ 支持项目（请作者喝杯咖啡）
+
+**AI-Compass** 完全开源免费、持续周更，目前已累计沉淀 **<!-- AUTO:TOTAL_ENTRIES -->5,100+<!-- /AUTO:TOTAL_ENTRIES -->** 条精选 AI 资源、周度前沿速览、原创技术专栏与可运行实战代码，并支持一键挂载为 Coding Agent 本地知识库。
+
+如果本项目为你节省了检索与技术选型时间，或对你的学习、工程实践与求职有所帮助，点亮一颗 **Star** 就是对作者最大的鼓励！如果你愿意顺手请作者喝杯咖啡 ☕，可以通过下方二维码赞赏支持——**纯粹自愿，不设任何门槛**，每一份心意都会化作持续更新与维护双语官网及资料库的动力，感谢一路同行！
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="260">
+        <img src="./picture/sponsor/wechat-reward.png" alt="微信赞赏码 - 支持 AI-Compass" height="220" /><br/>
+        <strong>微信赞赏</strong><br/>
+        <sub>打开微信扫一扫，请作者喝杯咖啡</sub>
+      </td>
+      <td align="center" width="260">
+        <img src="./picture/sponsor/alipay-reward.jpg" alt="支付宝收款码 - 支持 AI-Compass" height="220" /><br/>
+        <strong>支付宝</strong><br/>
+        <sub>打开支付宝扫一扫，支持持续更新</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+> 💡 海外读者可前往英文版 [**Support AI-Compass (Buy Me a Coffee)**](./README-EN.md#-support-ai-compass-buy-me-a-coffee) 查看国际支持方式（Ko-fi / Buy Me a Coffee 即将上线）；持续学习与进阶交流也欢迎关注微信公众号或加入上方知识星球。
 
 ## Star History
 
