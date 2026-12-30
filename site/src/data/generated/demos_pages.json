@@ -1,0 +1,19 @@
+{
+  "demos": [],
+  "categories": [],
+  "stats": {
+    "total_demos": 0,
+    "total_categories": 0
+  },
+  "json_ld": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "AI 原理 3D 互动实验室",
+    "url": "https://tingaicompass.github.io/AI-Compass/demos/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 0,
+      "itemListElement": []
+    }
+  }
+}

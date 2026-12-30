@@ -14,14 +14,14 @@ import privacy_guard as guard  # noqa: E402
 
 def test_privacy_guard_blocks_all_leak_categories() -> None:
     samples = [
-        ("local_home_path", "path = '" + "/Users/" + "alice/code/demo'\n"),
+        ("local_home_path", "path = '" + "/" + "Users" + "/alice/code/demo'\n"),
         ("local_home_path", "win = 'C:\\\\" + "Users\\\\alice\\\\repo'\n"),
         ("private_sibling_repo", "repo = '" + "AI-Compass-" + "InternalTool'\n"),
         ("private_sibling_repo", "skill = '" + "ai-compass-" + "studio'\n"),
         ("private_sibling_repo", "skill = '" + "ai-compass-" + "studio-publish-orchestrator'\n"),
         ("private_sibling_repo", "skill = '" + "ai-compass-" + "remixer'\n"),
         ("private_sibling_repo", "from " + "ai_compass_" + "internal import helper\n"),
-        ("private_cloud_endpoint_or_lan", "host = 'demo.cn-beijing." + "maas.aliyuncs.com'\n"),
+        ("private_cloud_endpoint_or_lan", "host = 'demo.cn-beijing." + "maas." + "aliyuncs.com'\n"),
         ("private_cloud_endpoint_or_lan", "dns = '" + "192.168." + "5.1'\n"),
         ("creator_admin_url", "url: https://" + "creator." + "douyin.com" + "/manage\n"),
         ("creator_admin_url", "url: https://" + "studio." + "youtube.com" + "/channel/demo\n"),
@@ -64,4 +64,34 @@ def test_privacy_guard_scans_directory_and_exits_nonzero_on_violation(tmp_path: 
     assert guard.main(["--scan-dir", str(tmp_path), "--check"]) == 0
 
     (tmp_path / "leak.yaml").write_text("  " + "paid_" + "users: 5\n", encoding="utf-8")
+    assert guard.main(["--scan-dir", str(tmp_path), "--check"]) == 1
+
+
+def test_static_demo_directory_and_nested_script(tmp_path: Path) -> None:
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (tmp_path / "index.html").write_text('<script type="module" src="./assets/app.js"></script>', encoding="utf-8")
+    (tmp_path / "poster.webp").write_bytes(b"RIFF\x00WEBP")
+    (tmp_path / "demo-meta.json").write_text('{"schema":"ai-compass-cg3d-demo-v1"}', encoding="utf-8")
+    script = assets / "app.js"
+    script.write_text("window.__CG3D_SCENE__ = {};", encoding="utf-8")
+    report = guard.scan_repository(scan_dir=tmp_path)
+    assert report["passed"] and report["scanned_files"] == 3
+    script.write_text("const source = '/" + "Users" + "/example/src/scene.ts';", encoding="utf-8")
+    report = guard.scan_repository(scan_dir=tmp_path)
+    assert not report["passed"] and report["violations"][0]["path"] == "assets/app.js"
+
+
+def test_static_demo_metadata_privacy(tmp_path: Path) -> None:
+    demo = tmp_path / "demos" / "attention"
+    demo.mkdir(parents=True)
+    (demo / "index.html").write_text('<main><canvas></canvas></main>', encoding="utf-8")
+    meta = demo / "demo-meta.json"
+    meta.write_text('{"title_en":"Self-attention","poster_url":"/demos/attention/poster.webp"}', encoding="utf-8")
+    assert guard.main(["--scan-dir", str(tmp_path), "--check"]) == 0
+    meta.write_text('{"nested":{"source":"AI-Compass-' + 'InternalTool"}}', encoding="utf-8")
+    report = guard.scan_repository(scan_dir=tmp_path)
+    assert not report["passed"]
+    assert any(v["path"] == "demos/attention/demo-meta.json" and v["rule"] == "private_sibling_repo"
+               for v in report["violations"])
     assert guard.main(["--scan-dir", str(tmp_path), "--check"]) == 1

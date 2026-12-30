@@ -25,8 +25,9 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 | 长文与代码 | 博客、课程、可运行示例 | `11.blog/`、`11.code/` |
 | Agent Skills | Coding Agent 技能包规范、教程与精选 Skill | `11.Skills/` |
 | AI 游戏开发与实验室 | 主流游戏引擎与 3D 基建、AI 3D 进引擎链路及自研游戏扩展区 | `12.AI游戏开发/` |
-| 周度增量与图片 | 周报、README 亮白视觉资产与共享图片 | `weeklyHighlights/`、`picture/banners/`、`picture/main/`、`picture/minor/` |
-| 维护与渲染工具 | 周报安全同步、README 元数据刷新与双语 Banner 渲染流水线 | `tools/sync_weekly_highlight_safe.sh`、`tools/sync_readme_metadata.py`、`tools/render_readme_banners.py` |
+| 周度增量与图片 | 周报、README 亮白视觉资产、项目预览图与共享图片 | `weeklyHighlights/`、`picture/banners/`、`picture/projects/`、`picture/main/`、`picture/minor/` |
+| 结构化索引与健康审计 | 项目健康度索引、失效链接审计清单与零依赖检索 CLI | `content-meta/projects_index.json`、`docs/dead-links-audit.md`、`tools/query_compass.py` |
+| 维护与渲染工具 | 周报安全同步、README 元数据刷新、健康度标注、项目配图与站点预处理 | `tools/sync_weekly_highlight_safe.sh`、`tools/sync_readme_metadata.py`、`tools/render_readme_banners.py`、`tools/audit_projects_health.py`、`tools/apply_project_annotations.py`、`tools/enrich_project_images.py`、`tools/prepare_site_content.py` |
 
 信息冲突时，优先级为：`README.md` 说明当前公开结构；`weeklyHighlights/latest.md` 说明最新期；`weeklyHighlights/INDEX.md` 说明历史时间线；编号专题页说明长期知识；`SKILL.md`、`Install.md` 与 `install.sh` 说明本地知识库行为。来源冲突时报告路径与日期，不得静默覆盖。
 
@@ -91,6 +92,19 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 - 英文标题、徽章和社交标签保持英文；项目名、模型名、URL、锚点和相对路径必须原样保留。
 - `SKILL.md` 在知识层级、路由、回答契约或周报规则变化时同步更新。
 - `Install.md` 必须与 `install.sh` 一致。安装脚本仅能创建或更新 `~/.codex/skills/ai-compass` 与 `~/.claude/skills/ai-compass` 两个软链接，并拒绝覆盖普通文件或目录；不得削弱这一安全边界、复制整个仓库或提交用户路径。
+
+### 项目健康度元数据、幂等标注与检索规范
+
+仓库通过结构化索引 `content-meta/projects_index.json` 跟踪核心专题条目的维护活跃度（`active` / `stale` / `archived` / `dead`）、GitHub Stars、最近推送时间、开源协议与预览图来源。编辑核心专题 Markdown 或新增工具时须保留以下幂等标记：
+
+- **条目健康度元信息注释**（位于条目 H2 与既有锚点下方，请勿手工删除或破坏既有 `<a id="weekly-item-...">`、`<!-- github-issue-resource ... -->` 锚点）：
+  `<!-- ai-compass:meta status=<lifecycle> pushed=<YYYY-MM-DD|unknown> stars=<int|na> checked=<YYYY-MM-DD> -->`
+- **非活跃提示包裹块**（仅 `stale` / `archived` / `dead` 条目保留，恢复 `active` 时由脚本自动清除）：
+  `<!-- ai-compass:status-note start -->` 与 `<!-- ai-compass:status-note end -->`
+- **目录状态后缀**：`## 目录` 对应条目行尾可幂等追加/更新/清除 `[停更]`、`[已归档]`、`[已失效]`，严禁改动锚点链接 `#...`。
+- **项目预览图受控块**（由 `tools/enrich_project_images.py` 维护，本地兜底压缩图存于 `picture/projects/`，站点预处理阶段由 `tools/prepare_site_content.py` 同步至 `site/public/projects-media/` 并生成瘦身异步数据 `site/public/data/projects_explorer.json` 与 SSR 摘要 `site/src/data/generated/projects_explorer_meta.json`）：
+  `<!-- ai-compass:cover start -->` 与 `<!-- ai-compass:cover end -->`
+- **本地检索 CLI**：`python3 tools/query_compass.py` 读取 `content-meta/projects_index.json`，默认 `--status active` 过滤停更与失效条目；历史对比或维护排查时可显式传入 `--include-stale`、`--status all`、`--topic`、`--module`、`--open-source-only` 或 `--json`。
 
 ## 6. Markdown、链接与图片规范
 

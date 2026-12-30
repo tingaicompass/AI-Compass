@@ -46,7 +46,7 @@ videos:
           title: "五道可落地工程防线与清醒边界"
           summary: "给出 Commit 哈希锁、装前结构审计、动作级权限分离与网络出口排查清单。"
     en:
-      title: "10,000+ Malicious AI Agent Skills Hijacked the Leaderboard: Source Breakdown & 5 Defenses"
+      title: "Video Breakdown: 10,000+ Malicious AI Agent Skills Hijacked the Leaderboard & 5 Defenses"
       summary: "A 4-minute source-code walkthrough explaining how Markdown agent skills bypassed scanners via well-known routes, unauthenticated telemetry, and fail-open timeouts, plus five practical engineering defenses."
       embed:
         platform: "youtube"

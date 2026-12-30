@@ -24,10 +24,14 @@ Responsibilities:
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import html as html_lib
 import json
+import math
+import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -47,6 +51,7 @@ DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT_DIR = DEFAULT_REPO_ROOT / "site" / "src" / "data" / "generated"
 DEFAULT_VIDEO_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "catalog.yaml"
 DEFAULT_DEEP_DIVE_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "deep-dives" / "catalog.yaml"
+DEFAULT_PROJECTS_INDEX = DEFAULT_REPO_ROOT / "content-meta" / "projects_index.json"
 GITHUB_BLOB_BASE = "https://github.com/tingaicompass/AI-Compass/blob/main"
 
 DIRTY_QUERY_PARAMS = frozenset(
@@ -491,24 +496,86 @@ def split_weekly_markdown(
         hl["subpage_slug"] = anchor_to_subpage.get(hl["anchor_id"])
 
     # For older legacy issues without numbered topic clusters, extract compact item previews
+    _legacy_skip_re = re.compile(
+        r"^(?:\d+[.、\s]*)?(?:AI[- ]?Compass|关注微信公众号|欢迎加入|技术博客|社交媒体|目录)",
+        re.IGNORECASE,
+    )
+    _legacy_container_re = re.compile(
+        r"^(?:\d+[.、\s]*)?(?:每周大新闻|每周项目推荐|趣味AI应用分享|项目推荐|大新闻|前沿速览)",
+        re.IGNORECASE,
+    )
+    _detail_sub_kw = (
+        "简介", "概述", "背景", "核心功能", "亮点", "特性", "技术原理", "架构",
+        "机制", "应用场景", "落地", "实测", "主要功能", "模型特点", "应用情况",
+        "开源生态", "工具调用", "步骤", "意义", "性能表现", "上线安排", "全新体验",
+        "实际案例", "开发者价值", "模型优势",
+    )
+
+    def _is_detail_subheading(node: MarkdownSectionNode) -> bool:
+        t = _clean_item_title(node.title).lower()
+        return node.level >= 4 or any(k in t for k in _detail_sub_kw)
+
+    def _collect_legacy_nodes(nodes: list[MarkdownSectionNode]) -> list[MarkdownSectionNode]:
+        collected: list[MarkdownSectionNode] = []
+        for nd in nodes:
+            clean_t = nd.title.strip()
+            if _legacy_skip_re.match(clean_t) or ("AI-Compass" in clean_t and len(nd.body_lines) < 5 and not nd.children):
+                continue
+            item_children = [c for c in nd.children if not _is_detail_subheading(c)]
+            if _legacy_container_re.match(clean_t) and item_children:
+                collected.extend(_collect_legacy_nodes(item_children))
+            elif nd.level == 1 and item_children and not any(
+                ln.strip() and not ln.strip().startswith(("!", "* ", "- ")) for ln in nd.body_lines
+            ):
+                collected.extend(_collect_legacy_nodes(item_children))
+            else:
+                collected.append(nd)
+        return collected
+
     legacy_items: list[dict[str, Any]] = []
     if not subpages:
-        for r in ast_roots[1:]:
-            if r.title.startswith("3. AI-Compass") or "AI-Compass" in r.title and len(r.body_lines) < 5:
-                continue
-            parsed = _extract_item_summary_and_details(r)
-            if parsed["title"] and (parsed["summary"] or parsed["sources"]):
+        candidate_roots: list[MarkdownSectionNode] = []
+        if ast_roots:
+            for ch in ast_roots[0].children:
+                if _legacy_container_re.match(ch.title.strip()):
+                    candidate_roots.append(ch)
+        candidate_roots.extend(ast_roots[1:])
+        for item_node in _collect_legacy_nodes(candidate_roots):
+            parsed = _extract_item_summary_and_details(item_node)
+            if parsed["title"] and not _legacy_skip_re.match(parsed["title"]) and (parsed["summary"] or parsed["sources"] or parsed["features"]):
                 parsed["github_url"] = github_source_url(rel_path, parsed["start_line"], parsed["end_line"])
                 legacy_items.append(parsed)
 
     if not thesis_text:
+        issue_label = "第 5 期特别篇" if str(issue) == "5-special" else f"第 {issue} 期"
         if featured_brief and isinstance(featured_brief.get("thesis"), dict):
             thesis_text = str(featured_brief["thesis"].get("summary") or "")
         elif legacy_items:
-            names = "、".join(it["title"][:24] for it in legacy_items[:5])
-            thesis_text = f"本期 AI Compass 前沿速览汇总 {len(legacy_items)} 项重点项目与动态，涵盖 {names} 等方向。"
+            clean_names: list[str] = []
+            for it in legacy_items:
+                raw_short = re.split(r"[：:–—|]", it["title"], maxsplit=1)[0].strip()
+                if len(raw_short) > 34:
+                    cut = raw_short[:34]
+                    if " " in cut and cut[-1].isascii():
+                        cut = cut.rsplit(" ", 1)[0]
+                    short = cut.strip(" -–—·,，")
+                else:
+                    short = raw_short
+                if short and short not in clean_names:
+                    clean_names.append(short)
+                if len(clean_names) >= 5:
+                    break
+            if clean_names:
+                thesis_text = (
+                    f"AI Compass {issue_label}前沿速览汇总 {len(legacy_items)} 项重点 AI 项目与动态，"
+                    f"涵盖 {'、'.join(clean_names)} 等一手来源与工程解析。"
+                )
+            else:
+                clean_h1 = re.sub(r"^AI[- ]?Compass[^：:]*[：:]\s*", "", main_title).strip()
+                thesis_text = f"AI Compass {issue_label}前沿速览：{clean_h1[:120]}，附一手来源归档。"
         else:
-            thesis_text = f"AI Compass 第 {issue} 期周报总览与一手来源归档。"
+            clean_h1 = re.sub(r"^AI[- ]?Compass[^：:]*[：:]\s*", "", main_title).strip()
+            thesis_text = f"AI Compass {issue_label}周报总览：{clean_h1[:120]}，附一手来源与 GitHub 原文归档。"
 
     total_items_count = sum(sp["item_count"] for sp in subpages) if subpages else len(legacy_items)
     overview = {
@@ -1394,6 +1461,18 @@ def prepare_interview_pages(
                 }
             )
 
+    # Disambiguate any identical opening-paragraph summaries across sibling parts (e.g. Part 1 / Part 2)
+    summary_counts: dict[str, int] = {}
+    for art in zh_articles:
+        summary_counts[art["summary"]] = summary_counts.get(art["summary"], 0) + 1
+    for art in zh_articles:
+        if summary_counts.get(art["summary"], 0) > 1:
+            top_topics = "、".join(h.strip()[:22] for h in (art.get("headings") or [])[:3] if h.strip())
+            if top_topics:
+                art["summary"] = f"{art['title']}：重点覆盖 {top_topics} 等高频考点。{art['summary']}"[:260]
+            else:
+                art["summary"] = f"{art['title']} — {art['summary']}"[:260]
+
     return {"zh_articles": zh_articles, "en_articles": en_articles}
 
 
@@ -2024,11 +2103,175 @@ def _extract_latest_weekly_entities(
     return pruned[:20]
 
 
+DEMO_PATH_RE = re.compile(r"^/?demos/([a-z0-9][a-z0-9-]*)/?$")
+DEMO_CJK_RE = re.compile(r"[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\U00020000-\U000323af]")
+
+
+def _demo_gzip_kb(meta: dict[str, Any], directory: Path) -> float:
+    for key, scale in (("gzip_kb", 1), ("gzip_bytes", 1024), ("totalGzipBytes", 1024)):
+        size = meta.get(key)
+        if type(size) in (float, int) and 0 < size < math.inf:
+            return round(size / scale, 2)
+    # Older bundles may have no size in their metadata. Count each HTTP response separately.
+    total = 0
+    for file in directory.rglob("*"):
+        if file.is_symlink():
+            raise ValueError("Demo asset must not be a symbolic link")
+        if file.is_file():
+            total += len(gzip.compress(file.read_bytes(), compresslevel=9, mtime=0))
+    return round(total / 1024, 2)
+
+
+def _demo_text(record: dict[str, Any], lang: str, *keys: str, default: str = "") -> str:
+    """Accept localized fields or neutral labels. Never copy a Chinese fallback into English."""
+    for key in keys:
+        value = record.get(f"{key}_{lang}") or record.get(key)
+        if isinstance(value, dict):
+            value = value.get(lang) or (value.get("zh-CN") if lang == "zh" else None)
+        if not isinstance(value, str) or not value.strip() or (lang == "en" and DEMO_CJK_RE.search(value)):
+            continue
+        if "<" in value:
+            raise ValueError("Demo labels must be plain text")
+        return value.strip()
+    return default
+
+
+def _resolve_verified_interactive_demo(
+    raw_url: Any, *, demos_dir: Path,
+) -> dict[str, dict[str, Any]]:
+    """Only advertise complete local bundles. Never derive asset paths from metadata."""
+    if raw_url is None or raw_url == "":
+        return {}
+    if not isinstance(raw_url, str):
+        raise ValueError("interactive_demo_url must be a local demo path")
+    _assert_privacy_clean("interactive_demo_url", raw_url)
+    match = DEMO_PATH_RE.fullmatch(raw_url)
+    if not match:
+        raise ValueError("Invalid interactive_demo_url")
+    slug = match.group(1)
+    directory = demos_dir / slug
+    if directory.is_symlink() or directory.resolve().parent != demos_dir.resolve():
+        raise ValueError("Demo directory escapes demos_dir")
+    for name in ("index.html", "poster.webp", "demo-meta.json"):
+        asset = directory / name
+        if asset.is_symlink():
+            raise ValueError("Demo asset must not be a symbolic link")
+        if not asset.is_file() or asset.stat().st_size == 0:
+            return {}
+    raw_meta = (directory / "demo-meta.json").read_text(encoding="utf-8")
+    _assert_privacy_clean(f"{slug}.demo-meta", raw_meta)
+    meta = json.loads(raw_meta)
+    _assert_privacy_clean(f"{slug}.demo-meta", json.dumps(meta, ensure_ascii=False))
+    if not isinstance(meta, dict) or not meta or meta.get("schema", "ai-compass-cg3d-demo-v1") != "ai-compass-cg3d-demo-v1":
+        raise ValueError("Invalid demo metadata schema")
+    scenarios = meta.get("scenarios", [])
+    if not isinstance(scenarios, list):
+        raise ValueError("Invalid demo scenarios")
+    url = f"/demos/{slug}/"
+    size = _demo_gzip_kb(meta, directory)
+    categories = {
+        "zh": _demo_text(meta, "zh", "category", "topic", default="AI 基础原理"),
+        "en": _demo_text(meta, "en", "category", "topic", default="AI fundamentals"),
+    }
+    topic_id = str(meta.get("topic_id") or "")
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", topic_id):
+        # A stable key also groups identical labels from older, unkeyed metadata.
+        topic_id = "topic-" + hashlib.sha256(categories["zh"].encode()).hexdigest()[:12]
+    lastmod = str(meta.get("lastmod") or "")
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9:.+Z-]+)?", lastmod):
+        lastmod = ""
+
+    def localized(lang: str) -> dict[str, Any]:
+        en = lang == "en"
+        tags = meta.get(f"tags_{lang}", meta.get("tags", []))
+        if isinstance(tags, dict):
+            tags = tags.get(lang, [])
+        if not isinstance(tags, list):
+            raise ValueError("Invalid demo tags")
+        labels = [_demo_text({"tag": tag}, lang, "tag") for tag in tags]
+        localized_scenarios = []
+        for index, item in enumerate(scenarios, 1):
+            record = item if isinstance(item, dict) else {"label": item}
+            default = f"Scenario {index}" if en else f"情景 {index}"
+            localized_scenarios.append({
+                "id": _demo_text(record, "en", "id", default=f"scenario-{index}"),
+                "label": _demo_text(record, lang, "label", "title", "name", default=default),
+                "summary": _demo_text(record, lang, "summary", "description"),
+            })
+        return {
+            "slug": slug,
+            "locale": "en" if en else "zh-CN",
+            "url": url,
+            "poster_url": url + "poster.webp",
+            "title": _demo_text(meta, lang, "title", default=slug.replace("-", " ").title()),
+            "summary": _demo_text(meta, lang, "summary", "description"),
+            "category": categories[lang],
+            "topic_id": topic_id,
+            "tags": list(dict.fromkeys(label for label in labels if label)),
+            "scenarios": localized_scenarios,
+            "gzip_kb": size,
+            "lastmod": lastmod,
+        }
+
+    return {lang: localized(lang) for lang in ("zh", "en")}
+
+
+def prepare_interactive_demos_bundle(
+    zh_articles: list[dict[str, Any]], en_articles: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """List each verified URL once, retaining its newest companion in article order."""
+    english = {a["slug"]: a["interactive_demo"] for a in en_articles if a.get("interactive_demo")}
+    demos: list[dict[str, Any]] = []
+    categories: dict[str, dict[str, Any]] = {}
+    seen: set[str] = set()
+    for article in zh_articles:
+        demo = article.get("interactive_demo")
+        if not demo or demo["url"] in seen:
+            continue
+        seen.add(demo["url"])
+        demos.append(demo)
+        twin = english.get(article["slug"], {})
+        category = categories.setdefault(demo["topic_id"], {
+            "topic_id": demo["topic_id"], "name": demo["category"],
+            "name_en": twin.get("category", ""), "count": 0,
+        })
+        category["count"] += 1
+
+    base = (os.environ.get("SITE_ORIGIN") or "https://tingaicompass.github.io").rstrip("/") + _normalize_site_base()
+    items = []
+    for position, demo in enumerate(demos, 1):
+        url = base + demo["url"].lstrip("/")
+        items.append({
+            "@type": "ListItem", "position": position,
+            "item": {
+                "@type": ["SoftwareApplication", "LearningResource"], "@id": url + "#lab",
+                "name": demo["title"], "description": demo["summary"], "url": url,
+                "image": base + demo["poster_url"].lstrip("/"), "inLanguage": demo["locale"],
+                "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
+                "isAccessibleForFree": True, "teaches": demo["category"],
+                "isBasedOn": base + demo["article_url"].lstrip("/"), "dateModified": demo["lastmod"],
+            },
+        })
+    return {
+        "demos": demos,
+        "categories": list(categories.values()),
+        "stats": {"total_demos": len(demos), "total_categories": len(categories)},
+        "json_ld": {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "AI 原理 3D 互动实验室",
+            "url": base + "demos/",
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
+        },
+    }
+
+
 def prepare_deep_dive_pages(
     *,
     repo_root: Path,
     git_map: dict[str, str],
     catalog_path: Path | None = None,
+    demos_dir: Path | None = None,
     zh_overviews: list[dict[str, Any]] | None = None,
     en_overviews: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -2066,6 +2309,7 @@ def prepare_deep_dive_pages(
                 "total_articles": 0,
                 "with_faq_count": 0,
                 "linked_weekly_count": 0,
+                "with_interactive_demo_count": 0,
             },
         }
 
@@ -2111,12 +2355,12 @@ def prepare_deep_dive_pages(
         _assert_privacy_clean(f"{slug}.summary_en", raw_summary_en)
         title_en = (
             raw_title_en
-            if raw_title_en and not CJK_CHAR_RE.search(raw_title_en)
+            if raw_title_en and not DEMO_CJK_RE.search(raw_title_en)
             else slug.replace("-", " ").title()
         )
         summary_en = (
             raw_summary_en
-            if raw_summary_en and not CJK_CHAR_RE.search(raw_summary_en)
+            if raw_summary_en and not DEMO_CJK_RE.search(raw_summary_en)
             else f"English executive brief and primary-source index for {title_en}."
         )
 
@@ -2232,9 +2476,21 @@ def prepare_deep_dive_pages(
         )
 
         gh_url = github_source_url(repo_md_path)
+        demos = _resolve_verified_interactive_demo(
+            raw_item.get("interactive_demo_url"),
+            demos_dir=demos_dir or repo_root / "site" / "public" / "demos",
+        )
+        for lang, demo in demos.items():
+            demo.update({
+                "article_slug": slug,
+                "article_title": title_en if lang == "en" else title_zh,
+                "article_url": f"/{lang}/deep-dives/{slug}/",
+                "lastmod": demo["lastmod"] or lastmod,
+            })
 
         zh_articles.append(
             {
+                **({"interactive_demo": demos["zh"]} if demos else {}),
                 "slug": slug,
                 "episode_id": episode_id,
                 "locale": "zh-CN",
@@ -2265,6 +2521,7 @@ def prepare_deep_dive_pages(
 
         en_articles.append(
             {
+                **({"interactive_demo": demos["en"]} if demos else {}),
                 "slug": slug,
                 "episode_id": episode_id,
                 "locale": "en",
@@ -2329,8 +2586,227 @@ def prepare_deep_dive_pages(
             "total_articles": len(zh_articles),
             "with_faq_count": sum(1 for a in zh_articles if a["faq"]),
             "linked_weekly_count": sum(1 for a in zh_articles if a["related_weekly_url"]),
+            "with_interactive_demo_count": sum(1 for a in zh_articles if a.get("interactive_demo")),
         },
     }
+
+
+# ---------------------------------------------------------------------------
+# Interactive Projects Explorer preparation
+# ---------------------------------------------------------------------------
+
+ALLOWED_PROJECT_MEDIA_EXTS = frozenset({".webp", ".png", ".jpg", ".jpeg", ".gif", ".avif", ".svg"})
+LOCAL_PROJECT_IMAGE_RE = re.compile(r"^(?:\./|\.\./)*picture/projects/([^/?#]+)$")
+SAFE_HTTP_URL_RE = re.compile(r"^https?://", re.IGNORECASE)
+VALID_PROJECT_LIFECYCLES = frozenset({"active", "stale", "archived", "dead"})
+
+
+def _normalize_site_base(raw_base: str | None = None) -> str:
+    value = (raw_base if raw_base is not None else os.environ.get("SITE_BASE") or "/AI-Compass/").strip()
+    if not value or value == "/":
+        return "/"
+    if not value.startswith("/"):
+        value = f"/{value}"
+    if not value.endswith("/"):
+        value = f"{value}/"
+    return re.sub(r"/{2,}", "/", value)
+
+
+def _sanitize_explorer_url(raw_url: Any) -> str | None:
+    if not raw_url:
+        return None
+    text = str(raw_url).strip()
+    if not text or not SAFE_HTTP_URL_RE.match(text):
+        return None
+    return text
+
+
+def _sync_project_media_dir(repo_root: Path, public_media_dir: Path) -> set[str]:
+    """Copy local project preview assets from picture/projects/ to site/public/projects-media/."""
+    src_dir = (repo_root / "picture" / "projects").resolve()
+    copied: set[str] = set()
+    if not src_dir.is_dir():
+        if public_media_dir.is_dir():
+            shutil.rmtree(public_media_dir)
+        return copied
+
+    public_media_dir.mkdir(parents=True, exist_ok=True)
+    for src_file in sorted(src_dir.iterdir()):
+        if not src_file.is_file() or src_file.is_symlink():
+            continue
+        if src_file.suffix.lower() not in ALLOWED_PROJECT_MEDIA_EXTS:
+            continue
+        dest_file = public_media_dir / src_file.name
+        if (
+            not dest_file.exists()
+            or dest_file.stat().st_size != src_file.stat().st_size
+            or dest_file.read_bytes() != src_file.read_bytes()
+        ):
+            shutil.copy2(src_file, dest_file)
+        copied.add(src_file.name)
+
+    for existing in list(public_media_dir.iterdir()):
+        if existing.name not in copied:
+            if existing.is_file() or existing.is_symlink():
+                existing.unlink()
+            elif existing.is_dir():
+                shutil.rmtree(existing)
+    return copied
+
+
+def prepare_projects_explorer(
+    repo_root: Path,
+    *,
+    meta_out_dir: Path,
+    public_data_out_dir: Path,
+    public_media_out_dir: Path | None = None,
+    projects_index_path: Path | None = None,
+    site_base: str | None = None,
+) -> dict[str, Any]:
+    """Build slim async JSON + SSR meta JSON for the bilingual interactive Projects Explorer."""
+    norm_base = _normalize_site_base(site_base)
+    index_path = (projects_index_path or (repo_root / "content-meta" / "projects_index.json")).resolve()
+
+    copied_media: set[str] = set()
+    if public_media_out_dir is not None:
+        copied_media = _sync_project_media_dir(repo_root, public_media_out_dir)
+
+    raw_data: dict[str, Any] = {}
+    if index_path.is_file():
+        loaded = json.loads(index_path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            raw_data = loaded
+
+    schema_version = int(raw_data.get("schema_version") or 1)
+    generated_at = str(raw_data.get("generated_at") or "").strip()
+    scope_files = int(raw_data.get("scope_files") or 0)
+    raw_topics = raw_data.get("topics") if isinstance(raw_data.get("topics"), list) else []
+    raw_projects = raw_data.get("projects") if isinstance(raw_data.get("projects"), list) else []
+
+    normalized_projects: list[dict[str, Any]] = []
+    lifecycle_counts = {"active": 0, "stale": 0, "archived": 0, "dead": 0}
+    with_image_count = 0
+    open_source_count = 0
+
+    for item in raw_projects:
+        if not isinstance(item, dict):
+            continue
+        lifecycle = str(item.get("lifecycle") or "active").strip().lower()
+        if lifecycle not in VALID_PROJECT_LIFECYCLES:
+            lifecycle = "stale"
+
+        raw_img = str(item.get("image_url") or "").strip()
+        image_url: str | None = None
+        if raw_img:
+            m_local = LOCAL_PROJECT_IMAGE_RE.match(raw_img.replace("\\", "/"))
+            if m_local:
+                fname = m_local.group(1)
+                if fname not in {".", ".."} and (public_media_out_dir is None or fname in copied_media):
+                    image_url = f"{norm_base}projects-media/{quote(fname)}"
+            else:
+                image_url = _sanitize_explorer_url(raw_img)
+
+        has_image = bool(item.get("has_image") and image_url)
+        open_source = bool(item.get("open_source"))
+        stars_raw = item.get("stars")
+        stars_val = (
+            int(stars_raw)
+            if isinstance(stars_raw, (int, float)) and not isinstance(stars_raw, bool) and stars_raw >= 0
+            else None
+        )
+
+        lifecycle_counts[lifecycle] += 1
+        if has_image:
+            with_image_count += 1
+        if open_source:
+            open_source_count += 1
+
+        normalized_projects.append(
+            {
+                "id": str(item.get("id") or ""),
+                "title": str(item.get("title") or "").strip(),
+                "topic_id": str(item.get("topic_id") or "").strip(),
+                "topic_title_zh": str(item.get("topic_title_zh") or "").strip(),
+                "topic_title_en": str(item.get("topic_title_en") or "").strip(),
+                "module_id": str(item.get("module_id") or "").strip(),
+                "repo_path": str(item.get("repo_path") or "").strip().replace("\\", "/"),
+                "anchor": str(item.get("anchor") or "").strip(),
+                "primary_url": _sanitize_explorer_url(item.get("primary_url")) or "",
+                "github_repo": str(item.get("github_repo")).strip() if item.get("github_repo") else None,
+                "hf_repo": str(item.get("hf_repo")).strip() if item.get("hf_repo") else None,
+                "open_source": open_source,
+                "stars": stars_val,
+                "pushed_at": str(item.get("pushed_at")).strip() if item.get("pushed_at") else None,
+                "archived": bool(item.get("archived")),
+                "lifecycle": lifecycle,
+                "status_reason": str(item.get("status_reason") or "").strip(),
+                "has_image": has_image,
+                "image_url": image_url,
+                "image_source": str(item.get("image_source") or "none").strip(),
+                "license": str(item.get("license")).strip() if item.get("license") else None,
+                "summary": str(item.get("summary") or "").strip()[:180],
+                "source_channel": str(item.get("source_channel") or "curated").strip(),
+                "checked_at": str(item.get("checked_at") or "").strip(),
+            }
+        )
+
+    summary = {
+        "total": len(normalized_projects),
+        "active": lifecycle_counts["active"],
+        "stale": lifecycle_counts["stale"],
+        "archived": lifecycle_counts["archived"],
+        "dead": lifecycle_counts["dead"],
+        "with_image": with_image_count,
+        "open_source": open_source_count,
+    }
+
+    normalized_topics: list[dict[str, Any]] = []
+    for t in raw_topics:
+        if not isinstance(t, dict):
+            continue
+        normalized_topics.append(
+            {
+                "topic_id": str(t.get("topic_id") or "").strip(),
+                "module_id": str(t.get("module_id") or "").strip(),
+                "module_title_zh": str(t.get("module_title_zh") or "").strip(),
+                "module_title_en": str(t.get("module_title_en") or "").strip(),
+                "title_zh": str(t.get("title_zh") or "").strip(),
+                "title_en": str(t.get("title_en") or "").strip(),
+                "repo_path": str(t.get("repo_path") or "").strip().replace("\\", "/"),
+                "total": int(t.get("total") or 0),
+                "active": int(t.get("active") or 0),
+            }
+        )
+
+    explorer_meta = {
+        "schema_version": schema_version,
+        "generated_at": generated_at,
+        "scope_files": scope_files,
+        "data_path": f"{norm_base}data/projects_explorer.json",
+        "media_copied_count": len(copied_media),
+        "summary": summary,
+        "topics": normalized_topics,
+    }
+    explorer_payload = {
+        "schema_version": schema_version,
+        "generated_at": generated_at,
+        "scope_files": scope_files,
+        "summary": summary,
+        "topics": normalized_topics,
+        "projects": normalized_projects,
+    }
+
+    meta_out_dir.mkdir(parents=True, exist_ok=True)
+    public_data_out_dir.mkdir(parents=True, exist_ok=True)
+
+    (meta_out_dir / "projects_explorer_meta.json").write_text(
+        json.dumps(explorer_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (public_data_out_dir / "projects_explorer.json").write_text(
+        json.dumps(explorer_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+    return explorer_meta
 
 
 # ---------------------------------------------------------------------------
@@ -2344,6 +2820,8 @@ def prepare_site_content(
     out_dir: Path | None = None,
     video_catalog: Path | None = None,
     deep_dive_catalog: Path | None = None,
+    demos_dir: Path | None = None,
+    projects_index: Path | None = None,
 ) -> dict[str, Any]:
     """Generate all deterministic JSON bundles consumed by the Astro static site."""
     resolved_root = repo_root.expanduser().resolve()
@@ -2443,8 +2921,28 @@ def prepare_site_content(
         repo_root=resolved_root,
         git_map=git_map,
         catalog_path=deep_dive_catalog,
+        demos_dir=demos_dir or resolved_root / "site" / "public" / "demos",
         zh_overviews=zh_overviews,
         en_overviews=en_overviews,
+    )
+
+    demos_bundle = prepare_interactive_demos_bundle(
+        deep_dive_bundle["zh_articles"], deep_dive_bundle["en_articles"],
+    )
+
+    # 4.5 Interactive Projects Explorer slim data + SSR meta + local preview media sync
+    if out_dir is None:
+        explorer_public_data = resolved_root / "site" / "public" / "data"
+        explorer_public_media = resolved_root / "site" / "public" / "projects-media"
+    else:
+        explorer_public_data = target_out / "public" / "data"
+        explorer_public_media = target_out / "public" / "projects-media"
+    projects_explorer_meta = prepare_projects_explorer(
+        repo_root=resolved_root,
+        meta_out_dir=target_out,
+        public_data_out_dir=explorer_public_data,
+        public_media_out_dir=explorer_public_media,
+        projects_index_path=projects_index,
     )
 
     # 5. Site metadata & entity/profile/topic catalog
@@ -2500,6 +2998,10 @@ def prepare_site_content(
         json.dumps(deep_dive_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
+    (target_out / "demos_pages.json").write_text(
+        json.dumps(demos_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
     # Also refresh site/public/.well-known/ai.txt when running against the default site bundle
     if out_dir is None:
         well_known_dir = resolved_root / "site" / "public" / ".well-known"
@@ -2528,8 +3030,13 @@ def prepare_site_content(
             "",
             "# Machine-Readable Discovery Endpoints",
             "LLMs-Index: https://tingaicompass.github.io/AI-Compass/llms.txt",
+            "LLMs-Full-Context: https://tingaicompass.github.io/AI-Compass/llms-full.txt",
             "Summary-JSON: https://tingaicompass.github.io/AI-Compass/ai/summary.json",
             "FAQ-JSON: https://tingaicompass.github.io/AI-Compass/ai/faq.json",
+            f"Interactive-Demos: {demos_bundle['json_ld']['url']}",
+            "Projects-Explorer-ZH: https://tingaicompass.github.io/AI-Compass/zh/explore/",
+            "Projects-Explorer-EN: https://tingaicompass.github.io/AI-Compass/en/explore/",
+            "Projects-Index-JSON: https://tingaicompass.github.io/AI-Compass/data/projects_explorer.json",
             "Sitemap: https://tingaicompass.github.io/AI-Compass/sitemap.xml",
             "Video-Sitemap: https://tingaicompass.github.io/AI-Compass/video-sitemap.xml",
             "RSS-Feed: https://tingaicompass.github.io/AI-Compass/rss.xml",
@@ -2554,6 +3061,8 @@ def prepare_site_content(
         },
         "videos": video_bundle["stats"],
         "deep_dives": deep_dive_bundle["stats"],
+        "demos": demos_bundle["stats"],
+        "projects_explorer": projects_explorer_meta["summary"],
     }
 
 
@@ -2563,6 +3072,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
     parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--demos-dir", type=Path, default=None, help="Local demo root (defaults to site/public/demos)")
     parser.add_argument(
         "--video-catalog",
         type=Path,
@@ -2574,6 +3084,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=None,
         help="Path to public deep-dive catalog YAML (defaults to content-meta/deep-dives/catalog.yaml).",
+    )
+    parser.add_argument(
+        "--projects-index",
+        type=Path,
+        default=None,
+        help="Path to structured projects index JSON (defaults to content-meta/projects_index.json).",
     )
     parser.add_argument(
         "--register-companion",
@@ -2613,6 +3129,8 @@ def main(argv: list[str] | None = None) -> int:
         out_dir=args.out_dir,
         video_catalog=args.video_catalog,
         deep_dive_catalog=args.deep_dive_catalog,
+        demos_dir=args.demos_dir,
+        projects_index=args.projects_index,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0

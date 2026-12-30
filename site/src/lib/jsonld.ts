@@ -1,4 +1,4 @@
-import { siteMeta, type DeepDiveArticle, type DeepDiveFaqItem, type VideoEntry } from './content';
+import { siteMeta, demosPages, type InteractiveDemoEntry, type DemosPagesBundle, type DeepDiveArticle, type DeepDiveFaqItem, type VideoEntry } from './content';
 import { SITE_ORIGIN, SITE_BASE, canonicalUrl } from './siteUrl';
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`;
@@ -127,6 +127,48 @@ export function buildFaqPageJsonLd(
   };
 }
 
+export function buildInteractiveDemoJsonLd(demo: InteractiveDemoEntry): Record<string, unknown> {
+  const url = canonicalUrl(demo.url);
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['SoftwareApplication', 'LearningResource'],
+    '@id': `${url}#lab`,
+    name: demo.title,
+    description: demo.summary,
+    url,
+    image: canonicalUrl(demo.poster_url),
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    inLanguage: demo.locale,
+    teaches: demo.category,
+    dateModified: demo.lastmod,
+    ...(demo.tags.length ? { keywords: demo.tags } : {}),
+    isBasedOn: canonicalUrl(demo.article_url),
+    isPartOf: { '@id': canonicalUrl('/demos/') },
+  };
+}
+
+export function buildInteractiveDemosHubJsonLd(bundle: DemosPagesBundle = demosPages): Record<string, unknown> {
+  const url = canonicalUrl('/demos/');
+  return {
+    ...bundle.json_ld,
+    '@id': url,
+    url,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: bundle.demos.length,
+      itemListElement: bundle.demos.map((demo, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: buildInteractiveDemoJsonLd(demo),
+      })),
+    },
+  };
+}
+
 /**
  * Deep-dive canonical page structured data:
  * Always emits TechArticle + BreadcrumbList, and conditionally emits FAQPage
@@ -171,7 +213,63 @@ export function buildDeepDiveJsonLd(
     buildBreadcrumbJsonLd(breadcrumbs),
   ];
 
+  if (article.interactive_demo) {
+    const demo = buildInteractiveDemoJsonLd(article.interactive_demo);
+    articleSchema.hasPart = { '@id': demo['@id'] };
+    blocks.push(demo);
+  }
   const faqSchema = buildFaqPageJsonLd(article.faq, relPath);
+  if (faqSchema) {
+    blocks.push(faqSchema);
+  }
+  return blocks;
+}
+
+export function buildTopicHubJsonLd(opts: {
+  title: string;
+  description: string;
+  relPath: string;
+  inLanguage: 'zh-CN' | 'en';
+  dateModified: string;
+  githubUrl: string;
+  keywords: string[];
+  entries: { name: string; bestFor: string; url: string }[];
+  faqs: DeepDiveFaqItem[];
+  breadcrumbs: { name: string; relPath: string }[];
+}): Record<string, unknown>[] {
+  const pageUrl = canonicalUrl(opts.relPath);
+  const collectionSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: opts.title,
+    description: opts.description,
+    url: pageUrl,
+    inLanguage: opts.inLanguage,
+    dateModified: opts.dateModified,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    sameAs: [opts.githubUrl],
+    keywords: opts.keywords,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: opts.entries.length,
+      itemListElement: opts.entries.map((entry, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: entry.name,
+        description: entry.bestFor,
+        url: entry.url,
+      })),
+    },
+  };
+
+  const blocks: Record<string, unknown>[] = [
+    collectionSchema,
+    buildBreadcrumbJsonLd(opts.breadcrumbs),
+  ];
+
+  const faqSchema = buildFaqPageJsonLd(opts.faqs, opts.relPath);
   if (faqSchema) {
     blocks.push(faqSchema);
   }

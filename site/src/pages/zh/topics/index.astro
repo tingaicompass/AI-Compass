@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd, buildCoreEntityGraph } from '../../../lib/jsonld';
+import { bilingualHreflangs, canonicalUrl, sitePath } from '../../../lib/siteUrl';
+import { getTopicsByLocale } from '../../../lib/topics';
+
+const topics = await getTopicsByLocale('zh');
+const relPath = '/zh/topics/';
+const enRelPath = '/en/topics/';
+const breadcrumbs = [
+  { name: '首页', relPath: '/zh/' },
+  { name: '精选专题', relPath },
+];
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'AI Compass Top 6 核心开源专题选型中心',
+  description:
+    '汇聚 GitHub 访问量最高的六大 AI-Compass 开源专题：AI 项目推荐、开发者社区论坛、AI 导航与 MCP 目录、LLM 推理与部署框架、AI Agent 智能体生态与 LLM 训练框架。',
+  url: canonicalUrl(relPath),
+  inLanguage: 'zh-CN',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: topics.length,
+    itemListElement: topics.map((topic, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: topic.data.title,
+      url: canonicalUrl(`/zh/topics/${topic.data.topicSlug}/`),
+    })),
+  },
+};
+---
+<BaseLayout
+  title="Top 6 精选专题选型中心 — AI 开源项目、推理部署、Agent 与训练框架"
+  description="AI Compass 双语官网核心专题中心：把 GitHub 最热门的 6 大高流量专题升级为带 30 秒 TL;DR 结论卡、对比选型表、交互式标签筛选与结构化 FAQ 的工程选型页。"
+  lang="zh-CN"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(relPath, enRelPath, relPath)}
+  jsonLd={[buildCoreEntityGraph(), collectionLd, buildBreadcrumbJsonLd(breadcrumbs)]}
+  switchLangPath={enRelPath}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航" data-pagefind-ignore>
+    <a href={sitePath('/zh/')}>首页</a> / <span>精选专题</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">TOP 6 TOPIC HUBS</span>
+      <span class="pill ok">中英双语 · 零依赖筛选 · 100% 实录溯源</span>
+    </div>
+    <h1>Top 6 高频技术专题选型中心</h1>
+    <p class="lead">
+      直接承接 <code>tingaicompass/AI-Compass</code> GitHub 仓库访问量最高的六大核心专题：每页均配备 30 秒 TL;DR 结论卡、真实收录项选型对比表、本地即时标签筛选、5 条一线工程 FAQ 及 GitHub 完整长清单回链。
+    </p>
+    <div class="meta-row">
+      <a class="pill ok" href={sitePath(enRelPath)} lang="en">English Topic Hubs →</a>
+      <button type="button" class="pill blue search-trigger-btn" data-open-search>
+        ⌘K 全站即时搜索
+      </button>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="zh-topics-grid-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CURATED SELECTION HUBS · 六大高需求方向</div>
+        <h2 class="sec-title" id="zh-topics-grid-heading">按工程场景直达选型页（共 {topics.length} 专题）</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      {topics.map((topic) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{topic.data.topicId}</span>
+            <span class="pill ok">{topic.data.badge}</span>
+            <span class="pill">{topic.data.entries.length} 精选对比项</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/zh/topics/${topic.data.topicSlug}/`)}>
+              {topic.data.shortTitle}
+            </a>
+          </h3>
+          <p>{topic.data.tldrSummary}</p>
+          <div class="chip-row" style="margin-block-start: 0.2rem;">
+            {topic.data.filterTags.slice(0, 4).map((tag) => (
+              <span class="pill">{tag}</span>
+            ))}
+          </div>
+          <div class="meta-row card-foot">
+            <a href={topic.data.githubUrl} rel="noopener noreferrer" target="_blank">
+              GitHub 完整清单 ({topic.data.repoPath}) ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

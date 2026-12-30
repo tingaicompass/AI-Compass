@@ -1,0 +1,1558 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projectsExplorerMeta } from '../lib/content';
+import { buildBreadcrumbJsonLd, buildCoreEntityGraph, PERSON_ID, WEBSITE_ID } from '../lib/jsonld';
+import { bilingualHreflangs, canonicalUrl, sitePath } from '../lib/siteUrl';
+
+export interface Props {
+  locale: 'zh' | 'en';
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const relPath = isZh ? '/zh/explore/' : '/en/explore/';
+const otherRelPath = isZh ? '/en/explore/' : '/zh/explore/';
+const meta = projectsExplorerMeta;
+const summary = meta.summary;
+const hasData = summary.total > 0;
+const dataUrl = sitePath('/data/projects_explorer.json');
+const siteBase = sitePath('/');
+const updatedDate = /^\d{4}-\d{2}-\d{2}/.test(meta.generated_at || '')
+  ? meta.generated_at.slice(0, 10)
+  : '2026-12-30';
+
+const moduleMap = new Map<string, { id: string; title: string; total: number; active: number }>();
+for (const topic of meta.topics) {
+  const id = topic.module_id || 'other';
+  const title = isZh
+    ? topic.module_title_zh || id
+    : topic.module_title_en || topic.module_title_zh || id;
+  const existing = moduleMap.get(id);
+  if (existing) {
+    existing.total += topic.total;
+    existing.active += topic.active;
+  } else {
+    moduleMap.set(id, { id, title, total: topic.total, active: topic.active });
+  }
+}
+const modules = Array.from(moduleMap.values()).sort((a, b) =>
+  a.id.localeCompare(b.id, undefined, { numeric: true }),
+);
+
+const pageTitle = isZh
+  ? '交互式项目浏览器 — 按活跃度、专题与 Stars 筛选 AI 开源生态'
+  : 'Interactive Projects Explorer — Filter Curated AI Projects by Activity & Stars';
+const pageDescription = isZh
+  ? `AI Compass 交互式项目浏览器：覆盖 ${meta.scope_files || 58} 个核心专题、共 ${summary.total} 条收录项目（近一年活跃 ${summary.active} 条、开源 ${summary.open_source} 条、含预览图 ${summary.with_image} 条），默认优先展示活跃维护项目，支持实时搜索、专题联动筛选与 GitHub 一手锚点回链。`
+  : `AI Compass Interactive Projects Explorer: browse ${summary.total} curated AI projects across ${meta.scope_files || 58} core topics (${summary.active} active within 1 year, ${summary.open_source} open source, ${summary.with_image} with previews). Defaults to active projects with instant search, topic filters, and direct GitHub source anchors.`;
+
+const breadcrumbs = isZh
+  ? [
+      { name: '首页', relPath: '/zh/' },
+      { name: '项目浏览器', relPath },
+    ]
+  : [
+      { name: 'Home', relPath: '/en/' },
+      { name: 'Explorer', relPath },
+    ];
+
+const collectionLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: canonicalUrl(relPath),
+  inLanguage: isZh ? 'zh-CN' : 'en',
+  dateModified: updatedDate,
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+  isPartOf: { '@id': WEBSITE_ID },
+  mainEntity: {
+    '@type': 'DataCatalog',
+    name: isZh ? 'AI Compass 项目活跃度索引' : 'AI Compass Project Health Index',
+    url: canonicalUrl('/data/projects_explorer.json'),
+    dataset: {
+      '@type': 'Dataset',
+      name: isZh ? 'AI Compass 项目健康度与元数据清单' : 'AI Compass Project Health & Metadata Dataset',
+      description: pageDescription,
+      url: canonicalUrl(relPath),
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: canonicalUrl('/data/projects_explorer.json'),
+        },
+      ],
+    },
+  },
+};
+
+const clientConfig = {
+  locale,
+  dataUrl,
+  siteBase,
+  pageSize: 24,
+  repoBlobBase: 'https://github.com/tingaicompass/AI-Compass/blob/main/',
+  repoRootUrl: 'https://github.com/tingaicompass/AI-Compass',
+  topics: meta.topics,
+  labels: isZh
+    ? {
+        allModules: '全部模块',
+        allTopics: '全部细分专题',
+        active: '活跃',
+        stale: '停更 >1年',
+        archived: '已归档',
+        dead: '已失效',
+        openSource: '开源',
+        closedSource: '闭源 / 在线',
+        primaryLink: '官网 / 仓库 ↗',
+        githubLink: 'GitHub ↗',
+        anchorLink: '专题锚点 ↗',
+        updatedPrefix: '更新 ',
+        showingTpl: '显示第 {start}–{end} 条，共 {total} 条',
+        zeroResults: '未找到符合当前筛选条件的项目',
+        zeroHint: '可以尝试清空搜索词、切换至「全部」生命周期状态，或重置筛选器。',
+        noDataTitle: '项目健康度索引尚未同步',
+        noDataDesc: '当前站点已完成交互式浏览器框架构建，等待全量巡检生成 content-meta/projects_index.json 后自动加载。',
+        loadErrorTitle: '暂时无法加载项目索引数据',
+        loadErrorDesc: '请稍后刷新页面重试，或直接浏览精选专题与 GitHub 仓库。',
+        prev: '上一页',
+        next: '下一页',
+        pageAria: '分页导航',
+        loading: '正在加载项目索引…',
+      }
+    : {
+        allModules: 'All Modules',
+        allTopics: 'All Topics',
+        active: 'Active',
+        stale: 'Stale (>1y)',
+        archived: 'Archived',
+        dead: 'Dead',
+        openSource: 'Open Source',
+        closedSource: 'Closed / SaaS',
+        primaryLink: 'Website / Repo ↗',
+        githubLink: 'GitHub ↗',
+        anchorLink: 'Topic Anchor ↗',
+        updatedPrefix: 'Updated ',
+        showingTpl: 'Showing {start}–{end} of {total}',
+        zeroResults: 'No projects match the current filters',
+        zeroHint: 'Try clearing the search query, switching lifecycle to All, or resetting filters.',
+        noDataTitle: 'Project health index is not synced yet',
+        noDataDesc: 'The explorer shell is live and ready. Entries will populate automatically after content-meta/projects_index.json is generated.',
+        loadErrorTitle: 'Unable to load project index data',
+        loadErrorDesc: 'Please refresh to retry, or browse the curated topic hubs and GitHub repository directly.',
+        prev: 'Prev',
+        next: 'Next',
+        pageAria: 'Pagination',
+        loading: 'Loading project index…',
+      },
+};
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang={isZh ? 'zh-CN' : 'en'}
+  relPath={relPath}
+  hreflangs={bilingualHreflangs('/zh/explore/', '/en/explore/', '/zh/explore/')}
+  jsonLd={[buildCoreEntityGraph(), collectionLd, buildBreadcrumbJsonLd(breadcrumbs)]}
+  switchLangPath={otherRelPath}
+>
+  <div class="xp-page" id="xp-root" data-has-data={hasData ? '1' : '0'}>
+    <nav class="breadcrumb" aria-label={isZh ? '面包屑导航' : 'Breadcrumb'}>
+      <a href={sitePath(isZh ? '/zh/' : '/en/')}>{isZh ? '首页' : 'Home'}</a>
+      <span aria-hidden="true">/</span>
+      <span>{isZh ? '项目浏览器' : 'Explorer'}</span>
+    </nav>
+
+    <section class="hero xp-hero">
+      <div class="eyebrow-row">
+        <span class="pill blue mono-badge">PROJECTS EXPLORER · ACTIVE-FIRST</span>
+        <span class="pill ok">
+          {hasData
+            ? isZh
+              ? `索引更新 ${updatedDate}`
+              : `Index ${updatedDate}`
+            : isZh
+              ? '待全量巡检填充'
+              : 'Awaiting Index Sync'}
+        </span>
+        <span class="pill mono-badge">
+          {isZh ? `${meta.scope_files || 58} 个核心专题` : `${meta.scope_files || 58} Core Topics`}
+        </span>
+      </div>
+      <h1>{isZh ? 'AI Compass 交互式项目浏览器' : 'AI Compass Interactive Projects Explorer'}</h1>
+      <p class="lead">
+        {isZh
+          ? '默认优先呈现近一年保持活跃维护的 AI 项目与工具，降低技术选型踩坑成本；支持按模块、细分专题、生命周期状态、开源属性与 Stars 实时检索，并一键直达 GitHub 对应专题锚点。'
+          : 'Defaults to actively maintained AI projects updated within the past year. Search and filter instantly by module, topic, lifecycle status, open-source availability, and GitHub stars with direct anchors back to the repository.'}
+      </p>
+
+      <ul class="xp-stats" role="list" aria-label={isZh ? '项目库核心统计' : 'Catalog Statistics'}>
+        <li class="xp-stat-card">
+          <span class="xp-stat-label">{isZh ? '总收录项目' : 'Total Projects'}</span>
+          <strong class="xp-stat-val">{summary.total.toLocaleString()}</strong>
+          <span class="xp-stat-sub">{isZh ? `覆盖 ${meta.scope_files || 58} 专题` : `${meta.scope_files || 58} topics`}</span>
+        </li>
+        <li class="xp-stat-card xp-stat-active">
+          <span class="xp-stat-label">{isZh ? '近一年活跃' : 'Active (≤1 yr)'}</span>
+          <strong class="xp-stat-val">{summary.active.toLocaleString()}</strong>
+          <span class="xp-stat-sub">{isZh ? '默认优先推荐' : 'Shown by default'}</span>
+        </li>
+        <li class="xp-stat-card">
+          <span class="xp-stat-label">{isZh ? '含预览图' : 'With Preview'}</span>
+          <strong class="xp-stat-val">{summary.with_image.toLocaleString()}</strong>
+          <span class="xp-stat-sub">{isZh ? '懒加载 + 优雅降级' : 'Lazy + fallback'}</span>
+        </li>
+        <li class="xp-stat-card">
+          <span class="xp-stat-label">{isZh ? '开源项目' : 'Open Source'}</span>
+          <strong class="xp-stat-val">{summary.open_source.toLocaleString()}</strong>
+          <span class="xp-stat-sub">{isZh ? 'GitHub / HF 溯源' : 'GitHub / HF'}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="xp-controls" aria-label={isZh ? '筛选与搜索工具栏' : 'Search and filter controls'}>
+      <div class="xp-search-row">
+        <div class="xp-search-wrap">
+          <svg class="xp-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <label class="visually-hidden" for="xp-search">
+            {isZh ? '搜索项目名、简介、GitHub 仓库或专题' : 'Search projects, summaries, repositories, or topics'}
+          </label>
+          <input
+            id="xp-search"
+            class="xp-input"
+            type="search"
+            placeholder={isZh ? '搜索项目名、简介、owner/repo、专题名…' : 'Search title, summary, owner/repo, or topic…'}
+            autocomplete="off"
+          />
+        </div>
+
+        <label class="visually-hidden" for="xp-topic-select">{isZh ? '细分专题筛选' : 'Filter by topic'}</label>
+        <select id="xp-topic-select" class="xp-select">
+          <option value="all">{isZh ? '全部细分专题' : 'All Topics'}</option>
+          {meta.topics.map((t) => (
+            <option value={t.topic_id}>
+              {t.topic_id} {isZh ? t.title_zh : t.title_en || t.title_zh} ({t.total})
+            </option>
+          ))}
+        </select>
+
+        <label class="visually-hidden" for="xp-sort-select">{isZh ? '排序方式' : 'Sort order'}</label>
+        <select id="xp-sort-select" class="xp-select">
+          <option value="stars">{isZh ? '按 Stars 降序' : 'Sort: Most Stars'}</option>
+          <option value="pushed">{isZh ? '按最近更新' : 'Sort: Recently Updated'}</option>
+          <option value="default">{isZh ? '默认专题顺序' : 'Sort: Topic Order'}</option>
+        </select>
+
+        <button type="button" id="xp-reset-btn" class="xp-reset-btn">
+          {isZh ? '重置' : 'Reset'}
+        </button>
+      </div>
+
+      {modules.length > 0 && (
+        <div class="xp-chip-row" role="group" aria-label={isZh ? '按模块筛选' : 'Filter by module'} id="xp-module-chips">
+          <button type="button" class="xp-chip" data-module="all" aria-pressed="true">
+            {isZh ? `全部模块 (${summary.total})` : `All Modules (${summary.total})`}
+          </button>
+          {modules.map((m) => (
+            <button type="button" class="xp-chip" data-module={m.id} aria-pressed="false">
+              {m.id}. {m.title} ({m.total})
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="xp-filter-row">
+        <div class="xp-chip-row" role="group" aria-label={isZh ? '生命周期状态筛选' : 'Filter by lifecycle status'} id="xp-status-chips">
+          <button type="button" class="xp-status-chip xp-status-active" data-status="active" aria-pressed="true">
+            <span class="xp-dot" aria-hidden="true"></span>
+            {isZh ? `仅看活跃 (${summary.active})` : `Active (${summary.active})`}
+          </button>
+          <button type="button" class="xp-status-chip" data-status="all" aria-pressed="false">
+            {isZh ? `全部 (${summary.total})` : `All (${summary.total})`}
+          </button>
+          <button type="button" class="xp-status-chip" data-status="stale" aria-pressed="false">
+            {isZh ? `停更 >1年 (${summary.stale})` : `Stale >1y (${summary.stale})`}
+          </button>
+          <button type="button" class="xp-status-chip" data-status="archived" aria-pressed="false">
+            {isZh ? `已归档 (${summary.archived})` : `Archived (${summary.archived})`}
+          </button>
+          {summary.dead > 0 && (
+            <button type="button" class="xp-status-chip" data-status="dead" aria-pressed="false">
+              {isZh ? `已失效 (${summary.dead})` : `Dead (${summary.dead})`}
+            </button>
+          )}
+        </div>
+
+        <label class="xp-toggle">
+          <input type="checkbox" id="xp-os-only" />
+          <span>{isZh ? '仅看开源' : 'Open source only'}</span>
+        </label>
+      </div>
+    </section>
+
+    <div class="xp-toolbar-meta">
+      <p class="xp-count" id="xp-count" role="status" aria-live="polite">
+        {hasData
+          ? isZh
+            ? `正在加载 ${summary.total.toLocaleString()} 条项目索引…`
+            : `Loading ${summary.total.toLocaleString()} indexed projects…`
+          : isZh
+            ? '当前暂无已生成的项目健康度索引'
+            : 'No generated project health index yet'}
+      </p>
+      <a class="xp-data-link" href={dataUrl} rel="nofollow">
+        {isZh ? 'JSON 数据源' : 'JSON Feed'}
+      </a>
+    </div>
+
+    <div id="xp-grid" class="xp-grid" hidden={!hasData}></div>
+
+    <div id="xp-empty" class="xp-empty-card" hidden={hasData}>
+      <div class="xp-empty-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6"></polygon>
+        </svg>
+      </div>
+      <h2 id="xp-empty-title">
+        {isZh ? '项目健康度索引尚未同步' : 'Project health index is not synced yet'}
+      </h2>
+      <p id="xp-empty-desc">
+        {isZh
+          ? '当前站点已完成双语交互式项目浏览器构建；待全量健康度巡检生成 content-meta/projects_index.json 并重新运行准备脚本后，所有项目卡片、图片预览与 Stars 筛选将自动激活。'
+          : 'The bilingual Projects Explorer is built and ready. Once the full health audit generates content-meta/projects_index.json and the prepare script runs, all cards, previews, and star sorting will populate automatically.'}
+      </p>
+      <div class="xp-empty-actions">
+        <a class="btn btn-accent" href={sitePath(isZh ? '/zh/topics/' : '/en/topics/')}>
+          {isZh ? '先浏览 Top 6 精选专题 →' : 'Browse Top 6 Topic Hubs →'}
+        </a>
+        <a class="btn btn-surface" href="https://github.com/tingaicompass/AI-Compass" rel="noopener noreferrer" target="_blank">
+          {isZh ? '前往 GitHub 主仓 ↗' : 'Visit GitHub Repository ↗'}
+        </a>
+      </div>
+    </div>
+
+    <nav id="xp-pagination" class="xp-pagination" aria-label={isZh ? '分页导航' : 'Pagination'} hidden></nav>
+
+    <noscript>
+      <div class="xp-empty-card">
+        <h2>{isZh ? '需要启用 JavaScript 以使用交互式筛选' : 'JavaScript is required for interactive filtering'}</h2>
+        <p>
+          {isZh
+            ? '你也可以直接访问 JSON 数据源或浏览静态 Top 6 精选专题与 GitHub 主仓。'
+            : 'You can still download the JSON feed directly or browse the static Top 6 Topic Hubs and GitHub repository.'}
+        </p>
+        <div class="xp-empty-actions">
+          <a class="btn btn-accent" href={dataUrl}>{isZh ? '查看 JSON 索引' : 'Open JSON Index'}</a>
+          <a class="btn btn-surface" href={sitePath(isZh ? '/zh/topics/' : '/en/topics/')}>
+            {isZh ? '精选专题' : 'Topic Hubs'}
+          </a>
+        </div>
+      </div>
+    </noscript>
+  </div>
+
+  <script type="application/json" id="xp-config" set:html={JSON.stringify(clientConfig).replace(/</g, '\\u003c')} />
+
+  <script is:inline>
+    (() => {
+      const cfgEl = document.getElementById('xp-config');
+      const root = document.getElementById('xp-root');
+      if (!cfgEl || !root) return;
+      const cfg = JSON.parse(cfgEl.textContent || '{}');
+      const isZh = cfg.locale === 'zh';
+      const L = cfg.labels || {};
+      const PAGE_SIZE = cfg.pageSize || 24;
+      const BASE = cfg.siteBase || '/';
+
+      const searchInput = document.getElementById('xp-search');
+      const topicSelect = document.getElementById('xp-topic-select');
+      const sortSelect = document.getElementById('xp-sort-select');
+      const resetBtn = document.getElementById('xp-reset-btn');
+      const osCheckbox = document.getElementById('xp-os-only');
+      const moduleWrap = document.getElementById('xp-module-chips');
+      const statusWrap = document.getElementById('xp-status-chips');
+      const countEl = document.getElementById('xp-count');
+      const gridEl = document.getElementById('xp-grid');
+      const emptyEl = document.getElementById('xp-empty');
+      const emptyTitle = document.getElementById('xp-empty-title');
+      const emptyDesc = document.getElementById('xp-empty-desc');
+      const paginationEl = document.getElementById('xp-pagination');
+
+      const params = new URLSearchParams(window.location.search);
+      const validStatuses = new Set(['active', 'all', 'stale', 'archived', 'dead']);
+      const validSorts = new Set(['stars', 'pushed', 'default']);
+
+      const state = {
+        q: params.get('q') || '',
+        module: params.get('module') || 'all',
+        topic: params.get('topic') || 'all',
+        status: validStatuses.has(params.get('status') || '') ? params.get('status') : 'active',
+        os: params.get('os') === '1',
+        sort: validSorts.has(params.get('sort') || '') ? params.get('sort') : 'stars',
+        page: Math.max(1, parseInt(params.get('page') || '1', 10) || 1),
+      };
+
+      let allProjects = [];
+      let allTopics = Array.isArray(cfg.topics) ? cfg.topics : [];
+      let loaded = false;
+
+      const formatStars = (n) => {
+        if (typeof n !== 'number' || Number.isNaN(n)) return '';
+        if (n >= 10000) return `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}k`;
+        if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+        return String(n);
+      };
+
+      const encodeRepoPath = (repoPath) =>
+        String(repoPath || '')
+          .split('/')
+          .filter(Boolean)
+          .map((seg) => encodeURIComponent(seg))
+          .join('/');
+
+      const resolveImageUrl = (raw) => {
+        if (!raw) return null;
+        const val = String(raw).trim();
+        if (!val || val.startsWith('//')) return null;
+        if (/^https?:\/\//i.test(val)) return val;
+        const idx = val.indexOf('/projects-media/');
+        if (idx >= 0) {
+          const mediaRel = val.slice(idx + 1);
+          return mediaRel.split('/').includes('..') ? null : `${BASE}${mediaRel}`;
+        }
+        if (val.startsWith('projects-media/')) {
+          return val.split('/').includes('..') ? null : `${BASE}${val}`;
+        }
+        if (val.startsWith(BASE)) return val;
+        return null;
+      };
+
+      const safeExternalUrl = (raw) => {
+        if (!raw) return null;
+        const val = String(raw).trim();
+        return /^https?:\/\//i.test(val) ? val : null;
+      };
+
+      const statusLabel = (lc) => {
+        if (lc === 'active') return L.active || 'Active';
+        if (lc === 'stale') return L.stale || 'Stale';
+        if (lc === 'archived') return L.archived || 'Archived';
+        if (lc === 'dead') return L.dead || 'Dead';
+        return lc;
+      };
+
+      const makePlaceholder = (proj) => {
+        const box = document.createElement('div');
+        box.className = `xp-placeholder xp-mod-${String(proj.module_id || 'x').replace(/[^a-z0-9]/gi, '')}`;
+        const code = document.createElement('span');
+        code.className = 'xp-placeholder-topic';
+        code.textContent = proj.topic_id || 'AI';
+        const monogram = document.createElement('span');
+        monogram.className = 'xp-placeholder-mark';
+        const firstWord = (proj.title || 'AI').trim();
+        monogram.textContent = firstWord.slice(0, 2).toUpperCase();
+        box.appendChild(code);
+        box.appendChild(monogram);
+        return box;
+      };
+
+      const renderCard = (proj) => {
+        const card = document.createElement('article');
+        card.className = 'xp-card';
+
+        // Media wrapper
+        const media = document.createElement('div');
+        media.className = 'xp-card-media';
+        const imgUrl = proj.has_image ? resolveImageUrl(proj.image_url) : null;
+        if (imgUrl) {
+          const img = document.createElement('img');
+          img.src = imgUrl;
+          img.alt = proj.title || '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => {
+            if (img.parentNode === media) {
+              media.replaceChildren(makePlaceholder(proj));
+            }
+          }, { once: true });
+          media.appendChild(img);
+        } else {
+          media.appendChild(makePlaceholder(proj));
+        }
+        card.appendChild(media);
+
+        // Body
+        const body = document.createElement('div');
+        body.className = 'xp-card-body';
+
+        // Badges
+        const badges = document.createElement('div');
+        badges.className = 'xp-badges';
+
+        const statusBadge = document.createElement('span');
+        statusBadge.className = `xp-badge xp-badge-${proj.lifecycle || 'active'}`;
+        statusBadge.textContent = statusLabel(proj.lifecycle);
+        badges.appendChild(statusBadge);
+
+        if (typeof proj.stars === 'number') {
+          const starBadge = document.createElement('span');
+          starBadge.className = 'xp-badge xp-badge-stars';
+          starBadge.title = `${proj.stars.toLocaleString()} GitHub Stars`;
+          starBadge.textContent = `★ ${formatStars(proj.stars)}`;
+          badges.appendChild(starBadge);
+        }
+
+        if (proj.license) {
+          const lic = document.createElement('span');
+          lic.className = 'xp-badge xp-badge-mono';
+          lic.textContent = proj.license;
+          badges.appendChild(lic);
+        }
+
+        if (proj.open_source && !proj.license) {
+          const osTag = document.createElement('span');
+          osTag.className = 'xp-badge xp-badge-os';
+          osTag.textContent = L.openSource || 'Open Source';
+          badges.appendChild(osTag);
+        }
+
+        body.appendChild(badges);
+
+        // Topic line
+        const topicLine = document.createElement('div');
+        topicLine.className = 'xp-card-topic';
+        const topicTitle = isZh ? proj.topic_title_zh : (proj.topic_title_en || proj.topic_title_zh);
+        topicLine.textContent = proj.topic_id ? `${proj.topic_id} · ${topicTitle}` : topicTitle;
+        body.appendChild(topicLine);
+
+        // Title
+        const heading = document.createElement('h2');
+        heading.className = 'xp-card-title';
+        const primaryHref = safeExternalUrl(proj.primary_url);
+        if (primaryHref) {
+          const tLink = document.createElement('a');
+          tLink.href = primaryHref;
+          tLink.target = '_blank';
+          tLink.rel = 'noopener noreferrer';
+          tLink.textContent = proj.title || proj.id;
+          heading.appendChild(tLink);
+        } else {
+          heading.textContent = proj.title || proj.id;
+        }
+        body.appendChild(heading);
+
+        // Summary
+        if (proj.summary) {
+          const desc = document.createElement('p');
+          desc.className = 'xp-card-desc';
+          desc.textContent = proj.summary;
+          body.appendChild(desc);
+        }
+
+        // Footer
+        const foot = document.createElement('div');
+        foot.className = 'xp-card-foot';
+
+        const metaLeft = document.createElement('span');
+        metaLeft.className = 'xp-card-date';
+        metaLeft.textContent = proj.pushed_at ? `${L.updatedPrefix || ''}${proj.pushed_at}` : (proj.github_repo || proj.hf_repo || '');
+        foot.appendChild(metaLeft);
+
+        const actions = document.createElement('div');
+        actions.className = 'xp-card-actions';
+
+        if (primaryHref) {
+          const ext = document.createElement('a');
+          ext.className = 'xp-action xp-action-primary';
+          ext.href = primaryHref;
+          ext.target = '_blank';
+          ext.rel = 'noopener noreferrer';
+          ext.textContent = proj.github_repo && primaryHref.includes('github.com')
+            ? (L.githubLink || 'GitHub ↗')
+            : (L.primaryLink || 'Website ↗');
+          actions.appendChild(ext);
+        }
+
+        if (proj.repo_path) {
+          const anc = document.createElement('a');
+          anc.className = 'xp-action';
+          const hash = proj.anchor ? `#${encodeURIComponent(proj.anchor)}` : '';
+          anc.href = `${cfg.repoRootUrl}/blob/main/${encodeRepoPath(proj.repo_path)}${hash}`;
+          anc.target = '_blank';
+          anc.rel = 'noopener noreferrer';
+          anc.textContent = L.anchorLink || 'Topic Anchor ↗';
+          actions.appendChild(anc);
+        }
+
+        foot.appendChild(actions);
+        body.appendChild(foot);
+        card.appendChild(body);
+        return card;
+      };
+
+      const syncUrl = () => {
+        const next = new URLSearchParams();
+        if (state.q.trim()) next.set('q', state.q.trim());
+        if (state.module !== 'all') next.set('module', state.module);
+        if (state.topic !== 'all') next.set('topic', state.topic);
+        if (state.status !== 'active') next.set('status', state.status);
+        if (state.os) next.set('os', '1');
+        if (state.sort !== 'stars') next.set('sort', state.sort);
+        if (state.page > 1) next.set('page', String(state.page));
+        const qs = next.toString();
+        const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, '', target);
+      };
+
+      const rebuildTopicOptions = () => {
+        if (!topicSelect) return;
+        const current = state.topic;
+        const frag = document.createDocumentFragment();
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = L.allTopics || 'All Topics';
+        frag.appendChild(allOpt);
+        let foundCurrent = current === 'all';
+        for (const t of allTopics) {
+          if (state.module !== 'all' && t.module_id !== state.module) continue;
+          const opt = document.createElement('option');
+          opt.value = t.topic_id;
+          const label = isZh ? t.title_zh : (t.title_en || t.title_zh);
+          opt.textContent = `${t.topic_id} ${label} (${t.total})`;
+          if (t.topic_id === current) foundCurrent = true;
+          frag.appendChild(opt);
+        }
+        topicSelect.replaceChildren(frag);
+        if (!foundCurrent) {
+          state.topic = 'all';
+        }
+        topicSelect.value = state.topic;
+      };
+
+      const syncControls = () => {
+        if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
+        if (sortSelect) sortSelect.value = state.sort;
+        if (osCheckbox) osCheckbox.checked = state.os;
+        if (moduleWrap) {
+          moduleWrap.querySelectorAll('[data-module]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-module') === state.module ? 'true' : 'false');
+          });
+        }
+        if (statusWrap) {
+          statusWrap.querySelectorAll('[data-status]').forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-status') === state.status ? 'true' : 'false');
+          });
+        }
+        rebuildTopicOptions();
+      };
+
+      const buildPageButtons = (current, totalPages) => {
+        const items = [];
+        const add = (p) => {
+          if (!items.includes(p)) items.push(p);
+        };
+        add(1);
+        for (let p = Math.max(2, current - 1); p <= Math.min(totalPages - 1, current + 1); p += 1) {
+          add(p);
+        }
+        if (totalPages > 1) add(totalPages);
+        items.sort((a, b) => a - b);
+        const out = [];
+        for (let i = 0; i < items.length; i += 1) {
+          if (i > 0 && items[i] - items[i - 1] > 1) out.push('…');
+          out.push(items[i]);
+        }
+        return out;
+      };
+
+      const scrollToControls = () => {
+        const ctrl = document.querySelector('.xp-controls');
+        if (!ctrl) return;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        ctrl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      };
+
+      const render = () => {
+        if (!loaded || !gridEl || !emptyEl || !paginationEl || !countEl) return;
+        syncUrl();
+
+        if (allProjects.length === 0) {
+          gridEl.hidden = true;
+          paginationEl.hidden = true;
+          emptyEl.hidden = false;
+          if (emptyTitle) emptyTitle.textContent = L.noDataTitle || '';
+          if (emptyDesc) emptyDesc.textContent = L.noDataDesc || '';
+          countEl.textContent = '0';
+          return;
+        }
+
+        const q = state.q.trim().toLowerCase();
+        const filtered = [];
+        for (let i = 0; i < allProjects.length; i += 1) {
+          const p = allProjects[i];
+          if (state.status !== 'all' && p.lifecycle !== state.status) continue;
+          if (state.module !== 'all' && p.module_id !== state.module) continue;
+          if (state.topic !== 'all' && p.topic_id !== state.topic) continue;
+          if (state.os && !p.open_source) continue;
+          if (q && !p._search.includes(q)) continue;
+          filtered.push(p);
+        }
+
+        if (state.sort === 'stars') {
+          filtered.sort((a, b) => {
+            const sa = typeof a.stars === 'number' ? a.stars : -1;
+            const sb = typeof b.stars === 'number' ? b.stars : -1;
+            if (sb !== sa) return sb - sa;
+            return a._idx - b._idx;
+          });
+        } else if (state.sort === 'pushed') {
+          filtered.sort((a, b) => {
+            const pa = a.pushed_at || '';
+            const pb = b.pushed_at || '';
+            if (pb !== pa) return pb.localeCompare(pa);
+            return a._idx - b._idx;
+          });
+        } else {
+          filtered.sort((a, b) => a._idx - b._idx);
+        }
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        if (total === 0) {
+          gridEl.hidden = true;
+          gridEl.replaceChildren();
+          paginationEl.hidden = true;
+          emptyEl.hidden = false;
+          if (emptyTitle) emptyTitle.textContent = L.zeroResults || 'No results';
+          if (emptyDesc) emptyDesc.textContent = L.zeroHint || '';
+          countEl.textContent = (L.showingTpl || '{start}-{end}/{total}')
+            .replace('{start}', '0')
+            .replace('{end}', '0')
+            .replace('{total}', '0');
+          return;
+        }
+
+        const startIdx = (state.page - 1) * PAGE_SIZE;
+        const endIdx = Math.min(total, startIdx + PAGE_SIZE);
+        const slice = filtered.slice(startIdx, endIdx);
+
+        const frag = document.createDocumentFragment();
+        slice.forEach((proj) => frag.appendChild(renderCard(proj)));
+        gridEl.replaceChildren(frag);
+        gridEl.hidden = false;
+        emptyEl.hidden = true;
+
+        countEl.textContent = (L.showingTpl || 'Showing {start}–{end} of {total}')
+          .replace('{start}', String(startIdx + 1))
+          .replace('{end}', String(endIdx))
+          .replace('{total}', total.toLocaleString());
+
+        if (totalPages <= 1) {
+          paginationEl.hidden = true;
+          paginationEl.replaceChildren();
+          return;
+        }
+
+        const pFrag = document.createDocumentFragment();
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'xp-page-btn';
+        prevBtn.textContent = L.prev || 'Prev';
+        prevBtn.disabled = state.page <= 1;
+        prevBtn.addEventListener('click', () => {
+          if (state.page > 1) {
+            state.page -= 1;
+            render();
+            scrollToControls();
+          }
+        });
+        pFrag.appendChild(prevBtn);
+
+        buildPageButtons(state.page, totalPages).forEach((entry) => {
+          if (entry === '…') {
+            const dots = document.createElement('span');
+            dots.className = 'xp-page-ellipsis';
+            dots.textContent = '…';
+            pFrag.appendChild(dots);
+            return;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'xp-page-btn';
+          btn.textContent = String(entry);
+          if (entry === state.page) btn.setAttribute('aria-current', 'page');
+          btn.addEventListener('click', () => {
+            if (state.page !== entry) {
+              state.page = entry;
+              render();
+              scrollToControls();
+            }
+          });
+          pFrag.appendChild(btn);
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'xp-page-btn';
+        nextBtn.textContent = L.next || 'Next';
+        nextBtn.disabled = state.page >= totalPages;
+        nextBtn.addEventListener('click', () => {
+          if (state.page < totalPages) {
+            state.page += 1;
+            render();
+            scrollToControls();
+          }
+        });
+        pFrag.appendChild(nextBtn);
+
+        paginationEl.replaceChildren(pFrag);
+        paginationEl.hidden = false;
+      };
+
+      // Wire events
+      let searchTimer = null;
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          window.clearTimeout(searchTimer);
+          searchTimer = window.setTimeout(() => {
+            state.q = searchInput.value || '';
+            state.page = 1;
+            render();
+          }, 140);
+        });
+      }
+
+      if (topicSelect) {
+        topicSelect.addEventListener('change', () => {
+          state.topic = topicSelect.value || 'all';
+          state.page = 1;
+          render();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+          state.sort = sortSelect.value || 'stars';
+          state.page = 1;
+          render();
+        });
+      }
+
+      if (osCheckbox) {
+        osCheckbox.addEventListener('change', () => {
+          state.os = Boolean(osCheckbox.checked);
+          state.page = 1;
+          render();
+        });
+      }
+
+      if (moduleWrap) {
+        moduleWrap.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-module]');
+          if (!btn) return;
+          state.module = btn.getAttribute('data-module') || 'all';
+          state.page = 1;
+          syncControls();
+          render();
+        });
+      }
+
+      if (statusWrap) {
+        statusWrap.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-status]');
+          if (!btn) return;
+          state.status = btn.getAttribute('data-status') || 'active';
+          state.page = 1;
+          syncControls();
+          render();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.q = '';
+          state.module = 'all';
+          state.topic = 'all';
+          state.status = 'active';
+          state.os = false;
+          state.sort = 'stars';
+          state.page = 1;
+          syncControls();
+          render();
+        });
+      }
+
+      syncControls();
+
+      // Load slim JSON asynchronously (avoids bloating SSR HTML)
+      if (root.getAttribute('data-has-data') === '0') {
+        loaded = true;
+        return;
+      }
+
+      fetch(cfg.dataUrl)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          const rawProjects = Array.isArray(data.projects) ? data.projects : [];
+          if (Array.isArray(data.topics) && data.topics.length > 0 && allTopics.length === 0) {
+            allTopics = data.topics;
+            rebuildTopicOptions();
+          }
+          allProjects = rawProjects.map((p, idx) => ({
+            ...p,
+            _idx: idx,
+            _search: [
+              p.title,
+              p.summary,
+              p.github_repo,
+              p.hf_repo,
+              p.topic_id,
+              p.topic_title_zh,
+              p.topic_title_en,
+              p.license,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase(),
+          }));
+          loaded = true;
+          render();
+        })
+        .catch(() => {
+          loaded = true;
+          if (gridEl) gridEl.hidden = true;
+          if (paginationEl) paginationEl.hidden = true;
+          if (emptyEl) emptyEl.hidden = false;
+          if (emptyTitle) emptyTitle.textContent = L.loadErrorTitle || 'Load failed';
+          if (emptyDesc) emptyDesc.textContent = L.loadErrorDesc || '';
+          if (countEl) countEl.textContent = '';
+        });
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .xp-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .xp-hero {
+    margin-block-end: 0.25rem;
+  }
+
+  .xp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 0;
+  }
+
+  .xp-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .xp-stat-active {
+    border-color: color-mix(in oklab, var(--emerald) 38%, var(--line-strong));
+    background: color-mix(in oklab, var(--chip-emerald-bg) 52%, var(--surface));
+  }
+
+  .xp-stat-label {
+    font-size: 0.78rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+
+  .xp-stat-val {
+    font-size: 1.55rem;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .xp-stat-active .xp-stat-val {
+    color: var(--emerald);
+  }
+
+  .xp-stat-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .xp-controls {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .xp-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+    gap: 0.65rem;
+    align-items: center;
+  }
+
+  .xp-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .xp-search-icon {
+    position: absolute;
+    inset-inline-start: 0.85rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .xp-input,
+  .xp-select {
+    inline-size: 100%;
+    min-block-size: 2.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.85rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .xp-input {
+    padding-inline-start: 2.35rem;
+  }
+
+  .xp-input:focus-visible,
+  .xp-select:focus-visible,
+  .xp-reset-btn:focus-visible,
+  .xp-chip:focus-visible,
+  .xp-status-chip:focus-visible,
+  .xp-page-btn:focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .xp-reset-btn {
+    min-block-size: 2.55rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .xp-reset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .xp-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .xp-chip,
+  .xp-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .xp-chip:hover,
+  .xp-status-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .xp-chip[aria-pressed="true"],
+  .xp-status-chip[aria-pressed="true"] {
+    background: var(--chip-blue-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 750;
+  }
+
+  .xp-status-active[aria-pressed="true"] {
+    background: var(--chip-emerald-bg);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .xp-dot {
+    inline-size: 0.42rem;
+    block-size: 0.42rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .xp-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .xp-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .xp-toggle input {
+    inline-size: 1rem;
+    block-size: 1rem;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .xp-toolbar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-inline: 0.15rem;
+  }
+
+  .xp-count {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xp-data-link {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+  }
+
+  .xp-data-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .xp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .xp-grid[hidden],
+  .xp-empty-card[hidden],
+  .xp-pagination[hidden] {
+    display: none;
+  }
+
+  .xp-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .xp-card:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line-strong));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .xp-card-media {
+    aspect-ratio: 16 / 9;
+    background: var(--surface-soft);
+    border-block-end: 1px solid var(--line);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .xp-card-media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .xp-placeholder {
+    inline-size: 100%;
+    block-size: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background: linear-gradient(135deg, var(--surface-soft) 0%, color-mix(in oklab, var(--chip-blue-bg) 85%, var(--surface)) 100%);
+    color: var(--ink-2);
+  }
+
+  .xp-mod-3 {
+    background: linear-gradient(135deg, var(--surface-soft) 0%, color-mix(in oklab, var(--chip-indigo-bg) 85%, var(--surface)) 100%);
+  }
+
+  .xp-mod-2,
+  .xp-mod-7 {
+    background: linear-gradient(135deg, var(--surface-soft) 0%, color-mix(in oklab, var(--chip-emerald-bg) 85%, var(--surface)) 100%);
+  }
+
+  .xp-mod-4,
+  .xp-mod-5 {
+    background: linear-gradient(135deg, var(--surface-soft) 0%, color-mix(in oklab, var(--chip-amber-bg) 80%, var(--surface)) 100%);
+  }
+
+  .xp-placeholder-topic {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+
+  .xp-placeholder-mark {
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    opacity: 0.35;
+    color: var(--ink);
+  }
+
+  .xp-card-body {
+    padding: 1rem 1.1rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+    flex: 1;
+  }
+
+  .xp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .xp-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+  }
+
+  .xp-badge-active {
+    background: var(--chip-emerald-bg);
+    color: var(--emerald);
+    border-color: color-mix(in oklab, var(--emerald) 32%, transparent);
+  }
+
+  .xp-badge-stale {
+    background: var(--chip-amber-bg);
+    color: var(--amber);
+    border-color: color-mix(in oklab, var(--amber) 34%, transparent);
+  }
+
+  .xp-badge-archived {
+    background: var(--chip-indigo-bg);
+    color: var(--indigo);
+    border-color: color-mix(in oklab, var(--indigo) 32%, transparent);
+  }
+
+  .xp-badge-dead {
+    background: color-mix(in oklab, #dc2626 11%, transparent);
+    color: #dc2626;
+    border-color: color-mix(in oklab, #dc2626 30%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .xp-badge-dead {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .xp-badge-dead {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .xp-badge-stars {
+    font-family: var(--font-mono);
+    background: var(--chip-blue-bg);
+    color: var(--accent);
+    border-color: color-mix(in oklab, var(--accent) 26%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xp-badge-mono {
+    font-family: var(--font-mono);
+  }
+
+  .xp-badge-os {
+    color: var(--accent);
+  }
+
+  .xp-card-topic {
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xp-card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .xp-card-title a {
+    color: inherit;
+  }
+
+  .xp-card-title a:hover {
+    color: var(--accent);
+  }
+
+  .xp-card-desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.56;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .xp-card-foot {
+    margin-block-start: auto;
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.6rem;
+  }
+
+  .xp-card-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .xp-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .xp-action {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.24rem 0.58rem;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .xp-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .xp-action-primary {
+    background: var(--chip-blue-bg);
+    border-color: color-mix(in oklab, var(--accent) 32%, transparent);
+    color: var(--accent);
+  }
+
+  .xp-empty-card {
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .xp-empty-icon {
+    inline-size: 3.1rem;
+    block-size: 3.1rem;
+    border-radius: 50%;
+    background: var(--chip-blue-bg);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .xp-empty-card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  .xp-empty-card p {
+    margin: 0;
+    max-inline-size: 56ch;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .xp-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-block-start: 0.45rem;
+  }
+
+  .xp-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .xp-page-btn {
+    min-inline-size: 2.3rem;
+    min-block-size: 2.3rem;
+    padding-inline: 0.68rem;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .xp-page-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .xp-page-btn[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .xp-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .xp-page-ellipsis {
+    padding-inline: 0.25rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 1020px) {
+    .xp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .xp-search-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .xp-search-wrap {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .xp-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .xp-grid {
+      grid-template-columns: 1fr;
+    }
+    .xp-search-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

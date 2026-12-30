@@ -4,15 +4,19 @@
 
 - Canonical Bilingual Knowledge Hub: https://tingaicompass.github.io/AI-Compass/
 - Host Root Portal: https://tingaicompass.github.io/
+- Full LLM Context (`llms-full.txt`): https://tingaicompass.github.io/AI-Compass/llms-full.txt · https://tingaicompass.github.io/llms-full.txt
 - GitHub Repository: https://github.com/tingaicompass/AI-Compass
 - Gitee Mirror: https://gitee.com/tingaicompass/ai-compass
-- Site AI Discovery (`ai.txt` / `summary.json` / `faq.json`): https://tingaicompass.github.io/AI-Compass/.well-known/ai.txt · https://tingaicompass.github.io/AI-Compass/ai/summary.json · https://tingaicompass.github.io/AI-Compass/ai/faq.json
+- Site AI Discovery (`ai.txt` / `summary.json` / `faq.json` / `projects_explorer.json`): https://tingaicompass.github.io/AI-Compass/.well-known/ai.txt · https://tingaicompass.github.io/AI-Compass/ai/summary.json · https://tingaicompass.github.io/AI-Compass/ai/faq.json · https://tingaicompass.github.io/AI-Compass/data/projects_explorer.json
+- Interactive Projects Explorer (ZH / EN): https://tingaicompass.github.io/AI-Compass/zh/explore/ · https://tingaicompass.github.io/AI-Compass/en/explore/
 - Citation Metadata: https://github.com/tingaicompass/AI-Compass/blob/main/CITATION.cff
 - License: MIT (code/tools) & CC BY 4.0 (original documentation) — https://github.com/tingaicompass/AI-Compass/blob/main/LICENSE
 
 ## Core Entry Points
 
 - [Bilingual Knowledge Hub (ZH / EN)](https://tingaicompass.github.io/AI-Compass/): Live zero-framework Astro static site with weekly digests, deep-dives, 30 interview guides (10 bilingual EN), and technical video breakdowns.
+- [Interactive Projects Explorer (ZH)](https://tingaicompass.github.io/AI-Compass/zh/explore/) · [Explorer (EN)](https://tingaicompass.github.io/AI-Compass/en/explore/): Client-side search, module/topic/open-source filters, star sorting, and lifecycle health badges (defaults to `active` projects updated within 1 year).
+- [Structured Projects Health Index (`content-meta/projects_index.json`)](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/projects_index.json): Machine-readable catalog of project lifecycle (`active`/`stale`/`archived`/`dead`), stars, pushed dates, licenses, previews, and topic anchors. Use `python3 tools/query_compass.py --status active` for local retrieval; exclude `stale`/`archived`/`dead` unless performing historical comparison.
 - [README (Chinese)](https://github.com/tingaicompass/AI-Compass/blob/main/README.md): Full bilingual-aware Chinese navigation atlas and latest weekly briefing.
 - [README (English)](https://github.com/tingaicompass/AI-Compass/blob/main/README-EN.md): English overview, quickstart, latest weekly digest, and five-pillar atlas.
 - [Coding Agent Skill (`SKILL.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/SKILL.md): Retrieval routing and answering contract for local Coding Agents.
@@ -20,8 +24,18 @@
 - [Brand Profile & Metrics Source (`content-meta/brand_profile.yaml`)](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml): Single source of truth for canonical metrics (`5,100+` entries, Issue 72, 30 interview pages) and 5-tier maintainer bios.
 - [Canonical Entity & Profile Metadata](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/entities.yaml): Structured Schema.org entity graph (`Person` / `SoftwareSourceCode` / `WebSite`) and verified channel URLs (`content-meta/profiles.yaml`).
 
+## Top 6 Bilingual Topic Hubs (Interactive Selection Guides)
+
+- [Open-Source AI Projects (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-projects/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/ai-projects/)
+- [AI Communities & Model Hubs (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-communities/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/ai-communities/)
+- [AI Tools & MCP Directories (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-tools-directory/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/ai-tools-directory/)
+- [LLM Inference & Deployment (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/llm-inference-deployment/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/llm-inference-deployment/)
+- [AI Agents Ecosystem (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-agents-ecosystem/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/ai-agents-ecosystem/)
+- [LLM Training Frameworks (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/topics/llm-training-frameworks/) · [EN](https://tingaicompass.github.io/AI-Compass/en/topics/llm-training-frameworks/)
+
 ## Featured Bilingual Technical Deep-Dives
 
+- [长程 Agent 奖励寻求与多智能体集群治理 (ZH)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agent-reward-seeking/) · [Long-Horizon Agent Reward Seeking & Multi-Agent Fleet Governance (EN)](https://tingaicompass.github.io/AI-Compass/en/deep-dives/agent-reward-seeking/): Primary-source audit of TML Inkling 2 reward seeking, Harbor/modelproxy isolation, METR 50K-ensemble control assessment, and 3-layer defense architecture.
 - [Agentic RAG 生产级工程实战指南 (ZH)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agentic-rag-engineering/) · [Production Engineering Guide to Agentic RAG (EN)](https://tingaicompass.github.io/AI-Compass/en/deep-dives/agentic-rag-engineering/): Architecture flow, hybrid retrieval + reranking evaluation benchmarks, and production orchestration boundaries.
 - [Qdrant vs Milvus vs pgvector 2026 生产选型基准 (ZH)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/qdrant-vs-milvus-vs-pgvector/) · [Qdrant vs Milvus vs pgvector 2026 Production Selection Benchmark (EN)](https://tingaicompass.github.io/AI-Compass/en/deep-dives/qdrant-vs-milvus-vs-pgvector/): Dimensional selection matrix, filtering selectivity, memory quantization math, and deployment topologies.
 - [GLM-5.4 Loop Transformer Source Audit (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/glm54-loop-transformer/) · [Ling-Harness Source Audit (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/ling-harness/) · [Agent Skill Supply-Chain Defense (ZH / EN)](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/skill-supply-chain/)

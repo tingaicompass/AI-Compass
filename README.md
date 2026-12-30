@@ -89,6 +89,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
         - [03 长程强化学习与本地模型生态把智能体安全推向训练期与供应链双前线](#03-长程强化学习与本地模型生态把智能体安全推向训练期与供应链双前线)
         - [04 原生可编辑 3D 世界模型与形式化数学库拓展 AI 在空间与科研的工程边界](#04-原生可编辑-3d-世界模型与形式化数学库拓展-ai-在空间与科研的工程边界)
   - [🧭 3 分钟快速上手](#-3-分钟快速上手)
+  - [🎯 按角色与场景快速上手（Role-based Playbooks）](#-按角色与场景快速上手role-based-playbooks)
   - [🧩 五大模块全景导航](#-五大模块全景导航)
     - [模块 01：基础模型、多模态与工程基建](#模块-01基础模型多模态与工程基建)
     - [模块 02：智能体、RAG、协议与前沿工程实践](#模块-02智能体rag协议与前沿工程实践)
@@ -368,6 +369,19 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 | **技术选型与架构落地** | [模块 01：模型与训推](#模块-01基础模型多模态与工程基建) · [模块 02：Agent 与 RAG](#模块-02智能体rag协议与前沿工程实践) · [官网深度拆解](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/) | 先看测评榜与语言/多模态图谱，再直达 [Agentic RAG 生产级工程实战指南](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agentic-rag-engineering/)、[Qdrant vs Milvus vs pgvector 2026 生产选型基准](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/qdrant-vs-milvus-vs-pgvector/) 与推理/MCP/Skills 专题 |
 | **零基础入门与求职刷题** | [模块 04：博客、代码与成长生态](#模块-04编程博客实战代码与学习求职生态) | `0.AI导航` 建地图 → `11.blog/1.coding` 刷 Python+107 题 → `3.LLM_Interview` 补原理 → `9.面试` |
 | **AI 产品调研与项目灵感** | [模块 03：应用、产品与开源项目](#模块-03ai-应用产品与开源项目推荐) · [`11.code/milvus/`](./11.code/milvus/)（归档参考） | 按业务细分赛道直达 AI 应用、商业产品与高星开源项目，或参考已归档的 Milvus 混合检索工程 |
+
+## 🎯 按角色与场景快速上手（Role-based Playbooks）
+
+> 🔍 想要按专题、标签、活跃状态与 Stars 交互式检索全仓开源项目？直达 [**官网交互式项目浏览器（/zh/explore/）**](https://tingaicompass.github.io/AI-Compass/zh/explore/)。
+
+按你的核心角色与业务目标，沿以下 4 条高频路线直接进入对应专题与实战指南：
+
+| 角色 / 场景 | 推荐进阶与选型路线（直达仓库真实专题） | 配套官网直达 |
+| --- | --- | --- |
+| **🤖 AI Agent 工程研发** | [3.0 MCP+A2A](./3.0%20MCP+A2A/3.MCP+A2A.md) → [3.2.1 编程Agent](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) → [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) → [3.2.5 记忆与基建](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) → [11.Skills](./11.Skills/11.skills.md) | [Agent 生态专题](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-agents-ecosystem/) · [项目浏览器](https://tingaicompass.github.io/AI-Compass/zh/explore/) |
+| **🚀 独立开发者 / 零成本搭 AI 产品** | [1.3 开源高性价比模型](./1.3%20LLM合集-语言/1.LLM合集-语言.md) → [4.AI 应用](./4.AI%20应用/4.AI应用.md) → [7.AI项目推荐](./7.AI项目推荐/7.AI项目推荐.md) → [12.AI游戏开发](./12.AI游戏开发/AI游戏开发.md) | [AI 项目推荐专题](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-projects/) · [项目浏览器](https://tingaicompass.github.io/AI-Compass/zh/explore/) |
+| **🏢 企业私有化部署与 RAG 落地** | [2.2 推理加速部署](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) → [2.0 Embedding](./2.0%20Embedding模型/2.Embedding模型.md) → [3.1 RAG+workflow](./3.1%20RAG+workflow/3.RAG+workflow.md) → [2.3 评估框架](./2.3%20LLM评估框架/2.LLM模型评估.md) → [官网深拆指南](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/) | [推理部署专题](https://tingaicompass.github.io/AI-Compass/zh/topics/llm-inference-deployment/) · [Agentic RAG 深拆](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agentic-rag-engineering/) |
+| **🎓 零基础入门与求职面试** | [0.AI导航工具集](./0.AI导航工具集/0.AI导航工具集.md) → [1.1 Prompt工程](./1.1%20Prompt工程/2.Prompt工程.md) → [6.AI课程](./6.AI课程/6.AI课程.md) → [11.blog/3.LLM_Interview（30 篇面经）](./11.blog/3.LLM_Interview/README.md) | [开源面经频道](https://tingaicompass.github.io/AI-Compass/zh/interview/) · [AI 导航专题](https://tingaicompass.github.io/AI-Compass/zh/topics/ai-tools-directory/) |
 
 ## 🧩 五大模块全景导航
 

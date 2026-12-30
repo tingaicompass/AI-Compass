@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InteractiveDemoCard from '../../components/InteractiveDemoCard.astro';
+import { demosPages } from '../../lib/content';
+import { buildInteractiveDemosHubJsonLd, buildBreadcrumbJsonLd } from '../../lib/jsonld';
+import { sitePath } from '../../lib/siteUrl';
+
+const { demos, categories } = demosPages;
+const title = 'AI 原理 3D 互动实验室';
+const description = '旋转模型、切换情景、调整参数，观察 AI 系统里的数据流动。每个实验都配有原理拆解和参考资料。';
+const relPath = '/demos/';
+const breadcrumbs = [{ name: '首页', relPath: '/zh/' }, { name: title, relPath }];
+---
+<BaseLayout title={title} description={description} lang="zh-CN" relPath={relPath}
+  jsonLd={[buildInteractiveDemosHubJsonLd(), buildBreadcrumbJsonLd(breadcrumbs)]}>
+  <nav class="breadcrumb" aria-label="面包屑导航"><a href={sitePath('/zh/')}>首页</a> / <span>3D 互动实验室</span></nav>
+  <section class="lab-intro">
+    <div>
+      <div class="lab-id">AI COMPASS &nbsp; / &nbsp; 3D LAB</div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+    <svg viewBox="0 0 360 204" role="img" aria-label="路由器连接多个算力单元的示意图">
+      <defs>
+        <linearGradient id="die" x2="0.8" y2="1">
+          <stop stop-color="#5285b3"/><stop offset="1" stop-color="#0c2848"/>
+        </linearGradient>
+        <g id="unit" stroke-linejoin="round">
+          <path d="M-26 0 0 -13 26 0 26 17 0 30 -26 17Z" fill="#0a1e35"/>
+          <path d="M-26 9 0 22 26 9 M0 13V30" fill="none"/>
+          <path d="M-26 0 0 -13 26 0 0 13Z" fill="url(#die)"/>
+          <path d="M-12 0 0 -6 12 0 0 6Z" fill="currentColor"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="#457193" color="#5988a7">
+        <path d="M7 104 180 17 353 104 180 191Z M7 113 180 200 353 113 M38 88 211 175 M83 66 256 153 M122 46 295 134 M155 30 328 117" opacity=".6"/>
+        <path d="M80 102 180 52 280 102 180 152Z M80 102H280 M180 52V152"/>
+        <use href="#unit" x="80" y="86"/><use href="#unit" x="280" y="86"/>
+        <use href="#unit" x="180" y="36"/><use href="#unit" x="180" y="136"/>
+        <g stroke="#5af5d5" color="#64ffda" stroke-width="1.5">
+          <path d="M122 72 236 129 M122 129 236 72"/>
+          <use href="#unit" x="121" y="53"/><use href="#unit" x="239" y="111"/>
+          <ellipse cx="180" cy="92" rx="39" ry="19"/>
+          <ellipse cx="180" cy="83" rx="39" ry="19"/>
+          <path d="M180 49 198 80 180 100 162 80Z" fill="#0d736e"/>
+          <path d="M180 49V100L162 80Z" fill="#8dffed"/>
+        </g>
+        <use href="#unit" x="239" y="53"/><use href="#unit" x="121" y="111"/>
+      </g>
+    </svg>
+  </section>
+  {demos.length > 0 ? (
+    <section class="sec" aria-label="实验列表">
+      <div class="filters" role="group" aria-label="按 AI 主题筛选">
+        <button type="button" class="pill" data-filter="" aria-pressed="true">全部 · {demos.length}</button>
+        {categories.map(category => (
+          <button type="button" class="pill" data-filter={category.topic_id} aria-pressed="false">
+            {category.name} · {category.count}
+          </button>
+        ))}
+      </div>
+      <div class="lab-grid">
+        {demos.map(demo => (
+          <div data-topic={demo.topic_id}>
+            <InteractiveDemoCard demo={demo} showArticle />
+          </div>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section class="coming">
+      <div class="sec-kicker">实验预告 &nbsp; / &nbsp; 大模型推理</div>
+      <h2>为什么只激活两位专家，显存带宽仍可能吃紧？</h2>
+      <p>首个实验将对比稠密模型、MoE 稀疏路由和 128K 长上下文。你可以跟踪每个词元经过的路径，观察 KV 缓存如何改变数据搬运量。</p>
+      <a href={sitePath('/zh/deep-dives/')}>先读技术拆解 →</a>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters [data-filter]');
+  for (const filter of filters) {
+    filter.onclick = () => {
+      for (const item of filters) item.setAttribute('aria-pressed', String(item === filter));
+      for (const card of document.querySelectorAll<HTMLElement>('.lab-grid [data-topic]')) {
+        card.hidden = !!filter.dataset.filter && card.dataset.topic !== filter.dataset.filter;
+        if (card.hidden) card.querySelector('[data-demo-card]')?.dispatchEvent(new Event('lab-collapse'));
+      }
+    };
+  }
+</script>
+
+<style>
+  .lab-intro, .coming, .lab-grid { min-width: 0; overflow-wrap: anywhere }
+  .lab-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 36%); align-items: center; gap: 1rem; padding: clamp(1.4rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: radial-gradient(ellipse at 85% 50%, #113e51, transparent 53%), #091425; color: #f6faff; box-shadow: var(--shadow-md) }
+  .lab-id { color: #74f6d8; font: 650 .78rem var(--font-mono); letter-spacing: .15em }
+  h1 { font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.24; margin: .75rem 0; text-wrap: balance; color: inherit }
+  .lab-intro p { color: #c4d5e7; max-width: 33em; margin: 0 }
+  svg { width: 100%; max-height: 245px }
+  .coming { padding: clamp(1rem, 4vw, 2.2rem); margin-top: 1.8rem; background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--line-strong) }
+  h2 { font-size: clamp(1.2rem, 2vw, 1.7rem); margin: .55rem 0; text-wrap: balance }
+  .coming p { max-width: 44em; color: var(--muted) }
+  .coming a { font-weight: 650 }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem }
+  .filters button { max-width: 100%; white-space: normal; min-height: 44px; cursor: pointer; padding-inline: 1rem; font-size: .92rem; overflow-wrap: anywhere }
+  .filters button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink) }
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem }
+  .lab-grid > div { min-width: 0 }
+  .lab-grid > div[hidden] { display: none }
+  .lab-grid > div:has([data-playing]) { grid-column: 1 / -1 }
+  @media (max-width: 680px) {
+    .lab-intro { grid-template-columns: minmax(0, 1fr); background-position: center bottom }
+    svg { max-height: 155px }
+  }
+</style>

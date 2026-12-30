@@ -81,6 +81,7 @@ If AI-Compass is not already available on this machine, clone https://github.com
 - [⚡ AI-Native Quickstart](#-ai-native-quickstart)
 - [📅 Weekly Highlights](#-weekly-highlights)
 - [🧭 Quick Start by Goal](#-quick-start-by-goal)
+- [🎯 Role-Based Playbooks](#-role-based-playbooks)
 - [🧩 Five-Pillar Atlas](#-five-pillar-atlas)
   - [Pillar 01: Foundation Models, Multimodal, and Infra](#pillar-01-foundation-models-multimodal-and-infra)
   - [Pillar 02: Agents, RAG, Protocols, and Embodied AI](#pillar-02-agents-rag-protocols-and-embodied-ai)
@@ -287,6 +288,19 @@ Pick your entry point based on what you want to accomplish today:
 | **Engineering & Model Selection** | Comparing open/closed models, serving stacks, agents, RAG & vector DBs | [Pillar 01: Models & Infra](#pillar-01-foundation-models-multimodal-and-infra) · [Pillar 02: Agents & RAG](#pillar-02-agents-rag-protocols-and-embodied-ai) · [Agentic RAG Guide](https://tingaicompass.github.io/AI-Compass/en/deep-dives/agentic-rag-engineering/) · [Vector DB 2026 Benchmark](https://tingaicompass.github.io/AI-Compass/en/deep-dives/qdrant-vs-milvus-vs-pgvector/) |
 | **Learning & Interview Prep** | Building foundations, grinding algorithms, and preparing for LLM roles | [Pillar 04: Blog, Code & Learning](#pillar-04-technical-blog-runnable-code-and-learning-ecosystem) |
 | **Products & Open-Source Inspiration** | Researching AI apps, commercial platforms, and archived reference code | [Pillar 03: Apps, Products & Projects](#pillar-03-ai-applications-products-and-open-source-projects) · [`11.code/milvus/`](./11.code/milvus/) *(archived reference)* |
+
+## 🎯 Role-Based Playbooks
+
+> 🔍 Want to interactively filter curated open-source repositories by topic, lifecycle status, and GitHub stars? Open the [**Interactive Project Explorer (`/en/explore/`)**](https://tingaicompass.github.io/AI-Compass/en/explore/).
+
+Pick the track that matches your role and follow the curated sequence directly into primary-source hubs:
+
+| Role / Scenario | Recommended Learning & Architecture Path (Direct Repo Links) | Companion Web Hub |
+| --- | --- | --- |
+| **🤖 AI Agent Engineering** | [3.0 MCP + A2A](./3.0%20MCP+A2A/3.MCP+A2A.md) → [3.2.1 Coding Agents](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) → [3.2.4 Agent Frameworks](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) → [3.2.5 Memory & Infra](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) → [11.Skills](./11.Skills/11.skills.md) | [AI Agents Hub](https://tingaicompass.github.io/AI-Compass/en/topics/ai-agents-ecosystem/) · [Project Explorer](https://tingaicompass.github.io/AI-Compass/en/explore/) |
+| **🚀 Indie Hackers / Zero-Cost AI Products** | [1.3 Cost-Efficient Open LLMs](./1.3%20LLM合集-语言/1.LLM合集-语言.md) → [4. AI Applications](./4.AI%20应用/4.AI应用.md) → [7. AI Projects](./7.AI项目推荐/7.AI项目推荐.md) → [12. AI Game Development](./12.AI游戏开发/AI游戏开发.md) | [AI Projects Hub](https://tingaicompass.github.io/AI-Compass/en/topics/ai-projects/) · [Project Explorer](https://tingaicompass.github.io/AI-Compass/en/explore/) |
+| **🏢 Enterprise Private Deployment & Production RAG** | [2.2 Inference & Deployment](./2.2%20LLM推理框架+部署/2.LLM训练推理加速框架+部署.md) → [2.0 Embedding Models](./2.0%20Embedding模型/2.Embedding模型.md) → [3.1 RAG + Workflow](./3.1%20RAG+workflow/3.RAG+workflow.md) → [2.3 Evaluation Frameworks](./2.3%20LLM评估框架/2.LLM模型评估.md) → [Technical Deep-Dives](https://tingaicompass.github.io/AI-Compass/en/deep-dives/) | [Inference Hub](https://tingaicompass.github.io/AI-Compass/en/topics/llm-inference-deployment/) · [Agentic RAG Guide](https://tingaicompass.github.io/AI-Compass/en/deep-dives/agentic-rag-engineering/) |
+| **🎓 Beginners & AI/LLM Interview Prep** | [0. AI Navigation Toolset](./0.AI导航工具集/0.AI导航工具集.md) → [1.1 Prompt Engineering](./1.1%20Prompt工程/2.Prompt工程.md) → [6. AI Courses](./6.AI课程/6.AI课程.md) → [11.blog/3.LLM_Interview (30 Guides)](./11.blog/3.LLM_Interview/README.md) | [Interview Hub](https://tingaicompass.github.io/AI-Compass/en/interview/) · [AI Tools Directory](https://tingaicompass.github.io/AI-Compass/en/topics/ai-tools-directory/) |
 
 ## 🧩 Five-Pillar Atlas
 

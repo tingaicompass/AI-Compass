@@ -1,0 +1,121 @@
+name: 资源收录申请 / Resource Submission
+description: 向 AI-Compass 推荐 AI / 大模型 / Agent 开源项目、模型、产品或学习资源 / Submit an AI project, model, product, or resource
+title: "[收录申请] "
+labels:
+  - resource-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 感谢向 AI-Compass 推荐资源 / Thanks for submitting to AI-Compass!
+
+        **收录门槛 / Admission Guidelines**
+        - **开源项目 / Open-source**: 建议 **≥ 100 Stars**、**近 1 年持续维护**、文档完整（大厂官方新仓 / 顶会或 arXiv 论文官方代码 / 近 30 天爆发增长新锐可走破格通道）。
+          *Recommended: ≥ 100 Stars, maintained within the last 12 months, and complete docs (official big-tech repos, top-conference/arXiv code, or fast-growing new repos may qualify for the fast-track).*
+        - **商业 / 独立产品 / Commercial & Indie Products**: 须提供公网可访问产品与明确差异化定位；**不收录纯套壳、优惠码、邀请返利或引流页**。
+          *Must have a publicly accessible product and clear differentiation. Thin wrappers, promo codes, referral pages, and pure lead-gen sites are not accepted.*
+        - **加分项 / Speed up review**: 欢迎提供项目截图或架构图链接，可加快收录与首页预览展示。
+          *Sharing a screenshot or architecture diagram URL helps speed up review and visual preview.*
+
+  - type: input
+    id: project_name
+    attributes:
+      label: 项目名称 / Project Name
+      description: 请填写项目官方名称（可附中英文简称） / Official project name
+      placeholder: 例如：Example-Agent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: project_type
+    attributes:
+      label: 项目类型 / Project Type
+      description: 选择最符合的项目形态 / Select the closest category
+      options:
+        - 开源 GitHub 项目 / Open-source GitHub
+        - HuggingFace 模型或数据 / HuggingFace Model, Dataset or Space
+        - 商业或独立产品 / Commercial or Indie Product
+        - 学习资料或教程 / Learning Resource or Tutorial
+    validations:
+      required: true
+
+  - type: input
+    id: primary_url
+    attributes:
+      label: 一手链接 / First-party Link
+      description: 请填写 GitHub 仓库、HuggingFace 页面或官方网站 URL（如同时有官网与仓库，可在下方补充）
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: suggested_topic
+    attributes:
+      label: 建议归属专题 / Suggested Topic
+      description: 请选择最贴近的专题分类，维护者会结合仓库 taxonomy 做最终确认
+      options:
+        - 0. AI 导航工具集 / AI Navigation Tools
+        - 1.1 Prompt 工程 / Prompt Engineering
+        - 1.2 LLM 测评榜 / LLM Leaderboards
+        - 1.3 LLM 合集-语言 / Language LLMs
+        - 1.4 LLM 合集-多模态（图像/视频/语音/OCR/全模态） / Multimodal Models
+        - 2.0-2.4 训练、推理、评估、Embedding、RLHF / LLM Infra & Eval
+        - 3.0 MCP + A2A 协议 / MCP + A2A
+        - 3.1 RAG + Workflow
+        - 3.2 Agent（编程/GUI/多智能体/框架/记忆/研究/企业/通用）
+        - 3.3-3.7 DeepSearch / GraphRAG / NL2SQL / Popular Framework / AI Robot
+        - 4. AI 应用（面向终端用户的单点工具） / AI Apps
+        - 5. AI 产品（平台/企业级/API 服务） / AI Products
+        - 6. AI 课程与比赛 / Courses & Contests
+        - 7. AI 项目推荐（精选综合开源项目） / Curated AI Projects
+        - 8. 数据库 / CV / ML / RL / 知识图谱 / Core AI Domains
+        - 9. 学习平台 / 学术工具 / 社区 / 云算力 / 文章 / 软件 / 面试
+        - 11. Agent Skills
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 一句话定位与差异化卖点 / One-line Positioning & Differentiation
+      description: 请说明它解决什么问题、面向谁、以及与同类方案相比的核心差异（可补充官网/文档/演示链接）
+      placeholder: |
+        一句话定位：...
+        核心差异：...
+        补充链接（可选）：...
+    validations:
+      required: true
+
+  - type: input
+    id: license_pricing
+    attributes:
+      label: 开源协议 / 收费模式 / License or Pricing Model
+      description: 例如：MIT / Apache-2.0 / 免费 / 免费额度 + 订阅制 / 按量计费
+      placeholder: Apache-2.0 或 免费试用 + 月度订阅
+    validations:
+      required: true
+
+  - type: input
+    id: screenshot_url
+    attributes:
+      label: 项目截图 / 架构图链接（选填） / Screenshot or Diagram URL (Optional)
+      description: 提供可公开访问的 PNG/JPG/WebP 截图或 README 架构图直链，有助于加快收录与卡片配图
+      placeholder: https://example.com/preview.png
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前自查 / Pre-submission Checklist
+      description: 请确认以下事项（带星号为必选）
+      options:
+        - label: 本项目与 AI / 大模型 / Agent 强相关，且提供公开可访问的一手链接（官网/仓库/文档）。 / AI-related with a public first-party link.
+          required: true
+        - label: 本项目不包含纯广告、优惠码、邀请返利、代充或无关引流内容。 / No pure ads, promo codes, referrals, or spam.
+          required: true
+        - label: 如为开源项目，已了解建议门槛（≥100 Stars、近 1 年维护、文档完整）；如暂未达标但符合破格通道，已在上方说明依据。 / I have reviewed the open-source bar (≥100 Stars, active within 1 year, docs) or explained fast-track eligibility above.
+          required: true
+        - label: 申请破格通道（大厂官方新仓 / 顶会或 arXiv 论文官方代码 / 近 30 天爆发增长新锐项目，已在上方附佐证链接）。 / Requesting fast-track review with supporting links above.
+          required: false

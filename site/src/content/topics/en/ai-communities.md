@@ -1,0 +1,138 @@
+---
+topicSlug: "ai-communities"
+locale: "en"
+order: 2
+topicId: "9.AI-Communities"
+title: "AI Developer Communities, Open Model Hubs & Free GPU Platforms"
+shortTitle: "AI Communities & Model Hubs"
+description: "Curated guide to AI-Compass's top developer communities and open model hubs: Hugging Face & Forums, ModelScope, Reddit r/LocalLLaMA, OpenRouter rankings, HyperAI, BAAI Hub, MoArk (Gitee AI), Glama MCP Directory, Baidu AI Studio, and Kaggle/Colab."
+kicker: "TOPIC HUB 02 · AI COMMUNITIES & HUBS"
+badge: "Ecosystem Hubs · 34+ Platforms"
+repoPath: "9.社区论坛/社区论坛.md"
+githubUrl: "https://github.com/tingaicompass/AI-Compass/blob/main/9.%E7%A4%BE%E5%8C%BA%E8%AE%BA%E5%9D%9B/%E7%A4%BE%E5%8C%BA%E8%AE%BA%E5%9D%9B.md"
+lastmod: "2026-12-30"
+tldrHeadline: "30-Second Selection Guide: Pick by Open Weights, Local Quantization Benchmarks, Free Cloud GPUs, or Real API Adoption"
+tldrSummary: "The full directory bridges global model registries, hardware testing forums, research hubs, and free GPU notebooks. Use Hugging Face and its Forums for canonical open weights; Reddit r/LocalLLaMA for unfiltered consumer-GPU quantization benchmarks; ModelScope, Baidu AI Studio, Kaggle, and Colab for free GPU training sandboxes; and OpenRouter plus Glama MCP Directory for live model-usage signals and MCP Server discovery."
+tldrBullets:
+  - "Canonical open-weight registries: Hugging Face (+ HF-Mirror for fast APAC downloads) and Hugging Face Forums for model cards, Spaces demos, and reproducible bug threads."
+  - "Unfiltered local-inference field reports: Reddit r/LocalLLaMA surfaces day-zero GGUF/EXL3 quantization quality and consumer VRAM measurements."
+  - "Free GPU notebooks & Asia-Pacific ecosystems: ModelScope (models + MCP/Skill + Spaces), Baidu AI Studio, MoArk (Gitee AI), Kaggle, and Google Colab."
+  - "Research & live telemetry hubs: HyperAI and BAAI Hub for curated datasets/papers, OpenRouter for real developer usage rankings, and Glama MCP Directory for structured MCP Server inspection."
+filterTags:
+  - "Open Model Hubs"
+  - "Local LLM Forums"
+  - "Research & Dataset Communities"
+  - "Free Cloud GPU & Notebooks"
+  - "API Telemetry & MCP Directories"
+entries:
+  - name: "Hugging Face & Forums"
+    category: "Global Open-Model Hub"
+    tags: ["Open Model Hubs", "Local LLM Forums"]
+    bestFor: "Primary open-weight model downloads, datasets, interactive Spaces, and official technical troubleshooting"
+    pros: "De facto standard registry integrated across Transformers, vLLM, SGLang, and llama.cpp (with HF-Mirror for regional acceleration)"
+    cons: "Model-specific discussions split between repo Discussions tabs and the standalone Forums site"
+    entryBarrier: "Very Low (free web + CLI)"
+    url: "https://discuss.huggingface.co/"
+    repoHighlight: "Global hub for open weights, Spaces, documentation, and developer Q&A"
+  - name: "ModelScope"
+    category: "APAC Open-Model & MCP Hub"
+    tags: ["Open Model Hubs", "Free Cloud GPU & Notebooks"]
+    bestFor: "High-speed downloads of Qwen/DeepSeek/multimodal weights, MCP/Skill listings, and free cloud Notebooks"
+    pros: "Fast domestic CDN in China, tight integration with ms-swift fine-tuning, and built-in interactive demo spaces"
+    cons: "Niche Western research checkpoints occasionally mirror with a brief delay"
+    entryBarrier: "Very Low (free web + SDK)"
+    url: "https://www.modelscope.cn/"
+    repoHighlight: "Open models, datasets, MCP/Skill registry, Spaces, and free cloud compute"
+  - name: "Reddit r/LocalLLaMA"
+    category: "Local Inference Field Forum"
+    tags: ["Local LLM Forums"]
+    bestFor: "Day-one consumer GPU throughput tests, GGUF/EXL3 quantization quality checks, and llama.cpp/vLLM tuning"
+    pros: "High signal-to-noise ratio driven by real hardware owners posting reproducible VRAM and tok/s logs"
+    cons: "Threaded discussions fragment fast; always verify hardware and quantization flags before generalizing"
+    entryBarrier: "Low (open web forum)"
+    url: "https://www.reddit.com/r/LocalLLaMA/"
+    repoHighlight: "Flagship community for local LLM quantization, serving, and consumer GPU testing"
+  - name: "OpenRouter"
+    category: "Multi-Model API & Usage Rankings"
+    tags: ["API Telemetry & MCP Directories"]
+    bestFor: "Accessing dozens of model providers via one OpenAI-compatible API and reading live developer usage rankings"
+    pros: "Category-level usage telemetry serves as a practical production-adoption signal alongside static leaderboards"
+    cons: "Enterprise compliance and latency-sensitive workloads still require direct vendor or self-hosted routing checks"
+    entryBarrier: "Low (OpenAI SDK compatible)"
+    url: "https://openrouter.ai/"
+    repoHighlight: "Unified multi-model router with transparent real-world usage rankings"
+  - name: "HyperAI"
+    category: "Curated Datasets & Papers Hub"
+    tags: ["Research & Dataset Communities", "Free Cloud GPU & Notebooks"]
+    bestFor: "Finding clean public ML datasets, SOTA benchmark tracking, and runnable reproduction tutorials"
+    pros: "Well-organized dataset mirrors and paper trackers lower reproduction friction for APAC researchers"
+    cons: "Smaller volume of low-level systems debugging threads than GitHub Issues"
+    entryBarrier: "Very Low (open catalog)"
+    url: "https://hyper.ai/cn/"
+    repoHighlight: "Paper tracking, SOTA leaderboards, public datasets, and reproducible tutorials"
+  - name: "BAAI Hub"
+    category: "Open AI Research Community"
+    tags: ["Research & Dataset Communities"]
+    bestFor: "Following frontier academic talks, paper reading groups, and open FlagOS/embodied-AI research"
+    pros: "Backed by Beijing Academy of Artificial Intelligence with high-caliber researcher seminars"
+    cons: "Academic and frontier-research oriented rather than day-to-day web app troubleshooting"
+    entryBarrier: "Very Low (free registration)"
+    url: "https://hub.baai.ac.cn/"
+    repoHighlight: "Open academic research, paper study groups, and frontier seminar community"
+  - name: "MoArk (Gitee AI)"
+    category: "Domestic Accelerator & Model Hub"
+    tags: ["Open Model Hubs", "Free Cloud GPU & Notebooks"]
+    bestFor: "Evaluating open models on domestic AI accelerators and enterprise token governance in China"
+    pros: "Bridges Gitee repositories, domestic hardware serving, and serverless model endpoints"
+    cons: "Narrower long-tail experimental checkpoint coverage than Hugging Face"
+    entryBarrier: "Low (hosted console)"
+    url: "https://moark.com/"
+    repoHighlight: "Open model ecosystem paired with domestic accelerator support and token governance"
+  - name: "Glama MCP Directory"
+    category: "Rated MCP Server Registry"
+    tags: ["API Telemetry & MCP Directories"]
+    bestFor: "Discovering open-source MCP Servers with structured capability metadata, quality checks, and inspection"
+    pros: "Large indexed catalog with automated checks that help filter abandoned or broken MCP repos"
+    cons: "Automated ratings are only an initial filter—audit source code and egress permissions before production use"
+    entryBarrier: "Very Low (web search)"
+    url: "https://glama.ai/mcp/servers"
+    repoHighlight: "Large open-source MCP Server directory with quality ratings and inspection"
+  - name: "Baidu AI Studio"
+    category: "Free GPU Training & Competitions"
+    tags: ["Free Cloud GPU & Notebooks", "Research & Dataset Communities"]
+    bestFor: "Hands-on learners and competitors running free cloud GPU notebooks, courses, and ML datasets"
+    pros: "Generous free GPU quotas, forkable projects, and structured deep learning tracks"
+    cons: "Default templates lean toward PaddlePaddle; bespoke PyTorch stacks need manual environment setup"
+    entryBarrier: "Very Low (browser notebooks)"
+    url: "https://aistudio.baidu.com/"
+    repoHighlight: "Free cloud GPU compute, courses, open datasets, and algorithm competitions"
+  - name: "Kaggle & Google Colab"
+    category: "Global ML Competitions & Notebooks"
+    tags: ["Free Cloud GPU & Notebooks", "Research & Dataset Communities"]
+    bestFor: "Studying winning competition notebooks, feature engineering write-ups, and zero-setup cloud GPU prototyping"
+    pros: "Unmatched archive of peer-reviewed ML engineering solutions plus free weekly GPU/TPU hours"
+    cons: "Session time and VRAM caps limit multi-node or long-horizon pretraining"
+    entryBarrier: "Very Low (browser ready)"
+    url: "https://www.kaggle.com/"
+    repoHighlight: "Global ML competition write-ups, datasets, and free cloud GPU notebooks"
+faqs:
+  - question: "Where should developers check real-world consumer GPU speed right after a new open model drops?"
+    answer: "Start with Reddit r/LocalLLaMA and the model's Hugging Face Discussions tab. Community members typically publish reproducible llama.cpp, MLX, and vLLM VRAM ledgers and quantization comparisons within hours of release."
+  - question: "Which hubs provide reliable high-speed open-weight mirrors in Asia-Pacific?"
+    answer: "ModelScope (modelscope.cn), HF-Mirror (hf-mirror.com), and MoArk (moark.com) provide fast regional downloads for major open-weight models, datasets, and accompanying fine-tuning toolchains."
+  - question: "Which platforms offer free cloud GPUs for students and indie developers?"
+    answer: "Google Colab and Kaggle lead internationally with zero-setup GPU notebooks; in China, ModelScope Notebooks, Baidu AI Studio, OpenBayes, and Heywhale offer accessible free compute tiers for LoRA fine-tuning and prototypes."
+  - question: "Why include OpenRouter alongside developer communities?"
+    answer: "Beyond unified API routing, OpenRouter publishes live usage rankings across coding, reasoning, and long-context traffic, giving engineers an empirical adoption signal to cross-check against static academic benchmarks."
+  - question: "Is a high rating on Glama MCP Directory sufficient to install an MCP server in production?"
+    answer: "No. Directory ratings help filter dead or low-quality servers, but before attaching any third-party MCP server to a privileged coding agent or production host, always pin an immutable Git commit SHA, audit filesystem/network permissions, and run inside an isolated sandbox."
+---
+
+## Building a High-Signal Four-Quadrant Feed
+
+Instead of bookmarking thirty overlapping forums, anchor your weekly engineering workflow on four distinct sources:
+
+- **Primary Weights**: **Hugging Face** + **ModelScope** for canonical checkpoints and regional speed.
+- **Hardware Reality Checks**: **Reddit r/LocalLLaMA** for real quantization and VRAM measurements.
+- **Free Prototyping & Datasets**: **Kaggle / Colab** alongside **HyperAI**, **BAAI Hub**, and **Baidu AI Studio**.
+- **Production Signals & MCP Hygiene**: **OpenRouter** usage rankings paired with **Glama MCP Directory** (always followed by source audits).

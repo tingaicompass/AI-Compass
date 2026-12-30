@@ -258,6 +258,7 @@ def test_deep_dive_empty_catalog_builds_cleanly(tmp_path: Path) -> None:
         "total_articles": 0,
         "with_faq_count": 0,
         "linked_weekly_count": 0,
+        "with_interactive_demo_count": 0,
     }
     dd_data = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
     assert dd_data["zh_articles"] == []
@@ -331,6 +332,7 @@ def test_deep_dive_catalog_with_faq_toc_and_bidirectional_weekly_links(tmp_path:
         "total_articles": 1,
         "with_faq_count": 1,
         "linked_weekly_count": 1,
+        "with_interactive_demo_count": 0,
     }
 
     dd_data = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
@@ -606,3 +608,332 @@ def test_single_sided_video_companions_and_registration_cli(tmp_path: Path) -> N
             repo_root=REPO_ROOT,
         )
     assert catalog.read_bytes() == before_bytes
+
+
+def test_prepare_projects_explorer_empty_fallback(tmp_path: Path) -> None:
+    """When content-meta/projects_index.json is missing, explorer outputs a clean empty skeleton."""
+    meta_dir = tmp_path / "generated"
+    data_dir = tmp_path / "public" / "data"
+    media_dir = tmp_path / "public" / "projects-media"
+    meta = mod.prepare_projects_explorer(
+        repo_root=tmp_path,
+        meta_out_dir=meta_dir,
+        public_data_out_dir=data_dir,
+        public_media_out_dir=media_dir,
+        site_base="/AI-Compass/",
+    )
+    assert meta["summary"] == {
+        "total": 0,
+        "active": 0,
+        "stale": 0,
+        "archived": 0,
+        "dead": 0,
+        "with_image": 0,
+        "open_source": 0,
+    }
+    assert meta["topics"] == []
+    assert meta["data_path"] == "/AI-Compass/data/projects_explorer.json"
+    assert not media_dir.exists()
+
+    payload = json.loads((data_dir / "projects_explorer.json").read_text(encoding="utf-8"))
+    assert payload["projects"] == []
+    assert payload["summary"]["total"] == 0
+
+
+def test_prepare_projects_explorer_syncs_local_media_and_sanitizes_urls(tmp_path: Path) -> None:
+    """Local picture/projects images sync to projects-media/ with base-prefixed URLs and unsafe URLs are dropped."""
+    pic_dir = tmp_path / "picture" / "projects"
+    pic_dir.mkdir(parents=True)
+    (pic_dir / "demo-preview.webp").write_bytes(b"RIFFdemoWEBP")
+    (pic_dir / "ignore.txt").write_text("skip", encoding="utf-8")
+
+    meta_src = tmp_path / "content-meta"
+    meta_src.mkdir(parents=True)
+    index_data = {
+        "schema_version": 1,
+        "generated_at": "2026-12-30T12:00:00Z",
+        "scope_files": 58,
+        "topics": [
+            {
+                "topic_id": "3.2.1",
+                "module_id": "3",
+                "module_title_zh": "Agent",
+                "module_title_en": "Agents",
+                "title_zh": "编程 Agent",
+                "title_en": "Coding Agents",
+                "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
+                "total": 3,
+                "active": 1,
+            }
+        ],
+        "projects": [
+            {
+                "id": "3.2.1::local-img",
+                "title": "LocalImgTool",
+                "topic_id": "3.2.1",
+                "topic_title_zh": "编程 Agent",
+                "topic_title_en": "Coding Agents",
+                "module_id": "3",
+                "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
+                "anchor": "local-img",
+                "primary_url": "https://github.com/example/local-img",
+                "github_repo": "example/local-img",
+                "open_source": True,
+                "stars": 1500,
+                "pushed_at": "2026-12-28",
+                "archived": False,
+                "lifecycle": "active",
+                "has_image": True,
+                "image_url": "picture/projects/demo-preview.webp",
+                "image_source": "local_webp",
+                "license": "MIT",
+                "summary": "Demo active tool with local WebP preview.",
+            },
+            {
+                "id": "3.2.1::unsafe-url",
+                "title": "UnsafeUrlTool",
+                "topic_id": "3.2.1",
+                "module_id": "3",
+                "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
+                "anchor": "unsafe-url",
+                "primary_url": "javascript:alert(1)",
+                "open_source": False,
+                "lifecycle": "stale",
+                "has_image": True,
+                "image_url": "../picture/projects/missing.webp",
+                "summary": "Should drop invalid URLs and missing local image.",
+            },
+            {
+                "id": "3.2.1::traversal",
+                "title": "TraversalTool",
+                "topic_id": "3.2.1",
+                "module_id": "3",
+                "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
+                "anchor": "traversal",
+                "primary_url": "https://example.org/app",
+                "open_source": False,
+                "lifecycle": "archived",
+                "has_image": True,
+                "image_url": "picture/projects/sub/secret.webp",
+                "summary": "Should reject nested path traversal.",
+            },
+        ],
+    }
+    (meta_src / "projects_index.json").write_text(json.dumps(index_data), encoding="utf-8")
+
+    meta_out = tmp_path / "generated"
+    data_out = tmp_path / "public" / "data"
+    media_out = tmp_path / "public" / "projects-media"
+    media_out.mkdir(parents=True)
+    (media_out / "stale.webp").write_bytes(b"old")
+
+    meta = mod.prepare_projects_explorer(
+        repo_root=tmp_path,
+        meta_out_dir=meta_out,
+        public_data_out_dir=data_out,
+        public_media_out_dir=media_out,
+        site_base="/AI-Compass/",
+    )
+    assert meta["summary"] == {
+        "total": 3,
+        "active": 1,
+        "stale": 1,
+        "archived": 1,
+        "dead": 0,
+        "with_image": 1,
+        "open_source": 1,
+    }
+    assert meta["media_copied_count"] == 1
+    assert (media_out / "demo-preview.webp").read_bytes() == b"RIFFdemoWEBP"
+    assert not (media_out / "stale.webp").exists()
+    assert not (media_out / "ignore.txt").exists()
+
+    payload = json.loads((data_out / "projects_explorer.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in payload["projects"]}
+    assert by_id["3.2.1::local-img"]["image_url"] == "/AI-Compass/projects-media/demo-preview.webp"
+    assert by_id["3.2.1::local-img"]["has_image"] is True
+    assert by_id["3.2.1::unsafe-url"]["primary_url"] == ""
+    assert by_id["3.2.1::unsafe-url"]["image_url"] is None
+    assert by_id["3.2.1::unsafe-url"]["has_image"] is False
+    assert by_id["3.2.1::traversal"]["image_url"] is None
+    assert by_id["3.2.1::traversal"]["has_image"] is False
+
+
+def test_seo_uniqueness_and_agent_reward_seeking_deep_dive(tmp_path: Path) -> None:
+    """Verify unique weekly/interview summaries, disambiguated EN titles, and bilingual W53-03 deep-dive."""
+    out_dir = tmp_path / "generated"
+    summary = mod.prepare_site_content(repo_root=REPO_ROOT, out_dir=out_dir)
+    assert summary["deep_dives"]["total_articles"] >= 6
+
+    weekly = json.loads((out_dir / "weekly_pages.json").read_text(encoding="utf-8"))
+    zh_weekly_summaries = [ov["summary"] for ov in weekly["zh_overviews"]] + [
+        sp["summary"] for sp in weekly["zh_subpages"]
+    ]
+    assert len(zh_weekly_summaries) == len(set(zh_weekly_summaries)), "Duplicate ZH weekly summary detected"
+    en_weekly_summaries = [ov["summary"] for ov in weekly["en_overviews"]]
+    assert len(en_weekly_summaries) == len(set(en_weekly_summaries)), "Duplicate EN weekly summary detected"
+    zero_item_issues = [ov["slug"] for ov in weekly["zh_overviews"] if ov["total_items"] <= 0]
+    assert zero_item_issues == [], f"Zero-item legacy issues remain: {zero_item_issues}"
+
+    interviews = json.loads((out_dir / "interview_pages.json").read_text(encoding="utf-8"))
+    zh_iv_summaries = [a["summary"] for a in interviews["zh_articles"]]
+    assert len(zh_iv_summaries) == len(set(zh_iv_summaries)), "Duplicate ZH interview summary detected"
+    en_iv_summaries = [a["summary"] for a in interviews["en_articles"]]
+    assert len(en_iv_summaries) == len(set(en_iv_summaries)), "Duplicate EN interview summary detected"
+
+    dd = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
+    videos = json.loads((out_dir / "video_pages.json").read_text(encoding="utf-8"))
+
+    # W53-03 bilingual deep-dive exists with full body, FAQs, and zero CJK in EN
+    zh_dd_by_slug = {a["slug"]: a for a in dd["zh_articles"]}
+    en_dd_by_slug = {a["slug"]: a for a in dd["en_articles"]}
+    assert "agent-reward-seeking" in zh_dd_by_slug
+    assert "agent-reward-seeking" in en_dd_by_slug
+    assert zh_dd_by_slug["agent-reward-seeking"]["has_full_body"] is True
+    assert len(zh_dd_by_slug["agent-reward-seeking"]["faq"]) >= 4
+    en_art = en_dd_by_slug["agent-reward-seeking"]
+    assert en_art["has_full_body"] is True
+    assert len(en_art["body_html"]) > 2000
+    assert len(en_art["faq"]) >= 4
+    en_blob = (
+        en_art["title"]
+        + " "
+        + en_art["summary"]
+        + " "
+        + en_art["body_html"]
+        + " "
+        + " ".join(f["question"] + " " + f["answer"] for f in en_art["faq"])
+    )
+    assert not any("\u4e00" <= ch <= "\u9fff" for ch in en_blob)
+
+    # Zero duplicate titles across EN deep-dives and EN videos
+    en_dd_titles = {a["title"] for a in dd["en_articles"]}
+    en_video_titles = {v["title"] for v in videos["en_videos"]}
+    assert en_dd_titles.isdisjoint(en_video_titles), f"Overlapping EN titles: {en_dd_titles & en_video_titles}"
+
+
+def _demo_fixture(tmp_path: Path) -> tuple[Path, Path]:
+    folder = tmp_path / "demos" / "router-lab"
+    folder.mkdir(parents=True)
+    (folder / "index.html").write_text("<main>Router</main>", encoding="utf-8")
+    (folder / "poster.webp").write_bytes(b"RIFFdemoWEBP")
+    (folder / "demo-meta.json").write_text(json.dumps({
+        "schema": "ai-compass-cg3d-demo-v1",
+        "title_zh": "专家路由", "title_en": "Expert routing",
+        "summary_zh": "比较带宽", "summary_en": "含中文的错误翻译",
+        "category_zh": "推理优化", "category_en": "Inference", "topic_id": "inference",
+        "tags": ["MoE", "带宽", "MoE", "KV cache"], "gzip_bytes": 2560, "lastmod": "2026-05-03",
+        "scenarios": [{"label_zh": "稠密", "label_en": "Dense"}, {"label_zh": "稀疏", "label_en": "稀疏"}],
+    }), encoding="utf-8")
+    (tmp_path / "routing.md").write_text("# 路由\n\n正文。", encoding="utf-8")
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text(
+        'schema_version: "1.0"\narticles:\n  - slug: routing\n    title_zh: 路由\n'
+        '    summary_zh: 路由原理\n    markdown_file: routing.md\n    interactive_demo_url: demos/router-lab\n',
+        encoding="utf-8",
+    )
+    return catalog, folder
+
+
+def test_verified_demo_locales_and_hub(tmp_path: Path) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    out = tmp_path / "prepared"
+    meta = tmp_path / "content-meta"
+    (meta / "videos").mkdir(parents=True)
+    (meta / "videos" / "catalog.yaml").write_text("videos: []\n", encoding="utf-8")
+    for name in ("entities", "profiles", "topics", "routes"):
+        (meta / f"{name}.yaml").write_text("{}", encoding="utf-8")
+    summary = mod.prepare_site_content(repo_root=tmp_path, deep_dive_catalog=catalog, out_dir=out, demos_dir=folder.parent)
+    assert summary["deep_dives"]["with_interactive_demo_count"] == 1
+    assert summary["demos"] == {"total_demos": 1, "total_categories": 1}
+    articles = json.loads((out / "deep_dive_pages.json").read_text(encoding="utf-8"))
+    zh = articles["zh_articles"][0]["interactive_demo"]
+    en = articles["en_articles"][0]["interactive_demo"]
+    assert zh["url"] == "/demos/router-lab/" and zh["poster_url"] == "/demos/router-lab/poster.webp"
+    assert [item["label"] for item in zh["scenarios"]] == ["稠密", "稀疏"]
+    assert [item["label"] for item in en["scenarios"]] == ["Dense", "Scenario 2"]
+    assert en["title"] == "Expert routing" and en["tags"] == ["MoE", "KV cache"]
+    assert en["article_url"] == "/en/deep-dives/routing/" and en["article_title"] == "Routing"
+    assert zh["article_title"] == "路由" and zh["article_slug"] == "routing"
+    assert zh["lastmod"] == "2026-05-03" and zh["gzip_kb"] == 2.5
+    assert not mod.DEMO_CJK_RE.search(json.dumps(en, ensure_ascii=False))
+    hub = json.loads((out / "demos_pages.json").read_text(encoding="utf-8"))
+    assert hub["categories"] == [{"topic_id": "inference", "name": "推理优化", "name_en": "Inference", "count": 1}]
+    assert hub["demos"][0]["article_url"] == "/zh/deep-dives/routing/"
+    assert hub["json_ld"]["@type"] == "CollectionPage"
+    listing = hub["json_ld"]["mainEntity"]
+    assert listing["@type"] == "ItemList" and listing["numberOfItems"] == 1
+    first = listing["itemListElement"][0]
+    assert first["@type"] == "ListItem" and first["position"] == 1
+    item = first["item"]
+    assert item["@type"] == ["SoftwareApplication", "LearningResource"]
+    assert item["image"].endswith(zh["poster_url"]) and item["url"].endswith(zh["url"])
+    assert item["isBasedOn"].endswith(zh["article_url"])
+    articles["zh_articles"] *= 2
+    assert mod.prepare_interactive_demos_bundle(articles["zh_articles"], articles["en_articles"]) == hub
+
+
+@pytest.mark.parametrize("missing", ["index.html", "poster.webp", "demo-meta.json"])
+def test_missing_demo_assets_suppress_all_links(tmp_path: Path, missing: str) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    (folder / missing).unlink()
+    articles = mod.prepare_deep_dive_pages(repo_root=tmp_path, catalog_path=catalog, git_map={}, demos_dir=folder.parent)
+    assert all("interactive_demo" not in articles[key][0] for key in ("zh_articles", "en_articles"))
+    assert articles["stats"]["with_interactive_demo_count"] == 0
+    hub = mod.prepare_interactive_demos_bundle(articles["zh_articles"], articles["en_articles"])
+    assert hub == mod.prepare_interactive_demos_bundle([], [])
+    assert hub["json_ld"]["mainEntity"]["itemListElement"] == []
+
+
+@pytest.mark.parametrize("url", ["/demos/../private/", "//demos/foo", "/demos/a%2fb", "https://example.org/demos/foo/", "/demos/a/?ref=x"])
+def test_demo_path_is_strictly_local(tmp_path: Path, url: str) -> None:
+    with pytest.raises(ValueError, match="interactive_demo_url"):
+        mod._resolve_verified_interactive_demo(url, demos_dir=tmp_path)
+
+
+def test_demo_privacy_and_symlink_escape(tmp_path: Path) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    (folder / "demo-meta.json").write_text(json.dumps({"title_zh": "/" + "Users" + "/example/notes"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="privacy_guard"):
+        mod.prepare_deep_dive_pages(repo_root=tmp_path, catalog_path=catalog, git_map={}, demos_dir=folder.parent)
+    folder.rename(tmp_path / "outside")
+    folder.symlink_to(tmp_path / "outside", target_is_directory=True)
+    with pytest.raises(ValueError, match="escapes"):
+        mod._resolve_verified_interactive_demo("/demos/router-lab/", demos_dir=folder.parent)
+
+
+def test_demo_default_root_locales_and_category_counts(tmp_path: Path) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    root = tmp_path / "site" / "public" / "demos"
+    root.parent.mkdir(parents=True)
+    folder.parent.rename(root)
+    metadata = root / folder.name / "demo-meta.json"
+    metadata.write_text(json.dumps({
+        "category": {"zh": "注意力", "en": "Attention"}, "topic_id": "注意力",
+        "title": {"zh": "比较注意力", "en": "Attention heads"},
+        "tags_en": ["QKV", "混合", "トークン", "토큰"], "lastmod": "昨天",
+        "scenarios": [{"id": "情景", "title": {"en": "Multi-head"}, "summary_en": "混合"}],
+    }), encoding="utf-8")
+    articles = mod.prepare_deep_dive_pages(repo_root=tmp_path, catalog_path=catalog, git_map={})
+    zh, en = articles["zh_articles"][0], articles["en_articles"][0]
+    demo = en["interactive_demo"]
+    assert demo["tags"] == ["QKV"] and demo["category"] == "Attention"
+    assert demo["scenarios"] == [{"id": "scenario-1", "label": "Multi-head", "summary": ""}]
+    assert demo["lastmod"] == en["lastmod"] and demo["gzip_kb"] > 0
+    assert not mod.DEMO_CJK_RE.search(json.dumps(demo, ensure_ascii=False))
+    assert demo["topic_id"] == zh["interactive_demo"]["topic_id"]
+    other = {**zh, "interactive_demo": {**zh["interactive_demo"], "url": "/demos/another/", "slug": "another"}}
+    hub = mod.prepare_interactive_demos_bundle([zh, other, zh], [en])
+    assert hub["stats"] == {"total_demos": 2, "total_categories": 1}
+    assert hub["categories"][0]["count"] == 2
+    assert [item["position"] for item in hub["json_ld"]["mainEntity"]["itemListElement"]] == [1, 2]
+    assert mod.parse_args(["--demos-dir", str(root)]).demos_dir == root
+
+
+def test_demo_rejects_escaped_metadata_and_private_url(tmp_path: Path) -> None:
+    _, folder = _demo_fixture(tmp_path)
+    with pytest.raises(ValueError, match="privacy_guard"):
+        mod._resolve_verified_interactive_demo("/" + "Users" + "/example/lab", demos_dir=folder.parent)
+    (folder / "demo-meta.json").write_text(r'{"note":"\u002fUsers\u002fexample\u002fnotes"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="privacy_guard"):
+        mod._resolve_verified_interactive_demo("/demos/router-lab/", demos_dir=folder.parent)

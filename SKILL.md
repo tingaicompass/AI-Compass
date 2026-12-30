@@ -14,6 +14,7 @@ Use the repository as three connected layers instead of one undifferentiated doc
 | Layer | Primary sources | Use it for |
 | --- | --- | --- |
 | Repository map | `README.md` | Module boundaries, learning routes, resource discovery, and finding the right subtree |
+| Structured project index | `content-meta/projects_index.json` + `tools/query_compass.py` | Fast lifecycle-filtered project lookup (`active`/`stale`/`archived`/`dead`), GitHub stars, licenses, previews, and direct topic anchors |
 | Weekly increments | `weeklyHighlights/latest.md`, `weeklyHighlights/INDEX.md`, issue files, optional `weeklyHighlights/topicRoutes/<issue>.json` | Latest developments, historical timelines, and what changed in a given period |
 | Long-term knowledge | Numbered topic directories and `11.blog/` / `11.code/` | Stable technical explanations, comparison, implementation references, and learning material |
 
@@ -74,10 +75,11 @@ Route files are optional so older issues and older repository versions remain us
 ## Retrieval Workflow
 
 1. Identify whether the request needs current information, historical comparison, durable explanation, implementation detail, or a learning route.
-2. For a specific weekly item, use its schema-v1 route entry when available; otherwise open the entry file selected above and use its structure, links, and headings to narrow the scope.
-3. Read the minimum primary source passages needed to support the answer. Prefer an official link, repository link, or paper already recorded in AI-Compass when the user asks for further reading.
-4. Cross-check claims that mix freshness and theory: the weekly issue establishes when it appeared; the topic page establishes how it fits the longer technical landscape.
-5. State uncertainty when the repository has no entry, a weekly claim is unverified by longer-term material, or a version/date may have changed since the stored issue.
+2. For tool, model, or open-source project recommendations, run `python3 tools/query_compass.py --status active --query "<keyword>"` first (or inspect entries marked `status=active` in `<!-- ai-compass:meta ... -->`). Default strictly to `status=active`; do **not** recommend `stale`, `archived`, or `dead` entries unless the user explicitly asks for historical comparison or names that project.
+3. For a specific weekly item, use its schema-v1 route entry when available; otherwise open the entry file selected above and use its structure, links, and headings to narrow the scope.
+4. Read the minimum primary source passages needed to support the answer. Prefer an official link, repository link, or paper already recorded in AI-Compass when the user asks for further reading.
+5. Cross-check claims that mix freshness and theory: the weekly issue establishes when it appeared; the topic page establishes how it fits the longer technical landscape.
+6. State uncertainty when the repository has no entry, a weekly claim is unverified by longer-term material, or a version/date may have changed since the stored issue.
 
 ## Task Playbooks
 
@@ -108,6 +110,7 @@ Read the relevant module overview before source files. Describe purpose, main co
 - Cite repository-relative paths next to factual claims, for example `weeklyHighlights/49.md` or `3.2 Agent/3.2.1 编程Agent.md`.
 - Prefer concise synthesis over link dumping. Include the fewest sources that make the answer auditable.
 - Clearly distinguish direct repository facts, source-linked claims, and your own synthesis or recommendation.
+- **Lifecycle filtering rule**: When recommending projects, tools, or open-weight models, prefer `python3 tools/query_compass.py --status active` (or entries marked `status=active`). Do not recommend `stale` (>1 year inactive), `archived` (>2 years inactive or archived), or `dead` (broken link) items as current choices; only mention them for historical context or when explicitly requested by the user, and always state their status and last updated date (`pushed_at` / `checked`).
 - Never claim that a topic, model, or feature is current beyond the latest issue date recorded in `weeklyHighlights/latest.md`.
 
 ## Failure Handling

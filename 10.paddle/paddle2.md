@@ -9,18 +9,18 @@
 4. 0.paddle部署推理
 5. FastDeploy
 6. Paddle Lite端侧推理引擎
-7. Paddle Serving
-8. PaddleFleetX
-9. 服务器部署 — Paddle Inference
+7. Paddle Serving [已归档]
+8. PaddleFleetX [已归档]
+9. 服务器部署 — Paddle Inference [停更]
 10. 0.PaddleSlim模型压缩蒸馏
 11. 1.NLP蒸馏算法策略
 12. 2.案例实现
-13. paddle2ONNX部署
+13. paddle2ONNX部署 [已归档]
 14. 0.可解释性模型
 15. 0.模型性能分析
 16. 1.LLM-Paddle
-17. 0.ERNIE SDK-含Agent
-18. 1.大模型应用
+17. 0.ERNIE SDK-含Agent [已归档]
+18. 1.大模型应用 [已归档]
 19. 1.跨模态模型minigpt4, speecht5
 20. 2.miniGPT4
 21. 1.飞桨大语言模型:ChatGLM, GLM, Llama
@@ -28,31 +28,31 @@
 23. LLaMA
 24. bloom
 25. chatglm
-26. chatglm2
+26. chatglm2 [已归档]
 27. ernie-3.5
 28. gpt-3
 29. opt
 30. 2.RLHF
 31. 1.PaddleMIX跨模态大模型
 32. 1.PaddleRec推荐系统:点击预测DeepCTR等
-33. ElasticCTR预估任务完整方案
-34. 推荐项目整理
+33. ElasticCTR预估任务完整方案 [已归档]
+34. 推荐项目整理 [停更]
 35. 1.Pipelines：语义检索系统
-36. AIstudio项目
-37. 语义检索系统
+36. AIstudio项目 [停更]
+37. 语义检索系统 [停更]
 38. 1.信息抽取（关系、实体、序列标注、关键词抽取）
-39. 关系抽取&多对多实体抽取
-40. 文档级数据集
-41. 关系推理
-42. 关键词抽取
+39. 关系抽取&多对多实体抽取 [已归档]
+40. 文档级数据集 [已归档]
+41. 关系推理 [已归档]
+42. 关键词抽取 [已归档]
 43. 1.图学习PGL-ERNIESage
-44. 关系推理
-45. 图谱和文本信息融合数据集
-46. 实体对齐
-47. 课程
+44. 关系推理 [已归档]
+45. 图谱和文本信息融合数据集 [已归档]
+46. 实体对齐 [已归档]
+47. 课程 [停更]
 48. ERNIESage
-49. 飞桨图模型合集
-50. GraphSage项目
+49. 飞桨图模型合集 [已归档]
+50. GraphSage项目 [已归档]
 51. 1.文本分割
 52. 1.文本分类任务
 53. 0.文本分类应用合集
@@ -65,25 +65,25 @@
 60. PDFPlumber
 61. PP-Structure文档分析
 62. PaddleOCR
-63. 公开数据集
-64. 邮件解析库
+63. 公开数据集 [停更]
+64. 邮件解析库 [已归档]
 65. 项目合集
 66. 1.问答系统（含rocketQA训练）
 67. 1.1有监督检索式问答系统
 68. 1.2无监督检索式问答系统
 69. AIstudio项目合集
 70. 2.Parl 飞桨强化学习模型库
-71. MATAD3
+71. MATAD3 [停更]
 72. 2.paddleTS时序模型
 73. 3.机器翻译
 74. 4.paddleCV图像视频类（多模态、OCR、分割、视频）
 75. PPOCR
-76. PaddleSports
-77. paddleRS遥感
-78. paddleseg图像分割
-79. 多模态
-80. 文生图
-81. 图像预训练大模型UFO
+76. PaddleSports [已归档]
+77. paddleRS遥感 [停更]
+78. paddleseg图像分割 [已归档]
+79. 多模态 [停更]
+80. 文生图 [停更]
+81. 图像预训练大模型UFO [已归档]
 82. 4.图像分类paddleClas
 83. 5.PaddleFL联邦学习隐私计算
 84. 5.PaddleGAN生成对抗网络
@@ -97,10 +97,10 @@
 92. [LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架](#curated-2026-paddle2-loongforge)
 93. [vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件](#curated-2026-paddle2-vllm-kunlun)
 94. [LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架](#curated-2026-paddle2-loongflow)
-95. [X2Paddle – 支持多框架预测模型转换与 PyTorch 训练代码迁移的飞桨转换工具](#curated-2026-paddle2-x2paddle)
-96. [Paddle-Lite-Demo – 覆盖 Android、iOS 与 ArmLinux 及多类端侧 NPU 的飞桨端侧部署工程集](#curated-2026-paddle2-paddle-lite-demo)
+95. [X2Paddle – 支持多框架预测模型转换与 PyTorch 训练代码迁移的飞桨转换工具](#curated-2026-paddle2-x2paddle) [停更]
+96. [Paddle-Lite-Demo – 覆盖 Android、iOS 与 ArmLinux 及多类端侧 NPU 的飞桨端侧部署工程集](#curated-2026-paddle2-paddle-lite-demo) [停更]
 97. [千帆 AppBuilder-SDK – 面向产业级 RAG 与 AI 原生应用编排部署的百度智能云开发套件](#curated-2026-paddle2-appbuilder-sdk)
-98. [BCE Qianfan SDK – 覆盖模型推理、训练微调与托管的百度千帆大模型平台 LMOps 多语言 SDK](#curated-2026-paddle2-bce-qianfan-sdk)
+98. [BCE Qianfan SDK – 覆盖模型推理、训练微调与托管的百度千帆大模型平台 LMOps 多语言 SDK](#curated-2026-paddle2-bce-qianfan-sdk) [停更]
 
 # 0.FleetX 飞桨分布式
 
@@ -238,7 +238,13 @@ PaddleFlow是一个开源的AI资源管理与调度平台，旨在为AI开发和
 ------------------------------------------------------------
 
 ## FastDeploy
+<!-- ai-compass:meta status=active pushed=2026-09-24 stars=3725 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/42b0039f-39e3-4279-afda-6d1865dfbffb" alt="FastDeploy 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 FastDeploy是百度飞桨（PaddlePaddle）团队推出的一款高性能深度学习模型部署工具套件，旨在帮助开发者快速、便捷地将深度学习模型部署到云、边、端等多种硬件平台和应用场景。它提供了一站式、开箱即用的部署体验，覆盖图像、视频、文本和音频等20多个主流场景和150多种SOTA模型，尤其在大型语言模型和视觉语言模型的推理部署方面进行了重点优化。
@@ -271,7 +277,13 @@ FastDeploy的核心技术原理在于其对深度学习推理过程的全面优�
 ------------------------------------------------------------
 
 ## Paddle Lite端侧推理引擎
+<!-- ai-compass:meta status=active pushed=2026-04-27 stars=7296 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://paddlelite-demo.bj.bcebos.com/devices/generic/paddle_lite_with_nnadapter.jpg" alt="Paddle Lite端侧推理引擎 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [Profiler 工具 — Paddle-Lite 文档](https://paddle-lite.readthedocs.io/zh/develop/user_guides/profiler.html)
 - [Python API — Paddle-Lite 文档](https://paddle-lite.readthedocs.io/zh/develop/api_reference/python_api_doc.html)
@@ -282,7 +294,10 @@ FastDeploy的核心技术原理在于其对深度学习推理过程的全面优�
 ------------------------------------------------------------
 
 ## Paddle Serving
-
+<!-- ai-compass:meta status=archived pushed=2026-10-09 stars=927 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2026-10），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Paddle Serving 是基于飞桨（PaddlePaddle）深度学习框架构建的高性能、灵活易用的工业级在线推理服务框架。它旨在为机器学习开发者和企业提供稳定、高效的模型在线部署解决方案，支持多种部署环境和异构硬件，实现模型的快速服务化。
@@ -314,6 +329,10 @@ Paddle Serving 的技术原理主要围绕高性能、高可用和易用性展�
 ------------------------------------------------------------
 
 ## PaddleFleetX
+<!-- ai-compass:meta status=archived pushed=2024-05-24 stars=485 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-05），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 PaddleFleetX 是飞桨（PaddlePaddle）深度学习平台推出的大模型开发套件，旨在提供高效、易用的大语言模型和跨模态大模型分布式训练、开发与部署解决方案。它致力于简化大规模深度学习模型的训练过程，提升开发效率和模型性能。
@@ -347,6 +366,10 @@ PaddleFleetX 的核心技术原理在于其对大规模分布式训练的支持�
 ------------------------------------------------------------
 
 ## 服务器部署 — Paddle Inference
+<!-- ai-compass:meta status=stale pushed=2025-11-20 stars=269 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-11），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Paddle Inference 是飞桨（PaddlePaddle）深度学习框架的原生推理库，专为服务器端和云端部署设计，旨在提供高性能、低时延的推理能力。它能够通用支持所有通过飞桨训练出的模型，并针对不同平台和应用场景进行了深度适配优化，确保模型的高效部署和即训即用。
@@ -427,6 +450,13 @@ PaddleSlim 的技术原理涵盖了深度学习模型优化的多个关键方向
 ------------------------------------------------------------
 
 ## 1.NLP蒸馏算法策略
+<!-- ai-compass:meta status=active pushed=2026-01-04 stars=1613 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/54695910/216616669-21fcbcf3-60f3-44ca-938f-9c1fcb0af73f.jpg" alt="1.NLP蒸馏算法策略 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 百度AI Studio是一个基于飞桨深度学习平台的人工智能学习与实训社区，旨在提供一站式AI开发和教育解决方案，包括在线编程环境、免费算力、AI课程与资源等。ERNIE (文心大模型) 是百度开发的系列预训练大模型，具备多模态理解与生成能力，并通过开放API和开源策略，致力于推动AI技术的普及与应用。PaddleSlim则是飞桨生态下的模型压缩和架构搜索工具库，专注于优化AI模型，使其更高效地部署和运行，特别适用于大型模型的轻量化。
@@ -457,6 +487,13 @@ ERNIE系列模型采用先进的Transformer架构和大规模预训练技术，�
 ------------------------------------------------------------
 
 ## 2.案例实现
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="2.案例实现 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 主要围绕飞桨（PaddlePaddle）深度学习框架在自然语言处理（NLP）领域的应用，特别是大语言模型（LLM）的模型压缩技术。PaddleNLP作为一个强大且易用的LLM开发套件，旨在通过知识蒸馏、剪枝、量化等多种压缩策略，实现大模型的轻量化、高效训练、无损压缩以及高性能推理，从而降低部署难度，助力开发者实现产业级应用。其中，ERNIE系列模型作为核心基础，结合模型压缩技术，进一步提升了其在实际场景中的应用效率。
@@ -491,8 +528,10 @@ ERNIE系列模型采用先进的Transformer架构和大规模预训练技术，�
 ------------------------------------------------------------
 
 ## paddle2ONNX部署
-
-
+<!-- ai-compass:meta status=archived pushed=2024-09-04 stars=261 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-09），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Paddle2ONNX 是百度飞桨（PaddlePaddle）官方开发的一个模型转换工具。它专注于将基于 PaddlePaddle 框架训练和导出的深度学习模型，高效且准确地转换为开放神经网络交换（ONNX）格式的模型。这一转换旨在促进模型在不同深度学习框架、运行时环境以及各种硬件平台之间的互操作性和部署。
@@ -629,7 +668,10 @@ PaddleNLP 基于百度飞桨深度学习框架构建，利用其动静统一的�
 ------------------------------------------------------------
 
 ## 0.ERNIE SDK-含Agent
-
+<!-- ai-compass:meta status=archived pushed=2024-08-20 stars=372 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 ERNIE Bot SDK 是百度飞桨推出的基于文心大模型（ERNIE Bot）的智能体（Agent）开发框架，旨在为开发者提供便捷的接口，轻松调用文心大模型的各项功能。该 SDK 包含 ERNIE Bot Agent 和 ERNIE Bot 两个主要项目，其中 ERNIE Bot Agent 是一个大模型智能体开发框架，结合了飞桨星河社区的丰富预置平台功能，而 ERNIE Bot 则提供对文心大模型基础能力的调用，如文本创作、通用对话、语义向量及AI作图等。同时，百度 AI Studio 是一个面向 AI 学习者和开发者的一站式开发实训平台，提供在线编程环境、免费算力及丰富的 AI 课程，支持 AI 学习、实训和项目开发。
@@ -658,6 +700,10 @@ ERNIE Bot SDK 的核心技术基于百度自研的文心大模型（ERNIE），�
 ------------------------------------------------------------
 
 ## 1.大模型应用
+<!-- ai-compass:meta status=archived pushed=2023-06-03 stars=33 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-06），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 共同展示了基于大语言模型（LLM）和自然语言处理（NLP）技术的多种应用与开发实践。核心内容涵盖了从构建智能对话系统（聊天机器人、代理）到搭建本地知识库问答系统，以及利用大模型进行创意内容生成（如小说续写）和模型效果评估等。其中，PaddleNLP作为核心框架，LangChain和ChatGLM作为关键技术组件，AI Studio则提供了便捷的开发与部署环境。
@@ -690,6 +736,13 @@ ERNIE Bot SDK 的核心技术基于百度自研的文心大模型（ERNIE），�
 ------------------------------------------------------------
 
 ## 1.跨模态模型minigpt4, speecht5
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.跨模态模型minigpt4, speecht5 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 SpeechT5是百度飞桨PaddleNLP中集成的多模态预训练模型，专注于语音和文本的统一处理。作为PaddleNLP强大且易用的自然语言处理库的一部分，SpeechT5旨在通过单一模型处理文本到语音、语音到文本、文本到文本以及语音到语音等多种序列转换任务，从而在研究和工业应用中提供高效的NLP能力。
@@ -713,6 +766,13 @@ SpeechT5的核心架构是一个共享的编码器-解码器网络。在该网�
 ------------------------------------------------------------
 
 ## 2.miniGPT4
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="2.miniGPT4 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 MiniGPT-4是一个旨在增强视觉-语言理解能力的多模态大模型，它通过将冻结的视觉编码器与冻结的大型语言模型（如Vicuna）对齐，以实现类GPT-4的多模态能力。该项目在PaddlePaddle生态系统中的PaddleNLP和PaddleMIX中得到了集成和支持，提供了相关的实现、指令和教程。Large Model Systems Organization (LMSYS)也致力于大模型系统开源与可扩展性研究，为MiniGPT-4等提供了重要的研究背景和社区支持。
@@ -744,7 +804,13 @@ MiniGPT-4的核心技术原理在于其两阶段的训练方法：
 ------------------------------------------------------------
 
 ## 1.飞桨大语言模型:ChatGLM, GLM, Llama
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.飞桨大语言模型:ChatGLM, GLM, Llama 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一个基于飞桨深度学习框架的全面自然语言处理（NLP）和大语言模型（LLM）开发套件。它集成了多种参数高效微调（PEFT）方法，如LoRA和Prefix-Tuning，旨在提供高效、易用且性能卓越的工具，帮助开发者快速将大型预训练模型应用于特定任务和场景，同时支持从模型训练到推理的完整LLM工作流。
@@ -769,6 +835,13 @@ PaddleNLP是一个基于飞桨深度学习框架的全面自然语言处理（NL
 ------------------------------------------------------------
 
 ## GLM
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="GLM 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一个基于飞桨（PaddlePaddle）深度学习框架的自然语言处理（NLP）开发套件。它集成了易用性与强大功能，旨在帮助开发者高效地进行大语言模型（LLM）的训练、无损压缩和高性能推理，从而加速大模型在工业界的落地应用。该库涵盖了从学术研究到实际生产的广泛NLP任务支持，并特别提供了如GLM等主流语言模型的实现与应用示例。
@@ -796,7 +869,13 @@ PaddleNLP是一个基于飞桨（PaddlePaddle）深度学习框架的自然语�
 ------------------------------------------------------------
 
 ## LLaMA
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="LLaMA 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一个基于百度飞桨（PaddlePaddle）深度学习框架的自然语言处理（NLP）和大语言模型（LLM）开发套件。它旨在提供用户友好的文本域API、多场景应用示例以及高性能的分布式训练能力。该库支持从训练到部署的完整LLM工作流程，特别是对LLaMA系列模型提供了全面的支持。
@@ -822,6 +901,13 @@ PaddleNLP的核心技术原理围绕高性能和高效的大模型处理展开�
 ------------------------------------------------------------
 
 ## bloom
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="bloom 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP 是百度飞桨（PaddlePaddle）深度学习框架下的自然语言处理（NLP）开发库，旨在提供易用且功能强大的文本领域API、多场景应用示例以及高性能分布式训练能力。它是一个大型语言模型（LLM）开发套件，支持在多种硬件上高效地进行大模型训练、无损压缩和高性能推理。BLOOM 是一个拥有 1760 亿参数的自回归大型语言模型，由 BigScience 协作项目开发，能够生成 46 种自然语言和 13 种编程语言的文本。PaddleNLP 对 BLOOM 模型提供了全面的支持，使其在飞桨生态中得以应用和优化。
@@ -849,9 +935,13 @@ PaddleNLP 是百度飞桨（PaddlePaddle）深度学习框架下的自然语言�
 ------------------------------------------------------------
 
 ## chatglm
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
-
-
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="chatglm 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 向百度飞桨（PaddlePaddle）深度学习框架下的自然语言处理开发库PaddleNLP中关于ChatGLM模型的示例和LLM实现。PaddleNLP是一个大型语言模型（LLM）开发套件，旨在提供高效的大模型训练、无损压缩以及在各种硬件设备上的高性能推理能力，致力于推动大模型在工业应用中的高效落地。因此，涉及的是如何在PaddleNLP框架下实现和应用ChatGLM系列大型语言模型。
@@ -888,6 +978,10 @@ PaddleNLP对ChatGLM等LLM的支持，主要基于以下技术原理：
 ------------------------------------------------------------
 
 ## chatglm2
+<!-- ai-compass:meta status=archived pushed=2024-06-27 stars=15453 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 PaddleNLP是一个基于百度PaddlePaddle深度学习框架的自然语言处理开发库，旨在提高文本领域建模效率，支持大模型训练、推理、精调、对齐和量化。ChatGLM2-6B是由清华大学智源人工智能研究院（THUDM）开发的开源中英双语对话模型ChatGLM-6B的第二代版本，它在继承前代模型流畅对话和低部署门槛等优点的基础上，进一步提升了性能。
@@ -933,6 +1027,13 @@ PaddleNLP是一个基于百度PaddlePaddle深度学习框架的自然语言处�
 ------------------------------------------------------------
 
 ## ernie-3.5
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="ernie-3.5 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP 是一个基于百度飞桨（PaddlePaddle）深度学习框架的大语言模型（LLM）开发套件。它专注于支持大模型的训练、无损压缩和高性能推理，旨在助力开发者实现高效的工业级应用。ERNIE 3.5 是百度在该框架下推出的一款知识增强型基础大模型，在前代ERNIE 3.0的基础上，在模型效能、功能和性能上进行了大幅提升，尤其在创意写作、问答、推理和代码生成等核心能力方面表现突出，并显著优化了推理成本。
@@ -962,7 +1063,13 @@ PaddleNLP 是一个基于百度飞桨（PaddlePaddle）深度学习框架的大�
 ------------------------------------------------------------
 
 ## gpt-3
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="gpt-3 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一个基于百度飞桨（PaddlePaddle）深度学习框架的强大且易用的自然语言处理（NLP）和大型语言模型（LLM）开发套件。它集成了丰富的模型库，旨在支持从研究到工业应用的广泛NLP任务，并专注于提供高效的大模型训练、无损压缩和高性能推理能力，以助力开发者实现产业级的大模型应用。该套件特别提到了对GPT-3等多种主流大型语言模型的支持。
@@ -996,6 +1103,13 @@ PaddleNLP的LLM模块底层依赖于PaddlePaddle深度学习框架，其核心�
 ------------------------------------------------------------
 
 ## opt
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="opt 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一个基于百度飞桨（PaddlePaddle）深度学习框架的大语言模型（LLM）开发套件。它旨在提供高效的大模型训练、无损压缩以及在多种硬件设备上的高性能推理能力，致力于帮助开发者实现大模型的工业级高效应用。
@@ -1020,7 +1134,13 @@ PaddleNLP是一个基于百度飞桨（PaddlePaddle）深度学习框架的大�
 ------------------------------------------------------------
 
 ## 2.RLHF
+<!-- ai-compass:meta status=active pushed=2026-03-06 stars=721 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/PaddlePaddle/PaddleMIX/assets/22989727/2cd19298-1c52-4d73-a0f7-dcdab6a8ec90" alt="2.RLHF 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP 是一个基于飞桨（PaddlePaddle）深度学习框架的大语言模型（LLM）开发套件，专注于自然语言处理领域。它提供了一套易用且功能强大的工具，旨在支持大模型的训练、压缩和高性能推理。其 RLHF（Reinforcement Learning with Human Feedback，人类反馈强化学习）示例是PaddleNLP在大模型对齐方面的一个重要实现，旨在通过结合人类偏好来优化大型语言模型的表现，使其输出更符合人类价值观和指令意图。
@@ -1119,6 +1239,10 @@ PaddleMIX基于飞桨深度学习框架构建，其核心技术原理在于融�
 ------------------------------------------------------------
 
 ## ElasticCTR预估任务完整方案
+<!-- ai-compass:meta status=archived pushed=2020-07-11 stars=188 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2020-07），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 ElasticCTR（飞桨弹性计算推荐系统）是一个基于Kubernetes的企业级开源推荐系统解决方案。它整合了百度业务场景下打磨的高精度CTR（点击率预估）模型、飞桨框架的大规模分布式训练能力，以及工业级稀疏参数弹性调度服务。该方案旨在帮助用户在Kubernetes环境中一键部署推荐系统，并具备高性能、工业级部署和端到端体验等特点，同时作为一个开源套件，支持二次深度开发。
@@ -1145,7 +1269,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 推荐项目整理
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [基于 Milvus 和 MIND 算法的商品召回 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/2250360?channelType=0&channel=0)
 - [一点资讯技术编程大赛CTR赛道TOP1代码复现 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/2390780?channelType=0&channel=0)
@@ -1162,7 +1289,13 @@ ElasticCTR的核心技术原理主要包括：
 
 
 ## 1.Pipelines：语义检索系统
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.Pipelines：语义检索系统 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 百度文心（ERNIE）系列大模型是百度推出的一系列AI基础模型，其中ERNIE-Search专注于提升检索领域的效果，而文心百中则是一款基于ERNIE大模型构建的产业级智能搜索系统。这些技术共同构成了百度在AI搜索和通用大模型领域的布局，旨在提供高效、智能的语义理解和信息检索能力。
@@ -1205,6 +1338,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## AIstudio项目
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 飞桨AI Studio星河社区是百度面向人工智能学习者和开发者提供的一站式学习、实训与开发平台。它集成了丰富的免费AI课程、大模型社区及应用、深度学习样例项目、经典数据集以及云端GPU算力资源。该平台旨在为用户提供自由灵活的AI应用创作与展示环境，并支持快速搭建如文本语义检索系统等AI解决方案。
@@ -1240,7 +1377,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 语义检索系统
-
+<!-- ai-compass:meta status=stale pushed=2025-01-15 stars=6925 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [1.简单！PaddleNLP带你十分钟搭建检索系统 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/4442670?channelType=0&channel=0)
 - [2.端到端语义检索系统：semantic-search](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/pipelines/examples/semantic-search)
@@ -1270,8 +1410,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 关系抽取&多对多实体抽取
-
-
+<!-- ai-compass:meta status=archived pushed=2023-09-19 stars=212 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-09），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [！多对多信息抽取](https://github.com/PaddlePaddle/ERNIE/blob/ernie-kit-open-v1.0/applications/tasks/information_extraction_many_to_many/README.md)
 - [信息抽取：多对多关系&实体属性抽取](https://ai.baidu.com/ai-doc/ERNIE-Ultimate/0l57wvrj7)
@@ -1289,7 +1431,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 文档级数据集
-
+<!-- ai-compass:meta status=archived pushed=2024-07-25 stars=144 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-07），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 本汇总涵盖了人工智能，特别是自然语言处理（NLP）和信息抽取领域的重要数据集与研究项目。这些资源主要围绕关系抽取、命名实体识别、事件抽取、文档级信息抽取、生物医学信息抽取以及科学文献分析等任务，提供了从大规模公开数据集到特定领域（如生物医学、科学论文）的多种数据资源和相关工具，旨在推动相关领域的技术发展和性能评估。
@@ -1340,7 +1485,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 关系推理
-
+<!-- ai-compass:meta status=archived pushed=2024-08-16 stars=1772 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [Research/README.md at master · PaddlePaddle/Research](https://github.com/PaddlePaddle/Research/blob/master/KG/ACL2021_GRAN/README.md)
 - [Research/KG/CoKE at master · PaddlePaddle/Research](https://github.com/PaddlePaddle/Research/tree/master/KG/CoKE)
@@ -1348,7 +1496,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 关键词抽取
-
+<!-- ai-compass:meta status=archived pushed=2023-12-11 stars=1584 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [StructBert关键词抽取-中文-base-ICASSP2023-MUG-Track4 · 模型库](https://modelscope.cn/models/damo/nlp_structbert_keyphrase-extraction_base-icassp2023-mug-track4-baseline/summary)
 
@@ -1375,6 +1526,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 关系推理
+<!-- ai-compass:meta status=archived pushed=2024-08-16 stars=1772 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [Research/KG/ACL2021_GRAN at master · PaddlePaddle/Research](https://github.com/PaddlePaddle/Research/tree/master/KG/ACL2021_GRAN)
 - [Coke：补全缺失实体等：链接预测和路径查询回答](https://github.com/PaddlePaddle/Research/blob/master/KG/CoKE/README.md)
@@ -1382,15 +1537,20 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 图谱和文本信息融合数据集
-
+<!-- ai-compass:meta status=archived pushed=2024-08-16 stars=1772 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [对话数据集：图的三元组和来自文档的文本](https://github.com/PaddlePaddle/Research/blob/master/NLP/EMNLP2019-AKGCM/README.md)
 
 ------------------------------------------------------------
 
 ## 实体对齐
-
-
+<!-- ai-compass:meta status=archived pushed=2021-12-24 stars=32 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2021-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [MaoXinn/SEU](https://github.com/maoxinn/seu)
 - [MaoXinn/PSR: The Code of "Are Negative Samples Necessary in Entity Alignment? AnApproach with High Performance, Scalability and Robustness" CIKM 2021](https://github.com/maoxinn/psr)
@@ -1400,9 +1560,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 课程
-
-
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [图神经网络7日打卡营 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/course/introduce/1956)
 - [图神经网络7日打卡营常见问题整理 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/1259681)
@@ -1412,9 +1573,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## ERNIESage
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
-
-
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="ERNIESage 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [2.x版本基于PaddleNLP的ErnieSage模型](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/examples/text_graph/erniesage/README.md)
 - [1.x版本ERNIE-Sage（注释更详细的）](https://wenxin.baidu.com/wenxin/modelbasedetail/ernie_sage/)
@@ -1424,6 +1589,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 飞桨图模型合集
+<!-- ai-compass:meta status=archived pushed=2023-12-11 stars=1584 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [PGL/examples at main · PaddlePaddle/PGL](https://github.com/PaddlePaddle/PGL/tree/main/examples)
 - [PGL/1-Introduction.ipynb at main · PaddlePaddle/PGL](https://github.com/PaddlePaddle/PGL/blob/main/legacy/tutorials/1-Introduction.ipynb)
@@ -1433,7 +1602,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## GraphSage项目
-
+<!-- ai-compass:meta status=archived pushed=2023-05-23 stars=33 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-05），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [PGL图学习——ERNIESage运行实例](https://aistudio.baidu.com/aistudio/personalcenter/thirdview/57957)
 - [PGL：STGCN时空序列预测初探 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/592858?channelType=0&channel=0)
@@ -1475,7 +1647,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 0.文本分类应用合集
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="0.文本分类应用合集 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [1.总：文本分类任务指南](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/applications/text_classification)
 - [1.文本多分类](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/applications/text_classification/multi_class#%E6%96%87%E6%9C%AC%E5%A4%9A%E5%88%86%E7%B1%BB%E4%BB%BB%E5%8A%A1%E6%8C%87%E5%8D%97)
@@ -1485,7 +1663,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 1.情感分类：评论观点抽取与情感倾向性分析
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.情感分类：评论观点抽取与情感倾向性分析 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [总览：情感分析应用](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/applications/sentiment_analysis/README.md)
 - [评论观点抽取与情感倾向性分析](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/applications/sentiment_analysis/ASO_analysis/README.md)
@@ -1497,8 +1681,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 3.ERNIE套件文本分类
+<!-- ai-compass:meta status=active pushed=2026-11-26 stars=7740 checked=2026-12-30 -->
 
-
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9ad1ffce-2310-4f80-a3cd-7a117bfb4f17" alt="3.ERNIE套件文本分类 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [文本分类ERNIE、三个模型modelhub添加最新模型](https://github.com/PaddlePaddle/ERNIE/tree/ernie-kit-open-v1.0/applications/tasks/text_classification)
 - [ernie：多分类、多标签合集](https://github.com/PaddlePaddle/ERNIE/blob/ernie-kit-open-v1.0/applications/tasks/text_classification/README_CODE.md)
@@ -1507,7 +1696,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 项目合集
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="项目合集 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [基于PaddleNLP搭建评论观点抽取和情感分析系统 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/3360011)
 - [基于ERNIE3.0的中文评论分类 （套件开发）](https://aistudio.baidu.com/aistudio/projectdetail/4355513)
@@ -1534,7 +1729,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 文本纠错
+<!-- ai-compass:meta status=active pushed=2026-07-25 stars=6553 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shibing624/pycorrector/master/docs/pycorrector.png" alt="文本纠错 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [中文文本纠错工具pycorrector: pycorrector is a toolkit for text error correction. 文本纠错，Kenlm，ConvSeq2Seq，BERT，MacBERT，ELECTRA，ERNIE，Transformer，T5等模型实现，开箱即用。](https://github.com/shibing624/pycorrector)
 - [中文文本纠错任务：ERNIE for Chinese Spelling Correction](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/examples/text_correction/ernie-csc/README.md)
@@ -1566,7 +1767,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## PDFPlumber
+<!-- ai-compass:meta status=active pushed=2026-11-21 stars=11002 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/jsvine/pdfplumber" alt="PDFPlumber 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [pdfplumber：探测 PDF 以获取有关每个字符、矩形、线条等的详细信息——并轻松提取文本和表格。](https://github.com/jsvine/pdfplumber)
 - [Python 操作pdf文件(pdfplumber读取PDF写入Excel)_猿小鱼的博客-CSDN博客_pdfplumber](https://blog.csdn.net/u014096024/article/details/126289068?utm_medium=distribute.pc_relevant.none-task-blog-2~default~baidujs_baidulandingword~default-1-126289068-blog-122579548.pc_relevant_3mothn_strategy_and_data_recovery&spm=1001.2101.3001.4242.2&utm_relevant_index=4)
@@ -1576,7 +1783,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## PP-Structure文档分析
+<!-- ai-compass:meta status=active pushed=2026-12-03 stars=95201 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png" alt="PP-Structure文档分析 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [PP-Structure 文档分析](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.6/ppstructure/README_ch.md)
 - [PP-Structure 快速开始](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.6/ppstructure/docs/quickstart.md)
@@ -1586,7 +1799,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## PaddleOCR
+<!-- ai-compass:meta status=active pushed=2026-12-03 stars=95201 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png" alt="PaddleOCR 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.5/README_ch.md)
 - [PaddleOCR/README_ch.md at release/2.6 · PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.6/README_ch.md)
@@ -1598,7 +1817,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 公开数据集
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [Microsoft Research Open Data](https://msropendata.com/datasets/505fcbe3-1383-42b1-913a-f651b8b712d3)
 - [TableBank Dataset](https://doc-analysis.github.io/tablebank-page/index.html)
@@ -1606,7 +1828,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 邮件解析库
-
+<!-- ai-compass:meta status=archived pushed=2023-01-21 stars=30 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-01），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [mmpi: NextB的恶意邮件识别项目](https://github.com/a232319779/mmpi#%E4%B8%89%E6%89%AB%E6%8F%8F%E7%BB%93%E6%9E%9C%E8%BE%93%E5%87%BA)
 - [mmpi，一款邮件快速检测python库](https://github.com/a232319779/mmpi)
@@ -1614,6 +1839,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 项目合集
+<!-- ai-compass:meta status=archived pushed=2023-12-19 stars=784 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [模型抽取PDF版上市公司公告](https://aistudio.baidu.com/aistudio/projectdetail/4497591)
 - [PaddleNLP文档智能技术重磅升级，动手搭建端到端文档抽取问答模型 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/4881278)
@@ -1642,8 +1871,13 @@ ElasticCTR的核心技术原理主要包括：
 
 
 ## 1.1有监督检索式问答系统
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
-
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.1有监督检索式问答系统 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [保险智能问答](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/applications/question_answering/supervised_qa/faq_finance/README.md)
 - [政务问答检索式 FAQ System](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/applications/question_answering/supervised_qa/faq_system/README.md)
@@ -1651,8 +1885,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 1.2无监督检索式问答系统
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
-
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="1.2无监督检索式问答系统 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [无监督检索式问答系统](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/applications/question_answering/unsupervised_qa)
 - [无监督智能检索问答系统](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/pipelines/examples/unsupervised-question-answering/README.md)
@@ -1660,7 +1899,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## AIstudio项目合集
+<!-- ai-compass:meta status=active pushed=2026-11-02 stars=3456 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PaddlePaddle/PARL/develop/.github/PARL-logo.png" alt="AIstudio项目合集 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [2.PaddleNLP带你十分钟搭建FAQ智能问答系统](https://aistudio.baidu.com/aistudio/projectdetail/4612920)
 - [3.PaddleNLP Pipelines带你10分钟完成抽取式智能问答系统 - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/projectdetail/4442857)
@@ -1692,7 +1937,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## MATAD3
-
+<!-- ai-compass:meta status=stale pushed=2025-01-15 stars=6925 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [ZiyuanMa/MATD3: An implementation of multi-agent TD3 with paddlepaddle and parl](https://github.com/ZiyuanMa/MATD3)
 - [ZiyuanMa/MuZero：MuZero 在 PyTorch 和 Ray for Reversi 中的实现](https://github.com/ZiyuanMa/MuZero)
@@ -1763,7 +2011,13 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## PPOCR
+<!-- ai-compass:meta status=active pushed=2026-12-03 stars=95201 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cuicheng01/PaddleX_doc_images/main/images/paddleocr/README/Banner.png" alt="PPOCR 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [PaddleOCR 文档](https://paddlepaddle.github.io/PaddleOCR/latest/index.html)
 - [PaddlePaddle/PaddleOCR: Awesome multilingual OCR toolkits based on PaddlePaddle (practical ultra lightweight OCR system, support 80+ languages recognition, provide data annotation and synthesis tools, support training and deployment among server, mobile, embedded and IoT devices)](https://github.com/PaddlePaddle/PaddleOCR)
@@ -1779,12 +2033,20 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## PaddleSports
+<!-- ai-compass:meta status=archived pushed=2023-03-08 stars=130 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-03），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [PaddlePaddle/PaddleSports](https://github.com/PaddlePaddle/PaddleSports)
 
 ------------------------------------------------------------
 
 ## paddleRS遥感
+<!-- ai-compass:meta status=stale pushed=2025-01-20 stars=495 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [AI快车道-遥感影像智能解译开发套件PaddleRS - 飞桨AI Studio](https://aistudio.baidu.com/aistudio/course/introduce/27835)
 - [paddleRS遥感图像处理](https://github.com/PaddlePaddle/PaddleRS)
@@ -1792,6 +2054,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## paddleseg图像分割
+<!-- ai-compass:meta status=archived pushed=2023-03-04 stars=23 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-03），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [PaddleSeg](https://github.com/PaddlePaddle/PaddleSeg/blob/release/2.6/README_CN.md)
 - [AP-Kai/segment-anything-pd: Segment Anything With PaddlePaddle](https://github.com/AP-Kai/segment-anything-pd)
@@ -1812,7 +2078,10 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 多模态
-
+<!-- ai-compass:meta status=stale pushed=2025-03-13 stars=124 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-03），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [跨模态检索任务简介](https://ai.baidu.com/ai-doc/ERNIE-Ultimate/Hl5805h7n)
 - [多模态技术创新赛-图像描述生成](http://www.aiinnovation.com.cn/#/trackDetail?id=27)
@@ -1829,14 +2098,20 @@ ElasticCTR的核心技术原理主要包括：
 ------------------------------------------------------------
 
 ## 文生图
-
-
+<!-- ai-compass:meta status=stale pushed=2025-06-26 stars=84 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-06），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [PaddleHub/README_ch.md at develop · PaddlePaddle/PaddleHub](https://github.com/PaddlePaddle/PaddleHub/blob/develop/README_ch.md)
 
 ------------------------------------------------------------
 
 ## 图像预训练大模型UFO
+<!-- ai-compass:meta status=archived pushed=2023-04-12 stars=500 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-04），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [VIMER-UFO 2.0 (文心-CV大模型)](https://github.com/PaddlePaddle/VIMER/blob/main/UFO/README_ch.md)
 - [StrucTexT v2.0文档图像理解基础模型](https://github.com/PaddlePaddle/VIMER/tree/main/StrucTexT/v2)
@@ -1947,6 +2222,13 @@ ElasticCTR的核心技术原理主要包括：
 
 <a id="curated-2026-paddle2-loongsage"></a>
 ## LoongSage – 百度百舸开源的生产级高吞吐 Agentic RL 大模型后训练框架
+<!-- ai-compass:meta status=active pushed=2026-12-25 stars=2131 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/baidu-baige/LoongSage/main/docs/_static/image/logo.png" alt="LoongSage – 百度百舸开源的生产级高吞吐 Agentic RL 大模型后训练框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1980,6 +2262,13 @@ LoongSage 是百度智能云百舸团队开源的生产级 Agentic RL 大模型�
 
 <a id="curated-2026-paddle2-loongforge"></a>
 ## LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1166 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/baidu-baige/LoongForge" alt="LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -2014,6 +2303,13 @@ LoongForge 是百度智能云百舸团队由 AIAK-Training-LLM 演进开源的�
 
 <a id="curated-2026-paddle2-vllm-kunlun"></a>
 ## vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件
+<!-- ai-compass:meta status=active pushed=2026-12-24 stars=498 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/baidu/vLLM-Kunlun/v0.25.1-dev/vllm_kunlun/patches/vLLM_Kunlun.jpg" alt="vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -2048,6 +2344,13 @@ vLLM-Kunlun 是百度面向昆仑芯 XPU 开源并由社区维护的 vLLM 硬件
 
 <a id="curated-2026-paddle2-loongflow"></a>
 ## LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架
+<!-- ai-compass:meta status=active pushed=2026-04-09 stars=491 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/baidu-baige/LoongFlow" alt="LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -2080,6 +2383,10 @@ LoongFlow 是百度智能云百舸团队开源的专家级智能体开发框架�
 
 <a id="curated-2026-paddle2-x2paddle"></a>
 ## X2Paddle – 支持多框架预测模型转换与 PyTorch 训练代码迁移的飞桨转换工具
+<!-- ai-compass:meta status=stale pushed=2025-10-22 stars=772 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-10），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 
@@ -2114,6 +2421,10 @@ X2Paddle 是百度飞桨开源的跨框架模型转换与项目迁移工具，�
 
 <a id="curated-2026-paddle2-paddle-lite-demo"></a>
 ## Paddle-Lite-Demo – 覆盖 Android、iOS 与 ArmLinux 及多类端侧 NPU 的飞桨端侧部署工程集
+<!-- ai-compass:meta status=stale pushed=2025-09-17 stars=795 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-09），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 
@@ -2147,6 +2458,13 @@ Paddle-Lite-Demo 是飞桨轻量化端侧推理引擎 Paddle-Lite 的官方多�
 
 <a id="curated-2026-paddle2-appbuilder-sdk"></a>
 ## 千帆 AppBuilder-SDK – 面向产业级 RAG 与 AI 原生应用编排部署的百度智能云开发套件
+<!-- ai-compass:meta status=active pushed=2026-04-26 stars=587 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/baidubce/app-builder/master/docs/image/logo.png" alt="千帆 AppBuilder-SDK – 面向产业级 RAG 与 AI 原生应用编排部署的百度智能云开发套件 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -2180,6 +2498,10 @@ Paddle-Lite-Demo 是飞桨轻量化端侧推理引擎 Paddle-Lite 的官方多�
 
 <a id="curated-2026-paddle2-bce-qianfan-sdk"></a>
 ## BCE Qianfan SDK – 覆盖模型推理、训练微调与托管的百度千帆大模型平台 LMOps 多语言 SDK
+<!-- ai-compass:meta status=stale pushed=2025-12-12 stars=381 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-12），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 

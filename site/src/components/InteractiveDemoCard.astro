@@ -1,0 +1,133 @@
+---
+import type { InteractiveDemoEntry } from '../lib/content';
+import { sitePath } from '../lib/siteUrl';
+
+interface Props {
+  demo: InteractiveDemoEntry;
+  showArticle?: boolean;
+}
+const { demo, showArticle = false } = Astro.props;
+const playerId = `demo-player-${demo.slug}`;
+const en = demo.locale === 'en';
+const src = sitePath(demo.url) + (en ? '?lang=en' : '');
+---
+<section class="experiment" data-demo-card data-src={src} data-title={demo.title} aria-label={demo.title}>
+  <div class="summary">
+    <div class="kicker">
+      <span class="sec-kicker">3D LAB · {demo.category}</span>
+      {demo.gzip_kb > 0 && <small>{demo.gzip_kb} KB gzip</small>}
+    </div>
+    <h2>{demo.title}</h2>
+    {demo.summary && <p>{demo.summary}</p>}
+    {demo.scenarios.length > 0 && (
+      <ul class="tags" aria-label={en ? 'Scenarios' : '实验情景'}>
+        {demo.scenarios.map(scenario => (
+          <li class="pill" title={scenario.summary || undefined}>{scenario.label}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+  <div class="preview">
+    <img src={sitePath(demo.poster_url)} alt={demo.title} width="1920" height="1080" loading="lazy" decoding="async" fetchpriority="low" />
+    <button class="launch" type="button" aria-controls={playerId} aria-expanded="false">
+      {en ? '▶ Launch 3D Interactive Lab' : '▶ 启动 3D 交互原理实验'}
+    </button>
+  </div>
+  <div class="player" id={playerId} hidden>
+    <div class="bar">
+      <button type="button" data-full data-exit={en ? 'Exit fullscreen' : '退出全屏'}>{en ? '⛶ Fullscreen' : '⛶ 全屏'}</button>
+      <button type="button" data-close>{en ? 'Collapse' : '收起'}</button>
+    </div>
+    <div class="mount"></div>
+  </div>
+  <div class="links">
+    <a href={src} target="_blank" rel="noopener noreferrer">{en ? 'Open in a new tab ↗' : '独立窗口打开 ↗'}</a>
+    {showArticle ? (
+      <a href={sitePath(demo.article_url)} title={demo.article_title}>
+        {en ? 'Read the deep dive →' : '配套深读 →'}
+      </a>
+    ) :
+      <a href={sitePath('/demos/')}>{en ? 'All 3D labs →' : '更多 3D 实验 →'}</a>}
+  </div>
+</section>
+
+<script>
+  for (const card of document.querySelectorAll<HTMLElement>('[data-demo-card]')) {
+    const launch = card.querySelector<HTMLButtonElement>('.launch')!;
+    const preview = card.querySelector<HTMLElement>('.preview')!;
+    const player = card.querySelector<HTMLElement>('.player')!;
+    const mount = card.querySelector<HTMLElement>('.mount')!;
+    const close = card.querySelector<HTMLButtonElement>('[data-close]')!;
+    const full = card.querySelector<HTMLButtonElement>('[data-full]')!;
+    const src = card.dataset.src!;
+    const fullLabel = full.textContent;
+    launch.onclick = () => {
+      if (!player.hidden) return;
+      const frame = document.createElement('iframe');
+      frame.title = card.dataset.title!;
+      frame.allowFullscreen = true;
+      frame.src = src;
+      preview.hidden = true;
+      player.hidden = false;
+      card.dataset.playing = 'true';
+      mount.replaceChildren(frame);
+      launch.setAttribute('aria-expanded', 'true');
+      close.focus({ preventScroll: true });
+      player.scrollIntoView({ block: 'nearest' });
+    };
+    const collapse = () => {
+      if (player.hidden) return;
+      if (document.fullscreenElement === player) void document.exitFullscreen().catch(() => {});
+      delete card.dataset.playing;
+      mount.replaceChildren();
+      preview.hidden = false;
+      player.hidden = true;
+      launch.setAttribute('aria-expanded', 'false');
+    };
+    close.onclick = () => { collapse(); launch.focus(); };
+    card.addEventListener('lab-collapse', collapse);
+    full.onclick = async () => {
+      if (!document.fullscreenEnabled) {
+        window.open(src, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      try {
+        if (document.fullscreenElement === player) await document.exitFullscreen();
+        else await player.requestFullscreen();
+      } catch {
+        // Keep the independent page accessible when fullscreen is denied by the browser.
+        card.querySelector<HTMLAnchorElement>('.links a')?.focus();
+      }
+    };
+    player.onfullscreenchange = () => {
+      full.textContent = document.fullscreenElement === player ? full.dataset.exit! : fullLabel;
+    };
+  }
+</script>
+
+<style>
+  .experiment { display: flex; flex-direction: column; min-width: 0; height: 100%; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 1.25rem; box-shadow: var(--shadow-sm); overflow: hidden }
+  .experiment [hidden] { display: none !important }
+  .kicker { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem }
+  small { color: var(--muted); font: .8rem var(--font-mono) }
+  .summary, .links { padding: 1.2rem clamp(.85rem, 3vw, 1.6rem) }
+  .summary { flex: 1 }
+  h2 { margin: .35rem 0; font-size: clamp(1.18rem, 2vw, 1.5rem); line-height: 1.35 }
+  p { margin: .5rem 0 .9rem; color: var(--muted); font-size: .94rem }
+  .tags, .links, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
+  .tags { padding: 0; margin: .75rem 0 0; list-style: none }
+  .tags .pill, .links a { max-width: 100%; white-space: normal; overflow-wrap: anywhere }
+  .links { justify-content: space-between; font-size: .9rem; font-weight: 650 }
+  .preview { position: relative; background: #070b14 }
+  .preview img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
+  button { cursor: pointer; min-height: 44px; border: 0; font: inherit; font-size: .9rem; font-weight: 700; padding: .6rem 1rem; border-radius: 2rem }
+  .launch { position: absolute; inset: auto 0 6%; margin-inline: auto; width: fit-content; max-width: 96%; color: #062925; background: #73f2d1; box-shadow: 0 0 0 5px #04152290 }
+  .launch:hover { background: #bcffec }
+  .bar { background: #0f192c; justify-content: flex-end; padding: .35rem }
+  .bar button { background: #1b2b43; color: #eff9ff }
+  .player { scroll-margin-block: 5rem 1rem; background: #070b14 }
+  .player:fullscreen { display: flex; flex-direction: column }
+  .mount { height: min(76dvh, 800px); min-height: min(530px, 70vh) }
+  .player:fullscreen .mount { flex: 1; min-height: 0 }
+  .mount :global(iframe) { display: block; border: 0; width: 100%; height: 100% }
+</style>

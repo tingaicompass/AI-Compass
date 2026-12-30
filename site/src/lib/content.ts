@@ -2,7 +2,10 @@ import siteMetaRaw from '../data/generated/site_meta.json';
 import weeklyPagesRaw from '../data/generated/weekly_pages.json';
 import interviewPagesRaw from '../data/generated/interview_pages.json';
 import videoPagesRaw from '../data/generated/video_pages.json';
+import demosPagesRaw from '../data/generated/demos_pages.json';
 import deepDivePagesRaw from '../data/generated/deep_dive_pages.json';
+import projectsExplorerMetaRaw from '../data/generated/projects_explorer_meta.json';
+import { TOP_TOPIC_SLUGS, TOPICS_LASTMOD } from './topics';
 
 export interface ExternalSource {
   label: string;
@@ -207,7 +210,48 @@ export interface DeepDivePlatformLink {
   url: string;
 }
 
+export interface InteractiveDemoScenario {
+  id: string;
+  label: string;
+  summary: string;
+}
+
+export interface InteractiveDemoEntry {
+  slug: string;
+  locale: 'zh-CN' | 'en';
+  url: string;
+  poster_url: string;
+  title: string;
+  summary: string;
+  category: string;
+  topic_id: string;
+  tags: string[];
+  scenarios: InteractiveDemoScenario[];
+  gzip_kb: number;
+  lastmod: string;
+  article_slug: string;
+  article_title: string;
+  article_url: string;
+}
+
+export interface InteractiveDemoCategory {
+  topic_id: string;
+  name: string;
+  name_en: string;
+  count: number;
+}
+
+export interface DemosPagesBundle {
+  demos: InteractiveDemoEntry[];
+  categories: InteractiveDemoCategory[];
+  stats: { total_demos: number; total_categories: number };
+  json_ld: Record<string, unknown>;
+}
+
+export const demosPages = demosPagesRaw as DemosPagesBundle;
+
 export interface DeepDiveArticle {
+  interactive_demo?: InteractiveDemoEntry;
   slug: string;
   episode_id: string;
   locale: 'zh-CN' | 'en';
@@ -246,6 +290,40 @@ export const deepDivePages = deepDivePagesRaw as {
   stats: Record<string, number>;
 };
 
+export interface ProjectsExplorerSummary {
+  total: number;
+  active: number;
+  stale: number;
+  archived: number;
+  dead: number;
+  with_image: number;
+  open_source: number;
+}
+
+export interface ProjectsExplorerTopic {
+  topic_id: string;
+  module_id: string;
+  module_title_zh: string;
+  module_title_en: string;
+  title_zh: string;
+  title_en: string;
+  repo_path: string;
+  total: number;
+  active: number;
+}
+
+export interface ProjectsExplorerMeta {
+  schema_version: number;
+  generated_at: string;
+  scope_files: number;
+  data_path: string;
+  media_copied_count: number;
+  summary: ProjectsExplorerSummary;
+  topics: ProjectsExplorerTopic[];
+}
+
+export const projectsExplorerMeta = projectsExplorerMetaRaw as ProjectsExplorerMeta;
+
 export function getProfilesList(): ProfileEntry[] {
   const raw = (siteMeta.profiles?.profiles || {}) as Record<string, any>;
   return Object.entries(raw).map(([key, val]) => ({
@@ -263,10 +341,18 @@ export function getProfilesList(): ProfileEntry[] {
 export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
   const latestMod = weeklyPages.zh_overviews[0]?.lastmod || siteMeta.meta_lastmod || '2026-12-25';
   const metaMod = siteMeta.meta_lastmod || latestMod;
+  const rawExploreDate = String(projectsExplorerMeta.generated_at || '').slice(0, 10);
+  const exploreMod = /^\d{4}-\d{2}-\d{2}$/.test(rawExploreDate) ? rawExploreDate : latestMod;
+  // Preparation has already verified the static assets and deduplicated local URLs.
+  const labsMod = demosPages.demos.reduce((latest, demo) => demo.lastmod > latest ? demo.lastmod : latest, '');
   const entries: { relPath: string; lastmod: string }[] = [
     { relPath: '/', lastmod: latestMod },
     { relPath: '/zh/', lastmod: latestMod },
     { relPath: '/en/', lastmod: latestMod },
+    { relPath: '/demos/', lastmod: labsMod || latestMod },
+    ...demosPages.demos.map(demo => ({ relPath: demo.url, lastmod: demo.lastmod })),
+    { relPath: '/zh/explore/', lastmod: exploreMod },
+    { relPath: '/en/explore/', lastmod: exploreMod },
     { relPath: '/zh/about/', lastmod: metaMod },
     { relPath: '/en/about/', lastmod: metaMod },
     { relPath: '/zh/weekly/', lastmod: latestMod },
@@ -277,7 +363,14 @@ export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
     { relPath: '/en/videos/', lastmod: videoPages.en_videos[0]?.lastmod || latestMod },
     { relPath: '/zh/deep-dives/', lastmod: deepDivePages.zh_articles[0]?.lastmod || latestMod },
     { relPath: '/en/deep-dives/', lastmod: deepDivePages.en_articles[0]?.lastmod || latestMod },
+    { relPath: '/zh/topics/', lastmod: TOPICS_LASTMOD },
+    { relPath: '/en/topics/', lastmod: TOPICS_LASTMOD },
   ];
+
+  for (const slug of TOP_TOPIC_SLUGS) {
+    entries.push({ relPath: `/zh/topics/${slug}/`, lastmod: TOPICS_LASTMOD });
+    entries.push({ relPath: `/en/topics/${slug}/`, lastmod: TOPICS_LASTMOD });
+  }
 
   for (const ov of weeklyPages.zh_overviews) {
     entries.push({ relPath: `/zh/weekly/${ov.slug}/`, lastmod: ov.lastmod });

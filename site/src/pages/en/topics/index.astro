@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildBreadcrumbJsonLd, buildCoreEntityGraph } from '../../../lib/jsonld';
+import { bilingualHreflangs, canonicalUrl, sitePath } from '../../../lib/siteUrl';
+import { getTopicsByLocale } from '../../../lib/topics';
+
+const topics = await getTopicsByLocale('en');
+const relPath = '/en/topics/';
+const zhRelPath = '/zh/topics/';
+const breadcrumbs = [
+  { name: 'Home', relPath: '/en/' },
+  { name: 'Topic Hubs', relPath },
+];
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'AI Compass Top 6 Open-Source Topic Hubs',
+  description:
+    'Interactive bilingual selection guides for the six highest-traffic AI-Compass GitHub topics: Open-Source AI Projects, AI Communities & Model Hubs, AI Tools & MCP Directories, LLM Inference & Deployment, AI Agents Ecosystem, and LLM Training Frameworks.',
+  url: canonicalUrl(relPath),
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: topics.length,
+    itemListElement: topics.map((topic, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: topic.data.title,
+      url: canonicalUrl(`/en/topics/${topic.data.topicSlug}/`),
+    })),
+  },
+};
+---
+<BaseLayout
+  title="Top 6 Open-Source AI Topic Hubs — Projects, Serving, Agents & Training"
+  description="Interactive English selection hubs for AI-Compass's top six GitHub topics: 30-second TL;DR cards, structured comparison tables, zero-dependency tag filters, real FAQs, and direct upstream GitHub links."
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={[buildCoreEntityGraph(), collectionLd, buildBreadcrumbJsonLd(breadcrumbs)]}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+    <a href={sitePath('/en/')}>Home</a> / <span>Topic Hubs</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">TOP 6 TOPIC HUBS</span>
+      <span class="pill ok">Bilingual · Zero-Dep Filters · Primary Sourced</span>
+    </div>
+    <h1>Top 6 Open-Source AI Topic Hubs</h1>
+    <p class="lead">
+      Structured web companions for the six highest-demand catalogs in <code>tingaicompass/AI-Compass</code>. Every hub pairs a 30-second TL;DR decision card, a comparison matrix grounded strictly in verified upstream entries, interactive tag filtering, five engineering FAQs, and direct links to the complete GitHub Markdown catalog.
+    </p>
+    <div class="meta-row">
+      <a class="pill ok" href={sitePath(zhRelPath)} lang="zh-CN">Read Chinese Topic Hubs →</a>
+      <button type="button" class="pill blue search-trigger-btn" data-open-search>
+        ⌘K Full-Site Search
+      </button>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="en-topics-grid-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">CURATED SELECTION HUBS · 6 HIGH-TRAFFIC CATALOGS</div>
+        <h2 class="sec-title" id="en-topics-grid-heading">Choose a Topic Hub ({topics.length} Guides)</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      {topics.map((topic) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{topic.data.topicId}</span>
+            <span class="pill ok">{topic.data.badge}</span>
+            <span class="pill">{topic.data.entries.length} compared picks</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/en/topics/${topic.data.topicSlug}/`)}>
+              {topic.data.shortTitle}
+            </a>
+          </h3>
+          <p>{topic.data.tldrSummary}</p>
+          <div class="chip-row" style="margin-block-start: 0.2rem;">
+            {topic.data.filterTags.slice(0, 4).map((tag) => (
+              <span class="pill">{tag}</span>
+            ))}
+          </div>
+          <div class="meta-row card-foot">
+            <a href={topic.data.githubUrl} rel="noopener noreferrer" target="_blank">
+              Full GitHub Markdown ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

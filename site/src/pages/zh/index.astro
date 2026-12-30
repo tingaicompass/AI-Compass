@@ -3,13 +3,77 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
+import { getTopicsByLocale } from '../../lib/topics';
 
 const recentWeekly = weeklyPages.zh_overviews.slice(0, 4);
+const featuredTopics = await getTopicsByLocale('zh');
 const modernInterviews = interviewPages.zh_articles.filter((a) => a.track === 'modern');
 const classicInterviews = interviewPages.zh_articles.filter((a) => a.track === 'classic');
 const totalInterviewCount = interviewPages.zh_articles.length;
 const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
 const latestZh = weeklyPages.zh_overviews[0];
+const GH_BLOB = 'https://github.com/tingaicompass/AI-Compass/blob/main';
+
+const rolePlaybooks = [
+  {
+    id: 'TRACK 01',
+    badge: 'Agent 工程',
+    title: 'AI Agent 工程研发',
+    desc: '从 MCP/A2A 工具协议出发，串通编程 Agent、编排框架、记忆基建与可复用 Skills 技能栈。',
+    primaryHref: sitePath('/zh/topics/ai-agents-ecosystem/'),
+    primaryLabel: 'Agent 生态选型页 →',
+    steps: [
+      { label: '3.0 MCP+A2A', href: `${GH_BLOB}/3.0%20MCP+A2A/3.MCP+A2A.md`, external: true },
+      { label: '3.2.1 编程Agent', href: `${GH_BLOB}/3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md`, external: true },
+      { label: '3.2.4 开发框架', href: `${GH_BLOB}/3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md`, external: true },
+      { label: '3.2.5 记忆与基建', href: `${GH_BLOB}/3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md`, external: true },
+      { label: '11.Skills', href: `${GH_BLOB}/11.Skills/11.skills.md`, external: true },
+    ],
+  },
+  {
+    id: 'TRACK 02',
+    badge: '低成本出活',
+    title: '独立开发者 / 零成本搭 AI 产品',
+    desc: '精选高性价比开源基座与开箱即用应用生态，快速验证 AI 工具产品与 AI 游戏原型。',
+    primaryHref: sitePath('/zh/topics/ai-projects/'),
+    primaryLabel: 'AI 项目推荐专题 →',
+    steps: [
+      { label: '1.3 开源高性价比模型', href: `${GH_BLOB}/1.3%20LLM%E5%90%88%E9%9B%86-%E8%AF%AD%E8%A8%80/1.LLM%E5%90%88%E9%9B%86-%E8%AF%AD%E8%A8%80.md`, external: true },
+      { label: '4.AI 应用', href: `${GH_BLOB}/4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md`, external: true },
+      { label: '7.AI项目推荐', href: `${GH_BLOB}/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md`, external: true },
+      { label: '12.AI游戏开发', href: `${GH_BLOB}/12.AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91.md`, external: true },
+    ],
+  },
+  {
+    id: 'TRACK 03',
+    badge: '企业落地',
+    title: '企业私有化部署与 RAG 落地',
+    desc: '贯通推理加速引擎、向量表示、企业级 RAG 工作流、离线/在线评估与生产深拆指南。',
+    primaryHref: sitePath('/zh/topics/llm-inference-deployment/'),
+    primaryLabel: '推理加速与部署专题 →',
+    steps: [
+      { label: '2.2 推理加速部署', href: `${GH_BLOB}/2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md`, external: true },
+      { label: '2.0 Embedding', href: `${GH_BLOB}/2.0%20Embedding%E6%A8%A1%E5%9E%8B/2.Embedding%E6%A8%A1%E5%9E%8B.md`, external: true },
+      { label: '3.1 RAG+workflow', href: `${GH_BLOB}/3.1%20RAG+workflow/3.RAG+workflow.md`, external: true },
+      { label: '2.3 评估框架', href: `${GH_BLOB}/2.3%20LLM%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6/2.LLM%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.md`, external: true },
+      { label: '官网深拆指南', href: sitePath('/zh/deep-dives/'), external: false },
+    ],
+  },
+  {
+    id: 'TRACK 04',
+    badge: '成长与求职',
+    title: '零基础入门与求职面试',
+    desc: '从 AI 导航与 Prompt 工程建立全景认知，配合系统课程与 30 篇开源 LLM/Agent 硬核面经通关。',
+    primaryHref: sitePath('/zh/interview/'),
+    primaryLabel: '进入 30 篇开源面经 →',
+    steps: [
+      { label: '0.AI导航工具集', href: sitePath('/zh/topics/ai-tools-directory/'), external: false },
+      { label: '1.1 Prompt工程', href: `${GH_BLOB}/1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md`, external: true },
+      { label: '6.AI课程', href: `${GH_BLOB}/6.AI%E8%AF%BE%E7%A8%8B/6.AI%E8%AF%BE%E7%A8%8B.md`, external: true },
+      { label: '11.blog/3.LLM_Interview (30篇)', href: sitePath('/zh/interview/'), external: false },
+    ],
+  },
+];
 ---
 <BaseLayout
   title="AI Compass 中文主站 — 全栈 AI 前沿周报、面经与视频专栏"
@@ -57,9 +121,15 @@ const latestZh = weeklyPages.zh_overviews[0];
         面向工程师、算法研发与 AI 应用构建者的开源知识枢纽（维护者「汀丶人工智能」）。全站采用零重框架纯静态 HTML、结构化三层 JSON-LD 实体图谱与 GitHub 行号级一手实证回链。
       </p>
       <div class="hero-ctas">
+        <a class="btn btn-accent" href={sitePath('/zh/explore/')}>
+          交互式项目浏览器 →
+        </a>
+        <a class="btn btn-surface" href={sitePath('/zh/topics/')}>
+          Top 6 精选专题选型
+        </a>
         {latestZh && (
-          <a class="btn btn-accent" href={sitePath(`/zh/weekly/${latestZh.slug}/`)}>
-            精读第 {latestZh.issue} 期周报 →
+          <a class="btn btn-surface" href={sitePath(`/zh/weekly/${latestZh.slug}/`)}>
+            第 {latestZh.issue} 期周报
           </a>
         )}
         <a class="btn btn-surface" href={sitePath('/zh/deep-dives/')}>
@@ -68,9 +138,9 @@ const latestZh = weeklyPages.zh_overviews[0];
         <a class="btn btn-surface" href={sitePath('/zh/interview/')}>
           {totalInterviewCount} 篇开源面经
         </a>
-        <a class="btn btn-surface" href={sitePath('/zh/videos/')}>
-          技术视频专栏
-        </a>
+        <button type="button" class="btn btn-surface" data-open-search>
+          ⌘K 全站搜索
+        </button>
       </div>
       <ul class="hero-metrics" role="list">
         <li class="metric-item"><strong>{entriesLabel}</strong><span>一手精选开源条目</span></li>
@@ -78,6 +148,77 @@ const latestZh = weeklyPages.zh_overviews[0];
         <li class="metric-item"><strong>{totalInterviewCount} 篇</strong><span>开源硬核面经与总览</span></li>
         <li class="metric-item"><strong>{deepDivePages.zh_articles.length} 篇</strong><span>双语源码与选型深拆</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="zh-playbooks-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ROLE-BASED PLAYBOOKS · 4 条高频工程与学习路线</div>
+        <h2 class="sec-title" id="zh-playbooks-sec">🎯 按角色与场景快速上手</h2>
+        <p class="sec-desc">按你的真实角色与落地场景直达最短选型路径，支持一键跳转仓库一手专题或通过交互式项目浏览器按条件筛选。</p>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/explore/')}>打开交互式项目浏览器 →</a>
+    </div>
+    <div class="grid-2">
+      {rolePlaybooks.map((track) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{track.id}</span>
+            <span class="pill ok">{track.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={track.primaryHref}>{track.title}</a>
+          </h3>
+          <p>{track.desc}</p>
+          <div class="chip-row">
+            {track.steps.map((step, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">→</span>}
+                <a
+                  class="pill"
+                  href={step.href}
+                  target={step.external ? '_blank' : undefined}
+                  rel={step.external ? 'noopener noreferrer' : undefined}
+                >
+                  {step.label}
+                </a>
+              </>
+            ))}
+          </div>
+          <div class="meta-row card-foot">
+            <a href={track.primaryHref}>{track.primaryLabel}</a>
+            <a href={sitePath('/zh/explore/')}>交互式项目浏览器 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="zh-topics-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TOP 6 TOPIC HUBS · 高需求开源专题直达</div>
+        <h2 class="sec-title" id="zh-topics-sec">Top 6 核心技术专题选型中心</h2>
+        <p class="sec-desc">把 GitHub 访问量最高的 6 大清单升级为 30 秒 TL;DR 结论卡、选型对比表、本地标签筛选与结构化 FAQ。</p>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/topics/')}>进入全部 {featuredTopics.length} 大专题 →</a>
+    </div>
+    <div class="grid-3">
+      {featuredTopics.map((topic) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{topic.data.topicId}</span>
+            <span class="pill ok">{topic.data.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/zh/topics/${topic.data.topicSlug}/`)}>
+              {topic.data.shortTitle}
+            </a>
+          </h3>
+          <p>{topic.data.tldrSummary.slice(0, 96)}…</p>
+        </article>
+      ))}
     </div>
   </section>
 

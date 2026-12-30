@@ -3,12 +3,76 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
+import { getTopicsByLocale } from '../../lib/topics';
 
 const latestEn = weeklyPages.en_overviews[0];
+const featuredTopics = await getTopicsByLocale('en');
 const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
 const enBio =
   siteMeta.brand_profile?.bios?.en ||
   'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.';
+const GH_BLOB = 'https://github.com/tingaicompass/AI-Compass/blob/main';
+
+const rolePlaybooks = [
+  {
+    id: 'TRACK 01',
+    badge: 'Agent Engineering',
+    title: 'AI Agent Engineering',
+    desc: 'Go from MCP/A2A protocols to coding agents, orchestration frameworks, memory infrastructure, and portable Skills.',
+    primaryHref: sitePath('/en/topics/ai-agents-ecosystem/'),
+    primaryLabel: 'Open AI Agents Hub →',
+    steps: [
+      { label: '3.0 MCP + A2A', href: `${GH_BLOB}/3.0%20MCP+A2A/3.MCP+A2A.md`, external: true },
+      { label: '3.2.1 Coding Agents', href: `${GH_BLOB}/3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md`, external: true },
+      { label: '3.2.4 Frameworks', href: `${GH_BLOB}/3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md`, external: true },
+      { label: '3.2.5 Memory & Infra', href: `${GH_BLOB}/3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md`, external: true },
+      { label: '11.Skills', href: `${GH_BLOB}/11.Skills/11.skills.md`, external: true },
+    ],
+  },
+  {
+    id: 'TRACK 02',
+    badge: 'Indie Builder',
+    title: 'Indie Hackers / Zero-Cost AI Products',
+    desc: 'Combine cost-efficient open LLMs with ready-to-ship AI apps, high-star OSS projects, and AI game dev pipelines.',
+    primaryHref: sitePath('/en/topics/ai-projects/'),
+    primaryLabel: 'Open AI Projects Hub →',
+    steps: [
+      { label: '1.3 Open LLMs', href: `${GH_BLOB}/1.3%20LLM%E5%90%88%E9%9B%86-%E8%AF%AD%E8%A8%80/1.LLM%E5%90%88%E9%9B%86-%E8%AF%AD%E8%A8%80.md`, external: true },
+      { label: '4. AI Apps', href: `${GH_BLOB}/4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md`, external: true },
+      { label: '7. AI Projects', href: `${GH_BLOB}/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md`, external: true },
+      { label: '12. AI Game Dev', href: `${GH_BLOB}/12.AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/AI%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91.md`, external: true },
+    ],
+  },
+  {
+    id: 'TRACK 03',
+    badge: 'Enterprise & RAG',
+    title: 'Enterprise Private Deployment & Production RAG',
+    desc: 'Connect inference engines, embedding models, RAG workflows, evaluation suites, and production deep-dive guides.',
+    primaryHref: sitePath('/en/topics/llm-inference-deployment/'),
+    primaryLabel: 'Open Inference Hub →',
+    steps: [
+      { label: '2.2 Inference & Serving', href: `${GH_BLOB}/2.2%20LLM%E6%8E%A8%E7%90%86%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2/2.LLM%E8%AE%AD%E7%BB%83%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F%E6%A1%86%E6%9E%B6+%E9%83%A8%E7%BD%B2.md`, external: true },
+      { label: '2.0 Embeddings', href: `${GH_BLOB}/2.0%20Embedding%E6%A8%A1%E5%9E%8B/2.Embedding%E6%A8%A1%E5%9E%8B.md`, external: true },
+      { label: '3.1 RAG + Workflow', href: `${GH_BLOB}/3.1%20RAG+workflow/3.RAG+workflow.md`, external: true },
+      { label: '2.3 Evaluation', href: `${GH_BLOB}/2.3%20LLM%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6/2.LLM%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.md`, external: true },
+      { label: 'Technical Deep-Dives', href: sitePath('/en/deep-dives/'), external: false },
+    ],
+  },
+  {
+    id: 'TRACK 04',
+    badge: 'Learning & Career',
+    title: 'Beginners & AI/LLM Interview Prep',
+    desc: 'Build a complete mental map with curated AI tools, prompt engineering, courses, and 30 open-source LLM interview guides.',
+    primaryHref: sitePath('/en/interview/'),
+    primaryLabel: 'Open Interview Hub →',
+    steps: [
+      { label: '0. AI Navigation', href: sitePath('/en/topics/ai-tools-directory/'), external: false },
+      { label: '1.1 Prompt Eng', href: `${GH_BLOB}/1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md`, external: true },
+      { label: '6. AI Courses', href: `${GH_BLOB}/6.AI%E8%AF%BE%E7%A8%8B/6.AI%E8%AF%BE%E7%A8%8B.md`, external: true },
+      { label: '11.blog/3.LLM_Interview (30)', href: sitePath('/en/interview/'), external: false },
+    ],
+  },
+];
 ---
 <BaseLayout
   title="AI Compass English Hub — Open-Source AI Digests, Interview Tracks & Video Breakdowns"
@@ -56,9 +120,15 @@ const enBio =
         {enBio} Built with zero-framework static HTML, three-layer Schema.org entity markup, primary-source links, and exact GitHub line provenance.
       </p>
       <div class="hero-ctas">
+        <a class="btn btn-accent" href={sitePath('/en/explore/')}>
+          Interactive Project Explorer →
+        </a>
+        <a class="btn btn-surface" href={sitePath('/en/topics/')}>
+          Top 6 Topic Hubs
+        </a>
         {latestEn && (
-          <a class="btn btn-accent" href={sitePath(`/en/weekly/${latestEn.slug}/`)}>
-            Read Issue #{latestEn.issue} Digest →
+          <a class="btn btn-surface" href={sitePath(`/en/weekly/${latestEn.slug}/`)}>
+            Issue #{latestEn.issue} Digest
           </a>
         )}
         <a class="btn btn-surface" href={sitePath('/en/deep-dives/')}>
@@ -67,9 +137,9 @@ const enBio =
         <a class="btn btn-surface" href={sitePath('/en/interview/')}>
           2026 Interview Tracks
         </a>
-        <a class="btn btn-surface" href={sitePath('/en/videos/')}>
-          Video Breakdowns
-        </a>
+        <button type="button" class="btn btn-surface" data-open-search>
+          ⌘K Site Search
+        </button>
       </div>
       <ul class="hero-metrics" role="list">
         <li class="metric-item"><strong>{entriesLabel}</strong><span>Verified Open-Source Entries</span></li>
@@ -77,6 +147,77 @@ const enBio =
         <li class="metric-item"><strong>{interviewPages.en_articles.length}</strong><span>English Interview Guides</span></li>
         <li class="metric-item"><strong>{deepDivePages.en_articles.length}</strong><span>Bilingual Deep-Dives</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="en-playbooks-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ROLE-BASED PLAYBOOKS · 4 CURATED FAST TRACKS</div>
+        <h2 class="sec-title" id="en-playbooks-sec">🎯 Role-Based Playbooks</h2>
+        <p class="sec-desc">Follow the shortest verified path for your role—jump straight into primary-source GitHub topic hubs or filter repos interactively.</p>
+      </div>
+      <a class="sec-more" href={sitePath('/en/explore/')}>Open Interactive Project Explorer →</a>
+    </div>
+    <div class="grid-2">
+      {rolePlaybooks.map((track) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{track.id}</span>
+            <span class="pill ok">{track.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={track.primaryHref}>{track.title}</a>
+          </h3>
+          <p>{track.desc}</p>
+          <div class="chip-row">
+            {track.steps.map((step, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">→</span>}
+                <a
+                  class="pill"
+                  href={step.href}
+                  target={step.external ? '_blank' : undefined}
+                  rel={step.external ? 'noopener noreferrer' : undefined}
+                >
+                  {step.label}
+                </a>
+              </>
+            ))}
+          </div>
+          <div class="meta-row card-foot">
+            <a href={track.primaryHref}>{track.primaryLabel}</a>
+            <a href={sitePath('/en/explore/')}>Project Explorer →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="en-topics-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TOP 6 TOPIC HUBS · INTERACTIVE SELECTION GUIDES</div>
+        <h2 class="sec-title" id="en-topics-sec">Top 6 Open-Source AI Topic Hubs</h2>
+        <p class="sec-desc">30-second TL;DR cards, verified comparison tables, zero-dependency tag filters, and practical engineering FAQs for our highest-traffic GitHub catalogs.</p>
+      </div>
+      <a class="sec-more" href={sitePath('/en/topics/')}>Browse All {featuredTopics.length} Topic Hubs →</a>
+    </div>
+    <div class="grid-3">
+      {featuredTopics.map((topic) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{topic.data.topicId}</span>
+            <span class="pill ok">{topic.data.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/en/topics/${topic.data.topicSlug}/`)}>
+              {topic.data.shortTitle}
+            </a>
+          </h3>
+          <p>{topic.data.tldrSummary.slice(0, 128)}…</p>
+        </article>
+      ))}
     </div>
   </section>
 

@@ -16,27 +16,27 @@
 5. ElegantRL “小雅”
 6. MARL库推荐
 7. SLM Lab
-8. Spinning Up in Deep RL
+8. Spinning Up in Deep RL [已归档]
 9. Stable Baselines3
 10. 天授tianshou
 11. 强化学习库
 12. 强化学习环境
 13. 0.强化学习gym案例合集--简单调用即可
-14. 智能体算法
-15. 单智能体算法
+14. 智能体算法 [已归档]
+15. 单智能体算法 [停更]
 16. 多智能体算法
 17. 5. RL项目案例
 18. AI玩王者荣耀
-19. 基于DDPG算法的股票量化交易
-20. 强化学习下五子棋
-21. 强化学习打扑克
+19. 基于DDPG算法的股票量化交易 [已归档]
+20. 强化学习下五子棋 [已归档]
+21. 强化学习打扑克 [已归档]
 22. 量化交易
 23. [MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎](#curated-2026-mujoco)
 24. [CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库](#curated-2026-cleanrl)
 25. [TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架](#curated-2026-torchrl)
 26. [PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库](#curated-2026-pettingzoo)
 27. [MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件](#curated-2026-mujoco-playground)
-28. [d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库](#curated-2026-d3rlpy)
+28. [d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库](#curated-2026-d3rlpy) [停更]
 29. [EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎](#curated-2026-envpool)
 30. [RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库](#curated-2026-rl-games)
 31. [PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库](#curated-2026-pufferlib)
@@ -63,6 +63,7 @@
 -----------------------------------------------------------
 
 ## 0.Pearl
+<!-- ai-compass:meta status=active pushed=2026-12-08 stars=3042 checked=2026-12-30 -->
 
 #### 简介
 Pearl是Meta（原Facebook Research）开源的一个生产就绪的强化学习（RL）AI代理库，旨在帮助研究人员和开发者构建强化学习AI代理。它专注于长期累积反馈而非短期反馈，并能适应数据有限的环境，强调其在实际生产环境中的可用性和高效性。
@@ -98,7 +99,13 @@ Pearl的核心技术原理在于构建能通过与环境持续交互来自主学
 ------------------------------------------------------------
 
 ## 0.RAY
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=44659 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/ray-project/ray/raw/master/doc/source/images/ray_header_logo.png" alt="0.RAY 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 Ray 是一个开源的统一框架，旨在简化大规模人工智能（AI）和 Python 应用的开发与部署。它提供了一个计算层，用于处理并行计算，使开发者无需成为分布式系统专家，即可将应用从单机扩展到集群。Ray 通过抽象复杂的分布式计算细节，帮助用户高效地构建和运行分布式机器学习工作流。
@@ -131,6 +138,13 @@ Ray 的核心是一个分布式运行时（Distributed Runtime），它管理着
 ------------------------------------------------------------
 
 ## DI-ENGINE
+<!-- ai-compass:meta status=active pushed=2026-11-25 stars=3649 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/opendilab/DI-engine-docs/main/source/images/head_image.png" alt="DI-ENGINE 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 DI-engine（Decision Intelligence Engine）是一个通用的决策智能引擎，专为PyTorch和JAX设计。它由OpenDILab开发，旨在通过结合数据科学、社会科学、决策理论和管理科学的理论，促进决策智能（Decision Intelligence）领域的发展。DI-engine提供了Python优先和异步原生的任务与中间件抽象，并模块化地集成了环境（Env）、策略（Policy）和模型（Model）等核心决策概念。
@@ -171,6 +185,7 @@ DI-engine可广泛应用于多种决策智能和强化学习相关的场景，�
 ------------------------------------------------------------
 
 ## ElegantRL “小雅”
+<!-- ai-compass:meta status=active pushed=2026-02-20 stars=4393 checked=2026-12-30 -->
 
 #### 简介
 ElegantRL是一个基于PyTorch实现的开源深度强化学习（DRL）库，旨在提供一个轻量级、高效且稳定的下一代DRL框架。它通过整合大规模并行模拟、集成方法和基于种群的训练等前沿技术，致力于推动DRL领域的研究与应用，并具备强大的可扩展性。
@@ -208,6 +223,13 @@ ElegantRL的核心技术原理建立在现代深度强化学习范式之上，�
 ------------------------------------------------------------
 
 ## MARL库推荐
+<!-- ai-compass:meta status=active pushed=2026-11-14 stars=972 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PKU-MARL/HARL/main/assets/harl_logo.jpg" alt="MARL库推荐 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
  #### 简介
 主要介绍了多智能体强化学习（Multi-Agent Reinforcement Learning, MARL）领域的多个前沿算法和开源实现，包括针对异构智能体的强化学习算法HARL、基于Transformer架构的多智能体学习模型MAT，以及流行的多智能体PPO变体MAPPO。这些项目旨在解决复杂多智能体环境中的协作与学习问题。
@@ -238,6 +260,13 @@ ElegantRL的核心技术原理建立在现代深度强化学习范式之上，�
 ------------------------------------------------------------
 
 ## SLM Lab
+<!-- ai-compass:meta status=active pushed=2026-11-30 stars=1368 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/8209263/63994680-59b81c80-caaa-11e9-9253-ed98370351cd.gif" alt="SLM Lab 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 SLM Lab是一个基于PyTorch的模块化深度强化学习（RL）框架。它旨在为可复现的RL研究提供一个软件平台，通过模块化组件和基于文件的配置，简化RL算法的开发、实验、超参数搜索、结果分析和基准测试。它也是《深度强化学习基础》一书的配套库。
@@ -269,6 +298,10 @@ SLM Lab的核心技术原理在于其**模块化设计**和对**PyTorch深度学
 ------------------------------------------------------------
 
 ## Spinning Up in Deep RL
+<!-- ai-compass:meta status=archived pushed=2024-08-05 stars=12072 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 OpenAI Spinning Up in Deep RL 是由 OpenAI 发布的一套深度强化学习（Deep Reinforcement Learning, RL）教育资源。它旨在帮助广大学习者和研究人员掌握深度强化学习的核心概念、算法和实践技能，从而培养出合格的深度强化学习从业者和研究员。
@@ -305,7 +338,13 @@ Spinning Up的核心技术原理围绕深度强化学习展开。它涵盖了多
 ------------------------------------------------------------
 
 ## Stable Baselines3
+<!-- ai-compass:meta status=active pushed=2026-12-11 stars=14175 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/DLR-RM/stable-baselines3" alt="Stable Baselines3 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 Stable Baselines3 (SB3) 是一个基于 PyTorch 的强化学习 (Reinforcement Learning, RL) 算法的可靠实现集合。它是 Stable Baselines 的下一代主要版本，旨在为强化学习研究和应用提供一个稳定、易用且高性能的框架。SB3 不仅包含多种主流的RL算法，还提供了训练、评估和调优RL智能体的工具。
@@ -342,6 +381,13 @@ Stable Baselines3 的核心技术原理在于其对强化学习算法的深度�
 ------------------------------------------------------------
 
 ## 天授tianshou
+<!-- ai-compass:meta status=active pushed=2026-12-23 stars=11128 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/thu-ml/tianshou/raw/master/docs/_static/images/tianshou-logo.png" alt="天授tianshou 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 Tianshou（天授）是一个基于纯 PyTorch 和 Gymnasium 构建的强化学习（RL）库。它旨在提供一个高性能、模块化、用户友好的框架，以便用最少的代码行构建深度强化学习智能体。Tianshou 克服了现有RL库可能存在的复杂代码库、不友好API或低速等问题，通过与环境的持续交互，实现智能体的自主学习。
@@ -380,6 +426,13 @@ Tianshou的核心技术原理在于其**模块化设计**和对**PyTorch张量�
 ------------------------------------------------------------
 
 ## 强化学习库
+<!-- ai-compass:meta status=active pushed=2026-07-08 stars=5185 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/10624937/42135812-1829637e-7d16-11e8-9aa1-88056f23f51e.png" alt="强化学习库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 这四个GitHub仓库都专注于深度强化学习（Deep Reinforcement Learning, DRL），提供了用于研究、开发和应用RL算法的框架和库。它们旨在简化DRL的实现、测试和原型设计过程，使得研究人员和开发者能够更高效地进行实验和构建智能体。这些项目涵盖了从课程材料到Google和TensorForce等机构的开源框架，共同推动了深度强化学习领域的发展。
@@ -422,6 +475,13 @@ Tianshou的核心技术原理在于其**模块化设计**和对**PyTorch张量�
 ------------------------------------------------------------
 
 ## 强化学习环境
+<!-- ai-compass:meta status=active pushed=2026-12-14 stars=19988 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/Unity-Technologies/ml-agents" alt="强化学习环境 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 本总结综合了Unity ML-Agents工具包与强化学习Discord社区维基。Unity ML-Agents是一个开源项目，旨在利用Unity游戏和模拟环境，通过深度强化学习和模仿学习来训练智能体。强化学习Discord维基则是一个汇集强化学习学习资源和社区讨论的平台，为RL爱好者提供知识共享和交流的场所。
@@ -495,6 +555,10 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 
 
 ## 智能体算法
+<!-- ai-compass:meta status=archived pushed=2024-04-09 stars=2781 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-04），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 这些GitHub存储库主要围绕多智能体强化学习（MARL）领域。`openai/multiagent-particle-envs` 和 `dingidng/multiagent-particle-envs` 提供了一个轻量级、可定制的2D多智能体粒子仿真环境（MPE），用于研究多智能体系统中的协作、竞争和混合任务。而 `marlbenchmark/on-policy` 则是一个多智能体强化学习算法的基准测试平台，包含了如多智能体近端策略优化（MAPPO）等流行算法的实现。
@@ -527,6 +591,10 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## 单智能体算法
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [Rainbow:整合DQN六种改进的深度强化学习方法！ - 简书](https://www.jianshu.com/p/1dfd84cd2e69?utm_campaign=maleskine&utm_content=note&utm_medium=seo_notes&utm_source=recommendation)
 - [最前沿：深度解读Soft Actor-Critic 算法 - 知乎](https://zhuanlan.zhihu.com/p/70360272)
@@ -545,6 +613,13 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## 多智能体算法
+<!-- ai-compass:meta status=active pushed=2026-12-17 stars=5696 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/google-deepmind/open_spiel/master/docs/_static/OpenSpielC.png" alt="多智能体算法 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 本内容综合介绍了多智能体强化学习（MARL）领域的两种主要算法：多智能体深度确定性策略梯度（MADDPG）和QMIX算法。MADDPG作为DDPG在多智能体环境中的扩展，旨在解决混合合作-竞争环境下的强化学习挑战。QMIX则是一种基于值函数的多智能体强化学习算法，采用中心化学习、分布式执行的模式。此外，内容也提及了百度飞桨AI Studio这一人工智能学习与实训平台，为深度学习项目提供开发环境和算力支持。
@@ -618,6 +693,13 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## AI玩王者荣耀
+<!-- ai-compass:meta status=active pushed=2026-05-18 stars=941 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tencent-ailab/hok_env/master/docs/sgame_folder.png" alt="AI玩王者荣耀 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 本内容综合介绍了三个与腾讯热门MOBA游戏《王者荣耀》AI相关的开源项目。Hok_env是腾讯AI Lab推出的《王者荣耀》AI开放环境，旨在提供一个标准化的强化学习训练平台。另两个项目ResnetGPT和WZCQ则是由个人开发者基于PyTorch框架，利用深度学习和强化学习技术，尝试构建能玩《王者荣耀》的AI模型。这些项目共同展示了利用人工智能技术训练游戏AI的可能性，并提供了相应的开发与训练环境或实现方案。
@@ -656,6 +738,10 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## 基于DDPG算法的股票量化交易
+<!-- ai-compass:meta status=archived pushed=2024-07-25 stars=3684 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-07），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 本项目是一个基于深度确定性策略梯度（DDPG）强化学习算法的股票量化交易实践，是教育部产学合作协同育人项目的成果之一。它利用飞桨（PaddlePaddle）深度学习框架实现DDPG算法，旨在通过机器学习方法模拟和优化股票交易策略，以应对股票市场复杂的连续决策问题。项目提供了相关数据集和代码示例，方便学习者理解和实践深度强化学习在金融领域的应用。
@@ -690,7 +776,10 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## 强化学习下五子棋
-
+<!-- ai-compass:meta status=archived pushed=2022-01-15 stars=9 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-01），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 核心功能
 *   **五子棋对弈系统：** 实现完整的五子棋游戏逻辑，支持棋盘显示、落子判断、胜负判定等基本功能。
@@ -717,6 +806,10 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 ------------------------------------------------------------
 
 ## 强化学习打扑克
+<!-- ai-compass:meta status=archived pushed=2024-06-26 stars=3605 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 
@@ -756,7 +849,13 @@ RLCard则是一个通用工具包，其原理基于强化学习，提供标准�
 ------------------------------------------------------------
 
 ## 量化交易
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=21881 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/AI4Finance-Foundation/FinGPT/assets/31713746/e0371951-1ce1-488e-aa25-0992dafcc139" alt="量化交易 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [AI4Finance Foundation](https://github.com/AI4Finance-Foundation)
 - [AI4Finance-Foundation/FinGPT: Data-Centric FinGPT. Open-source for open finance! Revolutionize 🔥 We release the trained model on HuggingFace.](https://github.com/AI4Finance-Foundation/FinGPT)
@@ -773,6 +872,13 @@ RLCard则是一个通用工具包，其原理基于强化学习，提供标准�
 
 <a id="curated-2026-mujoco"></a>
 ## MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=19457 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/google-deepmind/mujoco/main/banner.png" alt="MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -806,6 +912,13 @@ MuJoCo 通过内置 MJCF/XML 编译器在加载期一次性完成低层连续内
 
 <a id="curated-2026-cleanrl"></a>
 ## CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库
+<!-- ai-compass:meta status=active pushed=2026-04-20 stars=10832 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/vwxyzjn/cleanrl" alt="CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -839,6 +952,13 @@ CleanRL 刻意放弃传统模块化框架的抽象基类与回调机制，采用
 
 <a id="curated-2026-torchrl"></a>
 ## TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=3670 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pytorch/rl/main/docs/source/_static/img/icon.png" alt="TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -872,6 +992,13 @@ TorchRL 以 `TensorDict` 与 `TensorDictModule` 为契约，让普通 `nn.Module
 
 <a id="curated-2026-pettingzoo"></a>
 ## PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库
+<!-- ai-compass:meta status=active pushed=2026-12-29 stars=3579 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Farama-Foundation/PettingZoo/main/docs/_static/img/pettingzoo-text-transparent.png" alt="PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -905,6 +1032,13 @@ PettingZoo 基于论文提出的智能体-环境循环（AEC）博弈数学模�
 
 <a id="curated-2026-mujoco-playground"></a>
 ## MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=2460 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://www.gstatic.com/reaf-sim/banner/0/banner.png" alt="MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -938,6 +1072,10 @@ MuJoCo Playground 以 `reaf-sim` 解耦任务逻辑与硬件/传感器 I/O，底
 
 <a id="curated-2026-d3rlpy"></a>
 ## d3rlpy – 兼顾科研与工程落地的 Python 离线深度强化学习代表性算法库
+<!-- ai-compass:meta status=stale pushed=2025-09-10 stars=1690 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-09），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 
@@ -971,6 +1109,13 @@ d3rlpy 基于 PyTorch 2.5+ 构建，针对离线 RL 特有的分布偏移（Out-
 
 <a id="curated-2026-envpool"></a>
 ## EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1595 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://envpool.readthedocs.io/en/latest/_static/envpool-logo.png" alt="EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1004,6 +1149,13 @@ EnvPool 使用 C++ 模板与无锁/低开销任务队列线程池在原生层直
 
 <a id="curated-2026-rl-games"></a>
 ## RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1417 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/463063/125262637-328e2100-e2b7-11eb-99af-ea546a53f66a.gif" alt="RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1036,6 +1188,13 @@ RL-Games 针对 GPU 常驻张量环境消除 CPU 往返拷贝，采用高度向�
 
 <a id="curated-2026-pufferlib"></a>
 ## PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库
+<!-- ai-compass:meta status=active pushed=2026-12-09 stars=7159 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/PufferAI/PufferLib" alt="PufferLib – 面向极速采样与大规模并行训练的开源高性能强化学习库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1068,6 +1227,13 @@ PufferLib 通过高效率环境向量化封装与底层采样通信优化，最�
 
 <a id="curated-2026-rsl-rl"></a>
 ## RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库
+<!-- ai-compass:meta status=active pushed=2026-12-14 stars=3223 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/leggedrobotics/rsl_rl" alt="RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1102,6 +1268,13 @@ RSL-RL 面向千级至万级并行 GPU 物理仿真环境设计，将环境观�
 
 <a id="curated-2026-gymnasium-robotics"></a>
 ## Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=1929 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Farama-Foundation/Gymnasium-Robotics/main/docs/_static/img/robotics-text-transparent.png" alt="Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1135,6 +1308,13 @@ Gymnasium Robotics 以 DeepMind 维护的现代 `mujoco` Python 绑定替代已�
 
 <a id="curated-2026-skrl"></a>
 ## skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=1110 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Toni-SM/skrl/main/docs/source/_static/data/logo-light-mode.png" alt="skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1168,6 +1348,13 @@ skrl 采用高度解耦的组件化架构，将网络定义、经验回放、算
 
 <a id="curated-2026-jaxmarl"></a>
 ## JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库
+<!-- ai-compass:meta status=active pushed=2026-11-30 stars=892 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/FLAIROx/JaxMARL/main/docs/imgs/cramped_room.gif" alt="JaxMARL – 基于 JAX 的 GPU 端到端向量化多智能体强化学习环境与算法库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1201,6 +1388,13 @@ JaxMARL 利用 JAX 的 `vmap` 自动向量化与 `jit` XLA 即时编译能力，
 
 <a id="curated-2026-unitree-rl-mjlab"></a>
 ## Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库
+<!-- ai-compass:meta status=active pushed=2026-12-10 stars=776 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/unitreerobotics/unitree_rl_mjlab" alt="Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1233,6 +1427,13 @@ Unitree RL MJLab 是宇树科技（Unitree Robotics）官方开源的机器人�
 
 <a id="curated-2026-benchmarl"></a>
 ## BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库
+<!-- ai-compass:meta status=active pushed=2026-02-07 stars=702 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/facebookresearch/BenchMARL" alt="BenchMARL – Meta FAIR 开源基于 TorchRL 的标准化可复现多智能体强化学习基准库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 

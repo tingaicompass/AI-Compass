@@ -1,4 +1,5 @@
 ---
+import InteractiveDemoCard from '../../../components/InteractiveDemoCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { deepDivePages, type DeepDiveArticle } from '../../../lib/content';
 import { buildDeepDiveJsonLd } from '../../../lib/jsonld';
@@ -59,6 +60,9 @@ const breadcrumbs = [
       </div>
     )}
     <div class="meta-row">
+      {article.interactive_demo && (
+        <a class="pill blue" href="#interactive-3d-lab">▶ 3D 交互原理实验</a>
+      )}
       <a class="pill ok" href={sitePath(enRelPath)} lang="en">
         English Summary &amp; Citations →
       </a>
@@ -89,6 +93,12 @@ const breadcrumbs = [
         </ul>
       </div>
     </section>
+  )}
+
+  {article.interactive_demo && (
+    <div class="sec" id="interactive-3d-lab" style="scroll-margin-top: 6rem;">
+      <InteractiveDemoCard demo={article.interactive_demo} />
+    </div>
   )}
 
   {article.toc.length >= 2 && (

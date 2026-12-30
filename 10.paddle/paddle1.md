@@ -21,7 +21,7 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 ## 目录
 
 1. 0.百度客户案例(落地应用)
-2. NLP课程：范例库
+2. NLP课程：范例库 [停更]
 3. 0.paddle各领域面试宝典
 4. 1.1 paddleNLP模型库
 5. ERNIE模型
@@ -33,18 +33,18 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 11. 2.3 Ernie工具提效(网格搜索、数据增强)
 12. 3. UIE
 13. 3.1 text to knowledge解语
-14. 分词
+14. 分词 [停更]
 15. 4.Paddlehub
 16. 5.数据集（千言、百度）
-17. 5.1 基准数据集【clue、glue】
+17. 5.1 基准数据集【clue、glue】 [已归档]
 18. 6.智能标注
-19. Label Studio
-20. 飞桨标注文档（分类、信息抽取）
-21. PaddleLabel飞桨智能标注(图像)
+19. Label Studio [已归档]
+20. 飞桨标注文档（分类、信息抽取） [停更]
+21. PaddleLabel飞桨智能标注(图像) [已归档]
 22. doccona标注
 23. 7.百度智能云-AI开发平台 BML
-24. BML-IDE
-25. 云上飞桨（PaddleCloud）
+24. BML-IDE [已失效]
+25. 云上飞桨（PaddleCloud） [停更]
 26. 8.VisualDL
 27. [Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型](#curated-2026-paddle1-unlimited-ocr)
 28. [PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库](#curated-2026-paddle1-paddleformers)
@@ -83,7 +83,10 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 -----------------------------------------------------------
 
 ## NLP课程：范例库
-
+<!-- ai-compass:meta status=stale pushed=2025-01-15 stars=6925 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 百度AI Studio是一个基于百度深度学习平台飞桨（PaddlePaddle）的人工智能学习与实训社区。它提供一站式AI在线教育解决方案，旨在帮助AI学习者、高校师生及开发者进行人工智能知识学习、技能提升和项目实践。平台集成了丰富的AI课程、深度学习样例工程、数据集、云端算力资源及竞赛社区，致力于解决AI教育中老师教学和学生实践的痛点。
@@ -187,6 +190,13 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 ------------------------------------------------------------
 
 ## ERNIE模型
+<!-- ai-compass:meta status=active pushed=2026-11-26 stars=7740 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9ad1ffce-2310-4f80-a3cd-7a117bfb4f17" alt="ERNIE模型 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [ERNIE/Research新模型合集](https://github.com/PaddlePaddle/ERNIE/tree/ernie-kit-open-v1.0/Research)
 - [多粒度语言知识模型ERNIE-Gram](https://github.com/PaddlePaddle/ERNIE/tree/develop/ernie-gram)
@@ -286,7 +296,13 @@ ERNIE系列模型基于Transformer架构，并引入了知识增强的预训练�
 ------------------------------------------------------------
 
 ## 2.1 ERNIE-Tiny
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="2.1 ERNIE-Tiny 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 PaddleNLP是一款基于飞桨深度学习框架的自然语言处理（NLP）与大语言模型（LLM）开发套件，致力于提供高效的大模型训练、无损压缩以及高性能推理能力，旨在助力开发者实现高效的产业级NLP应用。ERNIE Tiny是PaddleNLP模型库中的一个系列，专为提高中文模型的部署效率而设计。SimpleServing则是PaddleNLP中的一个部署工具，用于将预训练模型和Taskflow任务快速服务化。
@@ -320,6 +336,13 @@ PaddleNLP是一款基于飞桨深度学习框架的自然语言处理（NLP）�
 ------------------------------------------------------------
 
 ## 2.2 ERNIE-Doc
+<!-- ai-compass:meta status=active pushed=2026-11-26 stars=7740 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9ad1ffce-2310-4f80-a3cd-7a117bfb4f17" alt="2.2 ERNIE-Doc 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [ERNIEdoc长文本](https://github.com/PaddlePaddle/ERNIE/blob/repro/ernie-doc/README_zh.md#%E4%BF%A1%E6%81%AF%E6%8A%BD%E5%8F%96)
 - [ERNIE-Doc长文本处理](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/model_zoo/ernie-doc/README.md)
@@ -484,6 +507,10 @@ PaddleNLP主要基于**深度学习框架PaddlePaddle**。其核心技术原理�
 
 
 ## 分词
+<!-- ai-compass:meta status=stale pushed=2025-06-26 stars=84 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-06），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 PaddleNLP是一个基于PaddlePaddle深度学习框架的自然语言处理（NLP）开发套件和大型语言模型（LLM）开发套件。它旨在提供用户友好的API、多场景应用示例以及高性能分布式训练能力。百度LAC（Lexical Analysis of Chinese）是百度自然语言处理部研发的一款词法分析工具，主要用于中文文本的词法分析。
@@ -607,6 +634,10 @@ PaddleHub基于飞桨深度学习框架构建，其核心技术原理包括：
 
 
 ## 5.1 基准数据集【clue、glue】
+<!-- ai-compass:meta status=archived pushed=2023-02-18 stars=1784 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2023-02），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 GLUE (General Language Understanding Evaluation) 是一个旨在评估和分析语言模型在多种自然语言理解任务中泛化能力的基准测试。随着英语模型在该基准上的表现趋于饱和，SuperGLUE应运而生，提供了更具挑战性的任务。鉴于中文自然语言处理（NLP）领域的独特性和需求，CLUE (Chinese Language Understanding Evaluation) 被提出，成为中文领域首个大规模语言理解测评基准，包含了多种中文NLP任务，如情感分析、阅读理解等。而CBLUE (Chinese Biomedical Language Understanding Evaluation) 则专注于中文生物医学信息处理领域，旨在推动医疗AI的发展。PaddleNLP作为一个基于PaddlePaddle的NLP开发库，提供了对GLUE、CLUE和CBLUE等基准测试的支持，方便模型进行评估和优化。
 
@@ -686,6 +717,10 @@ GLUE (General Language Understanding Evaluation) 是一个旨在评估和分析�
 ------------------------------------------------------------
 
 ## Label Studio
+<!-- ai-compass:meta status=archived pushed=2024-06-07 stars=25002 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Label Studio是一个开源的通用数据标注平台，由HumanSignal开发，用于机器学习和数据科学项目中的数据准备、模型训练和验证。它提供了一个灵活且高度可配置的用户界面，支持对多种数据类型进行标注，旨在帮助用户高效地创建高质量的训练数据集，并能与机器学习模型直接集成以优化标注流程。LabelImg是一个历史悠久的图像标注工具，现已并入Label Studio社区，Label Studio继承并扩展了其图像标注能力。
@@ -727,7 +762,10 @@ Label Studio基于Python开发，核心架构包括一个后端服务和一个�
 
 
 ## 飞桨标注文档（分类、信息抽取）
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Label Studio ML Backend 是一种强大的集成功能，允许用户将自定义的机器学习模型连接到 Label Studio 标注平台，以实现辅助标注、模型训练和持续优化。它旨在提高数据标注效率，通过自动化预测和智能工具辅助人工标注，从而加速机器学习项目的数据准备和模型迭代。
@@ -755,6 +793,10 @@ Label Studio ML Backend 的核心技术原理是基于一套标准的 API 接口
 
 
 ## PaddleLabel飞桨智能标注(图像)
+<!-- ai-compass:meta status=archived pushed=2024-11-25 stars=298 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-11），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 PaddleLabel是一个基于飞桨（PaddlePaddle）的智能标注工具，旨在大幅提升计算机视觉领域的数据标注效率。它与PaddleLabel-ML（作为其机器学习辅助标注后端）和MedicalSeg（一个专注于3D医学图像分割的工具包）共同构成了飞桨在数据标注和医学影像分析方向的生态系统。
@@ -788,6 +830,13 @@ PaddleLabel是一个基于飞桨（PaddlePaddle）的智能标注工具，旨在
 
 
 ## doccona标注
+<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/1371212/175816733-8ec25eb0-9af3-4380-9218-27c154518258.png" alt="doccona标注 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 Doccano是一个开源的文本数据标注工具，专门为自然语言处理（NLP）任务设计。它提供了一个便捷的平台，帮助用户对文本语料库进行高效、准确的标注。Doccano支持多种NLP标注任务，并且可以与主流的深度学习框架（如PaddleNLP）结合使用，为信息抽取、模型微调等提供高质量的训练数据。
@@ -834,7 +883,10 @@ Doccano通常基于Python开发，并采用Web技术栈构建，提供前后端�
 
 
 ## BML-IDE
-
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-30），已登记至维护清理清单。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 百度AI开发平台BML（Baidu Machine Learning）是一个端到端的AI开发与部署平台，面向企业和个人开发者。它整合了AI Studio一站式开发实训平台和EasyData智能数据服务平台，旨在提供从数据处理、模型训练、评估、管理到服务部署的全生命周期管理服务，帮助用户高效构建和应用AI模型。
@@ -871,7 +923,10 @@ Doccano通常基于Python开发，并采用Web技术栈构建，提供前后端�
 
 
 ## 云上飞桨（PaddleCloud）
-
+<!-- ai-compass:meta status=stale pushed=2025-01-22 stars=4869 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [飞桨PaddlePaddle-源于产业实践的开源深度学习平台](https://www.paddlepaddle.org.cn/paddle/paddlecloud)
 - [PaddleCloud：Docker 化部署和 Kubernetes 集群部署](https://github.com/PaddlePaddle/PaddleCloud)
@@ -923,6 +978,13 @@ VisualDL 的核心技术原理是数据日志记录与前端可视化渲染。
 
 <a id="curated-2026-paddle1-unlimited-ocr"></a>
 ## Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型
+<!-- ai-compass:meta status=active pushed=2026-12-24 stars=33936 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/baidu/Unlimited-OCR/main/assets/unlimited-logo.jpg" alt="Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -954,6 +1016,13 @@ Unlimited-OCR（已演进至 Unlimited OCR 2）是百度开源的超长文档一
 
 <a id="curated-2026-paddle1-paddleformers"></a>
 ## PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=12957 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9d1c1937-7fac-48f8-9d61-f7ac67b61b18" alt="PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -986,6 +1055,13 @@ PaddleFormers 是百度飞桨推出的大模型与视觉语言模型训练库，
 
 <a id="curated-2026-paddle1-unlimited-svg"></a>
 ## Unlimited-SVG – 仅 0.5B 激活参数即可将任意图像精准重绘为可编辑 SVG 的多模态模型
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6333 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/baidu/Unlimited-SVG/main/assets/logo.png" alt="Unlimited-SVG – 仅 0.5B 激活参数即可将任意图像精准重绘为可编辑 SVG 的多模态模型 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1019,6 +1095,13 @@ Unlimited-SVG 是百度开源的图像转可编辑 SVG 矢量图端到端多模�
 
 <a id="curated-2026-paddle1-ernie-image"></a>
 ## ERNIE-Image – 擅长长文本渲染与结构化版式生成的 8B 单流 DiT 文生图开源大模型
+<!-- ai-compass:meta status=active pushed=2026-04-17 stars=526 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/baidu/ERNIE-Image" alt="ERNIE-Image – 擅长长文本渲染与结构化版式生成的 8B 单流 DiT 文生图开源大模型 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1050,6 +1133,13 @@ ERNIE-Image 是百度文心团队开源的高性能文生图大模型，采用�
 
 <a id="curated-2026-paddle1-paddlehelix"></a>
 ## PaddleHelix（螺旋桨生物计算） – 覆盖全原子生物分子结构预测（HelixFold3）与药物研发的飞桨生物计算工具集
+<!-- ai-compass:meta status=active pushed=2026-03-31 stars=1122 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PaddlePaddle/PaddleHelix/dev/.github/paddlehelix_logo.png" alt="PaddleHelix（螺旋桨生物计算） – 覆盖全原子生物分子结构预测（HelixFold3）与药物研发的飞桨生物计算工具集 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 

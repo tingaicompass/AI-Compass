@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { interviewPages, siteMeta, videoPages, weeklyPages } from '../lib/content';
 import { buildCoreEntityGraph } from '../lib/jsonld';
 import { SITE_ORIGIN, sitePath } from '../lib/siteUrl';
+import { getTopicsByLocale } from '../lib/topics';
 
 const latestZh = weeklyPages.zh_overviews[0];
+const featuredTopics = await getTopicsByLocale('zh');
 const issue71 = weeklyPages.zh_overviews.find((w) => w.slug === 'issue-71');
 const zhClassicCount = interviewPages.zh_articles.filter((a) => a.track === 'classic').length;
 const zhModernCount = interviewPages.zh_articles.filter((a) => a.track === 'modern').length;
@@ -57,8 +59,9 @@ const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_lab
       </p>
       <div class="hero-ctas">
         <a class="btn btn-accent" href={sitePath('/zh/')}>进入中文主站 →</a>
+        <a class="btn btn-surface" href={sitePath('/zh/topics/')}>Top 6 精选专题</a>
         <a class="btn btn-surface" href={sitePath('/en/')} lang="en">Enter English Hub</a>
-        <a class="btn btn-surface" href={`${SITE_ORIGIN}/`}>返回品牌主站 ↗</a>
+        <button type="button" class="btn btn-surface" data-open-search>⌘K 全站搜索</button>
       </div>
       <ul class="hero-metrics" role="list">
         <li class="metric-item"><strong>{entriesLabel}</strong><span>一手精选开源条目</span></li>
@@ -112,6 +115,35 @@ const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_lab
           <a href={sitePath('/en/about/')}>About &amp; Profiles</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="root-topics-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">TOP 6 TOPIC HUBS · 核心高流量专题</div>
+        <h2 class="sec-title" id="root-topics-heading">Top 6 双语专题选型中心 / Top 6 Topic Hubs</h2>
+      </div>
+      <a class="sec-more" href={sitePath('/zh/topics/')}>全部 6 大专题 →</a>
+    </div>
+    <div class="grid-3">
+      {featuredTopics.map((topic) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{topic.data.topicId}</span>
+            <span class="pill ok">{topic.data.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/zh/topics/${topic.data.topicSlug}/`)}>
+              {topic.data.shortTitle}
+            </a>
+          </h3>
+          <p>{topic.data.tldrSummary.slice(0, 90)}…</p>
+          <div class="meta-row card-foot">
+            <a href={sitePath(`/en/topics/${topic.data.topicSlug}/`)} lang="en">English Hub →</a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 

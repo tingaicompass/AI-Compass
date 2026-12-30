@@ -322,7 +322,7 @@
       "slug": "agent-skill-supply-chain-defense",
       "locale": "en",
       "featured_on_root": true,
-      "title": "10,000+ Malicious AI Agent Skills Hijacked the Leaderboard: Source Breakdown & 5 Defenses",
+      "title": "Video Breakdown: 10,000+ Malicious AI Agent Skills Hijacked the Leaderboard & 5 Defenses",
       "description": "A 4-minute source-code walkthrough explaining how Markdown agent skills bypassed scanners via well-known routes, unauthenticated telemetry, and fail-open timeouts, plus five practical engineering defenses.",
       "duration_sec": 244,
       "duration_ms": 244000,

@@ -14,39 +14,39 @@
 
 1. 数据集
 2. 0.机器学习算法
-3. 数据挖掘-机器学习知识
-4. 伪标签
-5. 模型参数自动调优
+3. 数据挖掘-机器学习知识 [已归档]
+4. 伪标签 [停更]
+5. 模型参数自动调优 [已归档]
 6. 0.NLP算法工具
-7. 0.RASA开源机器学习框架，实现基于文本和语音的对话自动化
-8. 0.RocketQA，用于信息检索和问题回答的密集检索，包括中文和英文的最先进模型。
+7. 0.RASA开源机器学习框架，实现基于文本和语音的对话自动化 [已归档]
+8. 0.RocketQA，用于信息检索和问题回答的密集检索，包括中文和英文的最先进模型。 [已归档]
 9. 0.haystack开源的NLP框架
-10. 0.分词
-11. 1.1 智能标注-主动学习
-12. 1.信息抽取（关键词抽取）
-13. 2.文本分类
+10. 0.分词 [停更]
+11. 1.1 智能标注-主动学习 [已归档]
+12. 1.信息抽取（关键词抽取） [已归档]
+13. 2.文本分类 [已归档]
 14. 3.文本匹配
 15. 4.文本纠错
-16. 7.搜索推荐
-17. 8.语音识别和语音合成模型
+16. 7.搜索推荐 [已归档]
+17. 8.语音识别和语音合成模型 [停更]
 18. 1.数据集成
 19. 1.文本挖掘和预处理工具
 20. 0.PyMuPDF解析
-21. 1.HarvestText:
-22. 1.funNLP清华
-23. AllenNLP
-24. HanLP
-25. NLTK
+21. 1.HarvestText: [已归档]
+22. 1.funNLP清华 [已归档]
+23. AllenNLP [已归档]
+24. HanLP [停更]
+25. NLTK [停更]
 26. Synonyms-近义词
 27. spacy
 28. 哈工大LTP
-29. 百度DDParser
+29. 百度DDParser [已归档]
 30. 4.深度学习
-31. 飞桨lstm例子
-32. 4.数学建模
-33. 建模分析
-34. 数学建模
-35. 特征筛选方法
+31. 飞桨lstm例子 [停更]
+32. 4.数学建模 [停更]
+33. 建模分析 [停更]
+34. 数学建模 [停更]
+35. 特征筛选方法 [停更]
 36. [水豚桌面 – 免费 AI 桌面工作台，智能分类桌面应用与文件](#weekly-item-53-item-35339bdfc6) <!-- ai-compass-weekly-highlight-sync:route weekly_report_20260824_1112.md::item-35339bdfc6 -->
 37. [中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验](#github-issue-104) <!-- github-issue-resource: #104 -->
 38. [TimesFM – Google Research 开源的解码器架构时间序列基础预测模型](#curated-2026-timesfm)
@@ -101,6 +101,10 @@
 ------------------------------------------------------------
 
 ## 数据挖掘-机器学习知识
+<!-- ai-compass:meta status=archived pushed=2021-08-28 stars=1 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2021-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 围绕数据挖掘中的二手车价格预测相关内容展开。包含github项目中关于二手车价格预测的资料，以及一篇介绍模型融合技术在二手车价格预测比赛中应用的博客文章，涉及回归任务中的加权融合、分类任务中的Voting、Boosting和Bagging原理及对比、Stacking/Blending构建多层模型原理与实现等。
@@ -129,6 +133,10 @@
 -----------------------------------------------------------
 
 ## 伪标签
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 主要介绍了Kaggle知识点中的伪标签，包括其概念、在半监督学习中的作用、与软标签的区别、注意事项及竞赛案例等。
 利用现有标注数据训练模型，用该模型对无标注数据预测，将预测标签和数据加入训练集迭代训练，不同竞赛场景有不同的伪标签使用机制。
@@ -141,7 +149,10 @@
 ------------------------------------------------------------
 
 ## 模型参数自动调优
-
+<!-- ai-compass:meta status=archived pushed=2022-05-07 stars=490 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-05），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 - [optuna/optuna: A hyperparameter optimization framework](https://github.com/optuna/optuna)
 - [席卷Kaggle的调参神器，NN和树模型通吃！](https://mp.weixin.qq.com/s/Gzl288KbqL785FwCZJWIew)
@@ -176,7 +187,10 @@
 ------------------------------------------------------------
 
 ## 0.RASA开源机器学习框架，实现基于文本和语音的对话自动化
-
+<!-- ai-compass:meta status=archived pushed=2019-06-05 stars=2338 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2019-06），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 - 介绍了RasaHQ的rasa_core、rasa-demo项目，以及paulpierre的RasaGPT项目。RasaGPT是首个基于Rasa和Langchain构建的无头大语言模型（LLM）聊天机器人平台，具有多种功能和特性。
@@ -208,7 +222,10 @@
 ------------------------------------------------------------
 
 ## 0.RocketQA，用于信息检索和问题回答的密集检索，包括中文和英文的最先进模型。
-
+<!-- ai-compass:meta status=archived pushed=2025-09-30 stars=32196 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2025-09），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 - PaddlePaddle的RocketQA项目中research文件夹的README文件，介绍了相关研究成果、代码和模型，以及引用信息和许可协议。Facebook Research的fairseq项目，是一个序列建模工具包，提供多种功能和预训练模型。
@@ -226,7 +243,13 @@
 ------------------------------------------------------------
 
 ## 0.haystack开源的NLP框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=27350 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/deepset-ai/haystack/main/images/banner.png" alt="0.haystack开源的NLP框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 - `https://github.com/deepset-ai/haystack` 是一个用于构建可定制、生产就绪的大型语言模型（LLM）应用程序的人工智能编排框架，可连接模型、向量数据库、文件转换器等组件构建问答、语义搜索等应用。
@@ -251,7 +274,10 @@
 ------------------------------------------------------------
 
 ## 0.分词
-
+<!-- ai-compass:meta status=stale pushed=2025-05-15 stars=50 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-05），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 分别指向不同的项目。“dongrixinyu/jiojio”是基于CPU的高性能中文分词器；“shibing624/pinyin-tokenizer”用于将连续拼音切分为单字拼音列表；“shibing624/companynameparser”未获取到具体介绍；“lancopku/pkuseg-python”是多领域中文分词工具包。
@@ -277,7 +303,10 @@
 ------------------------------------------------------------
 
 ## 1.1 智能标注-主动学习
-
+<!-- ai-compass:meta status=archived pushed=2022-12-09 stars=30 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 labelit是一个用于基于主动学习进行文本和图像标注实验的Python模块，涵盖实验脚本、数据集获取、多种主动学习方法及模型，还介绍了主动学习相关概念及应用场景。
@@ -295,7 +324,10 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 1.信息抽取（关键词抽取）
-
+<!-- ai-compass:meta status=archived pushed=2020-09-29 stars=18 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2020-09），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 - 这几个GitHub项目主要围绕中文文本处理相关功能展开。包括从中文自然语言文本中抽取关键短语、命名实体识别、地址解析等，部分项目已集成至功能更优的工具包。
@@ -322,7 +354,10 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 2.文本分类
-
+<!-- ai-compass:meta status=archived pushed=2024-09-25 stars=525 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-09），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 - **pytextclassifier**：Python文本分类工具，可用于情感极性分析、文本风险分类等，支持多种分类和聚类算法。
@@ -352,7 +387,13 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 3.文本匹配
+<!-- ai-compass:meta status=active pushed=2026-03-05 stars=906 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shibing624/similarities/main/docs/logo.png" alt="3.文本匹配 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 - 提供了多个与文本处理相关的项目，包括计算文本相似度、文本向量化、图像相似度计算、语义匹配检索等功能，支持多种模型和算法，涉及Java、Python等语言。
@@ -385,7 +426,13 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 4.文本纠错
+<!-- ai-compass:meta status=active pushed=2026-07-25 stars=6553 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/shibing624/pycorrector/master/docs/pycorrector.png" alt="4.文本纠错 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 介绍了这是一个有用的Python文本纠错工具包，支持多种错误类型纠正，实现了多种模型的文本纠错及效果评估等内容。
@@ -403,6 +450,10 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 7.搜索推荐
+<!-- ai-compass:meta status=archived pushed=2021-12-11 stars=2 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2021-12），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 这是一个用Java语言开发的短语搜索系统，专注于提供高效的短语检索服务，特别适用于公司名称、地址名称等特定短语的搜索场景。
@@ -429,7 +480,10 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 ------------------------------------------------------------
 
 ## 8.语音识别和语音合成模型
-
+<!-- ai-compass:meta status=stale pushed=2025-11-11 stars=530 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-11），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 Parrots是一个语音识别和语音合成工具包，支持中文、英文、日文等多种语言。它基于distilwhisper实现了中文语音识别模型，基于GPT-SoVITS训练了语音合成模型。该工具包提供了多种使用方式，包括命令行模式和Python代码示例，还展示了一些预训练模型的信息。
@@ -507,7 +561,13 @@ Parrots是一个语音识别和语音合成工具包，支持中文、英文、�
 ------------------------------------------------------------
 
 ## 0.PyMuPDF解析
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=11413 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://pymupdf.pro/images/py-mupdf-github-icon.png" alt="0.PyMuPDF解析 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 内容围绕PyMuPDF展开，包括其在GitHub上的项目结构、安装使用方法、可选功能、相关文档以及许可协议等信息，同时还有一些博客文章从不同角度对其进行了介绍。
@@ -531,6 +591,10 @@ Parrots是一个语音识别和语音合成工具包，支持中文、英文、�
 ------------------------------------------------------------
 
 ## 1.HarvestText:
+<!-- ai-compass:meta status=archived pushed=2024-05-13 stars=2634 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-05），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 HarvestText 是一个专注于文本挖掘与预处理的开源工具包，旨在为用户提供一套高效且灵活的文本处理解决方案。它尤其强调采用无监督或弱监督方法，降低对大规模标注数据的依赖，使得文本清洗、信息抽取和分析变得更加便捷。
@@ -565,7 +629,10 @@ HarvestText 的核心技术理念在于其对**无监督 (Unsupervised)** 和 **
 ------------------------------------------------------------
 
 ## 1.funNLP清华
-
+<!-- ai-compass:meta status=archived pushed=2024-05-10 stars=85336 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-05），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 该项目是一个几乎最全的中文NLP资源库，涵盖类ChatGPT的模型评测对比、资料、开源框架，LLM的训练、推理、低资源、高效训练，提示工程，文档问答，行业应用，课程资料，安全问题，多模态LLM，数据集，语料库，词库及词法工具，预训练语言模型，抽取，知识图谱，文本生成，文本摘要，智能问答，文本纠错，文档处理，表格处理，文本匹配，文本数据增强，文本检索，阅读理解，情感分析，事件抽取，机器翻译，数字转换，指代消解，文本聚类，文本分类，知识推理，可解释NLP，文本对抗攻击，文本可视化，文本标注工具，综合工具，有趣搞笑工具，课程报告面试等，比赛，金融NLP，医疗NLP，法律NLP，文本生成图像等方面的内容。
@@ -590,7 +657,10 @@ HarvestText 的核心技术理念在于其对**无监督 (Unsupervised)** 和 **
 ------------------------------------------------------------
 
 ## AllenNLP
-
+<!-- ai-compass:meta status=archived pushed=2022-11-22 stars=11877 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-11），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 这是AllenNLP的GitHub仓库页面，介绍了该自然语言处理研究库，它基于PyTorch构建，用于开发多种语言任务的深度学习模型，目前处于维护模式，并提供了相关替代方案、安装指南、使用说明等内容。
@@ -641,7 +711,10 @@ HarvestText 的核心技术理念在于其对**无监督 (Unsupervised)** 和 **
 ------------------------------------------------------------
 
 ## HanLP
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 该文章主要介绍了HanLP工具包，它支持多种语言的联合任务，提供了RESTful和native两种API，还介绍了安装方法和使用示例，包括查询预训练模型、选择子任务功能以及可视化输出等内容，并与其他工具的依存分析进行了对比。
@@ -661,7 +734,10 @@ HanLP基于先进的自然语言处理算法和模型，如预训练模型技术
 ------------------------------------------------------------
 
 ## NLTK
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 这篇文章主要介绍了NLTK（Natural Language Toolkit）这个自然语言处理工具包，包括其能干的事情、设计目标、包含的语料库，以及分词、处理切词、词汇规范化、词性标注、获取近义词等模块及功能，还给出了一些示例代码。
@@ -683,7 +759,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## Synonyms-近义词
+<!-- ai-compass:meta status=active pushed=2026-02-01 stars=5112 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/chatopera/Synonyms/master/assets/syn_order_post.jpg" alt="Synonyms-近义词 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 围绕自然语言处理中的中文近义词工具包及相关知识展开。介绍了Synonyms工具包的功能、使用方法、环境变量配置等，还涉及到OpenHowNet这个由清华大学自然语言处理实验室开发的义原知识库，包括其核心数据、基本功能、高级功能等内容。
@@ -710,6 +792,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## spacy
+<!-- ai-compass:meta status=active pushed=2026-03-20 stars=1926 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/explosion/spacy-models" alt="spacy 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 核心功能
 - 提供Spacy相关模型的标签信息，展示不同版本模型及其特点。同时详细讲解Spacy进行依存分析的相关知识，包括其架构组成、模型选用、分词器、标注附录、操作方法以及可视化方式等。
@@ -726,7 +815,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 哈工大LTP
+<!-- ai-compass:meta status=active pushed=2026-03-11 stars=5273 checked=2026-12-30 -->
 
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/HIT-SCIR/ltp" alt="哈工大LTP 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 - 介绍了哈工大LTP平台的语义依存分析功能，包括模型安装配置、常见错误解决办法，对比了语义依存分析与句法依存分析的区别，探讨了语义依存图相较于传统依存树的优势。
@@ -745,7 +840,10 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 百度DDParser
-
+<!-- ai-compass:meta status=archived pushed=2024-08-12 stars=14904 checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 该文章主要介绍了百度DDParser的依存分析，包括安装过程中遇到的问题及解决方法，如版本不兼容导致的报错处理，还介绍了其操作方法、结果可视化方式、扩展功能以及与其他工具的对比等内容。
@@ -793,7 +891,10 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 飞桨lstm例子
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 主要围绕数据预测展开，涉及使用LSTM进行未来数据预测以及光伏数据预测等项目，包含数据处理、模型搭建、训练及结果展示等内容。
@@ -839,6 +940,10 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 建模分析
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 - [Python使用DataFrame时减少内存使用的一个函数，亲测效果明显_无有-散人_新浪博客](http://blog.sina.com.cn/s/blog_727a8da80102xf0i.html)
 - [Pandas读取并修改excel_Debris丶的博客-CSDN博客_pandas修改excel中某一个数据](https://blog.csdn.net/qq_34377830/article/details/81872568)
@@ -854,7 +959,10 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 数学建模
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 这几篇文章主要围绕数据分析与处理技术展开，涵盖SPSS中的主成分分析和因子分析、随机森林算法、多层感知器神经网络以及Origin绘制热力图等内容，介绍了这些技术的原理、操作过程及应用场景。
@@ -886,7 +994,10 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 特征筛选方法
-
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
+<!-- ai-compass:status-note end -->
 
 #### 简介
 主要围绕特征工程展开，介绍了特征工程的重要性、子问题、处理方法、选择方式、评估维度以及降维方法等内容，帮助读者全面了解特征工程这一概念及其在机器学习中的应用。
@@ -929,6 +1040,7 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 水豚桌面 – 免费 AI 桌面工作台，智能分类桌面应用与文件
+<!-- ai-compass:meta status=active pushed=2026-08-24 stars=na checked=2026-12-30 -->
 
 > 周报归档：第 53 期 · 条目 item-35339bdfc6 · 2026-08-24 · [回看原周报](../weeklyHighlights/53.md#item-35339bdfc6)
 > 原始周报文件：`weekly_report_20260824_1112.md`
@@ -958,6 +1070,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验
+<!-- ai-compass:meta status=active pushed=2026-09-20 stars=0 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/Anagnoraxis/nlp-text-dedup-lab" alt="中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 `nlp-text-dedup-lab` 是一个以中文新闻语料为样本的开源 NLP 教学与复现实验仓库，围绕「文本特征表示 → 文本相似度 → 内容重复识别」主线，通过四组对照实验拆解 TF-IDF、MinHash+LSH、词向量聚类与加权 SimHash 在不同统计口径和实现细节下结果变化的原因。
@@ -986,6 +1105,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 
 <a id="curated-2026-timesfm"></a>
 ## TimesFM – Google Research 开源的解码器架构时间序列基础预测模型
+<!-- ai-compass:meta status=active pushed=2026-12-17 stars=36762 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/google-research/timesfm" alt="TimesFM – Google Research 开源的解码器架构时间序列基础预测模型 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1019,6 +1145,13 @@ TimesFM 是 Google Research 研发的纯解码器时间序列预训练基础模�
 
 <a id="curated-2026-chronos-forecasting"></a>
 ## Chronos – Amazon Science 开源的文本可引导多变量时间序列基础模型家族
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=6653 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/amazon-science/chronos-forecasting" alt="Chronos – Amazon Science 开源的文本可引导多变量时间序列基础模型家族 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1052,6 +1185,13 @@ Chronos 是 Amazon Science 开源的预训练时间序列基础模型家族，�
 
 <a id="curated-2026-autogluon"></a>
 ## AutoGluon – 三行代码实现表格、时序与多模态高精度建模的开源 AutoML 框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=10906 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/16392542/77208906-224aa500-6aba-11ea-96bd-e81806074030.png" alt="AutoGluon – 三行代码实现表格、时序与多模态高精度建模的开源 AutoML 框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1085,6 +1225,13 @@ AutoGluon 是开源自动化机器学习（AutoML）旗舰框架，仅用三行 
 
 <a id="curated-2026-flaml"></a>
 ## FLAML – 微软开源的低算力预算高效 AutoML 与通用超参数优化库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=4446 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/microsoft/FLAML" alt="FLAML – 微软开源的低算力预算高效 AutoML 与通用超参数优化库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1118,6 +1265,13 @@ FLAML 是微软研究院开源的轻量级 AutoML 与超参数优化库，专注
 
 <a id="curated-2026-sktime"></a>
 ## sktime – 兼容 scikit-learn 的统一多任务时间序列机器学习框架
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=10177 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/sktime/sktime" alt="sktime – 兼容 scikit-learn 的统一多任务时间序列机器学习框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1151,6 +1305,13 @@ sktime 是面向时间序列全栈分析的开源 Python 框架，以兼容 `sci
 
 <a id="curated-2026-darts-timeseries"></a>
 ## Darts – 统一经典统计与深度学习的易用时间序列预测及异常检测库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=9644 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://github.com/unit8co/darts/raw/master/static/images/darts-logo-trim.png" alt="Darts – 统一经典统计与深度学习的易用时间序列预测及异常检测库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1184,6 +1345,13 @@ Darts 是 Unit8 开源的 Python 时间序列预测与异常检测库，以统�
 
 <a id="curated-2026-xgboost"></a>
 ## XGBoost – 高效、灵活且可移植的分布式梯度提升决策树框架
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=29258 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://xgboost.ai/images/logo/xgboost-logo-trimmed.png" alt="XGBoost – 高效、灵活且可移植的分布式梯度提升决策树框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1217,6 +1385,13 @@ XGBoost 是源于华盛顿大学研究并由 DMLC 社区维护的开源分布式
 
 <a id="curated-2026-lightgbm"></a>
 ## LightGBM – 高效低内存的开源分布式梯度提升决策树框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=19146 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/lightgbm-org/LightGBM" alt="LightGBM – 高效低内存的开源分布式梯度提升决策树框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1250,6 +1425,13 @@ LightGBM 是由原核心作者及维护团队持续演进的高性能梯度提�
 
 <a id="curated-2026-catboost"></a>
 ## CatBoost – 原生擅长类别特征处理、排序学习与高速 GPU 推理的开源梯度提升决策树库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=9284 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="http://storage.mds.yandex.net/get-devtools-opensource/250854/catboost-logo.png" alt="CatBoost – 原生擅长类别特征处理、排序学习与高速 GPU 推理的开源梯度提升决策树库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1283,6 +1465,13 @@ CatBoost 是由 Yandex 开源并持续维护的高性能梯度提升决策树（
 
 <a id="curated-2026-tsai"></a>
 ## tsai – 基于 PyTorch 与 fastai 构建的前沿时间序列与序列深度学习开源库
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6166 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/timeseriesAI/tsai" alt="tsai – 基于 PyTorch 与 fastai 构建的前沿时间序列与序列深度学习开源库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1316,6 +1505,13 @@ tsai 是由 timeseriesAI 积极维护的开源时间序列与序列深度学习 
 
 <a id="curated-2026-statsforecast"></a>
 ## StatsForecast – Nixtla 开源、比传统库快数十倍且支持百万序列分布式预测的高性能统计预测库
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=5063 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Nixtla/neuralforecast/main/nbs/imgs_indx/logo_mid.png" alt="StatsForecast – Nixtla 开源、比传统库快数十倍且支持百万序列分布式预测的高性能统计预测库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1349,6 +1545,13 @@ StatsForecast 是 Nixtla 开源的高性能统计与计量经济时间序列预�
 
 <a id="curated-2026-econml"></a>
 ## EconML – 微软研究院发起、融合机器学习与计量经济学的因果推断与异质性处理效应估计库
+<!-- ai-compass:meta status=active pushed=2026-12-21 stars=4907 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://opengraph.githubassets.com/1/py-why/EconML" alt="EconML – 微软研究院发起、融合机器学习与计量经济学的因果推断与异质性处理效应估计库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1382,6 +1585,13 @@ EconML 是最初源自微软研究院 ALICE（Automated Learning and Intelligenc
 
 <a id="curated-2026-pypots"></a>
 ## PyPOTS – 面向含缺失值不完整多变量时间序列的 50+ 模型统一深度学习与数据挖掘工具箱
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=2110 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://time-series.ai/assets/banners/pypots.png" alt="PyPOTS – 面向含缺失值不完整多变量时间序列的 50+ 模型统一深度学习与数据挖掘工具箱 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1416,6 +1626,13 @@ PyPOTS（Python Toolbox for Partially-Observed Time Series）是专为真实世�
 
 <a id="curated-2026-skforecast"></a>
 ## skforecast – 兼容 scikit-learn 生态并融合统计与基础模型的端到端时间序列预测与回测库
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1561 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/skforecast/skforecast/main/images/banner-landing-page-skforecast.png" alt="skforecast – 兼容 scikit-learn 生态并融合统计与基础模型的端到端时间序列预测与回测库 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 
@@ -1449,6 +1666,13 @@ skforecast 是一款面向从原型验证到生产部署的开源 Python 时间�
 
 <a id="curated-2026-mlforecast"></a>
 ## MLForecast – 基于高速特征工程与分布式集群扩展的百万级机器学习时间序列预测框架
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1332 checked=2026-12-30 -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Nixtla/mlforecast/main/nbs/figs/logo.png" alt="MLForecast – 基于高速特征工程与分布式集群扩展的百万级机器学习时间序列预测框架 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 #### 简介
 

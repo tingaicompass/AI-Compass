@@ -1,0 +1,301 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildTopicHubJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+import { getTopicsByLocale, type TopicEntry } from '../../../lib/topics';
+
+export async function getStaticPaths() {
+  const topics = await getTopicsByLocale('en');
+  return topics.map((topic) => ({
+    params: { slug: topic.data.topicSlug },
+    props: { topic, allTopics: topics },
+  }));
+}
+
+interface Props {
+  topic: TopicEntry;
+  allTopics: TopicEntry[];
+}
+
+const { topic, allTopics } = Astro.props;
+const { Content } = await render(topic);
+const d = topic.data;
+const relPath = `/en/topics/${d.topicSlug}/`;
+const zhRelPath = `/zh/topics/${d.topicSlug}/`;
+const siblings = allTopics.filter((t) => t.data.topicSlug !== d.topicSlug);
+
+const breadcrumbs = [
+  { name: 'Home', relPath: '/en/' },
+  { name: 'Topic Hubs', relPath: '/en/topics/' },
+  { name: d.shortTitle, relPath },
+];
+
+const jsonLd = buildTopicHubJsonLd({
+  title: d.title,
+  description: d.description,
+  relPath,
+  inLanguage: 'en',
+  dateModified: d.lastmod,
+  githubUrl: d.githubUrl,
+  keywords: ['AI-Compass', d.topicId, d.shortTitle, ...d.filterTags],
+  entries: d.entries.map((e) => ({ name: e.name, bestFor: e.bestFor, url: e.url })),
+  faqs: d.faqs,
+  breadcrumbs,
+});
+---
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  jsonLd={jsonLd}
+  switchLangPath={zhRelPath}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
+    <a href={sitePath('/en/')}>Home</a> /
+    <a href={sitePath('/en/topics/')}>Topic Hubs</a> /
+    <span>{d.shortTitle}</span>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="pill blue mono-badge">{d.kicker}</span>
+      <span class="pill ok">{d.badge}</span>
+      <span class="pill mono-badge">Updated {d.lastmod}</span>
+    </div>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.description}</p>
+    <div class="meta-row">
+      <a class="btn btn-accent" href={d.githubUrl} rel="noopener noreferrer" target="_blank">
+        View Full GitHub Catalog ↗
+      </a>
+      <a class="btn btn-surface" href={sitePath(zhRelPath)} lang="zh-CN">
+        Read Chinese Edition →
+      </a>
+      <button type="button" class="btn btn-surface" data-open-search>
+        ⌘K Site Search
+      </button>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tldr-heading">
+    <div class="tldr-card">
+      <div class="sec-kicker">30-SECOND TL;DR · QUICK VERDICT</div>
+      <h2 id="tldr-heading">{d.tldrHeadline}</h2>
+      <p class="tldr-summary">{d.tldrSummary}</p>
+      <ul class="tldr-list">
+        {d.tldrBullets.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="comparison-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">INTERACTIVE COMPARISON · SELECTION MATRIX</div>
+        <h2 class="sec-title" id="comparison-heading">Curated Comparison Table &amp; Tag Filter</h2>
+        <p class="sec-desc">Every entry is grounded strictly in the upstream AI-Compass Markdown catalog with zero fabricated benchmarks. Filter instantaneously by category tag or keyword.</p>
+      </div>
+    </div>
+
+    <div class="topic-filter-bar" data-topic-filter-root>
+      <div class="filter-pills" role="group" aria-label="Filter comparison table by tag">
+        <button type="button" class="filter-pill" data-filter-tag="all" aria-pressed="true">
+          All ({d.entries.length})
+        </button>
+        {d.filterTags.map((tag) => {
+          const count = d.entries.filter((e) => e.tags.includes(tag)).length;
+          return (
+            <button type="button" class="filter-pill" data-filter-tag={tag} aria-pressed="false">
+              {tag} ({count})
+            </button>
+          );
+        })}
+      </div>
+      <div class="filter-tools">
+        <label class="visually-hidden" for="topic-table-search">Filter rows in this topic table</label>
+        <input
+          id="topic-table-search"
+          class="filter-input"
+          type="search"
+          placeholder="Filter by project or use case..."
+          data-filter-input
+          autocomplete="off"
+        />
+        <span class="filter-status" role="status" aria-live="polite" data-filter-status>
+          Showing {d.entries.length} of {d.entries.length}
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="table-wrap topic-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-labelledby="comparison-heading"
+    >
+      <table
+        class="topic-compare-table"
+        style={`--label-2: "Best For"; --label-3: "Strengths"; --label-4: "Trade-offs"; --label-5: "Entry Barrier"; --label-6: "Source";`}
+      >
+        <caption class="visually-hidden">{d.shortTitle} structured comparison table</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project / Category</th>
+            <th scope="col">Best For</th>
+            <th scope="col">Strengths</th>
+            <th scope="col">Trade-offs</th>
+            <th scope="col">Entry Barrier</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody data-filter-tbody>
+          {d.entries.map((entry) => (
+            <tr
+              data-tags={entry.tags.join('||')}
+              data-search={`${entry.name} ${entry.category} ${entry.bestFor} ${entry.pros} ${entry.cons} ${entry.tags.join(' ')}`.toLowerCase()}
+            >
+              <th scope="row">
+                <div class="entry-name">{entry.name}</div>
+                <div class="entry-cat">{entry.category}</div>
+                <div class="entry-tags">
+                  {entry.tags.map((t) => (
+                    <span class="mini-tag">{t}</span>
+                  ))}
+                </div>
+              </th>
+              <td>{entry.bestFor}</td>
+              <td>{entry.pros}</td>
+              <td>{entry.cons}</td>
+              <td><span class="pill mono-badge">{entry.entryBarrier}</span></td>
+              <td>
+                <a class="pill blue" href={entry.url} rel="noopener noreferrer" target="_blank">
+                  Official Link ↗
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="filter-empty" data-filter-empty hidden>
+        No entries match the current filter. Try another tag or clear the keyword input.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Engineering adoption notes">
+    <div class="prose-card">
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  <section class="sec accordion" aria-labelledby="faq-heading">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">FREQUENTLY ASKED QUESTIONS · 5 PRACTICAL FAQS</div>
+        <h2 class="sec-title" id="faq-heading">{d.shortTitle} FAQ</h2>
+      </div>
+    </div>
+    <div class="faq-accordion-list">
+      {d.faqs.map((faq, idx) => (
+        <details class="topic-faq-item" open={idx === 0}>
+          <summary>{faq.question}</summary>
+          <div class="topic-faq-body">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="github-cta-heading">
+    <div class="card github-bridge-card">
+      <div>
+        <div class="sec-kicker">FULL REPOSITORY ARCHIVE</div>
+        <h2 class="sec-title" id="github-cta-heading">Need the complete long-form GitHub catalog?</h2>
+        <p class="sec-desc">
+          This hub focuses on high-signal comparison and filtering; the full upstream Markdown list is continuously updated in <code>tingaicompass/AI-Compass</code> alongside weekly digests.
+        </p>
+      </div>
+      <div class="meta-row">
+        <a class="btn btn-accent" href={d.githubUrl} rel="noopener noreferrer" target="_blank">
+          Open Full GitHub Markdown ↗
+        </a>
+        <a class="btn btn-surface" href={sitePath('/en/topics/')}>Browse All 6 Topic Hubs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="other-topics-heading" data-pagefind-ignore>
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">RELATED TOPIC HUBS</div>
+        <h2 class="sec-title" id="other-topics-heading">Explore Other Topic Hubs</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      {siblings.map((sib) => (
+        <article class="card">
+          <div class="chip-row">
+            <span class="pill blue mono-badge">{sib.data.topicId}</span>
+            <span class="pill">{sib.data.badge}</span>
+          </div>
+          <h3>
+            <a class="card-link" href={sitePath(`/en/topics/${sib.data.topicSlug}/`)}>
+              {sib.data.shortTitle}
+            </a>
+          </h3>
+          <p>{sib.data.tldrSummary.slice(0, 118)}…</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-topic-filter-root]');
+      const tbody = document.querySelector('[data-filter-tbody]');
+      if (!root || !tbody) return;
+      const buttons = Array.from(root.querySelectorAll('[data-filter-tag]'));
+      const input = root.querySelector('[data-filter-input]');
+      const status = root.querySelector('[data-filter-status]');
+      const emptyEl = document.querySelector('[data-filter-empty]');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      let activeTag = 'all';
+
+      const applyFilter = () => {
+        const q = (input && input.value ? input.value : '').trim().toLowerCase();
+        let shown = 0;
+        for (const row of rows) {
+          const tags = (row.getAttribute('data-tags') || '').split('||');
+          const haystack = row.getAttribute('data-search') || '';
+          const matchTag = activeTag === 'all' || tags.includes(activeTag);
+          const matchQuery = !q || haystack.includes(q);
+          const visible = matchTag && matchQuery;
+          row.hidden = !visible;
+          if (visible) shown += 1;
+        }
+        if (status) status.textContent = `Showing ${shown} of ${rows.length}`;
+        if (emptyEl) emptyEl.hidden = shown > 0;
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTag = btn.getAttribute('data-filter-tag') || 'all';
+          buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyFilter();
+        });
+      });
+
+      if (input) {
+        input.addEventListener('input', applyFilter);
+      }
+    })();
+  </script>
+</BaseLayout>

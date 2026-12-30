@@ -6,11 +6,14 @@
   "description": "AI-Compass bilingual static knowledge hub built with zero-framework Astro SSG.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check"
   },
   "dependencies": {
     "astro": "^5.7.13"
+  },
+  "devDependencies": {
+    "pagefind": "^1.3.0"
   }
 }

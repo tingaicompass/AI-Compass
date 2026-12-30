@@ -57,7 +57,7 @@ export const GET: APIRoute = () => {
         id: 'ai-discovery-endpoints',
         question: 'AI Compass 官网暴露了哪些机器可读的 AI Discovery 端点与官方实体认证？',
         answer:
-          `本站在 ${canonicalUrl('/')} 同步提供 /.well-known/ai.txt、/ai/summary.json、/ai/faq.json、/llms.txt、/robots.txt、/sitemap.xml、/video-sitemap.xml 与 /rss.xml 全套机器发现端点，` +
+          `本站在 ${canonicalUrl('/')} 同步提供 /.well-known/ai.txt、/ai/summary.json、/ai/faq.json、/llms.txt、/llms-full.txt、/robots.txt、/sitemap.xml、/video-sitemap.xml 与 /rss.xml 全套机器发现端点，` +
           `并在 /zh/about/ 与 /en/about/ 公开 ${sameAsCount} 条已去追踪参数的官方实名 Person.sameAs 链接。`,
       },
       {

@@ -1,4 +1,5 @@
 ---
+import InteractiveDemoCard from '../../../components/InteractiveDemoCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { deepDivePages, type DeepDiveArticle } from '../../../lib/content';
 import { buildDeepDiveJsonLd } from '../../../lib/jsonld';
@@ -60,6 +61,9 @@ const weeklyIsZhOnly = Boolean(article.related_weekly_url?.startsWith('/zh/'));
       </div>
     )}
     <div class="meta-row">
+      {article.interactive_demo && (
+        <a class="pill blue" href="#interactive-3d-lab">▶ 3D Interactive Lab</a>
+      )}
       <a class="pill ok" href={sitePath(zhRelPath)} lang="zh-CN">
         Read Full Chinese Deep-Dive →
       </a>
@@ -94,6 +98,12 @@ const weeklyIsZhOnly = Boolean(article.related_weekly_url?.startsWith('/zh/'));
         </ul>
       </div>
     </section>
+  )}
+
+  {article.interactive_demo && (
+    <div class="sec" id="interactive-3d-lab" style="scroll-margin-top: 6rem;">
+      <InteractiveDemoCard demo={article.interactive_demo} />
+    </div>
   )}
 
   <section class="sec" aria-labelledby="en-specs-heading">

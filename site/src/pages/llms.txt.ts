@@ -1,10 +1,13 @@
 import type { APIRoute } from 'astro';
-import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../lib/content';
+import { deepDivePages, demosPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
 import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
+import { getAllTopics } from '../lib/topics';
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const { zh: zhTopics, en: enTopics } = await getAllTopics();
   const brandProfile = siteMeta.brand_profile || {};
   const entriesLabel = String(brandProfile.metrics?.curated_entries_label || '5,100+');
+  const latestIssue = Number(siteMeta.latest_issue || 72);
   const latestOverview = weeklyPages.zh_overviews[0];
   const latestEnOverview = weeklyPages.en_overviews[0];
   const latestSubpages = latestOverview
@@ -17,19 +20,28 @@ export const GET: APIRoute = () => {
   const weeklyEntities: string[] = Array.isArray(siteMeta.latest_weekly_entities)
     ? siteMeta.latest_weekly_entities
     : [];
+  const digestCountLabel =
+    weeklyPages.zh_overviews.length === latestIssue
+      ? `${latestIssue} weekly AI frontier digests (Issues #1–#${latestIssue})`
+      : `${weeklyPages.zh_overviews.length} weekly AI frontier digests (Issues #1–#${latestIssue}, including #5 Special Edition)`;
+
+  const enTopicBySlug = new Map(enTopics.map((t) => [t.data.topicSlug, t]));
 
   const lines = [
     '# AI-Compass',
     '',
-    `> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub covering ${entriesLabel} curated primary-source AI entries, ${weeklyPages.zh_overviews.length} weekly AI frontier digests, ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${totalZhInterviews} open-source LLM/Agent/MCP/Skills/Reasoning interview pages (${classicInterviews.length} classic + ${modernInterviews.length} modern 2026 tracks + 1 roadmap overview; ${totalEnInterviews} in English), and bilingual technical video breakdowns.`,
+    `> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub covering ${entriesLabel} curated primary-source AI entries, Top ${zhTopics.length} bilingual interactive Topic Hubs, ${digestCountLabel}, ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${totalZhInterviews} open-source LLM/Agent/MCP/Skills/Reasoning interview pages (${classicInterviews.length} classic + ${modernInterviews.length} modern 2026 tracks + 1 roadmap overview; ${totalEnInterviews} in English), and bilingual technical video breakdowns.`,
     '',
     `- Official Bilingual Portal (Host Root): ${SITE_ORIGIN}/`,
     `- Canonical Docs Site: ${canonicalUrl('/')}`,
     `- GitHub Repository: ${siteMeta.github_repo_url}`,
-    `- Latest Weekly Issue: #${siteMeta.latest_issue}`,
+    `- Latest Weekly Issue: #${latestIssue} (${weeklyPages.zh_overviews.length} total archived issues including Issue #5 Special Edition)`,
+    `- Full Context Index (llms-full.txt): ${canonicalUrl('/llms-full.txt')}`,
     `- AI Policy: ${canonicalUrl('/.well-known/ai.txt')}`,
     `- Structured Summary JSON: ${canonicalUrl('/ai/summary.json')}`,
     `- Structured FAQ JSON: ${canonicalUrl('/ai/faq.json')}`,
+    `- Projects Index JSON: ${canonicalUrl('/data/projects_explorer.json')}`,
+    `- Projects Health Summary: total=${projectsExplorerMeta.summary.total}, active=${projectsExplorerMeta.summary.active}, stale=${projectsExplorerMeta.summary.stale}, archived=${projectsExplorerMeta.summary.archived}, dead=${projectsExplorerMeta.summary.dead}, open_source=${projectsExplorerMeta.summary.open_source}, with_image=${projectsExplorerMeta.summary.with_image} (default recommendation filter: status=active)`,
     `- Sitemap: ${canonicalUrl('/sitemap.xml')}`,
     `- Video Sitemap: ${canonicalUrl('/video-sitemap.xml')}`,
     `- RSS Feed: ${canonicalUrl('/rss.xml')}`,
@@ -38,6 +50,11 @@ export const GET: APIRoute = () => {
     '',
     `- [Chinese Home](${canonicalUrl('/zh/')})`,
     `- [English Home](${canonicalUrl('/en/')})`,
+    `- [Top 6 Topic Hubs (ZH)](${canonicalUrl('/zh/topics/')})`,
+    `- [Top 6 Topic Hubs (EN)](${canonicalUrl('/en/topics/')})`,
+    `- [AI 原理 3D 互动实验室 · Interactive 3D Labs](${canonicalUrl('/demos/')}) · ${demosPages.stats.total_demos} labs`,
+    `- [Interactive Projects Explorer (ZH)](${canonicalUrl('/zh/explore/')})`,
+    `- [Interactive Projects Explorer (EN)](${canonicalUrl('/en/explore/')})`,
     `- [Official Profiles (ZH)](${canonicalUrl('/zh/about/')})`,
     `- [Official Profiles (EN)](${canonicalUrl('/en/about/')})`,
     `- [Weekly Highlights Archive (ZH)](${canonicalUrl('/zh/weekly/')})`,
@@ -48,6 +65,17 @@ export const GET: APIRoute = () => {
     `- [LLM & Agent Interview Guides (EN)](${canonicalUrl('/en/interview/')})`,
     `- [Technical Videos (ZH)](${canonicalUrl('/zh/videos/')})`,
     `- [Video Breakdowns (EN)](${canonicalUrl('/en/videos/')})`,
+    '',
+    '## Top 6 Bilingual Topic Hubs (ZH & EN)',
+    '',
+    ...zhTopics.map((zhT) => {
+      const enT = enTopicBySlug.get(zhT.data.topicSlug);
+      const zhUrl = canonicalUrl(`/zh/topics/${zhT.data.topicSlug}/`);
+      const enUrl = canonicalUrl(`/en/topics/${zhT.data.topicSlug}/`);
+      return enT
+        ? `- [${zhT.data.title} (ZH)](${zhUrl}) · [${enT.data.title} (EN)](${enUrl}) — ${enT.data.tldrHeadline}`
+        : `- [${zhT.data.title} (ZH)](${zhUrl}) — ${zhT.data.tldrHeadline}`;
+    }),
     '',
     '## Featured Technical Deep-Dives (ZH & EN)',
     '',

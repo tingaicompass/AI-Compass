@@ -35,6 +35,8 @@ const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const navItems = isZh
   ? [
       { label: '首页', path: '/zh/' },
+      { label: '精选专题', path: '/zh/topics/' },
+      { label: '项目浏览器', path: '/zh/explore/' },
       { label: '前沿周报', path: '/zh/weekly/' },
       { label: '深度拆解', path: '/zh/deep-dives/' },
       { label: 'LLM/Agent 面经', path: '/zh/interview/' },
@@ -43,6 +45,8 @@ const navItems = isZh
     ]
   : [
       { label: 'Home', path: '/en/' },
+      { label: 'Topic Hubs', path: '/en/topics/' },
+      { label: 'Explorer', path: '/en/explore/' },
       { label: 'Weekly', path: '/en/weekly/' },
       { label: 'Deep Dives', path: '/en/deep-dives/' },
       { label: 'Interview Guides', path: '/en/interview/' },
@@ -54,6 +58,22 @@ const fallbackSwitch = isZh ? '/en/' : '/zh/';
 const langToggleHref = sitePath(switchLangPath || fallbackSwitch);
 const currentNorm = sitePath(relPath);
 const hostRootUrl = `${SITE_ORIGIN}/`;
+const pagefindBundlePath = sitePath('/pagefind/pagefind.js');
+const searchConfig = {
+  bundleUrl: pagefindBundlePath,
+  isZh,
+  placeholder: isZh
+    ? '搜索全站专题、周报、深拆与面经（如 vLLM、Agent、MCP、Qdrant）…'
+    : 'Search Topic Hubs, Weekly Digests, Deep Dives & Interviews (e.g. vLLM, Agent, MCP)...',
+  emptyPrompt: isZh
+    ? '输入中英文关键词即时检索全站（支持原生中文分词 · 零外部追踪）。'
+    : 'Type any Chinese or English keyword for instant client-side search (zero trackers).',
+  noResults: isZh ? '未找到匹配页面，请尝试更短或换一个关键词。' : 'No matching pages found. Try a broader keyword.',
+  loading: isZh ? '正在加载本地索引…' : 'Loading local search index...',
+  unavailable: isZh
+    ? '当前环境未加载 Pagefind 静态索引（请使用 npm run build 后的静态构建预览）。'
+    : 'Pagefind index is unavailable in dev mode (preview the built static output via npm run build).',
+};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -92,7 +112,7 @@ const hostRootUrl = `${SITE_ORIGIN}/`;
     ))}
   </head>
   <body>
-    <header class="topbar">
+    <header class="topbar" data-pagefind-ignore>
       <a href="#main-content" class="skip-link visually-hidden">
         {isZh ? '跳至主要内容' : 'Skip to main content'}
       </a>
@@ -132,6 +152,20 @@ const hostRootUrl = `${SITE_ORIGIN}/`;
         </nav>
 
         <div class="nav-actions">
+          <button
+            type="button"
+            id="site-search-open"
+            class="nav-pill search-pill"
+            data-open-search
+            aria-label={isZh ? '打开全站搜索（快捷键 Command+K 或 Ctrl+K）' : 'Open full-site search (Cmd+K or Ctrl+K)'}
+          >
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="search-pill-text">{isZh ? '搜索' : 'Search'}</span>
+            <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
+          </button>
           <a class="nav-pill" href={langToggleHref} lang={isZh ? 'en' : 'zh-CN'}>
             {isZh ? 'EN' : '中文'}
           </a>
@@ -165,17 +199,20 @@ const hostRootUrl = `${SITE_ORIGIN}/`;
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" tabindex="-1" data-pagefind-body>
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-pagefind-ignore>
       <div class="footer-inner">
         <nav class="discovery-nav" aria-label={isZh ? '机器发现与站点索引' : 'AI Discovery & Feeds'}>
           <span class="discovery-label">AI Discovery &amp; Hub</span>
           <a href={hostRootUrl}>{isZh ? '品牌主站 (/)' : 'Main Site (/)'}</a>
           <a href={sitePath('/')}>{isZh ? '双语入口' : 'Bilingual Entry'}</a>
+          <a href={sitePath(isZh ? '/zh/topics/' : '/en/topics/')}>{isZh ? 'Top 6 专题' : 'Topic Hubs'}</a>
+          <a href={sitePath('/demos/')}>{isZh ? '3D 互动实验室' : '3D Labs'}</a>
           <a href={sitePath('/llms.txt')}>/llms.txt</a>
+          <a href={sitePath('/llms-full.txt')}>/llms-full.txt</a>
           <a href={sitePath('/.well-known/ai.txt')}>/.well-known/ai.txt</a>
           <a href={sitePath('/ai/summary.json')}>/ai/summary.json</a>
           <a href={sitePath('/ai/faq.json')}>/ai/faq.json</a>
@@ -200,13 +237,263 @@ const hostRootUrl = `${SITE_ORIGIN}/`;
           </span>
           <span>
             {isZh
-              ? '纯静态双语知识库 · 光学玻璃与暗黑钛金双模 · 零重框架追踪'
-              : 'Static Bilingual Knowledge Hub · Optical Glass & Dark Titanium · Zero Trackers'}
+              ? '纯静态双语知识库 · 原生中文全站搜索 · 零重框架追踪'
+              : 'Static Bilingual Knowledge Hub · Native Pagefind Search · Zero Trackers'}
           </span>
         </div>
       </div>
     </footer>
 
+    <dialog
+      id="site-search-dialog"
+      class="search-dialog"
+      closedby="any"
+      aria-labelledby="search-dialog-title"
+      data-pagefind-ignore
+    >
+      <div class="search-dialog-shell">
+        <div class="search-dialog-head">
+          <h1 id="search-dialog-title" class="search-dialog-title">
+            {isZh ? 'AI Compass 全站即时搜索' : 'Search AI Compass'}
+          </h1>
+          <form method="dialog">
+            <button type="submit" class="search-close-btn" aria-label={isZh ? '关闭搜索弹窗' : 'Close search dialog'}>
+              <span aria-hidden="true">✕</span>
+              <span>Esc</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="search-input-row">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <label class="visually-hidden" for="site-search-input">
+            {isZh ? '搜索全站关键词' : 'Search site keywords'}
+          </label>
+          <input
+            id="site-search-input"
+            class="search-input"
+            type="search"
+            autofocus
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={searchConfig.placeholder}
+          />
+        </div>
+
+        <div id="site-search-status" class="search-status" role="status" aria-live="polite">
+          {searchConfig.emptyPrompt}
+        </div>
+
+        <ul id="site-search-results" class="search-results" role="list"></ul>
+
+        <div class="search-dialog-foot">
+          <span>
+            {isZh ? '快捷词：' : 'Quick tries:'}
+            <button type="button" class="search-chip" data-search-sample="vLLM">vLLM</button>
+            <button type="button" class="search-chip" data-search-sample="Agent">Agent</button>
+            <button type="button" class="search-chip" data-search-sample="MCP">MCP</button>
+            <button type="button" class="search-chip" data-search-sample="Qdrant">Qdrant</button>
+            <button type="button" class="search-chip" data-search-sample={isZh ? '社区' : 'MiniMind'}>
+              {isZh ? '社区' : 'MiniMind'}
+            </button>
+          </span>
+          <span class="search-engine-note">Pagefind · {isZh ? '本地静态索引' : 'Client-Side Index'}</span>
+        </div>
+      </div>
+    </dialog>
+
     <script is:inline>(()=>{var d=document,m=d.querySelector('meta[name="color-scheme"]'),t=d.getElementById("theme-toggle"),q=matchMedia("(prefers-color-scheme: dark)"),K="color-scheme",set=v=>{if(m)m.content=v==="light"||v==="dark"?v:"light dark"};if(t&&m){t.addEventListener("click",()=>{var s=q.matches?"dark":"light",c=m.content==="light"||m.content==="dark"?m.content:s,n=c==="dark"?"light":"dark";try{n===s?localStorage.removeItem(K):localStorage.setItem(K,n)}catch(e){}set(n===s?"light dark":n)});addEventListener("storage",e=>{if(e.key===K)set(e.newValue)})}})();</script>
+
+    <script is:inline define:vars={{ searchConfig }}>
+      (() => {
+        const dialog = document.getElementById('site-search-dialog');
+        const input = document.getElementById('site-search-input');
+        const statusEl = document.getElementById('site-search-status');
+        const listEl = document.getElementById('site-search-results');
+        if (!dialog || !input || !statusEl || !listEl) return;
+
+        let pf = null;
+        let pfPromise = null;
+        let debounceTimer = null;
+        let latestReqId = 0;
+
+        const appendHighlighted = (parent, rawHtml) => {
+          const text = String(rawHtml || '');
+          const parts = text.split(/(<mark>|<\/mark>)/gi);
+          let inMark = false;
+          for (const part of parts) {
+            if (!part) continue;
+            if (part.toLowerCase() === '<mark>') {
+              inMark = true;
+              continue;
+            }
+            if (part.toLowerCase() === '</mark>') {
+              inMark = false;
+              continue;
+            }
+            const cleanText = part.replace(/<[^>]+>/g, '');
+            if (!cleanText) continue;
+            if (inMark) {
+              const mk = document.createElement('mark');
+              mk.textContent = cleanText;
+              parent.appendChild(mk);
+            } else {
+              parent.appendChild(document.createTextNode(cleanText));
+            }
+          }
+        };
+
+        const ensurePagefind = async () => {
+          if (pf) return pf;
+          if (!pfPromise) {
+            statusEl.textContent = searchConfig.loading;
+            pfPromise = import(/* @vite-ignore */ searchConfig.bundleUrl)
+              .then(async (mod) => {
+                if (typeof mod.init === 'function') await mod.init();
+                pf = mod;
+                return pf;
+              })
+              .catch(() => null);
+          }
+          return pfPromise;
+        };
+
+        const runSearch = async (rawQuery) => {
+          const query = String(rawQuery || '').trim();
+          const reqId = ++latestReqId;
+          listEl.replaceChildren();
+          if (!query) {
+            statusEl.textContent = searchConfig.emptyPrompt;
+            return;
+          }
+          const engine = await ensurePagefind();
+          if (reqId !== latestReqId) return;
+          if (!engine || typeof engine.search !== 'function') {
+            statusEl.textContent = searchConfig.unavailable;
+            return;
+          }
+          const searchRes = await engine.search(query);
+          if (reqId !== latestReqId) return;
+          const total = searchRes && Array.isArray(searchRes.results) ? searchRes.results.length : 0;
+          if (total === 0) {
+            statusEl.textContent = searchConfig.noResults;
+            return;
+          }
+          const top = searchRes.results.slice(0, 12);
+          const items = await Promise.all(top.map((r) => r.data()));
+          if (reqId !== latestReqId) return;
+          statusEl.textContent = searchConfig.isZh
+            ? `共命中 ${total} 篇页面（展示前 ${items.length} 条）`
+            : `${total} matching pages (showing top ${items.length})`;
+
+          const frag = document.createDocumentFragment();
+          for (const item of items) {
+            const li = document.createElement('li');
+            li.className = 'search-result-item';
+            const a = document.createElement('a');
+            a.className = 'search-result-link';
+            a.href = item.url;
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'search-result-title';
+            titleDiv.textContent = (item.meta && item.meta.title) || item.url;
+            const urlDiv = document.createElement('div');
+            urlDiv.className = 'search-result-url';
+            urlDiv.textContent = item.url;
+            const excerptP = document.createElement('p');
+            excerptP.className = 'search-result-excerpt';
+            appendHighlighted(excerptP, item.excerpt || '');
+            a.append(titleDiv, urlDiv, excerptP);
+            li.appendChild(a);
+            frag.appendChild(li);
+          }
+          listEl.replaceChildren(frag);
+        };
+
+        const openSearch = (initialQuery) => {
+          if (!dialog.open) {
+            dialog.showModal();
+          }
+          ensurePagefind().then(() => {
+            if (input.value.trim()) runSearch(input.value);
+            else statusEl.textContent = searchConfig.emptyPrompt;
+          });
+          if (typeof initialQuery === 'string' && initialQuery.trim()) {
+            input.value = initialQuery.trim();
+            runSearch(input.value);
+          }
+          setTimeout(() => {
+            input.focus();
+            input.select();
+          }, 10);
+        };
+
+        document.addEventListener('click', (e) => {
+          const trigger = e.target && e.target.closest ? e.target.closest('[data-open-search]') : null;
+          if (trigger) {
+            e.preventDefault();
+            openSearch();
+            return;
+          }
+          const chip = e.target && e.target.closest ? e.target.closest('[data-search-sample]') : null;
+          if (chip) {
+            const sample = chip.getAttribute('data-search-sample') || '';
+            input.value = sample;
+            runSearch(sample);
+            input.focus();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (dialog.open) dialog.close();
+            else openSearch();
+            return;
+          }
+          if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            const tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !(document.activeElement && document.activeElement.isContentEditable)) {
+              e.preventDefault();
+              openSearch();
+            }
+          }
+        });
+
+        input.addEventListener('input', () => {
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => runSearch(input.value), 160);
+        });
+
+        dialog.addEventListener('close', () => {
+          dialog.returnValue = '';
+        });
+
+        // Safari / older-browser fallback for declarative <dialog closedby="any">
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const isOutside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e)) dialog.close();
+          });
+        }
+
+        // Support deep-link auto-open (?search=1 or ?q=... or #search)
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('search') === '1' || params.has('q') || window.location.hash === '#search') {
+            openSearch(params.get('q') || '');
+          }
+        } catch (err) {}
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 浏览 AI-Compass 在线站点 / Browse AI-Compass Site
+    url: https://tingaicompass.github.io/AI-Compass/
+    about: 提交前可先搜索是否已收录同一项目 / Search existing entries before submitting a duplicate.
+  - name: 查看历史收录台账 / Submission Ledger
+    url: https://github.com/tingaicompass/AI-Compass/blob/main/docs/github-issue-resource-submissions.md
+    about: 查看往期 GitHub Issue 资源收录处理结果与规范 / Review previous issue decisions and records.
+  - name: 项目主页与目录 / Repository Home & Directory
+    url: https://github.com/tingaicompass/AI-Compass#readme
+    about: 了解仓库专题结构与分类说明 / Explore topics and contribution guidelines.
