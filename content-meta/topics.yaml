@@ -1,5 +1,5 @@
 schema_version: "1.0"
-updated_at: "2026-12-29"
+updated_at: "2026-12-30"
 
 github_repository_metadata:
   owner: "tingaicompass"
@@ -399,6 +399,20 @@ topics_catalog:
     repo_path: "11.code/milvus/"
     status: "archived_reference"
     note: "Archived static reference implementation (last updated 2026-03-22); directory path preserved for backward compatibility."
+  - id: "12.gamedev"
+    slug: "ai-game-development"
+    pillar: "04-learning-code"
+    title_zh: "AI 游戏开发生态"
+    title_en: "AI Game Development"
+    repo_path: "12.AI游戏开发/AI游戏开发.md"
+    status: "active"
+    subtopics:
+      - id: "12.1"
+        slug: "game-engines-and-3d-dcc"
+        repo_path: "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md"
+      - id: "12.games"
+        slug: "indie-game-lab"
+        repo_path: "12.AI游戏开发/games/README.md"
 
   # Pillar 05: Enterprise AI Open-Source Ecosystems
   - id: "10.datawhale"

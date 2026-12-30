@@ -24,6 +24,7 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 | 社区与企业生态 | 社区、学术工具、软件、企业开源 | `9.*/`、`10.*/` |
 | 长文与代码 | 博客、课程、可运行示例 | `11.blog/`、`11.code/` |
 | Agent Skills | Coding Agent 技能包规范、教程与精选 Skill | `11.Skills/` |
+| AI 游戏开发与实验室 | 主流游戏引擎与 3D 基建、AI 3D 进引擎链路及自研游戏扩展区 | `12.AI游戏开发/` |
 | 周度增量与图片 | 周报、README 亮白视觉资产与共享图片 | `weeklyHighlights/`、`picture/banners/`、`picture/main/`、`picture/minor/` |
 | 维护与渲染工具 | 周报安全同步、README 元数据刷新与双语 Banner 渲染流水线 | `tools/sync_weekly_highlight_safe.sh`、`tools/sync_readme_metadata.py`、`tools/render_readme_banners.py` |
 
@@ -40,6 +41,7 @@ AI-Compass 是以 Markdown 为主体的中文 AI 知识库，包含长期专题�
 | Prompt、模型、评测、训练、推理、RLHF | 匹配的 `1.*`、`2.*` 专题页 |
 | MCP/A2A、RAG、DeepSearch、GraphRAG、NL2SQL、机器人 | 匹配的 `3.*` 专题页 |
 | Agent Skills 与技能包生态 | `11.Skills/11.skills.md` |
+| 主流游戏引擎、3D DCC 基建与自研游戏作品/Devlog | `12.AI游戏开发/12.1 主流游戏引擎与3D基建.md`、`12.AI游戏开发/games/` |
 | 完整终端用户应用，语音/图像/视频/文档工作流，AI 编程产品 | `4.AI 应用/4.AI应用.md` |
 | MaaS、企业应用、产品平台与产品分析 | `5.AI产品/5.AI产品.md` |
 | 可复用开源项目、框架组件、学习型实现 | `7.AI项目推荐/7.AI项目推荐.md` |

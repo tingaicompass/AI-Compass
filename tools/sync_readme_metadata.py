@@ -83,6 +83,7 @@ TOPIC_COUNT_PATHS: dict[str, str] = {
     "5.products": "5.AI产品/5.AI产品.md",
     "7.projects": "7.AI项目推荐/7.AI项目推荐.md",
     "11.skills": "11.Skills/11.skills.md",
+    "12.gamedev": "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
 }
 
 DIRECTORY_AGGREGATED_TOPICS = frozenset({"1.4", "3.2"})
