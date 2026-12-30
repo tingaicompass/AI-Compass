@@ -145,10 +145,18 @@ export interface VideoPlatformLink {
   url: string;
 }
 
+export type VideoSourceKind = 'studio' | 'clipper' | 'remixer';
+
 export interface VideoEntry {
   slug: string;
   locale: 'zh-CN' | 'en';
+  source_kind: VideoSourceKind;
+  pin_on_root: boolean;
   featured_on_root: boolean;
+  local_cover_path: string;
+  published_at: string;
+  deep_dive_slug?: string | null;
+  related_projects?: string[];
   title: string;
   description: string;
   duration_sec: number;

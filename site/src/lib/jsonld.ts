@@ -306,7 +306,7 @@ export function buildVideoJsonLd(
       '@type': 'VideoObject',
       name: video.title,
       description: video.description,
-      thumbnailUrl: video.thumbnail_url || canonicalUrl('/'),
+      thumbnailUrl: video.thumbnail_url || `${SITE_ORIGIN}/assets/og-cover.jpg`,
       uploadDate: video.upload_date,
       duration: video.duration_iso,
       embedUrl: video.embed_url,

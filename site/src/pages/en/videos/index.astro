@@ -1,11 +1,17 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { videoPages } from '../../../lib/content';
+import { videoPages, type VideoSourceKind } from '../../../lib/content';
 import { buildTechArticleJsonLd } from '../../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
 
 const videos = videoPages.en_videos;
 const latestMod = videos[0]?.lastmod || '2026-12-27';
+
+const SOURCE_BADGES: Record<VideoSourceKind, { label: string; tone: string }> = {
+  studio: { label: 'Deep Dive', tone: 'blue' },
+  clipper: { label: 'Highlight Clip', tone: 'indigo' },
+  remixer: { label: 'Viral Remix', tone: 'warn' },
+};
 ---
 <BaseLayout
   title="Video Breakdowns & Chapter Guides"
@@ -46,21 +52,51 @@ const latestMod = videos[0]?.lastmod || '2026-12-27';
       </div>
     </div>
     <div class="grid-2">
-      {videos.map((v) => (
-        <article class="card">
-          <div class="chip-row">
-            <span class="pill ok">{v.aspect_ratio === '16:9' ? '16:9 Deep Dive' : '9:16 Quick Breakdown'}</span>
-            <span class="pill mono-badge">{v.duration_label} · {v.chapters.length} chapters</span>
-          </div>
-          <h3><a class="card-link" href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
-          <p>{v.description}</p>
-          <div class="meta-row card-foot">
-            {v.platform_links.map((lnk) => (
-              <span class="pill">{lnk.platform}</span>
-            ))}
-          </div>
-        </article>
-      ))}
+      {videos.map((v) => {
+        const badge = SOURCE_BADGES[v.source_kind] || SOURCE_BADGES.studio;
+        const pubDate = (v.published_at || v.upload_date || '').slice(0, 10);
+        return (
+          <article class="card video-card">
+            {v.local_cover_path ? (
+              <img
+                class="video-card-cover"
+                src={sitePath(v.local_cover_path)}
+                alt=""
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div class="video-card-fallback media" aria-hidden="true">
+                <div class="video-card-fallback-head">
+                  <span class="video-card-fallback-brand">AI COMPASS · VIDEO</span>
+                  <span class="video-card-fallback-ratio">{v.aspect_ratio}</span>
+                </div>
+                <div class="video-card-fallback-tag">{badge.label}</div>
+              </div>
+            )}
+            <div class="chip-row">
+              <span class={`pill ${badge.tone}`}>{badge.label}</span>
+              {pubDate && (
+                <time class="pill mono-badge" datetime={v.published_at || v.upload_date}>
+                  {pubDate}
+                </time>
+              )}
+              <span class="pill mono-badge">
+                {v.duration_label}{v.chapters.length > 0 ? ` · ${v.chapters.length} chapters` : ''}
+              </span>
+            </div>
+            <h3><a class="card-link" href={sitePath(`/en/videos/${v.slug}/`)}>{v.title}</a></h3>
+            <p>{v.description}</p>
+            <div class="meta-row card-foot">
+              {v.platform_links.map((lnk) => (
+                <span class="pill">{lnk.platform}</span>
+              ))}
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 </BaseLayout>

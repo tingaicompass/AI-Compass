@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
@@ -61,10 +62,10 @@ def test_real_repo_issue_71_ast_split_and_github_line_backlinks(tmp_path: Path) 
     assert summary["interview"]["zh_count"] == 30
     assert summary["interview"]["en_count"] == 10
     assert summary["deep_dives"]["total_articles"] >= 5
-    assert summary["videos"]["total_works"] == 4
+    assert summary["videos"]["total_works"] >= 12
     assert summary["videos"]["featured_on_root_count"] == 2
-    assert summary["videos"]["zh_embeddable_count"] == 4
-    assert summary["videos"]["en_embeddable_count"] == 4
+    assert summary["videos"]["zh_embeddable_count"] >= 12
+    assert summary["videos"]["en_embeddable_count"] >= 7
 
     weekly = json.loads((out_dir / "weekly_pages.json").read_text(encoding="utf-8"))
     ov_71 = next(o for o in weekly["zh_overviews"] if o["slug"] == "issue-71")
@@ -111,39 +112,94 @@ def test_bilingual_video_catalog_splits_domestic_zh_and_overseas_en(tmp_path: Pa
         assert frag not in raw_meta_text
 
     videos = json.loads(raw_video_text)
-    assert len(videos["zh_videos"]) == 4
-    assert len(videos["en_videos"]) == 4
+    assert len(videos["zh_videos"]) >= 12
+    assert len(videos["en_videos"]) >= 8
 
     featured = [v["slug"] for v in videos["zh_videos"] if v["featured_on_root"]]
-    assert featured == ["agent-skill-supply-chain-defense", "muse-glimmer-15-vram-audit"]
+    assert featured == ["muse-glimmer-15-vram-audit", "agent-skill-supply-chain-defense"]
+
+    # Strict descending (published_at, slug) ordering on both locales
+    for bucket_name in ("zh_videos", "en_videos"):
+        keys = [
+            (mod._normalize_video_published_sort_key(v["published_at"]), v["slug"])
+            for v in videos[bucket_name]
+        ]
+        assert keys == sorted(keys, reverse=True), f"{bucket_name} not sorted descending by published_at"
+
+    zh_by_slug = {v["slug"]: v for v in videos["zh_videos"]}
+    en_by_slug = {v["slug"]: v for v in videos["en_videos"]}
+
+    # Verify W53 Studio flagship trio and preserved legacy curated chapters
+    for w53_slug in ("ling-harness", "glm54-loop-transformer", "agent-reward-seeking"):
+        assert w53_slug in zh_by_slug
+        assert w53_slug in en_by_slug
+        assert zh_by_slug[w53_slug]["source_kind"] == "studio"
+        assert zh_by_slug[w53_slug]["local_cover_path"] == f"/video-covers/{w53_slug}.webp"
+        assert len(zh_by_slug[w53_slug]["chapters"]) >= 4
+
+    for legacy_slug in ("muse-glimmer-15-vram-audit", "agent-skill-supply-chain-defense"):
+        assert 4 <= len(zh_by_slug[legacy_slug]["chapters"]) <= 6
+        assert 4 <= len(en_by_slug[legacy_slug]["chapters"]) <= 6
+
+    source_kinds = {v["source_kind"] for v in videos["zh_videos"]}
+    assert {"studio", "clipper", "remixer"}.issubset(source_kinds)
+
+    domestic_hosts = (
+        "bilibili.com",
+        "douyin.com",
+        "kuaishou.com",
+        "sohu.com",
+        "weibo.com",
+        "zhihu.com",
+        "xiaohongshu.com",
+    )
+    overseas_hosts = ("youtube.com", "youtu.be", "x.com", "twitter.com", "tiktok.com")
 
     for zh in videos["zh_videos"]:
-        assert zh["embed_platform"] == "bilibili"
-        assert zh["embed_url"].startswith("https://player.bilibili.com/player.html?bvid=BV")
-        assert zh["schema_type"] == "VideoObject"
-        assert zh["include_in_video_sitemap"] is True
-        assert 3 <= len(zh["chapters"]) <= 6
-        assert all(
-            any(host in lnk["url"] for host in ("bilibili.com", "douyin.com", "kuaishou.com"))
-            for lnk in zh["platform_links"]
-        )
+        assert zh["source_kind"] in mod.VALID_VIDEO_SOURCE_KINDS
+        assert isinstance(zh["pin_on_root"], bool)
+        assert zh["thumbnail_url"].startswith("https://")
+        if zh["has_real_embeddable_player"]:
+            assert zh["embed_platform"] == "bilibili"
+            assert zh["embed_url"].startswith("https://player.bilibili.com/player.html?bvid=BV")
+            assert zh["schema_type"] == "VideoObject"
+            assert zh["include_in_video_sitemap"] is True
+        else:
+            assert zh["embed_platform"] is None
+            assert zh["embed_url"] is None
+            assert zh["schema_type"] == "TechArticle"
+            assert zh["include_in_video_sitemap"] is False
+        assert zh["platform_links"]
+        for lnk in zh["platform_links"]:
+            assert not mod.is_blocked_video_admin_url(lnk["url"])
+            assert any(host in lnk["url"] for host in domestic_hosts), f"Unexpected ZH link host: {lnk['url']}"
 
     for en in videos["en_videos"]:
-        assert en["embed_platform"] == "youtube"
-        assert en["embed_url"].startswith("https://www.youtube-nocookie.com/embed/")
-        assert en["schema_type"] == "VideoObject"
-        assert en["include_in_video_sitemap"] is True
-        assert 3 <= len(en["chapters"]) <= 6
-        platforms = {lnk["platform"] for lnk in en["platform_links"]}
-        assert "X (Twitter)" in platforms
-        assert "TikTok" in platforms
-        assert any("YouTube" in p for p in platforms)
+        assert en["source_kind"] in mod.VALID_VIDEO_SOURCE_KINDS
+        assert isinstance(en["pin_on_root"], bool)
+        assert en["thumbnail_url"].startswith("https://")
+        if en["has_real_embeddable_player"]:
+            assert en["embed_platform"] == "youtube"
+            assert en["embed_url"].startswith("https://www.youtube-nocookie.com/embed/")
+            assert en["schema_type"] == "VideoObject"
+            assert en["include_in_video_sitemap"] is True
+        else:
+            assert en["embed_platform"] is None
+            assert en["embed_url"] is None
+            assert en["schema_type"] == "TechArticle"
+            assert en["include_in_video_sitemap"] is False
+        assert en["platform_links"]
+        for lnk in en["platform_links"]:
+            assert not mod.is_blocked_video_admin_url(lnk["url"])
+            assert any(host in lnk["url"] for host in overseas_hosts), f"Unexpected EN link host: {lnk['url']}"
         text_blob = (
             en["title"]
             + " "
             + en["description"]
             + " "
             + " ".join(c["title"] + " " + c["summary"] for c in en["chapters"])
+            + " "
+            + " ".join(l["platform"] + " " + l["label"] for l in en["platform_links"])
         )
         assert not any("\u4e00" <= ch <= "\u9fff" for ch in text_blob), f"Chinese leak in {en['slug']}"
 
@@ -816,14 +872,20 @@ def _demo_fixture(tmp_path: Path) -> tuple[Path, Path]:
     folder = tmp_path / "demos" / "router-lab"
     folder.mkdir(parents=True)
     (folder / "index.html").write_text("<main>Router</main>", encoding="utf-8")
-    (folder / "poster.webp").write_bytes(b"RIFFdemoWEBP")
+    Image.new("RGB", (2, 2)).save(folder / "poster.webp")
     (folder / "demo-meta.json").write_text(json.dumps({
         "schema": "ai-compass-cg3d-demo-v1",
         "title_zh": "专家路由", "title_en": "Expert routing",
         "summary_zh": "比较带宽", "summary_en": "含中文的错误翻译",
         "category_zh": "推理优化", "category_en": "Inference", "topic_id": "inference",
         "tags": ["MoE", "带宽", "MoE", "KV cache"], "gzip_bytes": 2560, "lastmod": "2026-05-03",
-        "scenarios": [{"label_zh": "稠密", "label_en": "Dense"}, {"label_zh": "稀疏", "label_en": "稀疏"}],
+        "scenarios": [
+            {
+                "label_zh": "稠密", "label_en": "Dense",
+                "explanation_zh": "激活全部专家。", "explanation_en": "Activate all experts.",
+            },
+            {"label_zh": "稀疏", "label_en": "稀疏"},
+        ],
     }), encoding="utf-8")
     (tmp_path / "routing.md").write_text("# 路由\n\n正文。", encoding="utf-8")
     catalog = tmp_path / "catalog.yaml"
@@ -835,15 +897,21 @@ def _demo_fixture(tmp_path: Path) -> tuple[Path, Path]:
     return catalog, folder
 
 
-def test_verified_demo_locales_and_hub(tmp_path: Path) -> None:
-    catalog, folder = _demo_fixture(tmp_path)
-    out = tmp_path / "prepared"
+def _write_site_metadata(tmp_path: Path) -> None:
     meta = tmp_path / "content-meta"
     (meta / "videos").mkdir(parents=True)
     (meta / "videos" / "catalog.yaml").write_text("videos: []\n", encoding="utf-8")
     for name in ("entities", "profiles", "topics", "routes"):
         (meta / f"{name}.yaml").write_text("{}", encoding="utf-8")
-    summary = mod.prepare_site_content(repo_root=tmp_path, deep_dive_catalog=catalog, out_dir=out, demos_dir=folder.parent)
+
+
+def test_verified_demo_locales_and_hub(tmp_path: Path) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    _write_site_metadata(tmp_path)
+    out = tmp_path / "prepared"
+    summary = mod.prepare_site_content(
+        repo_root=tmp_path, deep_dive_catalog=catalog, out_dir=out, demos_dir=folder.parent, strict_demos=True,
+    )
     assert summary["deep_dives"]["with_interactive_demo_count"] == 1
     assert summary["demos"] == {"total_demos": 1, "total_categories": 1}
     articles = json.loads((out / "deep_dive_pages.json").read_text(encoding="utf-8"))
@@ -860,6 +928,8 @@ def test_verified_demo_locales_and_hub(tmp_path: Path) -> None:
     hub = json.loads((out / "demos_pages.json").read_text(encoding="utf-8"))
     assert hub["categories"] == [{"topic_id": "inference", "name": "推理优化", "name_en": "Inference", "count": 1}]
     assert hub["demos"][0]["article_url"] == "/zh/deep-dives/routing/"
+    assert hub["demos"][0]["scenarios"][0]["summary"] == zh["scenarios"][0]["summary"] == "激活全部专家。"
+    assert hub["demos"][0]["scenarios_en"][0]["summary"] == en["scenarios"][0]["summary"] == "Activate all experts."
     assert hub["json_ld"]["@type"] == "CollectionPage"
     listing = hub["json_ld"]["mainEntity"]
     assert listing["@type"] == "ItemList" and listing["numberOfItems"] == 1
@@ -877,12 +947,68 @@ def test_verified_demo_locales_and_hub(tmp_path: Path) -> None:
 def test_missing_demo_assets_suppress_all_links(tmp_path: Path, missing: str) -> None:
     catalog, folder = _demo_fixture(tmp_path)
     (folder / missing).unlink()
-    articles = mod.prepare_deep_dive_pages(repo_root=tmp_path, catalog_path=catalog, git_map={}, demos_dir=folder.parent)
+    options = dict(repo_root=tmp_path, catalog_path=catalog, git_map={}, demos_dir=folder.parent)
+    articles = mod.prepare_deep_dive_pages(**options, strict_demos=False)
     assert all("interactive_demo" not in articles[key][0] for key in ("zh_articles", "en_articles"))
     assert articles["stats"]["with_interactive_demo_count"] == 0
     hub = mod.prepare_interactive_demos_bundle(articles["zh_articles"], articles["en_articles"])
     assert hub == mod.prepare_interactive_demos_bundle([], [])
     assert hub["json_ld"]["mainEntity"]["itemListElement"] == []
+    with pytest.raises(ValueError, match=missing):
+        mod.prepare_deep_dive_pages(**options, strict_demos=True)
+
+
+@pytest.mark.parametrize(("name", "damaged"), [
+    ("index.html", b""),
+    ("index.html", b"not html"),
+    ("index.html", b"<main>\xff</main>"),
+    ("index.html", b"<!-- <main>demo</main> -->"),
+    ("index.html", b"<main>demo</main><script>start("),
+    ("index.html", b"<main><canvas></main>"),
+    ("poster.webp", b""),
+    ("poster.webp", b"RIFFdemoWEBP"),
+    ("demo-meta.json", b""),
+    ("demo-meta.json", b"{"),
+    ("demo-meta.json", b'{"scenarios": {}}'),
+])
+def test_strict_demos_rejects_damaged_assets(tmp_path: Path, name: str, damaged: bytes) -> None:
+    _, folder = _demo_fixture(tmp_path)
+    (folder / name).write_bytes(damaged)
+    with pytest.raises(ValueError):
+        mod._resolve_verified_interactive_demo("/demos/router-lab/", demos_dir=folder.parent, strict_demos=True)
+
+
+def test_strict_demos_cli_is_opt_in(tmp_path: Path) -> None:
+    catalog, folder = _demo_fixture(tmp_path)
+    _write_site_metadata(tmp_path)
+    (folder / "poster.webp").unlink()
+    args = ["--repo-root", str(tmp_path), "--deep-dive-catalog", str(catalog), "--demos-dir", str(folder.parent)]
+    assert mod.main(args) == 0
+    with pytest.raises(ValueError, match="poster.webp"):
+        mod.main([*args, "--strict-demos"])
+
+
+@pytest.mark.parametrize(("base", "expected"), [("/", "/"), ("docs/compass", "/docs/compass/")])
+def test_ai_txt_uses_canonical_site_urls(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, base: str, expected: str) -> None:
+    _write_site_metadata(tmp_path)
+    ai_txt = tmp_path / "site" / "public" / ".well-known" / "ai.txt"
+    monkeypatch.delenv("SITE_ORIGIN", raising=False)
+    monkeypatch.delenv("SITE_BASE", raising=False)
+    mod.prepare_site_content(repo_root=tmp_path)
+    default = ai_txt.read_text(encoding="utf-8")
+    host = "https://tingaicompass.github.io/"
+    assert f"Canonical-URL: {host}AI-Compass/\n" in default
+    assert f"Host-Root-URL: {host}\n" in default
+
+    monkeypatch.setenv("SITE_ORIGIN", "https://example.org/")
+    monkeypatch.setenv("SITE_BASE", base)
+    mod.prepare_site_content(repo_root=tmp_path, strict_demos=True)
+    custom = ai_txt.read_text(encoding="utf-8")
+    assert host not in custom
+    root = f"https://example.org{expected}"
+    assert f"Interactive-Demos: {root}demos/\n" in custom
+    assert f"Summary-JSON: {root}ai/summary.json\n" in custom
+    assert custom == default.replace(f"{host}AI-Compass/", root).replace(host, "https://example.org/")
 
 
 @pytest.mark.parametrize("url", ["/demos/../private/", "//demos/foo", "/demos/a%2fb", "https://example.org/demos/foo/", "/demos/a/?ref=x"])
@@ -937,3 +1063,375 @@ def test_demo_rejects_escaped_metadata_and_private_url(tmp_path: Path) -> None:
     (folder / "demo-meta.json").write_text(r'{"note":"\u002fUsers\u002fexample\u002fnotes"}', encoding="utf-8")
     with pytest.raises(ValueError, match="privacy_guard"):
         mod._resolve_verified_interactive_demo("/demos/router-lab/", demos_dir=folder.parent)
+
+
+def test_video_companion_source_kind_pin_links_dedup_and_admin_url_blocking(tmp_path: Path) -> None:
+    """Verify source_kind, pin_on_root, dict/list link dedup, admin URL blocking, cover path & --payload-file."""
+    import yaml  # noqa: E402
+    import register_video_companion as reg  # noqa: E402
+
+    covers_dir = tmp_path / "site" / "public" / "video-covers"
+    covers_dir.mkdir(parents=True)
+    (covers_dir / "w53-loop-clip.webp").write_bytes(b"RIFFdemoWEBPcover")
+
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text("schema_version: '1.0'\nupdated_at: '2026-12-30'\nvideos: []\n", encoding="utf-8")
+
+    # Build creator/admin URLs dynamically so test source itself stays privacy_guard-clean
+    blocked_zh = {
+        "creator_dy": "https://" + "creator." + "douyin.com" + "/creator-micro/content/manage",
+        "mp_tt": "https://" + "mp." + "toutiao.com" + "/profile_v4/xigua/upload-video",
+        "channels": "https://" + "channels." + "weixin.qq.com" + "/platform/post/list",
+        "creator_xhs": "https://" + "creator." + "xiaohongshu.com" + "/publish/publish",
+        "cp_ks": "https://" + "cp." + "kuaishou.com" + "/article/publish/video",
+        "mp_dayu": "https://" + "mp." + "dayu.com" + "/dashboard/index",
+        "om_qq": "https://" + "om." + "qq.com" + "/main",
+        "zhihu_creator": "https://www." + "zhihu.com" + "/creator/manage/creation/all",
+        "bjh_builder": "https://" + "baijiahao." + "baidu.com/builder/rc/home",
+        "weibo_profile": "https://" + "weibo.com" + "/u/6225151558",
+        "member_bili": "https://" + "member." + "bilibili.com" + "/platform/home",
+        "mp_wx": "https://" + "mp." + "weixin.qq.com" + "/cgi-bin/home",
+        "mp_sohu": "https://" + "mp." + "sohu.com" + "/mpfe/v4/home",
+        "mp_163": "https://" + "mp." + "163.com" + "/subscribe_v4/index.html",
+    }
+    blocked_en_yt = "https://" + "studio." + "youtube.com" + "/video/A3NKZHA0vuo/edit"
+
+    payload_file = tmp_path / "payload.json"
+    payload_file.write_text(
+        json.dumps(
+            {
+                "slug": "w53-loop-clip",
+                "source_kind": "clipper",
+                "pin_on_root": True,
+                "published_at": "2026-12-30T10:00:00Z",
+                "duration_sec": {"16:9": 133.94, "9:16": 79.51},
+                "aspect_ratio": "16:9",
+                "thumbnail_url": "/AI-Compass/video-covers/w53-loop-clip.webp",
+                "tags": ["Loop Transformer", "GLM-5.4"],
+                "zh": {
+                    "title": "W53 循环架构高光切片",
+                    "summary": "拆解双轮循环与稀疏注意力核心机制。",
+                    "links": {
+                        "bilibili": "https://www.bilibili.com/video/BV1oPSxzuENV/?utm_source=noise",
+                        "douyin": "https://www.douyin.com/video/7722109062611012900",
+                        "kuaishou": "https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm",
+                        "sohu": "https://www.sohu.com/a/888888888_123456",
+                        "weibo": "https://weibo.com/6225151558/P1a2b3c4d",
+                        "zhihu": "https://www.zhihu.com/zvideo/19999999999",
+                        "xiaohongshu": "https://www.xiaohongshu.com/explore/6767676767?xsec_token=bad",
+                        **blocked_zh,
+                    },
+                },
+                "en": {
+                    "title": "W53 Loop Transformer Highlight Clip",
+                    "summary": "Walkthrough of looped layers and sparse attention trade-offs.",
+                    "links": {
+                        "youtube": "https://www.youtube.com/watch?v=A3NKZHA0vuo&utm_medium=social",
+                        "youtube_shorts": "https://youtube.com/shorts/zq9o_xTmTk4",
+                        "tiktok": "https://www.tiktok.com/@ai_compass_ai/video/7722706769180445965",
+                        "x": "https://x.com/tingtin78355811/status/2135986819464573057",
+                        "studio_bad": blocked_en_yt,
+                    },
+                },
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    rc = reg.main(
+        [
+            "--catalog",
+            str(catalog),
+            "--repo-root",
+            str(tmp_path),
+            "--payload-file",
+            str(payload_file),
+        ]
+    )
+    assert rc == 0
+
+    stored = yaml.safe_load(catalog.read_text(encoding="utf-8"))
+    entry = stored["companions"][0]
+    assert entry["source_kind"] == "clipper"
+    assert entry["pin_on_root"] is True
+    assert "featured_on_root" not in entry
+    assert entry["duration_sec"] == 134
+    assert entry["thumbnail_url"] == "https://tingaicompass.github.io/AI-Compass/video-covers/w53-loop-clip.webp"
+
+    zh_urls = [l["url"] for l in entry["zh"]["links"]]
+    assert len(zh_urls) == 7
+    assert "https://www.bilibili.com/video/BV1oPSxzuENV/" in zh_urls
+    assert "https://www.xiaohongshu.com/explore/6767676767" in zh_urls
+    for bad in blocked_zh.values():
+        assert bad not in zh_urls
+
+    en_urls = [l["url"] for l in entry["en"]["links"]]
+    assert len(en_urls) == 4
+    assert blocked_en_yt not in en_urls
+
+    # Re-registering duplicate URLs with trailing-slash differences must stay deduplicated and idempotent
+    res_dup = reg.register_video_companion(
+        {
+            "slug": "w53-loop-clip",
+            "zh": {
+                "title": "W53 循环架构高光切片",
+                "summary": "拆解双轮循环与稀疏注意力核心机制。",
+                "links": [
+                    {"platform": "Bilibili", "label": "B站", "url": "https://www.bilibili.com/video/BV1oPSxzuENV"},
+                    {"platform": "抖音", "label": "抖音", "url": "https://www.douyin.com/video/7722109062611012900/"},
+                ],
+            },
+        },
+        catalog_path=catalog,
+        repo_root=tmp_path,
+    )
+    assert res_dup["status"] == "unchanged"
+
+    bundle = mod.prepare_video_pages_from_catalog(repo_root=tmp_path, git_map={}, catalog_path=catalog)
+    zh_v = bundle["zh_videos"][0]
+    en_v = bundle["en_videos"][0]
+    assert zh_v["source_kind"] == "clipper"
+    assert zh_v["pin_on_root"] is True
+    assert zh_v["featured_on_root"] is False
+    assert zh_v["local_cover_path"] == "/video-covers/w53-loop-clip.webp"
+    assert zh_v["thumbnail_url"] == "https://tingaicompass.github.io/AI-Compass/video-covers/w53-loop-clip.webp"
+    assert en_v["source_kind"] == "clipper"
+    assert en_v["local_cover_path"] == "/video-covers/w53-loop-clip.webp"
+
+    # Raw YAML with non-watch/admin URLs (weibo /u/, zhihu /creator, mp.dayu, channels) must fail-closed
+    for bad_raw in (
+        blocked_zh["zhihu_creator"],
+        blocked_zh["weibo_profile"],
+        blocked_zh["mp_dayu"],
+        blocked_zh["channels"],
+    ):
+        bad_cat = tmp_path / "bad_admin.yaml"
+        bad_cat.write_text(
+            "schema_version: '1.0'\n"
+            "videos:\n"
+            "  - slug: bad-admin-check\n"
+            "    duration_sec: 60\n"
+            "    zh:\n"
+            "      title: 测试\n"
+            "      summary: 摘要\n"
+            "      links:\n"
+            "        - platform: 测试\n"
+            "          label: 后台\n"
+            f"          url: {bad_raw}\n",
+            encoding="utf-8",
+        )
+        with pytest.raises(ValueError, match="forbidden private/admin URL"):
+            mod.prepare_video_pages_from_catalog(repo_root=tmp_path, git_map={}, catalog_path=bad_cat)
+
+
+def test_video_companion_preserves_rich_fields_and_sorts_published_at_desc(tmp_path: Path) -> None:
+    """Verify rich field preservation on upsert and strict published_at descending sort with slug tie-break."""
+    import yaml  # noqa: E402
+    import register_video_companion as reg  # noqa: E402
+
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text("schema_version: '1.0'\nupdated_at: '2026-12-30'\nvideos: []\n", encoding="utf-8")
+
+    long_summary = "这是一段经过人工精编的完整长摘要，包含核心指标、架构对比与生产级边界结论，不应被后续短摘要覆盖。"
+    rich_chapters = [
+        {
+            "timestamp": "00:00",
+            "start_sec": 0,
+            "end_sec": 45,
+            "title": "问题定义与实测基线",
+            "summary": "复现核心瓶颈并核验一手数据。",
+        },
+        {
+            "timestamp": "00:45",
+            "start_sec": 45,
+            "end_sec": 120,
+            "title": "源码拆解与工程防线",
+            "summary": "逐行梳理关键模块与落地清单。",
+        },
+    ]
+
+    reg.register_video_companion(
+        {
+            "slug": "rich-studio-ep",
+            "source_kind": "studio",
+            "published_at": "2026-12-28",
+            "duration_sec": 120,
+            "related_projects": ["Ling-Harness", "pi"],
+            "deep_dive_slug": "ling-harness",
+            "zh": {
+                "title": "Ling-Harness 源码拆解",
+                "summary": long_summary,
+                "bvid": "BV1oPSxzuENV",
+                "links": [
+                    {
+                        "platform": "Bilibili",
+                        "label": "在 B 站观看 1080P 完整版",
+                        "url": "https://www.bilibili.com/video/BV1oPSxzuENV/",
+                    }
+                ],
+                "chapters": rich_chapters,
+            },
+        },
+        catalog_path=catalog,
+        repo_root=tmp_path,
+    )
+
+    # Update with shorter summary, empty chapters, empty related_projects, no deep_dive_slug, plus new link
+    res_update = reg.register_video_companion(
+        {
+            "slug": "rich-studio-ep",
+            "related_projects": [],
+            "zh": {
+                "title": "Ling-Harness 源码拆解",
+                "summary": "短摘要。",
+                "chapters": [],
+                "links": {
+                    "bilibili": "https://www.bilibili.com/video/BV1oPSxzuENV/",
+                    "kuaishou": "https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm",
+                },
+            },
+        },
+        catalog_path=catalog,
+        repo_root=tmp_path,
+    )
+    assert res_update["status"] == "updated"
+
+    stored = yaml.safe_load(catalog.read_text(encoding="utf-8"))
+    ep = stored["companions"][0]
+    assert ep["zh"]["summary"] == long_summary
+    assert ep["zh"]["chapters"] == rich_chapters
+    assert ep["related_projects"] == ["Ling-Harness", "pi"]
+    assert ep["deep_dive_slug"] == "ling-harness"
+    assert ep["zh"]["links"][0]["label"] == "在 B 站观看 1080P 完整版"
+    assert len(ep["zh"]["links"]) == 2
+
+    # Add three more entries across different and identical published_at dates to verify sort order
+    for slug, pub, kind in (
+        ("oldest-video", "2026-12-20T08:00:00Z", "remixer"),
+        ("newest-video", "2026-12-30T12:00:00Z", "studio"),
+        ("alpha-same-day", "2026-12-28", "clipper"),
+    ):
+        reg.register_video_companion(
+            {
+                "slug": slug,
+                "source_kind": kind,
+                "published_at": pub,
+                "duration_sec": 60,
+                "zh": {
+                    "title": f"标题 {slug}",
+                    "summary": f"摘要 {slug}",
+                    "bvid": "BV1qnSszzEqG",
+                },
+            },
+            catalog_path=catalog,
+            repo_root=tmp_path,
+        )
+
+    bundle = mod.prepare_video_pages_from_catalog(repo_root=tmp_path, git_map={}, catalog_path=catalog)
+    assert [v["slug"] for v in bundle["zh_videos"]] == [
+        "newest-video",
+        "rich-studio-ep",
+        "alpha-same-day",
+        "oldest-video",
+    ]
+    # Without local cover or youtube_id, thumbnail_url falls back to canonical HTTPS OG image
+    newest = bundle["zh_videos"][0]
+    assert newest["local_cover_path"] == ""
+    assert newest["thumbnail_url"] == "https://tingaicompass.github.io/assets/og-cover.jpg"
+
+
+def test_video_single_sided_zh_and_en_cjk_blocking(tmp_path: Path) -> None:
+    """Verify single-sided ZH works cleanly and dirty CJK EN is blocked without breaking ZH registration or build."""
+    import yaml  # noqa: E402
+    import register_video_companion as reg  # noqa: E402
+
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text("schema_version: '1.0'\nupdated_at: '2026-12-30'\nvideos: []\n", encoding="utf-8")
+
+    # 1. Payload with clean ZH + dirty CJK EN -> drops EN, registers clean single-sided ZH
+    res = reg.register_video_companion(
+        {
+            "slug": "zh-clean-en-cjk",
+            "source_kind": "remixer",
+            "published_at": "2026-12-29",
+            "duration_sec": 88,
+            "zh": {
+                "title": "热点复刻中文单端视频",
+                "summary": "国内平台已发布，英文端未完成翻译不应写入脏英文页。",
+                "bvid": "BV1oPSxzuENV",
+            },
+            "en": {
+                "title": "Dirty English Title 含中文泄漏",
+                "summary": "Should be rejected cleanly.",
+                "youtube_id": "A3NKZHA0vuo",
+            },
+        },
+        catalog_path=catalog,
+        repo_root=tmp_path,
+    )
+    assert res["status"] == "registered"
+    assert res["locales"] == ["zh"]
+    assert res["has_bilingual_twin"] is False
+    assert res["dropped_en_reason"] == "en_contains_cjk"
+
+    stored = yaml.safe_load(catalog.read_text(encoding="utf-8"))
+    assert "en" not in stored["companions"][0]
+
+    # 2. EN-only payload with CJK must raise ValueError and leave catalog untouched
+    before_bytes = catalog.read_bytes()
+    with pytest.raises(ValueError, match="Chinese text leakage"):
+        reg.register_video_companion(
+            {
+                "slug": "en-only-dirty",
+                "locale": "en",
+                "title": "Broken EN 标题",
+                "summary": "Has Chinese characters.",
+                "duration_sec": 60,
+                "youtube_id": "A3NKZHA0vuo",
+            },
+            catalog_path=catalog,
+            repo_root=tmp_path,
+        )
+    assert catalog.read_bytes() == before_bytes
+
+    # 3. Direct YAML in `videos:` with single-sided ZH & dirty-EN bilingual entry stays build-safe
+    raw_cat = tmp_path / "raw_catalog.yaml"
+    raw_cat.write_text(
+        "schema_version: '1.0'\n"
+        "videos:\n"
+        "  - slug: zh-only-in-videos\n"
+        "    published_at: '2026-12-30'\n"
+        "    duration_sec: 90\n"
+        "    zh:\n"
+        "      title: 仅中文视频条目\n"
+        "      summary: 即使写在 videos 段也能安全生成中文页。\n"
+        "      links:\n"
+        "        - platform: 抖音\n"
+        "          label: 在抖音观看\n"
+        "          url: https://www.douyin.com/video/7722109062611012900\n"
+        "  - slug: zh-ok-en-dirty-raw\n"
+        "    published_at: '2026-12-29'\n"
+        "    duration_sec: 100\n"
+        "    zh:\n"
+        "      title: 正常中文页\n"
+        "      summary: 英文侧存在中文泄漏时仅跳过英文页，不阻塞主站构建。\n"
+        "      embed:\n"
+        "        platform: bilibili\n"
+        "        bvid: BV1oPSxzuENV\n"
+        "    en:\n"
+        "      title: English With 中文 Leak\n"
+        "      summary: Should be skipped.\n"
+        "      embed:\n"
+        "        platform: youtube\n"
+        "        youtube_id: A3NKZHA0vuo\n",
+        encoding="utf-8",
+    )
+    bundle = mod.prepare_video_pages_from_catalog(repo_root=tmp_path, git_map={}, catalog_path=raw_cat)
+    assert [v["slug"] for v in bundle["zh_videos"]] == ["zh-only-in-videos", "zh-ok-en-dirty-raw"]
+    assert bundle["en_videos"] == []
+    assert all(v["has_bilingual_twin"] is False for v in bundle["zh_videos"])
+    assert bundle["zh_videos"][0]["source_kind"] == "studio"
+    assert bundle["zh_videos"][0]["schema_type"] == "TechArticle"
+    assert bundle["zh_videos"][1]["schema_type"] == "VideoObject"
+    assert bundle["zh_videos"][1]["thumbnail_url"].startswith("https://")

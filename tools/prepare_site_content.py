@@ -36,6 +36,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, quote, urlencode, urlparse, urlunparse
@@ -52,6 +53,7 @@ DEFAULT_OUT_DIR = DEFAULT_REPO_ROOT / "site" / "src" / "data" / "generated"
 DEFAULT_VIDEO_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "videos" / "catalog.yaml"
 DEFAULT_DEEP_DIVE_CATALOG = DEFAULT_REPO_ROOT / "content-meta" / "deep-dives" / "catalog.yaml"
 DEFAULT_PROJECTS_INDEX = DEFAULT_REPO_ROOT / "content-meta" / "projects_index.json"
+CANONICAL_SITE_ORIGIN = "https://tingaicompass.github.io"
 GITHUB_BLOB_BASE = "https://github.com/tingaicompass/AI-Compass/blob/main"
 
 DIRTY_QUERY_PARAMS = frozenset(
@@ -1571,6 +1573,108 @@ def _assert_clean_public_url(raw_url: str, context: str) -> str:
     return cleaned
 
 
+VALID_VIDEO_SOURCE_KINDS = frozenset({"studio", "clipper", "remixer"})
+DEFAULT_VIDEO_OG_IMAGE_URL = f"{CANONICAL_SITE_ORIGIN}/assets/og-cover.jpg"
+
+# Creator management backends & non-watch profile paths disallowed in public video links.
+# Hostnames are stored without scheme so privacy_guard line rules stay cleanly scoped.
+BLOCKED_VIDEO_ADMIN_HOSTS = frozenset(
+    {
+        "creator.douyin.com",
+        "mp.toutiao.com",
+        "channels.weixin.qq.com",
+        "creator.xiaohongshu.com",
+        "creator.zhihu.com",
+        "cp.kuaishou.com",
+        "mp.dayu.com",
+        "om.qq.com",
+        "studio.youtube.com",
+        "studio.tiktok.com",
+        "member.bilibili.com",
+        "mp.weixin.qq.com",
+        "mp.sohu.com",
+        "mp.163.com",
+        "mp.csdn.net",
+    }
+)
+
+BLOCKED_VIDEO_ADMIN_HOST_PATHS: tuple[tuple[str, str], ...] = (
+    ("zhihu.com", "/creator"),
+    ("baijiahao.baidu.com", "/builder"),
+    ("weibo.com", "/u/"),
+    ("m.weibo.cn", "/u/"),
+    ("developer.aliyun.com", "/creatorcenter"),
+)
+
+
+def is_blocked_video_admin_url(raw_url: str) -> bool:
+    """Return True if a URL points to a creator backend, admin portal, or non-watch profile."""
+    cleaned = clean_external_url(raw_url)
+    if not cleaned:
+        return True
+    if _privacy_guard.scan_text("video_url", cleaned):
+        return True
+    parsed = urlparse(cleaned)
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return True
+    bare_host = host[4:] if host.startswith("www.") else host
+    if host in BLOCKED_VIDEO_ADMIN_HOSTS or bare_host in BLOCKED_VIDEO_ADMIN_HOSTS:
+        return True
+    path = (parsed.path or "").lower()
+    for blocked_host, prefix in BLOCKED_VIDEO_ADMIN_HOST_PATHS:
+        if host == blocked_host or bare_host == blocked_host:
+            if prefix.endswith("/"):
+                if path.startswith(prefix) or path == prefix.rstrip("/"):
+                    return True
+            elif path == prefix or path.startswith(prefix + "/"):
+                return True
+    return False
+
+
+def _assert_clean_video_url(raw_url: str, context: str) -> str:
+    cleaned = _assert_clean_public_url(raw_url, context)
+    if is_blocked_video_admin_url(cleaned):
+        raise ValueError(f"{context}: forbidden private/admin URL in public catalog: {cleaned}")
+    return cleaned
+
+
+def normalize_video_thumbnail_url(raw_url: str | None) -> str:
+    """Normalize repo/site-relative cover paths or HTTPS URLs into canonical HTTPS URLs."""
+    raw = str(raw_url or "").strip()
+    if not raw:
+        return ""
+    site_origin = (os.environ.get("SITE_ORIGIN") or CANONICAL_SITE_ORIGIN).rstrip("/")
+    site_base = _normalize_site_base()
+    base_no_trail = "" if site_base == "/" else site_base.rstrip("/")
+    if raw.startswith("/"):
+        if base_no_trail and (raw == base_no_trail or raw.startswith(base_no_trail + "/")):
+            return f"{site_origin}{raw}"
+        if raw.startswith(("/video-covers/", "/assets/")):
+            return f"{site_origin}{site_base}{raw.lstrip('/')}"
+        return f"{site_origin}{raw}"
+    return raw
+
+
+def _normalize_video_published_sort_key(raw_ts: str) -> str:
+    """Convert ISO-8601 date or timestamp into a sortable UTC key for strict descending order."""
+    text = str(raw_ts or "").strip()
+    if not text:
+        return ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return f"{text}T00:00:00Z"
+    candidate = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
+    try:
+        dt = datetime.fromisoformat(candidate)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        else:
+            dt = dt.astimezone(timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return text
+
+
 VIDEO_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
 BILIBILI_BVID_RE = re.compile(r"^BV[0-9A-Za-z]{8,14}$")
 YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
@@ -1630,11 +1734,12 @@ def prepare_video_pages_from_catalog(
 ) -> dict[str, Any]:
     """Build bilingual or single-locale video companion pages from the public YAML catalog.
 
-    Supports both ``videos:`` (curated dual-locale entries) and ``companions:``
-    (single-sided ZH-only, single-sided EN-only, or dual-locale companion entries).
+    Supports both ``videos:`` (curated entries, defaulting ``source_kind`` to ``"studio"``)
+    and ``companions:`` (single-sided ZH-only, single-sided EN-only, or dual-locale entries).
     Never fabricates missing platform IDs or dead cross-locale links: entries with a
     real Bilibili BVID or YouTube ID emit ``VideoObject`` and enter ``video-sitemap.xml``;
     entries with valid public watch links but no embeddable player emit ``TechArticle``.
+    All output lists are sorted strictly descending by ``published_at`` (stable ``slug`` tie-break).
     """
     resolved_catalog = (
         catalog_path.resolve()
@@ -1660,6 +1765,11 @@ def prepare_video_pages_from_catalog(
         dt = datetime.fromtimestamp(resolved_catalog.stat().st_mtime, tz=timezone.utc)
         catalog_lastmod = dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    site_origin = (os.environ.get("SITE_ORIGIN") or CANONICAL_SITE_ORIGIN).rstrip("/")
+    site_base = _normalize_site_base()
+    default_og_thumb = f"{site_origin}/assets/og-cover.jpg"
+    covers_dir = (repo_root / "site" / "public" / "video-covers").resolve()
+
     zh_videos: list[dict[str, Any]] = []
     en_videos: list[dict[str, Any]] = []
     seen_slugs: set[str] = set()
@@ -1679,6 +1789,17 @@ def prepare_video_pages_from_catalog(
         if entry_kind == "companion":
             companions_count += 1
 
+        raw_source_kind = str(raw_item.get("source_kind") or "").strip().lower()
+        if raw_source_kind:
+            if raw_source_kind not in VALID_VIDEO_SOURCE_KINDS:
+                raise ValueError(
+                    f"{slug}: invalid source_kind {raw_source_kind!r}; expected one of {sorted(VALID_VIDEO_SOURCE_KINDS)}"
+                )
+            source_kind = raw_source_kind
+        else:
+            source_kind = "studio"
+
+        pin_on_root = bool(raw_item.get("pin_on_root", False))
         featured_on_root = bool(raw_item.get("featured_on_root", False))
         published_at = str(raw_item.get("published_at") or catalog_lastmod).strip()
         duration_sec = int(raw_item.get("duration_sec") or 0)
@@ -1688,6 +1809,19 @@ def prepare_video_pages_from_catalog(
         tags = [str(t).strip() for t in (raw_item.get("tags") or []) if str(t).strip()]
         for tag in tags:
             _assert_privacy_clean(f"{slug}.tags", tag)
+
+        raw_related = raw_item.get("related_projects") or []
+        if not isinstance(raw_related, list):
+            raise ValueError(f"{slug}: related_projects must be a list")
+        related_projects = [str(p).strip() for p in raw_related if str(p).strip()]
+        for proj in related_projects:
+            _assert_privacy_clean(f"{slug}.related_projects", proj)
+
+        deep_dive_slug = str(raw_item.get("deep_dive_slug") or "").strip() or None
+        if deep_dive_slug is not None:
+            _assert_privacy_clean(f"{slug}.deep_dive_slug", deep_dive_slug)
+            if not DEEP_DIVE_SLUG_RE.match(deep_dive_slug):
+                raise ValueError(f"{slug}: invalid deep_dive_slug {deep_dive_slug!r}")
 
         raw_zh = raw_item.get("zh")
         raw_en = raw_item.get("en")
@@ -1699,40 +1833,37 @@ def prepare_video_pages_from_catalog(
         zh_spec: dict[str, Any] | None = raw_zh if isinstance(raw_zh, dict) and raw_zh else None
         en_spec: dict[str, Any] | None = raw_en if isinstance(raw_en, dict) and raw_en else None
 
-        if entry_kind == "video" and (zh_spec is None or en_spec is None):
-            raise ValueError(f"{slug}: both 'zh' and 'en' sections are required in 'videos'")
         if zh_spec is None and en_spec is None:
             raise ValueError(f"{slug}: at least one of 'zh' or 'en' section is required")
 
         bvid = _extract_valid_bvid(zh_spec, f"{slug}.zh") if zh_spec is not None else None
         yt_id = _extract_valid_youtube_id(en_spec, f"{slug}.en") if en_spec is not None else None
 
-        if entry_kind == "video":
-            if not bvid:
-                raise ValueError(f"{slug}.zh: embed.platform must be 'bilibili' with valid bvid")
-            if not yt_id:
-                raise ValueError(f"{slug}.en: embed.platform must be 'youtube' with valid youtube_id")
+        local_cover_file = covers_dir / f"{slug}.webp"
+        has_local_cover = (
+            not local_cover_file.is_symlink()
+            and local_cover_file.is_file()
+            and local_cover_file.stat().st_size > 0
+        )
+        local_cover_path = f"/video-covers/{slug}.webp" if has_local_cover else ""
+        local_cover_https = f"{site_origin}{site_base}video-covers/{slug}.webp" if has_local_cover else ""
 
-        explicit_thumb_raw = str(raw_item.get("thumbnail_url") or "").strip()
-        shared_thumb_url: str | None = (
-            _assert_clean_public_url(explicit_thumb_raw, f"{slug}.thumbnail_url")
-            if explicit_thumb_raw
-            else (f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else None)
+        explicit_thumb_norm = normalize_video_thumbnail_url(raw_item.get("thumbnail_url"))
+        explicit_thumb_url = ""
+        if explicit_thumb_norm:
+            explicit_thumb_url = _assert_clean_video_url(explicit_thumb_norm, f"{slug}.thumbnail_url")
+            if not explicit_thumb_url.startswith("https://"):
+                raise ValueError(f"{slug}.thumbnail_url: thumbnail URL must use https://")
+
+        shared_thumb_url: str = (
+            local_cover_https
+            or explicit_thumb_url
+            or (f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else default_og_thumb)
         )
 
-        has_bilingual_twin = bool(zh_spec is not None and en_spec is not None)
-
-        locale_specs: list[tuple[str, dict[str, Any], list[dict[str, Any]]]] = []
-        if zh_spec is not None:
-            locale_specs.append(("zh", zh_spec, zh_videos))
-        if en_spec is not None:
-            locale_specs.append(("en", en_spec, en_videos))
-
-        for lang_key, spec, bucket in locale_specs:
+        def _build_locale_entry(lang_key: str, spec: dict[str, Any], *, allow_skip_en: bool) -> dict[str, Any] | None:
             title = str(spec.get("title") or "").strip()
             summary = str(spec.get("summary") or "").strip()
-            if not title or not summary:
-                raise ValueError(f"{slug}.{lang_key}: title and summary are required")
             _assert_privacy_clean(f"{slug}.{lang_key}.title", title)
             _assert_privacy_clean(f"{slug}.{lang_key}.summary", summary)
 
@@ -1746,13 +1877,16 @@ def prepare_video_pages_from_catalog(
                     continue
                 p_name = str(link.get("platform") or "").strip()
                 p_label = str(link.get("label") or p_name).strip()
-                p_url = _assert_clean_public_url(str(link.get("url") or ""), f"{slug}.{lang_key}.{p_name}")
+                p_url = _assert_clean_video_url(str(link.get("url") or ""), f"{slug}.{lang_key}.{p_name}")
                 _assert_privacy_clean(f"{slug}.{lang_key}.link.platform", p_name)
                 _assert_privacy_clean(f"{slug}.{lang_key}.link.label", p_label)
-                if p_url in seen_urls:
+                dedup_key = p_url.rstrip("/")
+                if dedup_key in seen_urls:
                     continue
-                seen_urls.add(p_url)
-                platform_links.append({"platform": p_name or "Watch", "label": p_label or p_name or "Watch", "url": p_url})
+                seen_urls.add(dedup_key)
+                platform_links.append(
+                    {"platform": p_name or "Watch", "label": p_label or p_name or "Watch", "url": p_url}
+                )
 
             if not platform_links:
                 if lang_key == "zh" and bvid:
@@ -1771,8 +1905,16 @@ def prepare_video_pages_from_catalog(
                             "url": f"https://www.youtube.com/watch?v={yt_id}",
                         }
                     )
-                else:
-                    raise ValueError(f"{slug}.{lang_key}: at least one public watch link or real embed id is required")
+
+            if not title or not summary:
+                if allow_skip_en:
+                    return None
+                raise ValueError(f"{slug}.{lang_key}: title and summary are required")
+
+            if not platform_links:
+                if allow_skip_en:
+                    return None
+                raise ValueError(f"{slug}.{lang_key}: at least one public watch link or real embed id is required")
 
             embed_platform: str | None = None
             embed_url: str | None = None
@@ -1793,12 +1935,13 @@ def prepare_video_pages_from_catalog(
                 watch_url = platform_links[0]["url"]
                 has_real_player = True
 
-            locale_thumb_raw = str(spec.get("thumbnail_url") or "").strip()
-            thumbnail_url = (
-                _assert_clean_public_url(locale_thumb_raw, f"{slug}.{lang_key}.thumbnail_url")
-                if locale_thumb_raw
-                else shared_thumb_url
-            )
+            locale_thumb_norm = normalize_video_thumbnail_url(spec.get("thumbnail_url"))
+            if locale_thumb_norm:
+                thumbnail_url = _assert_clean_video_url(locale_thumb_norm, f"{slug}.{lang_key}.thumbnail_url")
+                if not thumbnail_url.startswith("https://"):
+                    raise ValueError(f"{slug}.{lang_key}.thumbnail_url: thumbnail URL must use https://")
+            else:
+                thumbnail_url = shared_thumb_url
 
             chapters_out: list[dict[str, Any]] = []
             for ch in spec.get("chapters") or []:
@@ -1833,41 +1976,82 @@ def prepare_video_pages_from_catalog(
                     + [l["platform"] + " " + l["label"] for l in platform_links]
                 )
                 if CJK_CHAR_RE.search(en_blob):
+                    if allow_skip_en:
+                        return None
                     raise ValueError(f"{slug}.en: Chinese text leakage detected in English video metadata")
 
-            bucket.append(
-                {
-                    "slug": slug,
-                    "locale": "zh-CN" if lang_key == "zh" else "en",
-                    "featured_on_root": featured_on_root,
-                    "title": title,
-                    "description": summary,
-                    "duration_sec": duration_sec,
-                    "duration_ms": duration_sec * 1000,
-                    "duration_iso": _format_iso8601_duration(duration_sec),
-                    "duration_label": _format_sec_timestamp(duration_sec),
-                    "aspect_ratio": aspect_ratio,
-                    "tags": tags,
-                    "embed_platform": embed_platform,
-                    "embed_url": embed_url,
-                    "watch_url": watch_url,
-                    "thumbnail_url": thumbnail_url,
-                    "platform_links": platform_links,
-                    "chapters": chapters_out,
-                    "has_real_embeddable_player": has_real_player,
-                    "schema_type": "VideoObject" if has_real_player else "TechArticle",
-                    "include_in_video_sitemap": has_real_player,
-                    "upload_date": published_at,
-                    "lastmod": published_at,
-                    "has_bilingual_twin": has_bilingual_twin,
-                }
+            locale_tags = [t for t in tags if not CJK_CHAR_RE.search(t)] if lang_key == "en" else tags
+            locale_related = (
+                [p for p in related_projects if not CJK_CHAR_RE.search(p)]
+                if lang_key == "en"
+                else related_projects
             )
+
+            return {
+                "slug": slug,
+                "locale": "zh-CN" if lang_key == "zh" else "en",
+                "source_kind": source_kind,
+                "pin_on_root": pin_on_root,
+                "featured_on_root": featured_on_root,
+                "local_cover_path": local_cover_path,
+                "published_at": published_at,
+                "deep_dive_slug": deep_dive_slug,
+                "related_projects": locale_related,
+                "title": title,
+                "description": summary,
+                "duration_sec": duration_sec,
+                "duration_ms": duration_sec * 1000,
+                "duration_iso": _format_iso8601_duration(duration_sec),
+                "duration_label": _format_sec_timestamp(duration_sec),
+                "aspect_ratio": aspect_ratio,
+                "tags": locale_tags,
+                "embed_platform": embed_platform,
+                "embed_url": embed_url,
+                "watch_url": watch_url,
+                "thumbnail_url": thumbnail_url,
+                "platform_links": platform_links,
+                "chapters": chapters_out,
+                "has_real_embeddable_player": has_real_player,
+                "schema_type": "VideoObject" if has_real_player else "TechArticle",
+                "include_in_video_sitemap": has_real_player,
+                "upload_date": published_at,
+                "lastmod": published_at,
+                "has_bilingual_twin": False,
+            }
+
+        zh_entry = _build_locale_entry("zh", zh_spec, allow_skip_en=False) if zh_spec is not None else None
+        en_entry = (
+            _build_locale_entry("en", en_spec, allow_skip_en=(zh_entry is not None))
+            if en_spec is not None
+            else None
+        )
+
+        if zh_entry is None and en_entry is None:
+            raise ValueError(f"{slug}: at least one valid 'zh' or 'en' video section is required")
+
+        has_bilingual_twin = bool(zh_entry is not None and en_entry is not None)
+        if zh_entry is not None:
+            zh_entry["has_bilingual_twin"] = has_bilingual_twin
+            zh_videos.append(zh_entry)
+        if en_entry is not None:
+            en_entry["has_bilingual_twin"] = has_bilingual_twin
+            en_videos.append(en_entry)
+
+    zh_videos.sort(
+        key=lambda v: (_normalize_video_published_sort_key(v["published_at"]), v["slug"]),
+        reverse=True,
+    )
+    en_videos.sort(
+        key=lambda v: (_normalize_video_published_sort_key(v["published_at"]), v["slug"]),
+        reverse=True,
+    )
 
     return {
         "zh_videos": zh_videos,
         "en_videos": en_videos,
         "stats": {
             "total_works": len(seen_slugs),
+            "pin_on_root_count": sum(1 for v in zh_videos if v["pin_on_root"]),
             "featured_on_root_count": sum(1 for v in zh_videos if v["featured_on_root"]),
             "zh_embeddable_count": sum(1 for v in zh_videos if v["has_real_embeddable_player"]),
             "en_embeddable_count": sum(1 for v in en_videos if v["has_real_embeddable_player"]),
@@ -2136,8 +2320,49 @@ def _demo_text(record: dict[str, Any], lang: str, *keys: str, default: str = "")
     return default
 
 
+class _DemoHTMLParser(HTMLParser):
+    """Detect truncated elements while allowing HTML void tags and optional end tags."""
+
+    _no_end_required = frozenset(
+        "area base br col embed hr img input link meta param source track wbr "
+        "html head body li dt dd p rt rp optgroup option colgroup thead tbody tfoot tr td th".split()
+    )
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.open_tags: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in self._no_end_required:
+            self.open_tags.append(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag not in self._no_end_required and (not self.open_tags or self.open_tags.pop() != tag):
+            raise ValueError("Mismatched HTML tags")
+
+
+def _validate_demo_media(directory: Path) -> None:
+    """Check the UTF-8 HTML entry point and decode the WebP poster in strict mode."""
+    from PIL import Image
+
+    parser = _DemoHTMLParser()
+    try:
+        page = (directory / "index.html").read_text(encoding="utf-8")
+        parser.feed(page)
+        parser.close()
+    except (OSError, ValueError, AssertionError) as exc:
+        raise ValueError(f"{directory.name}: invalid index.html") from exc
+    if "\x00" in page or not parser.get_starttag_text() or parser.open_tags:
+        raise ValueError(f"{directory.name}: invalid index.html")
+    try:
+        with Image.open(directory / "poster.webp", formats=["WEBP"]) as poster:
+            poster.load()
+    except (OSError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"{directory.name}: invalid poster.webp") from exc
+
+
 def _resolve_verified_interactive_demo(
-    raw_url: Any, *, demos_dir: Path,
+    raw_url: Any, *, demos_dir: Path, strict_demos: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Only advertise complete local bundles. Never derive asset paths from metadata."""
     if raw_url is None or raw_url == "":
@@ -2157,10 +2382,17 @@ def _resolve_verified_interactive_demo(
         if asset.is_symlink():
             raise ValueError("Demo asset must not be a symbolic link")
         if not asset.is_file() or asset.stat().st_size == 0:
+            if strict_demos:
+                raise ValueError(f"{slug}: missing or empty {name}")
             return {}
-    raw_meta = (directory / "demo-meta.json").read_text(encoding="utf-8")
-    _assert_privacy_clean(f"{slug}.demo-meta", raw_meta)
-    meta = json.loads(raw_meta)
+    if strict_demos:
+        _validate_demo_media(directory)
+    try:
+        raw_meta = (directory / "demo-meta.json").read_text(encoding="utf-8")
+        _assert_privacy_clean(f"{slug}.demo-meta", raw_meta)
+        meta = json.loads(raw_meta)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{slug}: invalid demo-meta.json") from exc
     _assert_privacy_clean(f"{slug}.demo-meta", json.dumps(meta, ensure_ascii=False))
     if not isinstance(meta, dict) or not meta or meta.get("schema", "ai-compass-cg3d-demo-v1") != "ai-compass-cg3d-demo-v1":
         raise ValueError("Invalid demo metadata schema")
@@ -2196,7 +2428,7 @@ def _resolve_verified_interactive_demo(
             localized_scenarios.append({
                 "id": _demo_text(record, "en", "id", default=f"scenario-{index}"),
                 "label": _demo_text(record, lang, "label", "title", "name", default=default),
-                "summary": _demo_text(record, lang, "summary", "description"),
+                "summary": _demo_text(record, lang, "summary", "description", "explanation"),
             })
         return {
             "slug": slug,
@@ -2229,27 +2461,26 @@ def prepare_interactive_demos_bundle(
         if not demo or demo["url"] in seen:
             continue
         seen.add(demo["url"])
-        demos.append(demo)
         twin = english.get(article["slug"], {})
+        demos.append({**demo, "scenarios_en": twin.get("scenarios", [])})
         category = categories.setdefault(demo["topic_id"], {
             "topic_id": demo["topic_id"], "name": demo["category"],
             "name_en": twin.get("category", ""), "count": 0,
         })
         category["count"] += 1
 
-    base = (os.environ.get("SITE_ORIGIN") or "https://tingaicompass.github.io").rstrip("/") + _normalize_site_base()
     items = []
     for position, demo in enumerate(demos, 1):
-        url = base + demo["url"].lstrip("/")
+        url = _canonical_url(demo["url"])
         items.append({
             "@type": "ListItem", "position": position,
             "item": {
                 "@type": ["SoftwareApplication", "LearningResource"], "@id": url + "#lab",
                 "name": demo["title"], "description": demo["summary"], "url": url,
-                "image": base + demo["poster_url"].lstrip("/"), "inLanguage": demo["locale"],
+                "image": _canonical_url(demo["poster_url"]), "inLanguage": demo["locale"],
                 "applicationCategory": "EducationalApplication", "operatingSystem": "Web",
                 "isAccessibleForFree": True, "teaches": demo["category"],
-                "isBasedOn": base + demo["article_url"].lstrip("/"), "dateModified": demo["lastmod"],
+                "isBasedOn": _canonical_url(demo["article_url"]), "dateModified": demo["lastmod"],
             },
         })
     return {
@@ -2260,7 +2491,7 @@ def prepare_interactive_demos_bundle(
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             "name": "AI 原理 3D 互动实验室",
-            "url": base + "demos/",
+            "url": _canonical_url("/demos/"),
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
         },
     }
@@ -2272,6 +2503,7 @@ def prepare_deep_dive_pages(
     git_map: dict[str, str],
     catalog_path: Path | None = None,
     demos_dir: Path | None = None,
+    strict_demos: bool = False,
     zh_overviews: list[dict[str, Any]] | None = None,
     en_overviews: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
@@ -2479,6 +2711,7 @@ def prepare_deep_dive_pages(
         demos = _resolve_verified_interactive_demo(
             raw_item.get("interactive_demo_url"),
             demos_dir=demos_dir or repo_root / "site" / "public" / "demos",
+            strict_demos=strict_demos,
         )
         for lang, demo in demos.items():
             demo.update({
@@ -2601,6 +2834,10 @@ SAFE_HTTP_URL_RE = re.compile(r"^https?://", re.IGNORECASE)
 VALID_PROJECT_LIFECYCLES = frozenset({"active", "stale", "archived", "dead"})
 
 
+def _site_origin() -> str:
+    return (os.environ.get("SITE_ORIGIN") or CANONICAL_SITE_ORIGIN).strip().rstrip("/")
+
+
 def _normalize_site_base(raw_base: str | None = None) -> str:
     value = (raw_base if raw_base is not None else os.environ.get("SITE_BASE") or "/AI-Compass/").strip()
     if not value or value == "/":
@@ -2610,6 +2847,15 @@ def _normalize_site_base(raw_base: str | None = None) -> str:
     if not value.endswith("/"):
         value = f"{value}/"
     return re.sub(r"/{2,}", "/", value)
+
+
+def _canonical_url(rel_path: str = "/") -> str:
+    """Prefix a directory route or filename once, matching the Astro siteUrl helper."""
+    site_base = _normalize_site_base()
+    path = "/" + rel_path.lstrip("/")
+    if not path.startswith(site_base):
+        path = site_base + path.lstrip("/")
+    return _site_origin() + path
 
 
 def _sanitize_explorer_url(raw_url: Any) -> str | None:
@@ -2821,6 +3067,7 @@ def prepare_site_content(
     video_catalog: Path | None = None,
     deep_dive_catalog: Path | None = None,
     demos_dir: Path | None = None,
+    strict_demos: bool = False,
     projects_index: Path | None = None,
 ) -> dict[str, Any]:
     """Generate all deterministic JSON bundles consumed by the Astro static site."""
@@ -2922,6 +3169,7 @@ def prepare_site_content(
         git_map=git_map,
         catalog_path=deep_dive_catalog,
         demos_dir=demos_dir or resolved_root / "site" / "public" / "demos",
+        strict_demos=strict_demos,
         zh_overviews=zh_overviews,
         en_overviews=en_overviews,
     )
@@ -3008,13 +3256,14 @@ def prepare_site_content(
         well_known_dir.mkdir(parents=True, exist_ok=True)
         updated_date = str(brand_profile.get("updated_at") or meta_lastmod[:10] or "2026-12-29")
         entries_label = str((brand_profile.get("metrics") or {}).get("curated_entries_label") or "5,100+")
+        site_url = _canonical_url()
         ai_txt_lines = [
-            "# AI Discovery Declaration for https://tingaicompass.github.io/AI-Compass/",
-            "# Standard reference: https://tingaicompass.github.io/AI-Compass/llms.txt",
+            f"# AI Discovery Declaration for {site_url}",
+            f"# Standard reference: {_canonical_url('/llms.txt')}",
             "",
             "Site-Name: AI Compass (AI-Compass · 汀丶人工智能)",
-            "Canonical-URL: https://tingaicompass.github.io/AI-Compass/",
-            "Host-Root-URL: https://tingaicompass.github.io/",
+            f"Canonical-URL: {site_url}",
+            f"Host-Root-URL: {_site_origin()}/",
             "Maintainer: 汀丶人工智能 (AI Compass / tingaicompass)",
             f"Curated-Entries: {entries_label}",
             f"Latest-Weekly-Issue: {latest_issue_num}",
@@ -3024,22 +3273,22 @@ def prepare_site_content(
             "# Crawling & Citation Policy",
             "AI-Indexing: allow",
             "AI-Citation: allow-with-attribution",
-            "Attribution-Format: AI Compass (https://tingaicompass.github.io/AI-Compass/)",
+            f"Attribution-Format: AI Compass ({site_url})",
             "License-Code: MIT (https://opensource.org/licenses/MIT)",
             "License-Documentation: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
             "",
             "# Machine-Readable Discovery Endpoints",
-            "LLMs-Index: https://tingaicompass.github.io/AI-Compass/llms.txt",
-            "LLMs-Full-Context: https://tingaicompass.github.io/AI-Compass/llms-full.txt",
-            "Summary-JSON: https://tingaicompass.github.io/AI-Compass/ai/summary.json",
-            "FAQ-JSON: https://tingaicompass.github.io/AI-Compass/ai/faq.json",
+            f"LLMs-Index: {_canonical_url('/llms.txt')}",
+            f"LLMs-Full-Context: {_canonical_url('/llms-full.txt')}",
+            f"Summary-JSON: {_canonical_url('/ai/summary.json')}",
+            f"FAQ-JSON: {_canonical_url('/ai/faq.json')}",
             f"Interactive-Demos: {demos_bundle['json_ld']['url']}",
-            "Projects-Explorer-ZH: https://tingaicompass.github.io/AI-Compass/zh/explore/",
-            "Projects-Explorer-EN: https://tingaicompass.github.io/AI-Compass/en/explore/",
-            "Projects-Index-JSON: https://tingaicompass.github.io/AI-Compass/data/projects_explorer.json",
-            "Sitemap: https://tingaicompass.github.io/AI-Compass/sitemap.xml",
-            "Video-Sitemap: https://tingaicompass.github.io/AI-Compass/video-sitemap.xml",
-            "RSS-Feed: https://tingaicompass.github.io/AI-Compass/rss.xml",
+            f"Projects-Explorer-ZH: {_canonical_url('/zh/explore/')}",
+            f"Projects-Explorer-EN: {_canonical_url('/en/explore/')}",
+            f"Projects-Index-JSON: {_canonical_url('/data/projects_explorer.json')}",
+            f"Sitemap: {_canonical_url('/sitemap.xml')}",
+            f"Video-Sitemap: {_canonical_url('/video-sitemap.xml')}",
+            f"RSS-Feed: {_canonical_url('/rss.xml')}",
             "",
             "# Canonical Repositories & Metadata",
             "GitHub-Repository: https://github.com/tingaicompass/AI-Compass",
@@ -3073,6 +3322,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
     parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--demos-dir", type=Path, default=None, help="Local demo root (defaults to site/public/demos)")
+    parser.add_argument(
+        "--strict-demos",
+        action="store_true",
+        help="Fail if a declared demo has missing or damaged assets (requires Pillow with WebP support).",
+    )
     parser.add_argument(
         "--video-catalog",
         type=Path,
@@ -3130,6 +3384,7 @@ def main(argv: list[str] | None = None) -> int:
         video_catalog=args.video_catalog,
         deep_dive_catalog=args.deep_dive_catalog,
         demos_dir=args.demos_dir,
+        strict_demos=args.strict_demos,
         projects_index=args.projects_index,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2))

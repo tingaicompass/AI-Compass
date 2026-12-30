@@ -42,7 +42,7 @@ jobs:
         run: |
           python tools/sync_readme_metadata.py --check
           python tools/privacy_guard.py --check
-          pytest tools/ -q --tb=short --maxfail=3
+          python -m pytest tools/ -q --tb=short --maxfail=3
 
       - name: Prepare Astro Site Content
         run: |
@@ -64,6 +64,7 @@ jobs:
       - name: Verify Static Site Artifacts & Output Hygiene
         run: |
           test -f site/dist/index.html
+          test -f site/dist/demos/index.html
           test -f site/dist/sitemap.xml
           test -f site/dist/video-sitemap.xml
           test -f site/dist/rss.xml

@@ -1192,6 +1192,65 @@ a.pill:hover {
   object-fit: cover;
 }
 
+.video-card-cover {
+  display: block;
+  inline-size: calc(100% + 2.8rem);
+  max-inline-size: none;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -1.3rem -1.4rem 0.65rem;
+  border-start-start-radius: calc(var(--radius-lg) - 1px);
+  border-start-end-radius: calc(var(--radius-lg) - 1px);
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.video-card-fallback {
+  inline-size: calc(100% + 2.8rem);
+  aspect-ratio: 16 / 9;
+  margin: -1.3rem -1.4rem 0.65rem;
+  padding: 1.15rem 1.35rem;
+  border-start-start-radius: calc(var(--radius-lg) - 1px);
+  border-start-end-radius: calc(var(--radius-lg) - 1px);
+  border-block-end: 1px solid var(--line);
+  background:
+    radial-gradient(420px 180px at 88% 12%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 68%),
+    radial-gradient(320px 160px at 14% 92%, color-mix(in oklab, var(--indigo) 14%, transparent), transparent 70%),
+    var(--stage-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.video-card-fallback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.video-card-fallback-ratio {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.video-card-fallback-tag {
+  font-size: 1.05rem;
+  font-weight: 820;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
 .card h2,
 .card h3 {
   margin: 0;
@@ -2171,7 +2230,7 @@ tbody tr:last-child th {
   .topbar { backdrop-filter: none; background: Canvas; border-block-end: 1px solid CanvasText; }
   .hero-scrim { display: none; }
   .hero-title .grad { background: none; color: CanvasText; }
-  .card, .hero, .hero-stage, .wa-hero, .wa-track, .prose-card, .live-pill, .btn, .nav-pill, .root-back-pill, .theme-toggle, .platform-btn, .discovery-nav a, .table-wrap, .tldr-card, .topic-filter-bar, .filter-pill, .topic-faq-item, .search-dialog {
+  .card, .hero, .hero-stage, .wa-hero, .wa-track, .prose-card, .live-pill, .btn, .nav-pill, .root-back-pill, .theme-toggle, .platform-btn, .discovery-nav a, .table-wrap, .tldr-card, .topic-filter-bar, .filter-pill, .topic-faq-item, .search-dialog, .video-card-fallback, .video-card-fallback-ratio {
     background: Canvas;
     color: CanvasText;
     border: 1px solid CanvasText;

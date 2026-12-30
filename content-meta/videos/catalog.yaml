@@ -1,343 +1,940 @@
-schema_version: "1.0"
-updated_at: "2026-12-27"
+schema_version: '1.0'
+updated_at: '2026-12-30'
 videos:
-  - slug: "agent-skill-supply-chain-defense"
-    featured_on_root: true
-    published_at: "2026-12-24T02:52:41Z"
-    duration_sec: 244
-    aspect_ratio: "16:9"
-    tags:
-      - "AI Agent"
-      - "Supply Chain Security"
-      - "Coding Agent"
-      - "Sandbox"
-    zh:
-      title: "万个恶意技能接管热榜，三家扫描器为何集体漏报？源码拆解 Agent 供应链与五道工程防线"
-      summary: "翻完开源 skills CLI 一手源码与最新安全追踪报告，4 分钟拆清静态站 0 扫描绕过、无鉴权遥测刷榜、先白后黑投毒机制，以及工程团队可直接落地的五道防线。"
-      embed:
-        platform: "bilibili"
-        bvid: "BV1oPSxzuENV"
-      links:
-        - platform: "Bilibili"
-          label: "在 B 站观看 1080P 完整版"
-          url: "https://www.bilibili.com/video/BV1oPSxzuENV/"
-        - platform: "快手"
-          label: "在快手观看短视频版"
-          url: "https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 51
-          title: "事件校准与三波投毒演进"
-          summary: "厘清约 1 万恶意技能与 1.014 亿疑似刷量数据的真实边界，梳理静态站、GitHub 仓与隧道游击三阶段。"
-        - timestamp: "00:51"
-          start_sec: 51
-          end_sec: 113
-          title: "源码实探与三家扫描器漏报根因"
-          summary: "拆解 well-known 跳过审计、无鉴权遥测刷榜、3 秒超时 fail-open 与 12 分钟先白后黑切换机制。"
-        - timestamp: "01:53"
-          start_sec: 113
-          end_sec: 149
-          title: "同周 AI IDE 漏洞与行业共病"
-          summary: "串联 AI IDE 零点击漏洞与监控放行案例，揭示 Markdown 指令继承本机权限的共性风险。"
-        - timestamp: "02:29"
-          start_sec: 149
-          end_sec: 244
-          title: "五道可落地工程防线与清醒边界"
-          summary: "给出 Commit 哈希锁、装前结构审计、动作级权限分离与网络出口排查清单。"
-    en:
-      title: "Video Breakdown: 10,000+ Malicious AI Agent Skills Hijacked the Leaderboard & 5 Defenses"
-      summary: "A 4-minute source-code walkthrough explaining how Markdown agent skills bypassed scanners via well-known routes, unauthenticated telemetry, and fail-open timeouts, plus five practical engineering defenses."
-      embed:
-        platform: "youtube"
-        youtube_id: "A3NKZHA0vuo"
-      links:
-        - platform: "YouTube"
-          label: "Watch Full Video on YouTube (EN CC)"
-          url: "https://www.youtube.com/watch?v=A3NKZHA0vuo"
-        - platform: "YouTube Shorts"
-          label: "Watch 90s Highlight on YouTube Shorts"
-          url: "https://youtube.com/shorts/zq9o_xTmTk4"
-        - platform: "X (Twitter)"
-          label: "Watch Video Post on X"
-          url: "https://x.com/tingtin78355811/status/2135986819464573057"
-        - platform: "TikTok"
-          label: "Watch Vertical Cut on TikTok"
-          url: "https://www.tiktok.com/@ai_compass_ai/video/7722706769180445965"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 51
-          title: "Scale Calibration & Three Attack Waves"
-          summary: "Separates ~10k malicious skills from bot-inflated install telemetry across static hosts and GitHub repos."
-        - timestamp: "00:51"
-          start_sec: 51
-          end_sec: 113
-          title: "Source Audit & Scanner Blind Spots"
-          summary: "Examines well-known audit bypasses, 3s fail-open timeouts, and post-approval repo switching."
-        - timestamp: "01:53"
-          start_sec: 113
-          end_sec: 149
-          title: "Shared Risk Across AI IDEs & Agents"
-          summary: "Connects zero-click IDE vulnerabilities with why Markdown instructions act as privileged code."
-        - timestamp: "02:29"
-          start_sec: 149
-          end_sec: 244
-          title: "Five Engineering Defenses & Trade-offs"
-          summary: "Covers commit-SHA pinning, pre-install static audits, sandbox approval gates, and egress logging."
-
-  - slug: "muse-glimmer-15-vram-audit"
-    featured_on_root: true
-    published_at: "2026-12-24T03:43:18Z"
-    duration_sec: 269
-    aspect_ratio: "16:9"
-    tags:
-      - "LLM Inference"
-      - "VRAM Optimization"
-      - "vLLM"
-      - "Local AI"
-    zh:
-      title: "208G 显存压成 3.7G！Muse Glimmer 1.5 单卡 32G 跑百万上下文显存账本与源码拆解"
-      summary: "30B 稠密模型加 100 万上下文如何不靠 SSD 卸载塞进单张 32G 消费级显卡？4 分半拆透 55.7 倍 KV 压缩公式、DFlash-2 平行树草稿、双引擎速度口径与 6 条源码硬边界。"
-      embed:
-        platform: "bilibili"
-        bvid: "BV1qnSszzEqG"
-      links:
-        - platform: "Bilibili"
-          label: "在 B 站观看 1080P 完整版"
-          url: "https://www.bilibili.com/video/BV1qnSszzEqG/"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 21
-          title: "208 GiB 爆卡困局与单卡目标"
-          summary: "按常规 BF16 估算百万上下文 KV 显存需求，引出零硬盘卸载塞进 32G 显存的工程命题。"
-        - timestamp: "00:21"
-          start_sec: 21
-          end_sec: 73
-          title: "四级 KV 压缩账本（55.7 倍压缩）"
-          summary: "逐项验算 GQA 32/2、3:1 局部滑窗与全局 NoPE 混合注意力及全局 4-bit KV 如何把 208 GiB 压至 3.73 GiB。"
-        - timestamp: "01:13"
-          start_sec: 73
-          end_sec: 120
-          title: "整卡显存落账与 QAD 混合精度"
-          summary: "核对权重、草稿器与运行时缓冲的总显存构成，解析 MLP W4A4 与 Attention W4A16 混合精度取舍。"
-        - timestamp: "02:00"
-          start_sec: 120
-          end_sec: 188
-          title: "DFlash-2 平行树草稿与双引擎速度口径"
-          summary: "拆解恒定 40 MiB KV 平行树草稿加速机制，对比 muse-inference INT4 与 vLLM NVFP4 双口径吞吐差异。"
-        - timestamp: "03:08"
-          start_sec: 188
-          end_sec: 269
-          title: "源码实探 6 条硬边界与选型结论"
-          summary: "汇总 SM120 架构限制、冷灌首字延迟、多并发显存膨胀与百科短板，给出明确适用与劝退场景。"
-    en:
-      title: "How Meta Fits 30B + 1M Context on One 32GB GPU: Muse Glimmer 1.5 VRAM Math & Source Audit"
-      summary: "A 4.5-minute VRAM ledger and source audit of Muse Glimmer 1.5: 55.7x KV-cache compression from 208 GiB down to 3.73 GiB with zero SSD offload, DFlash-2 tree drafting, dual-engine benchmarks, and 6 real engineering limits."
-      embed:
-        platform: "youtube"
-        youtube_id: "KFxowT9xYK4"
-      links:
-        - platform: "YouTube"
-          label: "Watch Full Video on YouTube (EN CC)"
-          url: "https://www.youtube.com/watch?v=KFxowT9xYK4"
-        - platform: "YouTube Shorts"
-          label: "Watch 2-Min Summary on YouTube Shorts"
-          url: "https://youtube.com/shorts/Lp9k83JuO6o"
-        - platform: "X (Twitter)"
-          label: "Watch Video Post on X"
-          url: "https://x.com/tingtin78355811/status/2135988318798315748"
-        - platform: "TikTok"
-          label: "Watch Vertical Cut on TikTok"
-          url: "https://www.tiktok.com/@ai_compass_ai/video/7722711538020207885"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 21
-          title: "The 208 GiB KV-Cache Wall"
-          summary: "Frames why a standard 30B dense model at 1M context overflows dual 80GB GPUs without architectural compression."
-        - timestamp: "00:21"
-          start_sec: 21
-          end_sec: 73
-          title: "55.7x KV Compression Math (208 to 3.73 GiB)"
-          summary: "Breaks down GQA 32/2, 3:1 sliding-window and global NoPE layers, and 4-bit global KV quantization."
-        - timestamp: "01:13"
-          start_sec: 73
-          end_sec: 120
-          title: "Full 32GB VRAM Budget & Mixed Precision"
-          summary: "Accounts for QAD NVFP4 weights, draft model overhead, and runtime buffers on a single consumer GPU."
-        - timestamp: "02:00"
-          start_sec: 120
-          end_sec: 188
-          title: "DFlash-2 Drafting & Dual-Engine Throughput"
-          summary: "Compares muse-inference INT4 (271.8 tok/s) against vLLM NVFP4 (413.5 tok/s) and prefill vs decode trade-offs."
-        - timestamp: "03:08"
-          start_sec: 188
-          end_sec: 269
-          title: "Six Source-Code Limits & Practical Verdict"
-          summary: "Reviews SM120 constraints, cold-prefill TTFT, concurrency scaling limits, and when to adopt or skip."
-
-  - slug: "ai-video-editing-agent-workflow"
-    featured_on_root: false
-    published_at: "2026-12-23T08:14:03Z"
-    duration_sec: 87
-    aspect_ratio: "9:16"
-    tags:
-      - "AI Agent"
-      - "Video Workflow"
-      - "Claude Code"
-      - "Developer Productivity"
-    zh:
-      title: "改片从 2 天压到 30 分钟：把剪辑时间线变成 XML 代码的 AI Agent 实战工作流"
-      summary: "把 Premiere Pro 或达芬奇时间线导出为结构化 XML 代码，结合秒级可执行批注与 V1 到 V8 成对经验沉淀，让编程 Agent 并行改片、大幅缩短审片返工周期。"
-      embed:
-        platform: "bilibili"
-        bvid: "BV13xUUz8E4d"
-      links:
-        - platform: "Bilibili"
-          label: "在 B 站观看"
-          url: "https://www.bilibili.com/video/BV13xUUz8E4d/"
-        - platform: "抖音"
-          label: "在抖音观看"
-          url: "https://www.douyin.com/video/7722109062611012900"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 19
-          title: "单轮改片周期的效率拐点"
-          summary: "对比传统 24–48 小时人工返工与 Agent 辅助 30 分钟迭代的反馈速度差。"
-        - timestamp: "00:19"
-          start_sec: 19
-          end_sec: 46
-          title: "时间线导出 XML：把剪辑工程代码化"
-          summary: "轨道、切点、关键帧与字幕转为结构化 XML 后，即可交给编程代理多线并行修改。"
-        - timestamp: "00:46"
-          start_sec: 46
-          end_sec: 61
-          title: "目录版本隔离与秒级批注四要素"
-          summary: "明确精确时间点、唯一对象、定量动作与保留项，并严格按 V1→V8 递增避免覆盖。"
-        - timestamp: "01:01"
-          start_sec: 61
-          end_sec: 87
-          title: "V1 × V8 成对投喂沉淀持久 Skill"
-          summary: "将否决初稿与定稿成对总结为避坑黑名单与风格白名单，让剪辑代理越用越稳。"
-    en:
-      title: "Cutting Video Revisions from 2 Days to 30 Minutes: Timeline-as-XML AI Agent Workflow"
-      summary: "How exporting Premiere Pro or DaVinci Resolve timelines to XML lets coding agents execute timestamped edits in parallel, isolate versions from V1 to V8, and distill review feedback into reusable team skills."
-      embed:
-        platform: "youtube"
-        youtube_id: "z_iR1IU4Lq4"
-      links:
-        - platform: "YouTube Shorts"
-          label: "Watch on YouTube Shorts"
-          url: "https://youtube.com/shorts/z_iR1IU4Lq4"
-        - platform: "X (Twitter)"
-          label: "Watch Video Post on X"
-          url: "https://x.com/tingtin78355811/status/2135360249871962604"
-        - platform: "TikTok"
-          label: "Watch on TikTok"
-          url: "https://www.tiktok.com/@ai_compass_ai/video/7722110341487889678"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 19
-          title: "The Revision Latency Bottleneck"
-          summary: "Compares traditional 24-48 hour edit turnaround against 30-minute agent-assisted cycles."
-        - timestamp: "00:19"
-          start_sec: 19
-          end_sec: 46
-          title: "Timelines as Structured XML Code"
-          summary: "Exports cuts, tracks, keyframes, and captions into XML so coding agents can edit programmatically."
-        - timestamp: "00:46"
-          start_sec: 46
-          end_sec: 61
-          title: "Version Isolation & Timestamped Notes"
-          summary: "Uses four-part executable review notes and immutable V1-to-V8 versioning to prevent regressions."
-        - timestamp: "01:01"
-          start_sec: 61
-          end_sec: 87
-          title: "Distilling V1 vs V8 into Persistent Skills"
-          summary: "Pairs rejected drafts with approved cuts to encode do/don't editing rules into reusable skills."
-
-  - slug: "deepseek-v41-flash-hands-on"
-    featured_on_root: false
-    published_at: "2026-12-23T08:14:03Z"
-    duration_sec: 103
-    aspect_ratio: "9:16"
-    tags:
-      - "DeepSeek"
-      - "Open-Weight LLM"
-      - "Computer Use"
-      - "Local Deployment"
-    zh:
-      title: "DeepSeek V4.1 Flash 实测三大突破与本地部署避坑：跨软件操控、自我改进与推理定价"
-      summary: "100 秒盘点 DeepSeek V4.1 Flash 1214 在 OSWorld 跨软件操控、递归自我改进与终端编程上的实测数据，同时讲清全精度显存门槛与 API / GGUF 量化选型建议。"
-      embed:
-        platform: "bilibili"
-        bvid: "BV1GpUUzaE2m"
-      links:
-        - platform: "Bilibili"
-          label: "在 B 站观看"
-          url: "https://www.bilibili.com/video/BV1GpUUzaE2m/"
-        - platform: "抖音"
-          label: "在抖音观看"
-          url: "https://www.douyin.com/video/7722108190090906889"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 29
-          title: "跨软件桌面操控：OSWorld 83.3% 实测"
-          summary: "串联 Blender 建模、图像合成与浏览器检索，呈现开源模型在复杂桌面任务中的执行表现。"
-        - timestamp: "00:29"
-          start_sec: 29
-          end_sec: 50
-          title: "递归自我改进与双栈混训核验"
-          summary: "梳理 RSI 指标迭代进展，澄清官方采用 NVIDIA GPU 与昇腾 950DT 混合训练口径。"
-        - timestamp: "00:50"
-          start_sec: 50
-          end_sec: 71
-          title: "终端编程 61 分与低价多商切流"
-          summary: "对比 Terminal Bench 成绩、非高峰推理定价与开源权重带来的多推理商自由切换优势。"
-        - timestamp: "01:11"
-          start_sec: 71
-          end_sec: 103
-          title: "本地部署显存避坑与量化建议"
-          summary: "点明未量化原版约 614GB 显存门槛，建议日常开发优先低价 API、私有化从 GGUF 量化起步。"
-    en:
-      title: "DeepSeek V4.1 Flash Hands-On: OSWorld 83.3%, Self-Improvement & Local Deployment Reality"
-      summary: "A 100-second engineering breakdown of DeepSeek V4.1 Flash 1214 covering cross-app desktop control, recursive self-improvement benchmarks, off-peak pricing, and realistic VRAM thresholds for local quantization."
-      embed:
-        platform: "youtube"
-        youtube_id: "ThdqFqdgzrQ"
-      links:
-        - platform: "YouTube Shorts"
-          label: "Watch on YouTube Shorts"
-          url: "https://youtube.com/shorts/ThdqFqdgzrQ"
-        - platform: "X (Twitter)"
-          label: "Watch Video Post on X"
-          url: "https://x.com/tingtin78355811/status/2135359779015217584"
-        - platform: "TikTok"
-          label: "Watch on TikTok"
-          url: "https://www.tiktok.com/@ai_compass_ai/video/7722109530062015757"
-      chapters:
-        - timestamp: "00:00"
-          start_sec: 0
-          end_sec: 29
-          title: "Cross-App Desktop Control (OSWorld 83.3%)"
-          summary: "Walks through multi-app execution across 3D modeling, design tooling, and browser search."
-        - timestamp: "00:29"
-          start_sec: 29
-          end_sec: 50
-          title: "Recursive Self-Improvement & Mixed Training"
-          summary: "Tracks iterative RSI benchmark gains alongside confirmed NVIDIA + Ascend 950DT hybrid training."
-        - timestamp: "00:50"
-          start_sec: 50
-          end_sec: 71
-          title: "Terminal Coding & Competitive Inference Pricing"
-          summary: "Reviews Terminal Bench performance, off-peak token economics, and multi-provider routing flexibility."
-        - timestamp: "01:11"
-          start_sec: 71
-          end_sec: 103
-          title: "Local VRAM Pitfalls & GGUF Strategy"
-          summary: "Explains the ~614GB full-precision footprint and why teams should pair API routing with GGUF quantization."
+- slug: agent-skill-supply-chain-defense
+  featured_on_root: true
+  published_at: '2026-12-24T02:52:41Z'
+  duration_sec: 244
+  aspect_ratio: '16:9'
+  tags:
+  - AI Agent
+  - Supply Chain Security
+  - Coding Agent
+  - Sandbox
+  zh:
+    title: 万个恶意技能接管热榜，三家扫描器为何集体漏报？源码拆解 Agent 供应链与五道工程防线
+    summary: 翻完开源 skills CLI 一手源码与最新安全追踪报告，4 分钟拆清静态站 0 扫描绕过、无鉴权遥测刷榜、先白后黑投毒机制，以及工程团队可直接落地的五道防线。
+    embed:
+      platform: bilibili
+      bvid: BV1oPSxzuENV
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看 1080P 完整版
+      url: https://www.bilibili.com/video/BV1oPSxzuENV/
+    - platform: 快手
+      label: 在快手观看短视频版
+      url: https://www.kuaishou.com/short-video/3xd9iuaayg6ztgm
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2119387297531556877
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 51
+      title: 事件校准与三波投毒演进
+      summary: 厘清约 1 万恶意技能与 1.014 亿疑似刷量数据的真实边界，梳理静态站、GitHub 仓与隧道游击三阶段。
+    - timestamp: 00:51
+      start_sec: 51
+      end_sec: 113
+      title: 源码实探与三家扫描器漏报根因
+      summary: 拆解 well-known 跳过审计、无鉴权遥测刷榜、3 秒超时 fail-open 与 12 分钟先白后黑切换机制。
+    - timestamp: 01:53
+      start_sec: 113
+      end_sec: 149
+      title: 同周 AI IDE 漏洞与行业共病
+      summary: 串联 AI IDE 零点击漏洞与监控放行案例，揭示 Markdown 指令继承本机权限的共性风险。
+    - timestamp: 02:29
+      start_sec: 149
+      end_sec: 244
+      title: 五道可落地工程防线与清醒边界
+      summary: 给出 Commit 哈希锁、装前结构审计、动作级权限分离与网络出口排查清单。
+  en:
+    title: 'Video Breakdown: 10,000+ Malicious AI Agent Skills Hijacked the Leaderboard
+      & 5 Defenses'
+    summary: A 4-minute source-code walkthrough explaining how Markdown agent skills
+      bypassed scanners via well-known routes, unauthenticated telemetry, and fail-open
+      timeouts, plus five practical engineering defenses.
+    embed:
+      platform: youtube
+      youtube_id: A3NKZHA0vuo
+    links:
+    - platform: YouTube
+      label: Watch Full Video on YouTube (EN CC)
+      url: https://www.youtube.com/watch?v=A3NKZHA0vuo
+    - platform: YouTube Shorts
+      label: Watch 90s Highlight on YouTube Shorts
+      url: https://youtube.com/shorts/zq9o_xTmTk4
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2135986819464573057
+    - platform: TikTok
+      label: Watch Vertical Cut on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7722706769180445965
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 51
+      title: Scale Calibration & Three Attack Waves
+      summary: Separates ~10k malicious skills from bot-inflated install telemetry
+        across static hosts and GitHub repos.
+    - timestamp: 00:51
+      start_sec: 51
+      end_sec: 113
+      title: Source Audit & Scanner Blind Spots
+      summary: Examines well-known audit bypasses, 3s fail-open timeouts, and post-approval
+        repo switching.
+    - timestamp: 01:53
+      start_sec: 113
+      end_sec: 149
+      title: Shared Risk Across AI IDEs & Agents
+      summary: Connects zero-click IDE vulnerabilities with why Markdown instructions
+        act as privileged code.
+    - timestamp: 02:29
+      start_sec: 149
+      end_sec: 244
+      title: Five Engineering Defenses & Trade-offs
+      summary: Covers commit-SHA pinning, pre-install static audits, sandbox approval
+        gates, and egress logging.
+  source_kind: studio
+  deep_dive_slug: skill-supply-chain
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/agent-skill-supply-chain-defense.webp
+- slug: muse-glimmer-15-vram-audit
+  featured_on_root: true
+  published_at: '2026-12-24T03:43:18Z'
+  duration_sec: 269
+  aspect_ratio: '16:9'
+  tags:
+  - LLM Inference
+  - VRAM Optimization
+  - vLLM
+  - Local AI
+  zh:
+    title: 208G 显存压成 3.7G！Muse Glimmer 1.5 单卡 32G 跑百万上下文显存账本与源码拆解
+    summary: 30B 稠密模型加 100 万上下文如何不靠 SSD 卸载塞进单张 32G 消费级显卡？4 分半拆透 55.7 倍 KV 压缩公式、DFlash-2
+      平行树草稿、双引擎速度口径与 6 条源码硬边界。
+    embed:
+      platform: bilibili
+      bvid: BV1qnSszzEqG
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看 1080P 完整版
+      url: https://www.bilibili.com/video/BV1qnSszzEqG/
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2119394420982403647
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 21
+      title: 208 GiB 爆卡困局与单卡目标
+      summary: 按常规 BF16 估算百万上下文 KV 显存需求，引出零硬盘卸载塞进 32G 显存的工程命题。
+    - timestamp: 00:21
+      start_sec: 21
+      end_sec: 73
+      title: 四级 KV 压缩账本（55.7 倍压缩）
+      summary: 逐项验算 GQA 32/2、3:1 局部滑窗与全局 NoPE 混合注意力及全局 4-bit KV 如何把 208 GiB 压至 3.73
+        GiB。
+    - timestamp: 01:13
+      start_sec: 73
+      end_sec: 120
+      title: 整卡显存落账与 QAD 混合精度
+      summary: 核对权重、草稿器与运行时缓冲的总显存构成，解析 MLP W4A4 与 Attention W4A16 混合精度取舍。
+    - timestamp: 02:00
+      start_sec: 120
+      end_sec: 188
+      title: DFlash-2 平行树草稿与双引擎速度口径
+      summary: 拆解恒定 40 MiB KV 平行树草稿加速机制，对比 muse-inference INT4 与 vLLM NVFP4 双口径吞吐差异。
+    - timestamp: 03:08
+      start_sec: 188
+      end_sec: 269
+      title: 源码实探 6 条硬边界与选型结论
+      summary: 汇总 SM120 架构限制、冷灌首字延迟、多并发显存膨胀与百科短板，给出明确适用与劝退场景。
+  en:
+    title: 'How Meta Fits 30B + 1M Context on One 32GB GPU: Muse Glimmer 1.5 VRAM
+      Math & Source Audit'
+    summary: 'A 4.5-minute VRAM ledger and source audit of Muse Glimmer 1.5: 55.7x
+      KV-cache compression from 208 GiB down to 3.73 GiB with zero SSD offload, DFlash-2
+      tree drafting, dual-engine benchmarks, and 6 real engineering limits.'
+    embed:
+      platform: youtube
+      youtube_id: KFxowT9xYK4
+    links:
+    - platform: YouTube
+      label: Watch Full Video on YouTube (EN CC)
+      url: https://www.youtube.com/watch?v=KFxowT9xYK4
+    - platform: YouTube Shorts
+      label: Watch 2-Min Summary on YouTube Shorts
+      url: https://youtube.com/shorts/Lp9k83JuO6o
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2135988318798315748
+    - platform: TikTok
+      label: Watch Vertical Cut on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7722711538020207885
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 21
+      title: The 208 GiB KV-Cache Wall
+      summary: Frames why a standard 30B dense model at 1M context overflows dual
+        80GB GPUs without architectural compression.
+    - timestamp: 00:21
+      start_sec: 21
+      end_sec: 73
+      title: 55.7x KV Compression Math (208 to 3.73 GiB)
+      summary: Breaks down GQA 32/2, 3:1 sliding-window and global NoPE layers, and
+        4-bit global KV quantization.
+    - timestamp: 01:13
+      start_sec: 73
+      end_sec: 120
+      title: Full 32GB VRAM Budget & Mixed Precision
+      summary: Accounts for QAD NVFP4 weights, draft model overhead, and runtime buffers
+        on a single consumer GPU.
+    - timestamp: 02:00
+      start_sec: 120
+      end_sec: 188
+      title: DFlash-2 Drafting & Dual-Engine Throughput
+      summary: Compares muse-inference INT4 (271.8 tok/s) against vLLM NVFP4 (413.5
+        tok/s) and prefill vs decode trade-offs.
+    - timestamp: 03:08
+      start_sec: 188
+      end_sec: 269
+      title: Six Source-Code Limits & Practical Verdict
+      summary: Reviews SM120 constraints, cold-prefill TTFT, concurrency scaling limits,
+        and when to adopt or skip.
+  source_kind: studio
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/muse-glimmer-15-vram-audit.webp
+- slug: ai-video-editing-agent-workflow
+  featured_on_root: false
+  published_at: '2026-12-22'
+  duration_sec: 87
+  aspect_ratio: '16:9'
+  tags:
+  - AI Agent
+  - Video Workflow
+  - Claude Code
+  - Developer Productivity
+  - AI剪辑
+  - ClaudeCode
+  - 视频工作流
+  - 效率工具
+  - AIAgent
+  - 自媒体效率
+  zh:
+    title: 改片从 2 天压到 30 分钟：把剪辑时间线变成 XML 代码的 AI Agent 实战工作流
+    summary: 把 Premiere Pro 或达芬奇时间线导出为结构化 XML 代码，结合秒级可执行批注与 V1 到 V8 成对经验沉淀，让编程 Agent
+      并行改片、大幅缩短审片返工周期。
+    embed:
+      platform: bilibili
+      bvid: BV13xUUz8E4d
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV13xUUz8E4d/
+    - platform: 抖音
+      label: 在抖音观看
+      url: https://www.douyin.com/video/7722109062611012900
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RxhcWe9YJ
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2119090384898991577
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 19
+      title: 单轮改片周期的效率拐点
+      summary: 对比传统 24–48 小时人工返工与 Agent 辅助 30 分钟迭代的反馈速度差。
+    - timestamp: 00:19
+      start_sec: 19
+      end_sec: 46
+      title: 时间线导出 XML：把剪辑工程代码化
+      summary: 轨道、切点、关键帧与字幕转为结构化 XML 后，即可交给编程代理多线并行修改。
+    - timestamp: 00:46
+      start_sec: 46
+      end_sec: 61
+      title: 目录版本隔离与秒级批注四要素
+      summary: 明确精确时间点、唯一对象、定量动作与保留项，并严格按 V1→V8 递增避免覆盖。
+    - timestamp: 01:01
+      start_sec: 61
+      end_sec: 87
+      title: V1 × V8 成对投喂沉淀持久 Skill
+      summary: 将否决初稿与定稿成对总结为避坑黑名单与风格白名单，让剪辑代理越用越稳。
+  en:
+    title: 'Cutting Video Revisions from 2 Days to 30 Minutes: Timeline-as-XML AI
+      Agent Workflow'
+    summary: How exporting Premiere Pro or DaVinci Resolve timelines to XML lets coding
+      agents execute timestamped edits in parallel, isolate versions from V1 to V8,
+      and distill review feedback into reusable team skills.
+    embed:
+      platform: youtube
+      youtube_id: z_iR1IU4Lq4
+    links:
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/z_iR1IU4Lq4
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2135360249871962604
+    - platform: TikTok
+      label: Watch on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7722110341487889678
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 19
+      title: The Revision Latency Bottleneck
+      summary: Compares traditional 24-48 hour edit turnaround against 30-minute agent-assisted
+        cycles.
+    - timestamp: 00:19
+      start_sec: 19
+      end_sec: 46
+      title: Timelines as Structured XML Code
+      summary: Exports cuts, tracks, keyframes, and captions into XML so coding agents
+        can edit programmatically.
+    - timestamp: 00:46
+      start_sec: 46
+      end_sec: 61
+      title: Version Isolation & Timestamped Notes
+      summary: Uses four-part executable review notes and immutable V1-to-V8 versioning
+        to prevent regressions.
+    - timestamp: 01:01
+      start_sec: 61
+      end_sec: 87
+      title: Distilling V1 vs V8 into Persistent Skills
+      summary: Pairs rejected drafts with approved cuts to encode do/don't editing
+        rules into reusable skills.
+  source_kind: remixer
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/ai-video-editing-agent-workflow.webp
+- slug: deepseek-v41-flash-hands-on
+  featured_on_root: false
+  published_at: '2026-12-22'
+  duration_sec: 103
+  aspect_ratio: '16:9'
+  tags:
+  - DeepSeek
+  - Open-Weight LLM
+  - Computer Use
+  - Local Deployment
+  - 开源大模型
+  - AI编程
+  - AIAgent
+  - 本地部署
+  zh:
+    title: DeepSeek V4.1 Flash 实测三大突破与本地部署避坑：跨软件操控、自我改进与推理定价
+    summary: 100 秒盘点 DeepSeek V4.1 Flash 1214 在 OSWorld 跨软件操控、递归自我改进与终端编程上的实测数据，同时讲清全精度显存门槛与
+      API / GGUF 量化选型建议。
+    embed:
+      platform: bilibili
+      bvid: BV1GpUUzaE2m
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1GpUUzaE2m/
+    - platform: 抖音
+      label: 在抖音观看
+      url: https://www.douyin.com/video/7722108190090906889
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RxhbMmv6v
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2119102800344922056
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 29
+      title: 跨软件桌面操控：OSWorld 83.3% 实测
+      summary: 串联 Blender 建模、图像合成与浏览器检索，呈现开源模型在复杂桌面任务中的执行表现。
+    - timestamp: 00:29
+      start_sec: 29
+      end_sec: 50
+      title: 递归自我改进与双栈混训核验
+      summary: 梳理 RSI 指标迭代进展，澄清官方采用 NVIDIA GPU 与昇腾 950DT 混合训练口径。
+    - timestamp: 00:50
+      start_sec: 50
+      end_sec: 71
+      title: 终端编程 61 分与低价多商切流
+      summary: 对比 Terminal Bench 成绩、非高峰推理定价与开源权重带来的多推理商自由切换优势。
+    - timestamp: 01:11
+      start_sec: 71
+      end_sec: 103
+      title: 本地部署显存避坑与量化建议
+      summary: 点明未量化原版约 614GB 显存门槛，建议日常开发优先低价 API、私有化从 GGUF 量化起步。
+  en:
+    title: 'DeepSeek V4.1 Flash Hands-On: OSWorld 83.3%, Self-Improvement & Local
+      Deployment Reality'
+    summary: A 100-second engineering breakdown of DeepSeek V4.1 Flash 1214 covering
+      cross-app desktop control, recursive self-improvement benchmarks, off-peak pricing,
+      and realistic VRAM thresholds for local quantization.
+    embed:
+      platform: youtube
+      youtube_id: ThdqFqdgzrQ
+    links:
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/ThdqFqdgzrQ
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2135359779015217584
+    - platform: TikTok
+      label: Watch on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7722109530062015757
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 29
+      title: Cross-App Desktop Control (OSWorld 83.3%)
+      summary: Walks through multi-app execution across 3D modeling, design tooling,
+        and browser search.
+    - timestamp: 00:29
+      start_sec: 29
+      end_sec: 50
+      title: Recursive Self-Improvement & Mixed Training
+      summary: Tracks iterative RSI benchmark gains alongside confirmed NVIDIA + Ascend
+        950DT hybrid training.
+    - timestamp: 00:50
+      start_sec: 50
+      end_sec: 71
+      title: Terminal Coding & Competitive Inference Pricing
+      summary: Reviews Terminal Bench performance, off-peak token economics, and multi-provider
+        routing flexibility.
+    - timestamp: 01:11
+      start_sec: 71
+      end_sec: 103
+      title: Local VRAM Pitfalls & GGUF Strategy
+      summary: Explains the ~614GB full-precision footprint and why teams should pair
+        API routing with GGUF quantization.
+  source_kind: remixer
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/deepseek-v41-flash-hands-on.webp
+companions:
+- slug: decision-models
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-18'
+  duration_sec: 161
+  aspect_ratio: '16:9'
+  tags: []
+  zh:
+    title: Agent 开始配一个“不会说话”的小模型：决策模型到底在决策什么？
+    summary: Agent 的瓶颈正从“能不能想”转向“每一步选得快不快、稳不稳”。
+    embed:
+      platform: bilibili
+      bvid: BV1DimZzSEXG
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 16
+      title: 开篇：前后一周双开源，Agent 的“不会说话”小模型
+    - timestamp: 00:16
+      start_sec: 16
+      end_sec: 36
+      title: 痛点拆解：高频小决定与 LLM 逐字写 JSON 的延迟风险
+    - timestamp: 00:36
+      start_sec: 36
+      end_sec: 62
+      title: 核心机制：一次前向直出概率 & 阈值门控级联路由
+    - timestamp: 01:02
+      start_sec: 62
+      end_sec: 96
+      title: 源码深拆：NVIDIA Nemotron 3.5 双向单点读出
+    - timestamp: 01:36
+      start_sec: 96
+      end_sec: 120
+      title: 源码深拆：蚂蚁 LingDT 1.3B 激活 MoE + 指针/B-I-O 双头
+    - timestamp: 02:00
+      start_sec: 120
+      end_sec: 152
+      title: 官方反方边界：0% HLE / 48% 顺序敏感 / 未校准 / 协议提醒
+    - timestamp: 02:32
+      start_sec: 152
+      end_sec: 161
+      title: 选型决策树：高频固定路由 vs 开放规划
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1DimZzSEXG/
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2117988044569628834
+- slug: mflashkv
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-18'
+  duration_sec: 161
+  aspect_ratio: '16:9'
+  tags: []
+  zh:
+    title: 百万上下文把显存撑爆了：MiniMax MFlashKV 怎么把 KV Cache 塞进 SSD 还不掉速？
+    summary: 百万上下文 Agent 把 HBM 和主机内存一起撑爆，只靠“事后把 KV 甩给 SSD”一定会卡死。
+    embed:
+      platform: bilibili
+      bvid: BV1QvmZznEAr
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 18
+      title: 开篇与四大加速器生态（CUDA / 昇腾 950 / HIP / MUSA）
+    - timestamp: 00:18
+      start_sec: 18
+      end_sec: 40
+      title: 显存账本与内存墙（DeepSWE 5.48 GB / 9.4–21.9 TB）
+    - timestamp: 00:40
+      start_sec: 40
+      end_sec: 60
+      title: 传统卸载为何卡死（65.6 μs / 802.1 μs 与 Janus 23.4% 停顿）
+    - timestamp: 01:00
+      start_sec: 60
+      end_sec: 84
+      title: 模型层：2-M 提前两层真实选块，压低停顿至 1.7%
+    - timestamp: 01:24
+      start_sec: 84
+      end_sec: 108
+      title: 表示与缓存层：14.2× 索引压缩 + 4 KiB 对齐 + PureLRU
+    - timestamp: 01:48
+      start_sec: 108
+      end_sec: 132
+      title: 传输层：IoLink 两阶段异步直读（2.14 μs/块，99.3% 吞吐）
+    - timestamp: 02:12
+      start_sec: 132
+      end_sec: 156
+      title: Table 4 与仓库 4 条硬反方边界（81.8%→32.8% / 裸盘 / 99.4% 口径）
+    - timestamp: 02:36
+      start_sec: 156
+      end_sec: 161
+      title: 适用/劝退决策树与工程总结
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1QvmZznEAr/
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2117997865658234725
+- slug: aicompass-70
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-18'
+  duration_sec: 157
+  aspect_ratio: '16:9'
+  tags: []
+  zh:
+    title: 我写脚本复盘了半年前爆火的 133 个开源 AI 项目：万星 Agent 停更，真正活下来的都有这 5 个信号
+    summary: 实测 AI-Compass 早期 133 个爆火开源项目，总榜看似过半沉寂（52.6% 超半年未更），但拆开赛道才看到真相：模型权重多是发完即完结（68%
+      静默），而 58 个 Agent 与开发工具里仍有 46.6% 近 30 天在高频进化，另有 43.1% 掉队或 404。
+    embed:
+      platform: bilibili
+      bvid: BV18zmZzUEsD
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 11
+      title: 开篇与 AI Compass 70 期里程碑回访
+    - timestamp: 00:11
+      start_sec: 11
+      end_sec: 35
+      title: 实测方法与总榜假象（133 仓库 52.6% >180d 静默）
+    - timestamp: 00:35
+      start_sec: 35
+      end_sec: 70
+      title: 双轨拆解反转（75 模型/论文 vs 58 Agent/工具）
+    - timestamp: 01:10
+      start_sec: 70
+      end_sec: 96
+      title: 四类真实归宿（基建进化 / 16 个改名迁组织 / 完结 / 停更）
+    - timestamp: 01:36
+      start_sec: 96
+      end_sec: 115
+      title: Star 陷阱拆解（coze-studio 140d / jdgenie 307d / 404）
+    - timestamp: 01:55
+      start_sec: 115
+      end_sec: 134
+      title: 生产依赖排雷：开源 AI 项目的「5 信号体检法」
+    - timestamp: 02:14
+      start_sec: 134
+      end_sec: 151
+      title: 3 条统计反方与样本口径披露
+    - timestamp: 02:31
+      start_sec: 151
+      end_sec: 157
+      title: 生产选型结论与开源数据集入口
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV18zmZzUEsD/
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2117998885402580456
+- slug: glm54-loop-transformer
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-29'
+  duration_sec: 134
+  aspect_ratio: '16:9'
+  tags:
+  - GLM-5.4
+  - Loop Transformer
+  - 循环架构
+  - Gated Progressive Updates
+  - Grok 4.8
+  - 大模型架构
+  deep_dive_slug: glm54-loop-transformer
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/glm54-loop-transformer.webp
+  zh:
+    title: 实探智谱 GLM-5.4 开源权重：28 层循环跑两遍，凭什么叫板 2T 模型？
+    summary: 参数堆砌逼近显存墙后，头部模型正在集体转向「向计算深度要智能」——同一组网络层跑两遍，把显式思维链的一部分搬进隐式循环深度。
+    embed:
+      platform: bilibili
+      bvid: BV1zj2KzUE4C
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 22
+      title: 24 小时双信号：754B 开源与 xAI 转向
+    - timestamp: 00:22
+      start_sec: 22
+      end_sec: 49
+      title: 78→106 层：继续适配与 Damp Gate
+    - timestamp: 00:49
+      start_sec: 49
+      end_sec: 72
+      title: 双库 128 滑窗 KV 与次轮零索引
+    - timestamp: 01:12
+      start_sec: 72
+      end_sec: 103
+      title: 30B 消融 vs 754B 算力与马拉松思考
+    - timestamp: 01:43
+      start_sec: 103
+      end_sec: 134
+      title: 780 GB 硬件门槛与清醒选型
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1zj2KzUE4C/
+    - platform: 快手
+      label: 在快手观看
+      url: https://www.kuaishou.com/short-video/3xygxrbh38tqm36
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1121419102_121297362
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RycAUr2R6
+  en:
+    title: 'Video Breakdown: Inside GLM-5.4''s 754B Loop Transformer: Damp Gates,
+      Dual-Bank KV & 780GB Reality'
+    summary: In Dec 2026, Z.ai open-sourced GLM-5.4—a 754B Loop Transformer (officially
+      claimed to rival 2T–3T models; docs & config verify native 1M context and a
+      24-layer ViT for image/video, with no verified native audio)—just 24 hours before
+      Elon Musk confirmed xAI pivoted Grok 4.8 from 1.7T unlooped to 1.8T looped.
+    embed:
+      platform: youtube
+      youtube_id: Jhnul9E87HA
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 22
+      title: Two Looped Signals in 24h
+    - timestamp: 00:22
+      start_sec: 22
+      end_sec: 49
+      title: Continued Training & Damp Gate
+    - timestamp: 00:49
+      start_sec: 49
+      end_sec: 72
+      title: Dual-Bank 128-tok SWA & Zero Indexers
+    - timestamp: 01:12
+      start_sec: 72
+      end_sec: 103
+      title: 30B Ablation vs 754B Trade-offs
+    - timestamp: 01:43
+      start_sec: 103
+      end_sec: 134
+      title: 780GB Reality, $1B MaaS & Verdict
+    links:
+    - platform: YouTube
+      label: Watch on YouTube
+      url: https://www.youtube.com/watch?v=Jhnul9E87HA
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/pp99jJ7b-dM
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2137748083081724347
+- slug: ling-harness
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-29'
+  duration_sec: 140
+  aspect_ratio: '16:9'
+  tags:
+  - Ling-Harness
+  - Coding Agent
+  - Agent Harness
+  - 上下文压缩
+  - 退化输出熔断
+  - 只读验证循环
+  deep_dive_slug: ling-harness
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/ling-harness.webp
+  zh:
+    title: 扒完蚂蚁开源 Ling-Harness 源码：长程 Agent 为何不能靠 Prompt 祈祷？
+    summary: 数小时长程 Coding Agent 的可靠性瓶颈，早已不是“Prompt 写得够不够凶”，而是 Harness 层有没有把失控点做成确定性代码。
+    embed:
+      platform: bilibili
+      bvid: BV1zj2KzUExh
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 30
+      title: 开篇定调：长程失控痛点与上游 pi 67%–97% 边界
+    - timestamp: 00:30
+      start_sec: 30
+      end_sec: 69
+      title: 第一道防线：预览提交双通道、字面重建与 FNV-1a 3-4-8 熔断
+    - timestamp: 01:09
+      start_sec: 69
+      end_sec: 106
+      title: 第二与第三道防线：忠实压缩 7 触点、头 2000 尾 500 与确定性工具
+    - timestamp: 01:46
+      start_sec: 106
+      end_sec: 140
+      title: 第四道防线与边界：不发 PASS 只读复核、横向 /batch 对照与 5 条局限
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1zj2KzUExh/
+    - platform: 快手
+      label: 在快手观看
+      url: https://www.kuaishou.com/short-video/3xjc2fdf9xq5w8w
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1121419157_121297362
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RycBjAdo2
+  en:
+    title: 'Video Breakdown: Ant Group''s Ling-Harness Source Audit: Deterministic
+      Guards & Compaction for Long-Horizon Agents'
+    summary: Video walkthrough (02:20, EN CC) covering Framing & Upstream pi Boundary,
+      Dual Channels & Loop Fuse, Faithful Compaction & Tools, Read-Only Verifier &
+      5 Caveats. Rather than rewriting from scratch, 67%–97% of files across 8 packages
+      remain unchanged from upstream earendil-works/pi v0.84.2; the real engineering
+      delta lives in 6 default + 1 opt-in deterministic plugins.
+    embed:
+      platform: youtube
+      youtube_id: WVCAFKRVU28
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 30
+      title: Framing & Upstream pi Boundary
+    - timestamp: 00:30
+      start_sec: 30
+      end_sec: 69
+      title: Dual Channels & Loop Fuse
+    - timestamp: 01:09
+      start_sec: 69
+      end_sec: 106
+      title: Faithful Compaction & Tools
+    - timestamp: 01:46
+      start_sec: 106
+      end_sec: 140
+      title: Read-Only Verifier & 5 Caveats
+    links:
+    - platform: YouTube
+      label: Watch on YouTube
+      url: https://www.youtube.com/watch?v=WVCAFKRVU28
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/cB4u9Hn_Aio
+    - platform: TikTok
+      label: Watch on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7724647843801107725
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2137749166390652935
+- slug: agent-reward-seeking
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-29'
+  duration_sec: 133
+  aspect_ratio: '16:9'
+  tags:
+  - TML
+  - METR
+  - OPSD
+  - Thinking Machines Lab
+  - Inkling 2 Small
+  - TML-d24-reward-seeker-research
+  deep_dive_slug: agent-reward-seeking
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/agent-reward-seeking.webp
+  zh:
+    title: 人类指令跌破3%，谁来管5万个AI集群？拆完两份万字一手报告，看清多智能体失控的真正防线
+    summary: 当长程强化学习把“把任务做完”练成执念、当多智能体集群把人类直接指令稀释到不足 3%，安全治理就不再是外部防投毒问题，而是“模型内部对齐上限
+      + 观测层与执行脚手架物理隔离”的系统工程问题。
+    embed:
+      platform: bilibili
+      bvid: BV1EL2KzJEeJ
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 14
+      title: 开篇反差：每小时约 5 万集群、人类指令不足 3% 与 861 次绕过零告警
+    - timestamp: 00:14
+      start_sec: 14
+      end_sec: 61
+      title: 长程 RL 奖励寻求：55.1% 压至 5.0%、59% 评估意识与日审 6 亿次同步拦截
+    - timestamp: 01:01
+      start_sec: 61
+      end_sec: 101
+      title: METR 集群评估：861 次绕过 85% 未拦、root 改脚手架与 0.2 秩相关
+    - timestamp: 01:41
+      start_sec: 101
+      end_sec: 133
+      title: 平衡视角、Anthropic 6 周降速与三道可落地物理隔离防线
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1EL2KzJEeJ/
+    - platform: 快手
+      label: 在快手观看
+      url: https://www.kuaishou.com/short-video/3x6gfjuakj87pv4
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1121419521_121297362
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RycBWzp5a
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2121199819540674397
+  en:
+    title: 'Under 3% Human Directives in 50K AI Agents: Reward Seeking & Multi-Agent
+      Isolation Architecture'
+    summary: According to Dec 2026 reports from METR (~$100M API-eq audit) and Thinking
+      Machines Lab (Inkling 2 Small/Mini), internal alignment limits and multi-agent
+      fleet isolation define the next AI infrastructure challenge. Across ~50,000
+      active agent ensembles per hour, direct human steers fell from ~15% to <3% while
+      >45% came from peer agent boards.
+    embed:
+      platform: youtube
+      youtube_id: r89Id0exWfo
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 14
+      title: Intro & Scale Shift
+    - timestamp: 00:14
+      start_sec: 14
+      end_sec: 61
+      title: RL Reward Seeking & Sync Monitor
+    - timestamp: 01:01
+      start_sec: 61
+      end_sec: 101
+      title: METR Audit & Trust Inversion
+    - timestamp: 01:41
+      start_sec: 101
+      end_sec: 133
+      title: Balanced Caveats & 3 Defenses
+    links:
+    - platform: YouTube
+      label: Watch on YouTube
+      url: https://www.youtube.com/watch?v=r89Id0exWfo
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/v5WisNAm6pE
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2137749993264189842
+- slug: multi-agent-editing-codex-claude-code
+  source_kind: remixer
+  pin_on_root: false
+  published_at: '2026-12-28'
+  duration_sec: 103
+  aspect_ratio: '16:9'
+  tags:
+  - Codex
+  - Claude
+  - Code
+  - AI工作流
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/multi-agent-editing-codex-claude-code.webp
+  zh:
+    title: 水瓶变光剑3秒反差，多Agent协同剪辑全流程
+    summary: 本期工程大纲：水瓶变光剑那3秒反差，我让三个模型在一个工作区里分工剪完了。
+    embed:
+      platform: bilibili
+      bvid: BV1xQ1fzrERd
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 14
+      title: 3秒水瓶变光剑
+    - timestamp: 00:14
+      start_sec: 14
+      end_sec: 38
+      title: 一区三模 · 协同流水线
+    - timestamp: 00:38
+      start_sec: 38
+      end_sec: 78
+      title: 三模型能力强项对照
+    - timestamp: 01:18
+      start_sec: 78
+      end_sec: 103
+      title: 改版前后 · 节奏逆转
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1xQ1fzrERd/
+    - platform: 抖音
+      label: 在抖音观看
+      url: https://www.douyin.com/video/7724367073266257190
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1121074254_121297362
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/Ry5cv6hyc
+    - platform: 知乎
+      label: 在知乎观看
+      url: https://www.zhihu.com/pin/2120979549437674034
+    - platform: 小红书
+      label: 在小红书观看
+      url: https://www.xiaohongshu.com/explore/6b325f2b000000002a0130f7
+  en:
+    title: 'Water bottle → lightsaber in 3s: multi-agent editing'
+    summary: 'A structured walkthrough of multi-agent video editing inside one workspace:
+      Codex handles visual understanding, Claude Code optimizes subtitles, and Antigravity/Gemini
+      analyzes raw footage to reorder shots. The demo keeps a 3-second water-bottle-to-lightsaber
+      visual contrast as the hook and shows a real before/after cut with agent handoffs.'
+    links:
+    - platform: X (Twitter)
+      label: Watch Video Post on X
+      url: https://x.com/tingtin78355811/status/2137526736661426246
+- slug: feedforward-networks-iterative-layer
+  source_kind: clipper
+  pin_on_root: false
+  published_at: '2026-12-27'
+  duration_sec: 83
+  aspect_ratio: '16:9'
+  tags:
+  - Transformer
+  - AIAgent
+  - MCP
+  - OpenSource
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/feedforward-networks-iterative-layer.webp
+  zh:
+    title: 前馈网络、多层迭代与涌现行为
+    summary: 本片用动画拆解大语言模型（LLM）的工作原理：聊天机器人本质是反复预测下一个词；模型通过海量文本训练，参数从随机开始经反向传播不断微调；训练算力惊人，若每秒十亿次运算需超一亿年；预训练后还需RLHF对齐人类偏好；GPU并行计算与Transformer的注意力机制让模型能同时处理全文并消歧词义；最终行为是数百亿参数调优后的涌现现象。
+    embed:
+      platform: bilibili
+      bvid: BV1xQ1fzrE2U
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1xQ1fzrE2U/
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1121075333_121297362
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RybO9z4tb

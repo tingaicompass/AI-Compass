@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { videoPages, type VideoEntry } from '../lib/content';
-import { canonicalUrl } from '../lib/siteUrl';
+import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
 
 function escapeXml(value: string): string {
   return value
@@ -14,7 +14,7 @@ function escapeXml(value: string): string {
 function renderVideoUrlEntry(video: VideoEntry, relPath: string): string {
   const loc = canonicalUrl(relPath);
   const durationSec = Math.max(1, Math.round(video.duration_ms / 1000));
-  const thumb = video.thumbnail_url || canonicalUrl('/');
+  const thumb = video.thumbnail_url || `${SITE_ORIGIN}/assets/og-cover.jpg`;
   const playerLoc = video.embed_url!;
   return [
     '  <url>',
