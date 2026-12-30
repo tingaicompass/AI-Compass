@@ -1,48 +1,35 @@
 # AI-Compass 项目生命周期与死链巡检报告
 
-> 生成时间：`2026-12-30T15:42:59Z` · 扫描专题：`57` 份
+> 生成时间：`2026-12-30T23:01:36Z` · 扫描专题：`57` 份
 
 ## 概览统计
 
 | 指标 | 数量 |
 | --- | ---: |
-| 总条目数 | 2983 |
-| 活跃 (`active`, ≤365 天) | 2252 |
-| 停更 (`stale`, 365–730 天或无近期更新) | 628 |
-| 已归档 (`archived`, 归档或 >730 天) | 79 |
-| 已失效 (`dead`, 404/410/DNS 失败) | 24 |
-| 含预览图 | 2127 |
-| 开源条目 | 1924 |
-| 限流/网络瞬断保守回退 | 12 |
+| 总条目数 | 2859 |
+| 活跃 (`active`, ≤365 天) | 2135 |
+| 停更 (`stale`, 365–730 天或无近期更新) | 632 |
+| 已归档 (`archived`, 归档或 >730 天) | 81 |
+| 已失效 (`dead`, 404/410/DNS 失败) | 11 |
+| 含预览图 | 2301 |
+| 开源条目 | 1900 |
+| 限流/网络瞬断保守回退 | 11 |
 
 ## 确认失效链接（`dead`）
 
 | 专题 | 项目 | 链接 | 原因 | 位置 |
 | --- | --- | --- | --- | --- |
-| 1.3 | KAT-Coder-Pro V2 – 快手KwaiKAT推出的旗舰级AI编程模型 | https://streamlake.com/product/kat-coder | `site_http_404` | `1.3 LLM合集-语言/1.LLM合集-语言.md#kat-coder-pro-v2-kwaikat-ai` |
 | 1.3 | MAI-Code-1-Flash – 微软推出的轻量级代码生成模型 | https://microsoft.ai/pdf/MAI-Code-1-Flash-Model-Card.PDF | `site_http_404` | `1.3 LLM合集-语言/1.LLM合集-语言.md#mai-code-1-flash` |
-| 1.3 | FastContext -微软开源的轻量级代码仓库探索模型 | https://github.com/microsoft/fastcontext | `github_http_404` | `1.3 LLM合集-语言/1.LLM合集-语言.md#fastcontext` |
 | 1.4.1 | MAI-Image-2.5 – 微软推出的旗舰级文生图模型 | https://microsoft.ai/news/mai-image-2-5-launches-at-no-3-on-arena-ai/ | `site_http_404` | `1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md#mai-image-2-5` |
-| 1.4.2 | Vidu S1  – 生数科技推出的实时交互视频基础模型 | https://jt-zhang.github.io/files/Vidu_S1.pdf | `site_http_404` | `1.4 LLM合集-多模态/1.4.2 视频生成.md#vidu-s1` |
-| 1.4.2 | Vidu S1  – 生数科技推出的实时交互视频基础模型 | https://jt-zhang.github.io/files/Vidu_S1.pdf | `site_http_404` | `1.4 LLM合集-多模态/1.4.2 视频生成.md#vidu-s1-2` |
 | 1.4.5 | Qwen-Audio-3.0-TTS – 阿里通义千问推出的语音合成模型 | https://funaudiollm.github.io/qwen-audio-3.0-tts/ | `site_http_404` | `1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md#qwen-audio-3-0-tts` |
-| 2.1 | DataChef – 上海AI Lab联合复旦开源的AI数据配方生成模型 | https://github.com/yichengchen24/DataChe | `github_http_404` | `2.1 LLM训练框架/2.大模型训练框架.md#datachef-ai-lab-ai` |
-| 2.2 | xLLM – 京东智能推理框架 | https://xllm.readthedocs.io/ | `site_http_404` | `2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md#xllm` |
-| 3.2.1 | Open Agent API – 把本机编程智能体接入已有应用 | https://github.com/jiangxingfan1-coder/Open-Agent-API | `github_http_404` | `3.2 Agent/3.2.1 编程Agent.md#github-issue-37` |
-| 3.2.2 | Voyager – 开源的桌面创作 Agent，覆盖完整制作流程 | https://github.com/usevoyager | `site_http_404` | `3.2 Agent/3.2.2 GUI与浏览器操作Agent.md#weekly-item-61-item-508100b739` |
-| 3.2.4 | AgentScope 2.0 – 通义实验室开源的多智能体开发框架 | https://docs.agentscope.io/zh/v2 | `site_http_404` | `3.2 Agent/3.2.4 Agent开发框架与平台.md#agentscope-2-0` |
 | 3.2.8 | Langmanus | https://github.com/Darwin-lfl/langmanus?tab=readme-ov-file | `github_http_404` | `3.2 Agent/3.2.8 通用自主与个人助理Agent.md#langmanus` |
-| 3.2.8 | NeuralAgent – 开源的桌面AI助手 | https://github.com/withneural/neuralagent | `github_http_404` | `3.2 Agent/3.2.8 通用自主与个人助理Agent.md#neuralagent-ai` |
 | 11.skills | 独立平台 | https://github.com/tancoai/tangke-skillhub | `github_http_404` | `11.Skills/11.skills.md#item-f1a8302b` |
-| 4.apps | 5.Cody | https://github.com/sourcegraph/cody | `github_http_404` | `4.AI 应用/4.AI应用.md#cody` |
-| 5.products | Jarbird – 兼容 OpenRouter 的公开线路报价大模型 API 路由服务 | https://jarbird.com/api/v1 | `site_http_404` | `5.AI产品/5.AI产品.md#github-issue-96` |
 | 0.nav | GPT-Rankings – GPT API 中转服务选型资料榜 | https://github.com/lmdk321321/GPT-Rankings | `github_http_404` | `0.AI导航工具集/0.AI导航工具集.md#github-issue-62` |
+| 8.3 | 建模分析 | https://blog.csdn.net/weixin_42813521/article/details/119054445 | `site_http_404` | `8.3 ML/ML.md#item-84c025d0` |
 | 8.7 | 2.自动化图谱平台 | http://www.openkg.cn/tool/gbuilder | `site_http_404` | `8.7 KnowledgeGraph/图谱.md#item-94f613cb` |
 | 8.7 | 通用谱图 | http://openkg.cn/group/coronavirus | `site_http_404` | `8.7 KnowledgeGraph/图谱.md#item-71afb264` |
-| 8.7.2 | 哈工大LTP（信息抽取相关） | http://openkg.cn/tool/ltp-language-technology-platform | `site_http_404` | `8.7 KnowledgeGraph/图谱2.md#ltp` |
-| 8.7.2 | SAP 企业 OrientDB | https://www.orientdb.org/ | `site_http_404` | `8.7 KnowledgeGraph/图谱2.md#sap-orientdb` |
 | 9.academic | 语流软著宝 | https://aigcleaner.com/ | `github_http_404` | `9.学术工具/学术工具.md#item-85eb5ed4` |
-| 10.paddle | BML-IDE | https://cloud.baidu.com/doc/BML/index.html | `site_http_404` | `10.paddle/paddle1.md#bml-ide` |
+| 10.huawei | 鸿蒙 | https://marketplace.huaweicloud.com/markets/aihub/modelhub/list/?list_type=model | `site_http_404` | `10.华为开源/华为.md#item-0111b769` |
 
 ## 已归档或超 2 年未更新（`archived`，前 100 项）
 
@@ -63,6 +50,7 @@
 | 4.apps | parler-tts | 2024-12-10 | `github_inactive_over_730d` |
 | 4.apps | chatIE信息抽取 | 2024-05-28 | `github_inactive_over_730d` |
 | 4.apps | ChatFiles | 2024-12-17 | `github_inactive_over_730d` |
+| 8.2 | Streamlit | 2024-07-03 | `github_archived` |
 | 8.3 | 数据挖掘-机器学习知识 | 2021-08-28 | `github_inactive_over_730d` |
 | 8.3 | 模型参数自动调优 | 2022-05-07 | `github_inactive_over_730d` |
 | 8.3 | 0.RASA开源机器学习框架，实现基于文本和语音的对话自动化 | 2019-06-05 | `github_archived` |
@@ -75,6 +63,7 @@
 | 8.3 | 1.funNLP清华 | 2024-05-10 | `github_inactive_over_730d` |
 | 8.3 | AllenNLP | 2022-11-22 | `github_archived` |
 | 8.3 | 百度DDParser | 2024-08-12 | `github_inactive_over_730d` |
+| 8.4 | MMDetection | 2024-08-21 | `github_inactive_over_730d` |
 | 8.5 | milvus | 2024-02-09 | `github_archived` |
 | 8.5 | 推荐算法github项目：DeepFM | 2020-09-01 | `github_inactive_over_730d` |
 | 8.6 | Spinning Up in Deep RL | 2024-08-05 | `github_inactive_over_730d` |
@@ -138,6 +127,7 @@
 | 1.1 | WorkBuddy 让 AI 直接修改 Word/Excel/PPT 文档保姆级教程 | 2026-10-18 | `no_url_found` |
 | 1.1 | ImageToPrompts – 把参考图转为可编辑的绘图提示词 | unknown | `site_alive_no_update_record` |
 | 1.1 | AutoPrompt – 基于意图校准与合成边界样本的开源 Prompt 自动优化框架 | 2025-12-02 | `github_stale_365_to_730d` |
+| 1.1 | 搜盘岛年终总结采访提示词 – 区分研发与通用角色的四句式复盘提问模板页 | unknown | `site_alive_no_update_record` |
 | 1.2 | 开闭源模型实测 – 横评 Sonnet 5 与四大国产开源模型编程能力 | 2026-07-20 | `no_url_found` |
 | 1.2 | LibTV Arena 盲测榜单上线 – Kling 4.5 Preview、PixVerse V7 全球首发实测 | 2026-12-21 | `no_url_found` |
 | 1.3 | Seed-OSS – 字节开源大模型 | 2025-06-27 | `github_stale_365_to_730d` |
@@ -149,20 +139,18 @@
 | 1.3 | Qwen3Guard – 阿里安全防护模型 | 2025-10-21 | `github_stale_365_to_730d` |
 | 1.3 | Audio2Face – 英伟达AI面部动画生成模型 | 2025-09-24 | `github_stale_365_to_730d` |
 | 1.3 | 智谱 GLM-5.1 开源实测：编程能力登顶 SWE-bench Pro | 2026-04-16 | `no_url_found` |
-| 1.3 | 新Kimi K2.6 实测：AI 一键生成精美网页，媲美专业设计师 | 2026-04-22 | `no_url_found` |
+| 1.3 | Kimi K2.6 实测：AI 一键生成精美网页，媲美专业设计师 | 2026-04-22 | `no_url_found` |
 | 1.3 | Qwen3.6-Max-Preview – 阿里通义推出的下一代旗舰模型 | 2026-04-22 | `no_url_found` |
 | 1.3 | Claude Design – Anthropic Labs 推出的 AI 协作式设计工具 | 2026-04-22 | `no_url_found` |
-| 1.3 | 国产大模型Vibe Coding横评：DeepSeek V4和GLM-5.1实测对比 | 2026-04-30 | `no_url_found` |
 | 1.3 | 国产大模型Vibe Coding横评：DeepSeek V4和GLM-5.1实测对比 | 2026-05-06 | `no_url_found` |
 | 1.3 | Qwen3.7-Max – 阿里通义推出的新一代旗舰大模型 | 2026-05-22 | `no_url_found` |
 | 1.3 | Qwen3.7 Preview – 阿里通义推出的下一代旗舰大模型预览版 | 2026-05-22 | `no_url_found` |
 | 1.3 | 7大真实任务实测 Opus 4.8、Gemini 3.5 Flash、GPT-5.5、Qwen3.7-Max | 2026-06-08 | `no_url_found` |
-| 1.3 | 新Kimi K2.7 Code – 月之暗面开源的新一代编程专用模型 | 2026-06-14 | `no_url_found` |
 | 1.3 | Gemini 3.5 Live Translate – 谷歌推出的最新实时翻译模型 | 2026-06-14 | `no_url_found` |
-| 1.3 | 新GLM-5.2 实测 – 代码生成能力跻身全球第一梯队 | 2026-06-29 | `no_url_found` |
+| 1.3 | GLM-5.2 实测 – 代码生成能力跻身全球第一梯队 | 2026-06-29 | `no_url_found` |
 | 1.3 | Kimi K2.7 Code 深度实测 – 代码生成能力全解析 | 2026-06-29 | `no_url_found` |
 | 1.3 | Kimi K2.7 Code – 月之暗面开源的新一代编程专用模型 | 2026-06-29 | `no_url_found` |
-| 1.3 | 新Codex 怎么用国产模型？Kimi + CC Switch 接入配置指南 | 2026-07-10 | `no_url_found` |
+| 1.3 | Codex 怎么用国产模型？Kimi + CC Switch 接入配置指南 | 2026-07-10 | `no_url_found` |
 | 1.3 | Kimi K3 – 月之暗面推出的 2.8 万亿参数开源大模型 | 2026-07-20 | `no_url_found` |
 | 1.3 | 腾讯混元 Hy3 实测 – 与 GLM 5.1、DeepSeek V4 Pro 横向对比 | 2026-07-20 | `no_url_found` |
 | 1.3 | Claude Opus 5 – Anthropic 最新发布的旗舰级模型 | 2026-07-28 | `no_url_found` |
@@ -170,7 +158,6 @@
 | 1.3 | Gemini 3.5 Flash Cyber – 谷歌推出的网络安全专用模型 | 2026-07-28 | `no_url_found` |
 | 1.3 | Gemini 3.5 Flash-Lite – 谷歌推出的轻量版 AI 模型 | 2026-07-28 | `no_url_found` |
 | 1.3 | Qwen3.8-Max-Preview – 阿里通义推出的最新一代基座模型 | 2026-07-28 | `no_url_found` |
-| 1.3 | Grok 4.6 – SpaceXAI 推出的最新一代旗舰大模型 | 2026-08-14 | `no_url_found` |
 | 1.3 | Grok 4.6 – SpaceXAI 推出的最新一代旗舰大模型 | 2026-08-17 | `no_url_found` |
 | 1.3 | DeepSeek V4 Pro 与 GLM-5.3 深度实测，谁是国产大模型一哥？ | 2026-08-24 | `no_url_found` |
 | 1.3 | Muse Spark 1.3 – Meta 推出的新一代大语言模型 | 2026-09-04 | `no_url_found` |
@@ -184,7 +171,6 @@
 | 1.3 | 智谱 GLM-5.4 实测 – Loop Transformer 架构深度体验与 ZCode 上手教程 | 2026-11-27 | `no_url_found` |
 | 1.3 | Kuka-T – TRAE 上线的匿名代码模型 | 2026-12-04 | `no_url_found` |
 | 1.3 | 阶跃星辰 Step 5 对比 GLM-5.4、Hy4，四项实战任务横评 | 2026-12-04 | `no_url_found` |
-| 1.3 | Kuka-T – TRAE 上线的匿名代码模型 | 2026-12-09 | `no_url_found` |
 | 1.3 | RedOne – 小红书推出的社交大模型 | unknown | `site_alive_no_update_record` |
 | 1.3 | rStar2-Agent – 微软 | 2025-09-12 | `github_stale_365_to_730d` |
 | 1.3 | DeepSeek-R1-Safe – 浙大联合华为推出的安全大模型 | 2025-09-23 | `github_stale_365_to_730d` |
@@ -193,9 +179,8 @@
 | 1.3 | GLM-5.3 实测 – 编程、网络安全与 3D 创作能力全面解析 | 2026-08-24 | `no_url_found` |
 | 1.3 | MiniMax M4 实测 – 一句话生成 3D 世界，成本仅 Opus 5.5 的 1/6 | 2026-12-14 | `no_url_found` |
 | 1.3 | Qwen3.6-Plus – 阿里通义推出的 Agent 编程模型 | 2026-04-04 | `no_url_found` |
-| 1.3 | 新Elephant – 蚂蚁Inclusion AI团队推出的大语言模型 | 2026-04-22 | `no_url_found` |
-| 1.3 | 新星火X2-Flash – 科大讯飞推出的MoE架构大语言模型 | 2026-04-30 | `no_url_found` |
-| 1.3 | 星火X2-Flash – 科大讯飞推出的MoE架构大语言模型 | 2026-05-06 | `no_url_found` |
+| 1.3 | Elephant – 蚂蚁Inclusion AI团队推出的大语言模型 | 2026-04-22 | `no_url_found` |
+| 1.3 | 星火X2-Flash – 科大讯飞推出的MoE架构大语言模型 | 2026-04-30 | `no_url_found` |
 | 1.3 | Composer 2.5 – Cursor 推出的自研 Agentic 编程模型 | 2026-05-22 | `no_url_found` |
 | 1.3 | Decitron – 中科闻歌推出的全球首个通用决策大模型 | 2026-06-14 | `no_url_found` |
 | 1.3 | 新程Alpha – 明日新程推出的行业首个认知模型 | 2026-06-14 | `no_url_found` |
@@ -214,8 +199,8 @@
 | 1.4.1 | GPT-Image-2 十大玩法和实用场景，免费领取全套提示词 | 2026-05-22 | `no_url_found` |
 | 1.4.1 | HiDream-O1-Image-Pro – 智象未来推出的旗舰级图像模型 | 2026-05-22 | `no_url_found` |
 | 1.4.1 | Google Pics – 谷歌推出的 AI 图像创建与编辑工具 | 2026-05-22 | `no_url_found` |
-| 1.4.1 | 新GenflowAI – 商业 AI 工具市场，一键转化为完整商品图集 | 2026-06-08 | `no_url_found` |
-| 1.4.1 | 新妙呀 – 大麦娱乐联合阿里通义推出的 AI 潮玩设计平台 | 2026-06-08 | `no_url_found` |
+| 1.4.1 | GenflowAI – 商业 AI 工具市场，一键转化为完整商品图集 | 2026-06-08 | `no_url_found` |
+| 1.4.1 | 妙呀 – 大麦娱乐联合阿里通义推出的 AI 潮玩设计平台 | 2026-06-08 | `no_url_found` |
 | 1.4.1 | HiDream-O1-Image-1.5 – 智象未来推出的商用图像生成模型 | 2026-06-14 | `no_url_found` |
 | 1.4.1 | SciDraw AI – AI 科学绘图平台，文字描述生成科研配图 | 2026-06-14 | `no_url_found` |
 | 1.4.1 | Chichi-pui – AI图像生成与分享平台，专注日系风格 | 2026-07-07 | `no_url_found` |
@@ -223,7 +208,6 @@
 | 1.4.1 | Grok Imagine Image 2.0 – SpaceXAI 推出的图像生成模型 | 2026-08-11 | `no_url_found` |
 | 1.4.1 | LayerBack – AI 图表图片转换工具，一键转可编辑图表 | 2026-08-11 | `no_url_found` |
 | 1.4.1 | PicsetAI – 电商 AI 视觉设计工具，完成输出整套详情图 | 2026-08-11 | `no_url_found` |
-| 1.4.1 | LayerBack – AI 图表图片转换工具，一键转可编辑图表 | 2026-08-14 | `no_url_found` |
 | 1.4.1 | Alta – AI 穿搭应用，能生成专属 Avatar 虚拟试衣 | 2026-08-24 | `no_url_found` |
 | 1.4.1 | AlphaVow – 一站式 AI 批量图像处理工具 | 2026-08-28 | `no_url_found` |
 | 1.4.1 | Seedream 5.5 vs GPT Image 2.6 多轮改图实测对比 | 2026-12-04 | `no_url_found` |
@@ -232,9 +216,14 @@
 | 1.4.1 | ICEdit – 基于少量 LoRA 参数与上下文生成机制的轻量化指令图像编辑框架 | 2025-12-19 | `github_stale_365_to_730d` |
 | 1.4.1 | HiDream-I1 – 开源 17B 稀疏扩散 Transformer 文生图基础模型 | 2025-07-16 | `github_stale_365_to_730d` |
 | 1.4.1 | FLUX – Black Forest Labs 官方开源的 FLUX.1 全系列文生图、局部重绘、结构控制与 Kontext 编辑推理仓库 | 2025-07-31 | `github_stale_365_to_730d` |
+| 1.4.1 | DreamO – 字节跳动开源的 SIGGRAPH Asia 2025 统一主体、身份、试穿与风格定制图像生成框架 | 2025-08-14 | `github_stale_365_to_730d` |
+| 1.4.1 | InfiniteYou – 字节跳动开源的 ICCV 2025 Highlight 基于 FLUX DiT 的高保真人物身份保持图像重绘框架 | 2025-08-22 | `github_stale_365_to_730d` |
+| 1.4.1 | PuLID – 字节跳动开源的 NeurIPS 2024 零样本对比对齐人物 ID 定制与人脸锁定框架 | 2025-07-31 | `github_stale_365_to_730d` |
+| 1.4.1 | ComfyUI-TeaCache – 兼容 FLUX-Kontext、HiDream、Wan 与 CogVideoX 的免训练动态时间步缓存 ComfyUI 加速插件 | 2025-07-12 | `github_stale_365_to_730d` |
+| 1.4.1 | ImgAI – 上传商品实拍图生成多场景展示图与首帧视频的在线创作工具 | unknown | `site_alive_no_update_record` |
 
-> 另有 528 项停更条目，详见 `content-meta/projects_index.json`。
+> 另有 532 项停更条目，详见 `content-meta/projects_index.json`。
 
 ## 探测受限 / 离线未缓存（未误判为死链）
 
-共 12 项在本次巡检中因限流、超时或离线缓存未命中走保守回退，建议下次携带 `GITHUB_TOKEN` 在线复跑。
+共 11 项在本次巡检中因限流、超时或离线缓存未命中走保守回退，建议下次携带 `GITHUB_TOKEN` 在线复跑。

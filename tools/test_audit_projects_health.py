@@ -311,3 +311,87 @@ def test_sanitize_request_url_handles_non_ascii() -> None:
     assert sanitized.isascii()
     assert "%E5%9B%BE%E7%89%87" in sanitized
     assert "x=1%C3%972" in sanitized
+
+
+def test_extract_links_skips_low_priority_community_and_footer_links() -> None:
+    body = """项目介绍内容。
+
+* GitHub 仓库：https://github.com/acme/real-project
+* [社区讨论](https://t.zsxq.com/xe6tt)
+* [作者主页](https://blog.csdn.net/sinat_39620217/article/details/12345)
+* [头条主页](https://www.toutiao.com/c/user/token/abc123/)
+* [仓库说明](https://github.com/tingaicompass/ai-compass/blob/main/README.md)
+"""
+    primary, gh, hf, _, oss = aph._extract_links_and_repos(body)
+    assert primary == "https://github.com/acme/real-project"
+    assert gh == "acme/real-project"
+    assert hf is None
+    assert oss is True
+
+    # Even when community link is a Markdown link before a bare official URL, official wins.
+    body_bare_official = """[加入社区](https://t.zsxq.com/xe6tt)
+
+官网：https://official.example.com/
+"""
+    primary2, _, _, _, _ = aph._extract_links_and_repos(body_bare_official)
+    assert primary2 == "https://official.example.com/"
+
+    # Footer starting at back-to-README marker is stripped before extraction.
+    body_with_footer = """说明文字
+
+* 官网：https://tool.example.com/
+
+------------------------------------------------------------
+
+**[⬆ 返回README目录](../README.md#目录)**
+
+* [知识星球](https://t.zsxq.com/xe6tt)
+* [优惠说明](https://github.com/tingaicompass/AI-Compass/blob/main/picture/minor/KnowledgePlanet.md)
+"""
+    primary3, _, _, _, _ = aph._extract_links_and_repos(body_with_footer)
+    assert primary3 == "https://tool.example.com/"
+
+
+def test_extract_links_falls_back_to_community_only_when_no_other_candidate() -> None:
+    only_community = "[社区](https://t.zsxq.com/only-link)"
+    primary, gh, hf, _, oss = aph._extract_links_and_repos(only_community)
+    assert primary == "https://t.zsxq.com/only-link"
+    assert gh is None
+    assert hf is None
+    assert oss is False
+
+    # Self-repo links stay excluded even when alone.
+    only_self = "[说明](https://github.com/tingaicompass/ai-compass/blob/main/picture/minor/KnowledgePlanet.md)"
+    primary_self, gh_self, _, _, oss_self = aph._extract_links_and_repos(only_self)
+    assert primary_self == ""
+    assert gh_self is None
+    assert oss_self is False
+
+
+def test_is_low_priority_url() -> None:
+    assert aph.is_low_priority_url("https://t.zsxq.com/xe6tt") is True
+    assert aph.is_low_priority_url("https://blog.csdn.net/sinat_39620217/article/details/1") is True
+    assert aph.is_low_priority_url("https://www.toutiao.com/c/user/token/xyz/") is True
+    assert aph.is_low_priority_url("https://github.com/tingaicompass/AI-Compass") is True
+    assert aph.is_low_priority_url("https://github.com/acme/project") is False
+    assert aph.is_low_priority_url("https://huggingface.co/acme/model") is False
+
+
+def test_extract_source_date_and_summary_ignore_managed_blocks() -> None:
+    body = """<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:badge start -->
+> ⏳ **停更** · 🌐 官方/文档 · 🕒 2026-12-30 · 🔗 [官网/文档](https://example.com/)
+<!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：超过 1 年未更新（巡检日期：2026-12-30）。
+<!-- ai-compass:status-note end -->
+
+面向开发者的无日期老项目说明。
+官网：https://example.com/
+"""
+    channel, rec_date = aph._extract_source_and_date("", body, "old-tool")
+    assert channel == "curated"
+    assert rec_date is None
+    summary = aph._extract_summary(body)
+    assert "停更" not in summary
+    assert "面向开发者的无日期老项目说明" in summary

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
   deepDivePages,
+  demosPages,
   getAllSitemapEntries,
   interviewPages,
   projectsExplorerMeta,
@@ -65,6 +66,7 @@ export const GET: APIRoute = () => {
       interview_guides_zh: interviewPages.zh_articles.length,
       interview_guides_en: interviewPages.en_articles.length,
       deep_dives: deepDivePages.zh_articles.length,
+      interactive_demos: demosPages.stats.total_demos,
       videos: videoPages.zh_videos.length,
       bilingual_static_pages: staticPages,
       indexed_projects_total: projectsExplorerMeta.summary.total,
@@ -97,6 +99,7 @@ export const GET: APIRoute = () => {
       latest_weekly_zh: canonicalUrl(`/zh/weekly/${latestIssueSlug}/`),
       deep_dives_zh: canonicalUrl('/zh/deep-dives/'),
       deep_dives_en: canonicalUrl('/en/deep-dives/'),
+      demos: canonicalUrl('/demos/'),
       interview_zh: canonicalUrl('/zh/interview/'),
       interview_en: canonicalUrl('/en/interview/'),
       videos_zh: canonicalUrl('/zh/videos/'),

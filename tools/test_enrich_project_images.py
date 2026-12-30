@@ -332,3 +332,349 @@ def test_enrich_refreshes_existing_dead_links_report(tmp_path: Path) -> None:
     assert report["report_refreshed"] is True
     refreshed = report_path.read_text(encoding="utf-8")
     assert "| 含预览图 | 1 |" in refreshed
+
+
+def test_parse_github_org_and_default_image_filter() -> None:
+    assert epi.parse_github_org("https://github.com/Mininglamp-OSS") == "Mininglamp-OSS"
+    assert epi.parse_github_org("https://github.com/voidzero-dev/?tab=repositories") == "voidzero-dev"
+    assert epi.parse_github_org("https://github.com/owner/repo") is None
+    assert epi.parse_github_org("https://github.com/topics") is None
+    assert epi.parse_github_org("https://example.com/Mininglamp-OSS") is None
+
+    assert epi._is_default_github_org_image("https://github.githubassets.com/images/modules/open_graph/github-logo.png") is True
+    assert epi._is_default_github_org_image("https://avatars.githubusercontent.com/u/12345?v=4") is True
+    assert epi._is_default_github_org_image("https://opengraph.githubassets.com/1/acme") is True
+    assert epi._is_default_github_org_image("https://cdn.example.com/custom-org-banner.png") is False
+
+
+def test_resolve_github_org_prefers_representative_repo_and_excludes_dot_github(tmp_path: Path) -> None:
+    md_path = tmp_path / "5.AI产品" / "5.AI产品.md"
+    md_path.parent.mkdir(parents=True)
+    md_path.write_text(
+        "# 5.AI产品\n\n"
+        '<a id="void-item"></a>\n'
+        "## Void – 开源的全栈开发部署工具\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n\n"
+        "Desc.\n\n"
+        '<a id="octo-item"></a>\n'
+        "## Octo – AI-native 团队协作平台\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n\n"
+        "Desc.\n\n"
+        '<a id="anysearch-item"></a>\n'
+        "## AnySearch – 搜索引擎\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n\n"
+        "Desc.\n",
+        encoding="utf-8",
+    )
+    index_data = {
+        "schema_version": 1,
+        "generated_at": "2026-12-30T00:00:00Z",
+        "scope_files": 1,
+        "summary": {"total": 3, "active": 3, "stale": 0, "archived": 0, "dead": 0, "with_image": 0, "open_source": 0},
+        "topics": [],
+        "projects": [
+            {
+                "id": "5::void-item",
+                "title": "Void – 开源的全栈开发部署工具",
+                "topic_id": "5",
+                "repo_path": "5.AI产品/5.AI产品.md",
+                "anchor": "void-item",
+                "primary_url": "https://github.com/voidzero-dev",
+                "github_repo": None,
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": False,
+                "image_url": "",
+                "image_source": "none",
+            },
+            {
+                "id": "5::octo-item",
+                "title": "Octo – AI-native 团队协作平台",
+                "topic_id": "5",
+                "repo_path": "5.AI产品/5.AI产品.md",
+                "anchor": "octo-item",
+                "primary_url": "https://github.com/Mininglamp-OSS",
+                "github_repo": None,
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": False,
+                "image_url": "",
+                "image_source": "none",
+            },
+            {
+                "id": "5::anysearch-item",
+                "title": "AnySearch – 搜索引擎",
+                "topic_id": "5",
+                "repo_path": "5.AI产品/5.AI产品.md",
+                "anchor": "anysearch-item",
+                "primary_url": "https://github.com/anysearch-ai",
+                "github_repo": None,
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": False,
+                "image_url": "",
+                "image_source": "none",
+            },
+        ],
+    }
+    idx_path = tmp_path / "content-meta" / "projects_index.json"
+    idx_path.parent.mkdir(parents=True)
+    idx_path.write_text(json.dumps(index_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    seen_auth: list[str | None] = []
+
+    def fake_http(url: str, **kwargs: Any) -> tuple[int, dict[str, str], bytes]:
+        headers = kwargs.get("headers") or {}
+        if "/orgs/voidzero-dev/repos" in url:
+            seen_auth.append(headers.get("Authorization"))
+            return 200, {}, json.dumps(
+                [
+                    {"full_name": "voidzero-dev/.github", "stargazers_count": 9999, "archived": False, "fork": False},
+                    {"full_name": "voidzero-dev/vite-plus", "stargazers_count": 6843, "archived": False, "fork": False},
+                    {"full_name": "voidzero-dev/void", "stargazers_count": 834, "archived": False, "fork": False},
+                ]
+            ).encode()
+        if url == "https://api.github.com/repos/voidzero-dev/void/readme":
+            content = base64.b64encode(b"![hero](docs/void-hero.png)\n").decode()
+            return 200, {}, json.dumps(
+                {
+                    "encoding": "base64",
+                    "content": content,
+                    "download_url": "https://raw.githubusercontent.com/voidzero-dev/void/main/README.md",
+                }
+            ).encode()
+        if url == "https://raw.githubusercontent.com/voidzero-dev/void/main/docs/void-hero.png":
+            return 200, {"content-type": "image/png", "content-length": "48000"}, b""
+
+        if "/orgs/Mininglamp-OSS/repos" in url:
+            return 200, {}, json.dumps(
+                [
+                    {"full_name": "Mininglamp-OSS/.github", "stargazers_count": 5000, "archived": False, "fork": False},
+                    {"full_name": "Mininglamp-OSS/octo-server", "stargazers_count": 1128, "archived": False, "fork": False},
+                    {"full_name": "Mininglamp-OSS/octo-web", "stargazers_count": 1231, "archived": False, "fork": False},
+                ]
+            ).encode()
+        if url == "https://api.github.com/repos/Mininglamp-OSS/octo-web/readme":
+            return 404, {}, b""
+        if url == "https://raw.githubusercontent.com/Mininglamp-OSS/octo-web/HEAD/README.md":
+            return 404, {}, b""
+        if url == "https://opengraph.githubassets.com/1/Mininglamp-OSS/octo-web":
+            return 200, {"content-type": "image/png", "content-length": "65000"}, b""
+
+        # Simulate user-account 404 on /orgs/ and fallback to /users/ -> org HTML custom OG fallback
+        if "/orgs/anysearch-ai/repos" in url:
+            return 404, {}, b""
+        if "/users/anysearch-ai/repos" in url:
+            return 200, {}, b"[]"
+        if url == "https://github.com/anysearch-ai":
+            return (
+                200,
+                {"content-type": "text/html"},
+                (
+                    b'<meta property="og:image" content="https://avatars.githubusercontent.com/u/271186954?v=4" />'
+                    b'<meta property="og:image" content="https://github.githubassets.com/images/modules/open_graph/github-logo.png" />'
+                    b'<meta property="og:image" content="https://cdn.anysearch.example/brand-card.png" />'
+                ),
+            )
+        if url == "https://cdn.anysearch.example/brand-card.png":
+            return 200, {"content-type": "image/png", "content-length": "30000"}, b""
+        raise AssertionError(f"unexpected url: {url}")
+
+    import os
+
+    prev = os.environ.get("GITHUB_TOKEN")
+    os.environ["GITHUB_TOKEN"] = "tok-test"
+    try:
+        report = epi.enrich_images(tmp_path, index_path=idx_path, online_only=True, http_fn=fake_http)
+    finally:
+        if prev is None:
+            os.environ.pop("GITHUB_TOKEN", None)
+        else:
+            os.environ["GITHUB_TOKEN"] = prev
+
+    assert report["enriched"] == 3
+    assert seen_auth == ["Bearer tok-test"]
+    by_id = {p["id"]: p for p in json.loads(idx_path.read_text(encoding="utf-8"))["projects"]}
+    assert by_id["5::void-item"]["image_url"] == "https://raw.githubusercontent.com/voidzero-dev/void/main/docs/void-hero.png"
+    assert by_id["5::void-item"]["image_source"] == "github_readme"
+    assert by_id["5::octo-item"]["image_url"] == "https://opengraph.githubassets.com/1/Mininglamp-OSS/octo-web"
+    assert by_id["5::octo-item"]["image_source"] == "github_og"
+    assert by_id["5::anysearch-item"]["image_url"] == "https://cdn.anysearch.example/brand-card.png"
+    assert by_id["5::anysearch-item"]["image_source"] == "site_og"
+
+
+def test_check_existing_image_url_head_and_get_magic_fallback() -> None:
+    png_magic = b"\x89PNG\r\n\x1a\n" + (b"\x00" * 64)
+    webp_magic = b"RIFF\x24\x00\x00\x00WEBP" + (b"\x00" * 32)
+    calls: list[tuple[str, str, int]] = []
+
+    def fake_http(url: str, **kwargs: Any) -> tuple[int, dict[str, str], bytes]:
+        method = kwargs.get("method", "GET")
+        max_read = int(kwargs.get("max_read_bytes", 0))
+        calls.append((url, method, max_read))
+        if url.endswith("/head-ok.png"):
+            return 200, {"Content-Type": "image/png", "Content-Length": "12000"}, b""
+        if url.endswith("/head-405-magic.webp"):
+            if method == "HEAD":
+                return 405, {}, b""
+            return 200, {"Content-Type": "application/octet-stream"}, webp_magic
+        if url.endswith("/soft-404.png"):
+            if method == "HEAD":
+                return 200, {"Content-Type": "text/html"}, b""
+            return 200, {"Content-Type": "text/html"}, b"<!DOCTYPE html><html><body>Not found</body></html>"
+        if url.endswith("/gone.png"):
+            return 404, {"Content-Type": "text/plain"}, b""
+        if url.endswith("/timeout.png"):
+            raise TimeoutError("timed out")
+        if url.endswith("/html-lie.png"):
+            if method == "HEAD":
+                return 405, {}, b""
+            return 200, {"Content-Type": "image/png"}, b"<html>blocked</html>"
+        if url.endswith("/png-get.png"):
+            if method == "HEAD":
+                return 403, {}, b""
+            return 206, {"Content-Type": "image/png"}, png_magic
+        raise AssertionError(f"unexpected url: {url}")
+
+    assert epi.check_existing_image_url("https://a.example/head-ok.png", http_fn=fake_http)["status"] == "alive"
+    assert epi.check_existing_image_url("https://a.example/head-405-magic.webp", http_fn=fake_http)["magic_type"] == "image/webp"
+    assert epi.check_existing_image_url("https://a.example/png-get.png", http_fn=fake_http)["status"] == "alive"
+    soft = epi.check_existing_image_url("https://a.example/soft-404.png", http_fn=fake_http)
+    assert soft["status"] == "broken" and soft["reason"] == "html_instead_of_image"
+    gone = epi.check_existing_image_url("https://a.example/gone.png", http_fn=fake_http)
+    assert gone["status"] == "broken" and gone["reason"] == "http_404"
+    lie = epi.check_existing_image_url("https://a.example/html-lie.png", http_fn=fake_http)
+    assert lie["status"] == "broken" and lie["reason"] == "html_instead_of_image"
+    tout = epi.check_existing_image_url("https://a.example/timeout.png", http_fn=fake_http)
+    assert tout["status"] == "unreachable" and tout["reason"] == "timeout"
+    assert any(m == "GET" and mr == epi.EXISTING_IMAGE_GET_BYTES for _, m, mr in calls)
+
+
+def test_audit_and_prune_broken_existing_images(tmp_path: Path) -> None:
+    md_path = tmp_path / "2.0 Embedding模型" / "2.Embedding模型.md"
+    md_path.parent.mkdir(parents=True)
+    md_path.write_text(
+        "# 1.Legacy\n\n"
+        "![legacy-dead](https://youke1.picui.cn/s1/dead-legacy.png)\n\n"
+        '<a id="all-dead"></a>\n'
+        "## All Dead\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n\n"
+        "[![dead](https://free.picui.cn/dead-only.png)](https://free.picui.cn/dead-only.png)\n\n"
+        "Body prose.\n\n"
+        '<a id="partial-dead"></a>\n'
+        "## Partial Dead\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n\n"
+        '<img src="https://free.picui.cn/dead-first.png" alt="first" />\n'
+        "![alive](https://i.postimg.cc/alive-second.png)\n\n"
+        '<a id="has-cover"></a>\n'
+        "## Has Cover\n"
+        "<!-- ai-compass:meta status=active pushed=2026-12-20 stars=na checked=2026-12-30 -->\n"
+        "<!-- ai-compass:cover start -->\n"
+        '<p align="center"><img src="https://raw.githubusercontent.com/acme/repo/main/cover.png" width="760" /></p>\n'
+        "<!-- ai-compass:cover end -->\n\n"
+        "Timeout body ![uncertain](https://s21.ax1x.com/slow.png)\n",
+        encoding="utf-8",
+    )
+    index_data = {
+        "schema_version": 1,
+        "generated_at": "2026-12-30T00:00:00Z",
+        "scope_files": 1,
+        "summary": {"total": 3, "active": 3, "stale": 0, "archived": 0, "dead": 0, "with_image": 3, "open_source": 0},
+        "topics": [],
+        "projects": [
+            {
+                "id": "2.0::all-dead",
+                "title": "All Dead",
+                "topic_id": "2.0",
+                "repo_path": "2.0 Embedding模型/2.Embedding模型.md",
+                "anchor": "all-dead",
+                "primary_url": "https://example.com/all-dead",
+                "github_repo": None,
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": True,
+                "image_url": "https://free.picui.cn/dead-only.png",
+                "image_source": "existing",
+            },
+            {
+                "id": "2.0::partial-dead",
+                "title": "Partial Dead",
+                "topic_id": "2.0",
+                "repo_path": "2.0 Embedding模型/2.Embedding模型.md",
+                "anchor": "partial-dead",
+                "primary_url": "https://example.com/partial-dead",
+                "github_repo": None,
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": True,
+                "image_url": "https://free.picui.cn/dead-first.png",
+                "image_source": "existing",
+            },
+            {
+                "id": "2.0::has-cover",
+                "title": "Has Cover",
+                "topic_id": "2.0",
+                "repo_path": "2.0 Embedding模型/2.Embedding模型.md",
+                "anchor": "has-cover",
+                "primary_url": "https://github.com/acme/repo",
+                "github_repo": "acme/repo",
+                "hf_repo": None,
+                "lifecycle": "active",
+                "has_image": True,
+                "image_url": "https://raw.githubusercontent.com/acme/repo/main/cover.png",
+                "image_source": "github_readme",
+            },
+        ],
+    }
+    idx_path = tmp_path / "content-meta" / "projects_index.json"
+    idx_path.parent.mkdir(parents=True)
+    idx_path.write_text(json.dumps(index_data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def fake_http(url: str, **kwargs: Any) -> tuple[int, dict[str, str], bytes]:
+        if "cover.png" in url:
+            raise AssertionError("cover block image must not be scanned")
+        if "dead" in url:
+            return 404, {}, b""
+        if "alive" in url:
+            return 200, {"content-type": "image/png", "content-length": "25000"}, b""
+        if "slow.png" in url:
+            raise TimeoutError("timed out")
+        raise AssertionError(f"unexpected url: {url}")
+
+    # Dry-run must not mutate files.
+    orig_md = md_path.read_text(encoding="utf-8")
+    orig_idx = idx_path.read_text(encoding="utf-8")
+    dry = epi.audit_existing_images(tmp_path, index_path=idx_path, dry_run=True, prune_broken=False, http_fn=fake_http)
+    assert dry["total_references"] == 5
+    assert dry["h2_references"] == 4
+    assert dry["legacy_outside_h2_references"] == 1
+    assert dry["broken_references"] == 3
+    assert dry["alive_references"] == 1
+    assert dry["unreachable_references"] == 1
+    assert md_path.read_text(encoding="utf-8") == orig_md
+    assert idx_path.read_text(encoding="utf-8") == orig_idx
+
+    # Prune removes only confirmed-broken references and resets only projects with no alive existing image.
+    pruned_rep = epi.audit_existing_images(tmp_path, index_path=idx_path, dry_run=False, prune_broken=True, http_fn=fake_http)
+    assert pruned_rep["pruned"]["removed_references"] == 3
+    assert pruned_rep["pruned"]["reset_project_ids"] == ["2.0::all-dead"]
+    assert pruned_rep["pruned"]["promoted_project_ids"] == ["2.0::partial-dead"]
+    assert pruned_rep["pruned"]["pruned_unindexed_references"] == 1
+
+    new_md = md_path.read_text(encoding="utf-8")
+    assert "dead-legacy.png" not in new_md
+    assert "dead-only.png" not in new_md
+    assert "dead-first.png" not in new_md
+    assert "https://i.postimg.cc/alive-second.png" in new_md
+    assert "https://s21.ax1x.com/slow.png" in new_md
+    assert "https://raw.githubusercontent.com/acme/repo/main/cover.png" in new_md
+
+    new_idx = json.loads(idx_path.read_text(encoding="utf-8"))
+    assert new_idx["summary"]["with_image"] == 2
+    by_id = {p["id"]: p for p in new_idx["projects"]}
+    assert by_id["2.0::all-dead"]["has_image"] is False
+    assert by_id["2.0::all-dead"]["image_source"] == "none"
+    assert by_id["2.0::all-dead"]["image_url"] is None
+    assert by_id["2.0::partial-dead"]["has_image"] is True
+    assert by_id["2.0::partial-dead"]["image_url"] == "https://i.postimg.cc/alive-second.png"
+    assert by_id["2.0::has-cover"]["has_image"] is True

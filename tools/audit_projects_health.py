@@ -192,6 +192,14 @@ IGNORED_CONTENT_HOSTS = frozenset(
     }
 )
 
+LOW_PRIORITY_URL_PATTERNS: tuple[str, ...] = (
+    "t.zsxq.com",
+    "blog.csdn.net/sinat_39620217",
+    "toutiao.com/c/user/token/",
+)
+
+FOOTER_START_RE = re.compile(r"^\*\*\[⬆ 返回README目录", re.MULTILINE)
+
 NUMBERED_DIR_RE = re.compile(r"^\d+")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 H2_RE = re.compile(r"^##\s+(.*?)\s*$")
@@ -216,6 +224,10 @@ COVER_BLOCK_RE = re.compile(
     re.DOTALL,
 )
 META_COMMENT_RE = re.compile(r"<!--\s*ai-compass:meta\b[^>]*-->")
+BADGE_BLOCK_RE = re.compile(
+    r"<!--\s*ai-compass:badge\s+start\s*-->.*?<!--\s*ai-compass:badge\s+end\s*-->",
+    re.DOTALL,
+)
 STATUS_NOTE_BLOCK_RE = re.compile(
     r"<!--\s*ai-compass:status-note\s+start\s*-->.*?<!--\s*ai-compass:status-note\s+end\s*-->",
     re.DOTALL,
@@ -555,17 +567,41 @@ def parse_hf_repo(url: str) -> tuple[str | None, str | None]:
     return kind or "models", f"{owner}/{name}"
 
 
+def is_low_priority_url(url: str) -> bool:
+    """Return True for community/footer/self-repo URLs that should not become primary_url."""
+    low = url.strip().lower()
+    if not low:
+        return False
+    if "github.com/tingaicompass/ai-compass" in low:
+        return True
+    try:
+        host = urllib.parse.urlparse(low).netloc.lower()
+    except ValueError:
+        host = ""
+    if host == "t.zsxq.com" or host.endswith(".t.zsxq.com"):
+        return True
+    return any(pat in low for pat in LOW_PRIORITY_URL_PATTERNS)
+
+
 def _extract_links_and_repos(
     body_text: str,
 ) -> tuple[str, str | None, str | None, str | None, bool]:
     """Extract primary URL, github_repo, hf_repo, hf_kind, and open_source flag."""
-    # Strip fenced code blocks and image syntax so image CDNs are not mistaken for project links.
-    cleaned = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$", "", body_text)
+    # Strip trailing page footer so footer community links never pollute the last entry.
+    cleaned = body_text
+    footer_match = FOOTER_START_RE.search(cleaned)
+    if footer_match:
+        cleaned = cleaned[: footer_match.start()]
+    # Strip fenced code blocks, managed blocks, and image syntax so managed links/CDNs are not mistaken for project links.
+    cleaned = BADGE_BLOCK_RE.sub("", cleaned)
+    cleaned = STATUS_NOTE_BLOCK_RE.sub("", cleaned)
+    cleaned = COVER_BLOCK_RE.sub("", cleaned)
+    cleaned = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$", "", cleaned)
     cleaned = HTML_COMMENT_RE.sub("", cleaned)
     cleaned = MD_IMAGE_RE.sub("", cleaned)
     cleaned = HTML_IMG_RE.sub("", cleaned)
 
-    candidates: list[tuple[int, str, str]] = []
+    candidates: list[tuple[bool, int, str, str]] = []
     seen_urls: set[str] = set()
 
     def add_candidate(raw_url: str, label: str, base_priority: int) -> None:
@@ -579,11 +615,12 @@ def _extract_links_and_repos(
         host = parsed.netloc.lower()
         if not host:
             return
-        if host in IGNORED_CONTENT_HOSTS or "github.com/tingaicompass/AI-Compass" in url:
+        if host in IGNORED_CONTENT_HOSTS or "github.com/tingaicompass/ai-compass" in url.lower():
             return
         if is_badge_or_noise_image(url, "") and parsed.path.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg")):
             return
         seen_urls.add(url)
+        low_priority = is_low_priority_url(url)
         score = base_priority
         low_label = label.lower()
         if any(kw in low_label for kw in PREFERRED_LABEL_KEYWORDS):
@@ -597,7 +634,9 @@ def _extract_links_and_repos(
             score += 20
         elif "weeklyhighlights" in url.lower():
             score -= 50
-        candidates.append((score, label, url))
+        if low_priority:
+            score -= 200
+        candidates.append((not low_priority, score, label, url))
 
     for m in MD_LINK_RE.finditer(cleaned):
         add_candidate(m.group("url"), m.group("label"), 50)
@@ -609,11 +648,11 @@ def _extract_links_and_repos(
     hf_kind: str | None = None
     primary_url = ""
 
-    candidates.sort(key=lambda item: item[0], reverse=True)
+    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
     if candidates:
-        primary_url = candidates[0][2]
+        primary_url = candidates[0][3]
 
-    for _, _, url in candidates:
+    for _, _, _, url in candidates:
         if github_repo is None:
             gh = parse_github_repo(url)
             if gh:
@@ -625,7 +664,7 @@ def _extract_links_and_repos(
 
     has_alt_oss = any(
         any(h in url.lower() for h in ("gitlab.com/", "gitee.com/", "codeberg.org/", "gitcode.com/"))
-        for _, _, url in candidates
+        for _, _, _, url in candidates
     )
     open_source = bool(github_repo or hf_repo or has_alt_oss)
     return primary_url, github_repo, hf_repo, hf_kind, open_source
@@ -674,26 +713,31 @@ def _extract_existing_image(body_text: str, repo_root: Path, md_path: Path) -> t
 
 def _extract_source_and_date(pre_context: str, body_text: str, anchor: str) -> tuple[str, str | None]:
     """Infer source channel (weekly|issue|curated) and best-effort recorded date."""
-    combined = pre_context + "\n" + body_text[:1000]
-    if ISSUE_MARKER_RE.search(combined) or ISSUE_ANCHOR_RE.match(anchor) or "收录申请 #" in body_text:
-        date_m = ISO_DATE_RE.search(body_text[:1200])
+    # Strip managed annotation blocks before scanning dates so checked=<date> or badge dates never self-refresh stale items.
+    clean_body = BADGE_BLOCK_RE.sub("", body_text)
+    clean_body = STATUS_NOTE_BLOCK_RE.sub("", clean_body)
+    clean_body = COVER_BLOCK_RE.sub("", clean_body)
+    clean_body = META_COMMENT_RE.sub("", clean_body)
+    combined = pre_context + "\n" + clean_body[:1000]
+    if ISSUE_MARKER_RE.search(combined) or ISSUE_ANCHOR_RE.match(anchor) or "收录申请 #" in clean_body:
+        date_m = ISO_DATE_RE.search(clean_body[:1200])
         return "issue", date_m.group(1) if date_m else None
 
-    if WEEKLY_ROUTE_RE.search(combined) or "周报归档：" in body_text or "weekly_report_" in body_text:
-        archive_line_m = re.search(r"周报归档：[^\n]*?(20\d{2}-\d{2}-\d{2})", body_text[:800])
+    if WEEKLY_ROUTE_RE.search(combined) or "周报归档：" in clean_body or "weekly_report_" in clean_body:
+        archive_line_m = re.search(r"周报归档：[^\n]*?(20\d{2}-\d{2}-\d{2})", clean_body[:800])
         if archive_line_m:
             return "weekly", archive_line_m.group(1)
         fn_m = WEEKLY_REPORT_DATE_RE.search(combined)
         if fn_m:
             return "weekly", f"{fn_m.group(1)}-{fn_m.group(2)}-{fn_m.group(3)}"
-        date_m = ISO_DATE_RE.search(body_text[:800])
+        date_m = ISO_DATE_RE.search(clean_body[:800])
         return "weekly", date_m.group(1) if date_m else None
 
     # Curated entry: check explicit date strings first, then curated-YYYY anchor.
-    date_m = re.search(r"(?:核验日期|收录日期|更新日期|发布日期|最近更新)[：:\s]*(20\d{2}-\d{2}-\d{2})", body_text[:1000])
+    date_m = re.search(r"(?:核验日期|收录日期|更新日期|发布日期|最近更新)[：:\s]*(20\d{2}-\d{2}-\d{2})", clean_body[:1000])
     if date_m:
         return "curated", date_m.group(1)
-    any_date = ISO_DATE_RE.search(body_text[:600])
+    any_date = ISO_DATE_RE.search(clean_body[:600])
     if any_date:
         return "curated", any_date.group(1)
     year_m = CURATED_YEAR_RE.search(anchor)
@@ -704,7 +748,8 @@ def _extract_source_and_date(pre_context: str, body_text: str, anchor: str) -> t
 
 def _extract_summary(body_text: str, max_len: int = 180) -> str:
     """Build a concise plain-text summary (<= max_len chars) from a section body."""
-    cleaned = STATUS_NOTE_BLOCK_RE.sub("", body_text)
+    cleaned = BADGE_BLOCK_RE.sub("", body_text)
+    cleaned = STATUS_NOTE_BLOCK_RE.sub("", cleaned)
     cleaned = COVER_BLOCK_RE.sub("", cleaned)
     cleaned = HTML_COMMENT_RE.sub("", cleaned)
     cleaned = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$", "", cleaned)

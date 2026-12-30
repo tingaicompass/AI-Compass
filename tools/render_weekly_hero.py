@@ -707,6 +707,8 @@ def _render_html_to_webp(html_doc: str, out_webp: Path, chrome_bin: str) -> tupl
                 "--headless=new",
                 "--disable-gpu",
                 "--no-sandbox",
+                "--use-mock-keychain",
+                "--password-store=basic",
                 "--hide-scrollbars",
                 f"--window-size={VIEWPORT_W},{VIEWPORT_H}",
                 "--force-device-scale-factor=2",

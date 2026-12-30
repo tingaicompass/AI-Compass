@@ -32,6 +32,8 @@ import os
 import posixpath
 import re
 import shutil
+import socket
+import ssl
 import subprocess
 import sys
 import urllib.error
@@ -65,6 +67,8 @@ MAX_HTML_BYTES = 256 * 1024
 MAX_IMAGE_WIDTH = 800
 MAX_WEBP_BYTES = 60 * 1024
 DEFAULT_MAX_LOCAL_MB = 50.0
+EXISTING_IMAGE_DEFAULT_TIMEOUT = 8.0
+EXISTING_IMAGE_GET_BYTES = 4096
 
 COVER_START_MARKER = "<!-- ai-compass:cover start -->"
 COVER_END_MARKER = "<!-- ai-compass:cover end -->"
@@ -77,6 +81,35 @@ ATTR_RE = re.compile(r"""([a-zA-Z0-9_:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>
 GITHUB_BLOB_RE = re.compile(
     r"^https?://(?:www\.)?github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)$",
     re.IGNORECASE,
+)
+GITHUB_ORG_RE = re.compile(
+    r"^https?://(?:www\.)?github\.com/([A-Za-z0-9._-]+)/?(?:\?.*|#.*)?$",
+    re.IGNORECASE,
+)
+LINKED_MD_IMAGE_RE = re.compile(
+    r"\[!\[(?P<alt>[^\]]*)\]\((?P<url>[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)\]\((?P<link>[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)"
+)
+STOP_TITLE_TOKENS = frozenset(
+    {
+        "ai",
+        "api",
+        "app",
+        "and",
+        "chat",
+        "curated",
+        "dev",
+        "for",
+        "item",
+        "llm",
+        "mcp",
+        "open",
+        "oss",
+        "source",
+        "the",
+        "tool",
+        "weekly",
+        "with",
+    }
 )
 
 HttpRequestFn = Callable[..., tuple[int, dict[str, str], bytes]]
@@ -418,6 +451,150 @@ def make_project_slug(project: dict[str, Any]) -> str:
     return (cleaned[:64].rstrip("-") or "project")
 
 
+def parse_github_org(url: str) -> str | None:
+    """Extract organization/user login from a single-segment GitHub homepage URL."""
+    m = GITHUB_ORG_RE.match(url.strip())
+    if not m:
+        return None
+    org = m.group(1)
+    if org.lower() in _aph.GITHUB_RESERVED_OWNERS:
+        return None
+    return org
+
+
+def _is_default_github_org_image(url: str) -> bool:
+    """Return True for generic GitHub brand logos, identicons, or user avatars."""
+    low = url.lower().strip()
+    if not low:
+        return True
+    blocked = (
+        "github.githubassets.com",
+        "github-logo",
+        "github-mark",
+        "github-octocat",
+        "identicons",
+        "avatars.githubusercontent.com",
+    )
+    if any(tok in low for tok in blocked):
+        return True
+    parsed = urllib.parse.urlparse(low)
+    if parsed.netloc.endswith("opengraph.githubassets.com"):
+        parts = [p for p in parsed.path.split("/") if p]
+        if len(parts) < 3:
+            return True
+    return False
+
+
+def _rank_org_repos(repos: list[dict[str, Any]], project: dict[str, Any]) -> list[str]:
+    """Rank representative non-.github repos from a GitHub org/user repo list."""
+    raw_text = f"{project.get('title') or ''} {project.get('anchor') or ''}".lower()
+    title_tokens = {
+        tok
+        for tok in re.findall(r"[a-z0-9][a-z0-9_-]{2,}", raw_text)
+        if tok not in STOP_TITLE_TOKENS
+    }
+    scored: list[tuple[int, int, str]] = []
+    seen: set[str] = set()
+    for repo in repos:
+        if not isinstance(repo, dict):
+            continue
+        full_name = str(repo.get("full_name") or "").strip()
+        if not full_name or "/" not in full_name:
+            continue
+        repo_name = full_name.split("/", 1)[1].strip()
+        if not repo_name or repo_name.lower() == ".github":
+            continue
+        if full_name.lower() in _aph.SELF_GITHUB_REPOS or full_name.lower() in seen:
+            continue
+        if repo.get("archived") or repo.get("disabled") or repo.get("fork"):
+            continue
+        seen.add(full_name.lower())
+        stars = repo.get("stargazers_count")
+        star_val = int(stars) if isinstance(stars, int) else 0
+        exact_match = 1 if repo_name.lower() in title_tokens else 0
+        scored.append((-exact_match, -star_val, full_name))
+    scored.sort()
+    return [full_name for _, _, full_name in scored]
+
+
+def _fetch_github_org_repos(
+    org: str,
+    *,
+    github_token: str | None,
+    timeout: float,
+    http_fn: HttpRequestFn,
+) -> list[dict[str, Any]]:
+    """Query top recently updated repos for a GitHub org (falling back to /users/<org>)."""
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if github_token:
+        headers["Authorization"] = f"Bearer {github_token}"
+    quoted = urllib.parse.quote(org, safe="")
+    endpoints = (
+        f"https://api.github.com/orgs/{quoted}/repos?sort=updated&per_page=5",
+        f"https://api.github.com/users/{quoted}/repos?sort=updated&per_page=5",
+    )
+    for idx, api_url in enumerate(endpoints):
+        try:
+            status, _, raw = http_fn(api_url, method="GET", headers=headers, timeout=timeout, max_read_bytes=512 * 1024)
+            if status == 200 and raw:
+                data = json.loads(raw.decode("utf-8", errors="replace"))
+                return data if isinstance(data, list) else []
+            if idx == 0 and status == 404:
+                continue
+            return []
+        except urllib.error.HTTPError as exc:
+            if idx == 0 and exc.code == 404:
+                continue
+            return []
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+            return []
+    return []
+
+
+def _resolve_github_repo_image(
+    gh_repo: str,
+    *,
+    slug: str,
+    repo_root: Path,
+    online_only: bool,
+    max_local_bytes: int,
+    github_token: str | None,
+    timeout: float,
+    http_fn: HttpRequestFn,
+) -> tuple[bool, str, str]:
+    """Resolve image from a GitHub repo README, falling back to opengraph.githubassets.com."""
+    readme_info = _fetch_github_readme(gh_repo, github_token=github_token, timeout=timeout, http_fn=http_fn)
+    if readme_info is not None:
+        readme_text, branch, readme_dir = readme_info
+        candidates = extract_readme_image_candidates(
+            readme_text,
+            resolver=lambda u: normalize_github_image_url(u, gh_repo, branch, readme_dir),
+        )
+        for cand in candidates:
+            ok, final_url, src = _try_accept_or_cache_image(
+                cand,
+                slug=slug,
+                remote_source="github_readme",
+                referer=f"https://github.com/{gh_repo}",
+                repo_root=repo_root,
+                online_only=online_only,
+                max_local_bytes=max_local_bytes,
+                timeout=timeout,
+                http_fn=http_fn,
+            )
+            if ok:
+                return True, final_url, src
+
+    og_url = f"https://opengraph.githubassets.com/1/{gh_repo}"
+    ok, _, _, _ = _probe_image_url(og_url, timeout=timeout, http_fn=http_fn, fetch_body=False)
+    if ok:
+        return True, og_url, "github_og"
+    return False, "", "none"
+
+
 def resolve_image_for_project(
     project: dict[str, Any],
     *,
@@ -428,7 +605,7 @@ def resolve_image_for_project(
     timeout: float = 10.0,
     http_fn: HttpRequestFn = _aph._default_http_request,
 ) -> tuple[bool, str, str]:
-    """Run Tier 1 (GitHub) and Tier 2 (HF/site OG) enrichment for a single project."""
+    """Run Tier 1 (GitHub repo/org) and Tier 2 (HF/site OG) enrichment for a single project."""
     slug = make_project_slug(project)
     gh_repo = project.get("github_repo")
     hf_repo = project.get("hf_repo")
@@ -436,32 +613,71 @@ def resolve_image_for_project(
 
     # Tier 1: GitHub README top image -> fallback opengraph.githubassets.com
     if isinstance(gh_repo, str) and gh_repo:
-        readme_info = _fetch_github_readme(gh_repo, github_token=github_token, timeout=timeout, http_fn=http_fn)
-        if readme_info is not None:
-            readme_text, branch, readme_dir = readme_info
-            candidates = extract_readme_image_candidates(
-                readme_text,
-                resolver=lambda u: normalize_github_image_url(u, gh_repo, branch, readme_dir),
-            )
-            for cand in candidates:
-                ok, final_url, src = _try_accept_or_cache_image(
-                    cand,
-                    slug=slug,
-                    remote_source="github_readme",
-                    referer=f"https://github.com/{gh_repo}",
-                    repo_root=repo_root,
-                    online_only=online_only,
-                    max_local_bytes=max_local_bytes,
-                    timeout=timeout,
-                    http_fn=http_fn,
-                )
-                if ok:
-                    return True, final_url, src
-
-        og_url = f"https://opengraph.githubassets.com/1/{gh_repo}"
-        ok, _, _, _ = _probe_image_url(og_url, timeout=timeout, http_fn=http_fn, fetch_body=False)
+        ok, final_url, src = _resolve_github_repo_image(
+            gh_repo,
+            slug=slug,
+            repo_root=repo_root,
+            online_only=online_only,
+            max_local_bytes=max_local_bytes,
+            github_token=github_token,
+            timeout=timeout,
+            http_fn=http_fn,
+        )
         if ok:
-            return True, og_url, "github_og"
+            return True, final_url, src
+
+    # Tier 1b: GitHub org/user homepage -> top representative repo, else non-default org og:image
+    gh_org = parse_github_org(primary_url) if not (isinstance(gh_repo, str) and gh_repo) else None
+    if gh_org:
+        org_repos = _fetch_github_org_repos(
+            gh_org,
+            github_token=github_token,
+            timeout=timeout,
+            http_fn=http_fn,
+        )
+        for rep_repo in _rank_org_repos(org_repos, project):
+            ok, final_url, src = _resolve_github_repo_image(
+                rep_repo,
+                slug=slug,
+                repo_root=repo_root,
+                online_only=online_only,
+                max_local_bytes=max_local_bytes,
+                github_token=github_token,
+                timeout=timeout,
+                http_fn=http_fn,
+            )
+            if ok:
+                return True, final_url, src
+        try:
+            status, resp_headers, raw = http_fn(
+                primary_url,
+                method="GET",
+                headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
+                timeout=timeout,
+                max_read_bytes=MAX_HTML_BYTES,
+            )
+            norm_headers = {k.lower(): v for k, v in resp_headers.items()}
+            ct = norm_headers.get("content-type", "").lower()
+            if status == 200 and raw and ("html" in ct or not ct):
+                page_html = raw.decode("utf-8", errors="replace")
+                for cand in extract_meta_og_images(page_html, primary_url):
+                    if _is_default_github_org_image(cand):
+                        continue
+                    ok, final_url, src = _try_accept_or_cache_image(
+                        cand,
+                        slug=slug,
+                        remote_source="site_og",
+                        referer=primary_url,
+                        repo_root=repo_root,
+                        online_only=online_only,
+                        max_local_bytes=max_local_bytes,
+                        timeout=timeout,
+                        http_fn=http_fn,
+                    )
+                    if ok:
+                        return True, final_url, src
+        except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+            pass
 
     # Tier 2a: HuggingFace README top image
     if isinstance(hf_repo, str) and hf_repo:
@@ -803,6 +1019,680 @@ def apply_local_manifest(
     }
 
 
+def detect_image_magic(data: bytes) -> str | None:
+    """Detect common raster/vector image MIME type from leading file bytes."""
+    if not data:
+        return None
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    if len(data) >= 12 and data[4:8] == b"ftyp" and data[8:12] in (b"avif", b"avis", b"heic", b"heix", b"mif1"):
+        return "image/avif"
+    if len(data) >= 14 and data[:2] == b"BM" and not data.lstrip().startswith(b"<"):
+        return "image/bmp"
+    head_low = data.lstrip()[:1024].lower()
+    if head_low.startswith(b"<svg") or (head_low.startswith(b"<?xml") and b"<svg" in head_low):
+        return "image/svg+xml"
+    return None
+
+
+def _looks_like_html(data: bytes) -> bool:
+    head = data.lstrip()[:64].lower()
+    return head.startswith((b"<!doctype", b"<html", b"<head", b"<body", b"<script"))
+
+
+def _classify_request_exception(exc: BaseException) -> tuple[str, str]:
+    if isinstance(exc, urllib.error.HTTPError):
+        code = int(exc.code)
+        if code in (400, 404, 410, 451):
+            return "broken", f"http_{code}"
+        return "unreachable", f"http_{code}"
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return "unreachable", "timeout"
+    if isinstance(exc, ssl.SSLError):
+        return "unreachable", f"ssl_error:{exc}"
+    if isinstance(exc, socket.gaierror):
+        return "broken", f"dns_error:{exc}"
+    if isinstance(exc, urllib.error.URLError):
+        reason = exc.reason
+        if isinstance(reason, socket.gaierror):
+            return "broken", f"dns_error:{reason}"
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return "unreachable", "timeout"
+        if isinstance(reason, ssl.SSLError):
+            return "unreachable", f"ssl_error:{reason}"
+        return "unreachable", f"url_error:{reason}"
+    return "unreachable", f"{type(exc).__name__}:{exc}"
+
+
+def check_existing_image_url(
+    url: str,
+    *,
+    timeout: float = EXISTING_IMAGE_DEFAULT_TIMEOUT,
+    http_fn: HttpRequestFn = _aph._default_http_request,
+) -> dict[str, Any]:
+    """Check whether a historical external image URL is truly accessible as an image.
+
+    Attempts HEAD first, then automatically falls back to GET (reading up to 4 KB)
+    to validate ``Content-Type: image/*`` or leading image magic bytes.
+    """
+    host = urllib.parse.urlparse(url).netloc.lower()
+    headers = {"Accept": "image/*,*/*;q=0.8"}
+    try:
+        status, resp_headers, _ = http_fn(url, method="HEAD", headers=headers, timeout=timeout, max_read_bytes=0)
+        norm_headers = {k.lower(): v for k, v in resp_headers.items()}
+        ct = norm_headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        cl_raw = str(norm_headers.get("content-length", "")).strip()
+        cl = int(cl_raw) if cl_raw.isdigit() else None
+        if status == 200 and ct.startswith("image/") and ct != "image/x-icon" and (cl is None or cl >= 100):
+            return {
+                "url": url,
+                "host": host,
+                "status": "alive",
+                "method": "HEAD",
+                "http_status": 200,
+                "content_type": ct,
+                "magic_type": None,
+                "content_length": cl,
+                "reason": "ok",
+            }
+    except Exception:
+        pass
+
+    try:
+        status, resp_headers, body = http_fn(
+            url,
+            method="GET",
+            headers=headers,
+            timeout=timeout,
+            max_read_bytes=EXISTING_IMAGE_GET_BYTES,
+        )
+    except Exception as exc:
+        verdict, reason = _classify_request_exception(exc)
+        http_code = int(exc.code) if isinstance(exc, urllib.error.HTTPError) else None
+        return {
+            "url": url,
+            "host": host,
+            "status": verdict,
+            "method": "HEAD+GET",
+            "http_status": http_code,
+            "content_type": "",
+            "magic_type": None,
+            "content_length": None,
+            "reason": reason,
+        }
+
+    norm_headers = {k.lower(): v for k, v in resp_headers.items()}
+    ct = norm_headers.get("content-type", "").split(";", 1)[0].strip().lower()
+    cl_raw = str(norm_headers.get("content-length", "")).strip()
+    cl = int(cl_raw) if cl_raw.isdigit() else None
+
+    if status in (200, 206):
+        magic = detect_image_magic(body)
+        if magic:
+            reason = "ok" if ct.startswith("image/") else f"ok_magic:{magic}"
+            return {
+                "url": url,
+                "host": host,
+                "status": "alive",
+                "method": "HEAD+GET",
+                "http_status": int(status),
+                "content_type": ct,
+                "magic_type": magic,
+                "content_length": cl,
+                "reason": reason,
+            }
+        if not body:
+            return {
+                "url": url,
+                "host": host,
+                "status": "broken",
+                "method": "HEAD+GET",
+                "http_status": int(status),
+                "content_type": ct,
+                "magic_type": None,
+                "content_length": cl,
+                "reason": "empty_body",
+            }
+        if _looks_like_html(body):
+            return {
+                "url": url,
+                "host": host,
+                "status": "broken",
+                "method": "HEAD+GET",
+                "http_status": int(status),
+                "content_type": ct,
+                "magic_type": None,
+                "content_length": cl,
+                "reason": "html_instead_of_image",
+            }
+        if ct.startswith("image/") and ct != "image/x-icon" and len(body) >= 16:
+            return {
+                "url": url,
+                "host": host,
+                "status": "alive",
+                "method": "HEAD+GET",
+                "http_status": int(status),
+                "content_type": ct,
+                "magic_type": None,
+                "content_length": cl,
+                "reason": "ok_content_type",
+            }
+        return {
+            "url": url,
+            "host": host,
+            "status": "broken",
+            "method": "HEAD+GET",
+            "http_status": int(status),
+            "content_type": ct,
+            "magic_type": None,
+            "content_length": cl,
+            "reason": f"non_image_content_type:{ct or 'unknown'}",
+        }
+
+    verdict = "broken" if status in (400, 404, 410, 451) else "unreachable"
+    return {
+        "url": url,
+        "host": host,
+        "status": verdict,
+        "method": "HEAD+GET",
+        "http_status": int(status),
+        "content_type": ct,
+        "magic_type": None,
+        "content_length": cl,
+        "reason": f"http_{status}",
+    }
+
+
+def _mask_html_comments_in_line(line: str, in_comment: bool) -> tuple[str, bool]:
+    """Replace HTML comment segments with spaces (preserving string length/offsets)."""
+    out: list[str] = []
+    pos = 0
+    length = len(line)
+    while pos < length:
+        if in_comment:
+            end_idx = line.find("-->", pos)
+            if end_idx == -1:
+                out.append(" " * (length - pos))
+                return "".join(out), True
+            out.append(" " * (end_idx + 3 - pos))
+            pos = end_idx + 3
+            in_comment = False
+        else:
+            start_idx = line.find("<!--", pos)
+            if start_idx == -1:
+                out.append(line[pos:])
+                break
+            out.append(line[pos:start_idx])
+            pos = start_idx
+            end_idx = line.find("-->", pos + 4)
+            if end_idx == -1:
+                out.append(" " * (length - pos))
+                return "".join(out), True
+            out.append(" " * (end_idx + 3 - pos))
+            pos = end_idx + 3
+    return "".join(out), in_comment
+
+
+def _iter_line_external_images(masked_line: str) -> list[tuple[int, int, str, str, str]]:
+    """Return ``(start, end, raw_url, alt, syntax)`` for external images on one line."""
+    occupied: list[tuple[int, int]] = []
+    matches: list[tuple[int, int, str, str, str]] = []
+
+    def overlaps(start: int, end: int) -> bool:
+        return any(not (end <= s or start >= e) for s, e in occupied)
+
+    for m in LINKED_MD_IMAGE_RE.finditer(masked_line):
+        matches.append((m.start(), m.end(), m.group("url").strip(), m.group("alt").strip(), "md_linked"))
+        occupied.append((m.start(), m.end()))
+    for m in _aph.MD_IMAGE_RE.finditer(masked_line):
+        if overlaps(m.start(), m.end()):
+            continue
+        matches.append((m.start(), m.end(), m.group("url").strip(), m.group("alt").strip(), "md"))
+        occupied.append((m.start(), m.end()))
+    for m in _aph.HTML_IMG_RE.finditer(masked_line):
+        if overlaps(m.start(), m.end()):
+            continue
+        attrs = _parse_html_attrs(m.group(0))
+        src = attrs.get("src", "").strip()
+        if src:
+            matches.append((m.start(), m.end(), src, attrs.get("alt", "").strip(), "html"))
+            occupied.append((m.start(), m.end()))
+
+    matches.sort(key=lambda item: item[0])
+    return matches
+
+
+def scan_existing_images(
+    repo_root: Path,
+    index_data: dict[str, Any],
+    *,
+    topic_filter: set[str] | None = None,
+) -> tuple[int, list[dict[str, Any]]]:
+    """Scan core topic Markdown files for historical external images outside cover blocks."""
+    projects = index_data.get("projects", [])
+    projects_by_ref = {
+        (p.get("repo_path"), p.get("anchor")): p
+        for p in projects
+        if isinstance(p, dict)
+    }
+    topics = _aph.discover_core_topics(repo_root)
+    if topic_filter:
+        topics = [t for t in topics if t.topic_id in topic_filter]
+
+    occurrences: list[dict[str, Any]] = []
+    seen_index_refs: set[tuple[str, str]] = set()
+
+    for topic in topics:
+        md_path = repo_root / topic.repo_path
+        if not md_path.is_file():
+            continue
+        sections = _aph.parse_topic_sections(topic, repo_root)
+        lines = md_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+
+        in_fence = False
+        fence_char = ""
+        fence_len = 0
+        in_cover = False
+        in_comment = False
+        current_h1 = ""
+
+        for idx, line in enumerate(lines):
+            fm = _aph.FENCE_RE.match(line)
+            if fm and not in_comment:
+                marker = fm.group(1)
+                if not in_fence:
+                    in_fence = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len:
+                    in_fence = False
+                continue
+            if in_fence:
+                continue
+
+            # Track cover block markers before stripping comments, keeping column offsets exact.
+            line_for_scan = line
+            if in_cover:
+                end_pos = line_for_scan.find(COVER_END_MARKER)
+                if end_pos == -1:
+                    continue
+                cut = end_pos + len(COVER_END_MARKER)
+                line_for_scan = (" " * cut) + line_for_scan[cut:]
+                in_cover = False
+            while COVER_START_MARKER in line_for_scan:
+                s_pos = line_for_scan.find(COVER_START_MARKER)
+                e_pos = line_for_scan.find(COVER_END_MARKER, s_pos + len(COVER_START_MARKER))
+                if e_pos == -1:
+                    line_for_scan = line_for_scan[:s_pos] + (" " * (len(line_for_scan) - s_pos))
+                    in_cover = True
+                    break
+                span_end = e_pos + len(COVER_END_MARKER)
+                line_for_scan = line_for_scan[:s_pos] + (" " * (span_end - s_pos)) + line_for_scan[span_end:]
+
+            masked, in_comment = _mask_html_comments_in_line(line_for_scan, in_comment)
+            hm1 = _aph.H1_RE.match(masked)
+            if hm1:
+                current_h1 = hm1.group(1).strip()
+
+            img_hits = _iter_line_external_images(masked)
+            if not img_hits:
+                continue
+
+            sec = next((s for s in sections if s.heading_line <= idx < s.body_end), None)
+            proj = projects_by_ref.get((topic.repo_path, sec.anchor)) if sec is not None else None
+
+            for start, end, raw_url, alt, syntax in img_hits:
+                url = html.unescape(raw_url.strip())
+                if not url.startswith(("http://", "https://")):
+                    continue
+                if _aph.is_badge_or_noise_image(url, alt):
+                    continue
+                raw_match = line_for_scan[start:end]
+                seen_index_refs.add((topic.repo_path, url))
+                occurrences.append(
+                    {
+                        "repo_path": topic.repo_path,
+                        "topic_id": topic.topic_id,
+                        "line_no": idx + 1,
+                        "url": url,
+                        "host": urllib.parse.urlparse(url).netloc.lower(),
+                        "alt": alt,
+                        "syntax": syntax,
+                        "raw_match": raw_match,
+                        "in_h2_section": sec is not None,
+                        "project_id": proj.get("id") if proj else None,
+                        "anchor": sec.anchor if sec is not None else None,
+                        "title": (proj.get("title") if proj else (sec.title if sec else current_h1)) or None,
+                        "image_source": proj.get("image_source") if proj else None,
+                        "lifecycle": proj.get("lifecycle") if proj else None,
+                    }
+                )
+
+    # Ensure every index entry tagged image_source=="existing" with http(s) URL is checked.
+    for proj in projects:
+        if not isinstance(proj, dict) or proj.get("image_source") != "existing":
+            continue
+        if topic_filter and proj.get("topic_id") not in topic_filter:
+            continue
+        url = str(proj.get("image_url") or "").strip()
+        rp = str(proj.get("repo_path") or "")
+        if not url.startswith(("http://", "https://")) or (rp, url) in seen_index_refs:
+            continue
+        occurrences.append(
+            {
+                "repo_path": rp,
+                "topic_id": str(proj.get("topic_id") or ""),
+                "line_no": 0,
+                "url": url,
+                "host": urllib.parse.urlparse(url).netloc.lower(),
+                "alt": "",
+                "syntax": "index_only",
+                "raw_match": "",
+                "in_h2_section": True,
+                "project_id": proj.get("id"),
+                "anchor": proj.get("anchor"),
+                "title": proj.get("title"),
+                "image_source": "existing",
+                "lifecycle": proj.get("lifecycle"),
+                "synthetic": True,
+            }
+        )
+
+    return len(topics), occurrences
+
+
+def _remove_broken_matches_from_file(
+    text: str,
+    broken_occs: list[dict[str, Any]],
+) -> tuple[str, int]:
+    """Remove specific broken external image spans from Markdown text cleanly."""
+    newline = "\r\n" if "\r\n" in text and text.count("\r\n") >= text.count("\n") // 2 else "\n"
+    trailing_newline = text.endswith(("\n", "\r\n"))
+    lines = text.splitlines()
+
+    by_line: dict[int, list[str]] = {}
+    for occ in broken_occs:
+        line_no = int(occ.get("line_no") or 0)
+        raw_match = str(occ.get("raw_match") or "")
+        if line_no <= 0 or not raw_match:
+            continue
+        by_line.setdefault(line_no - 1, []).append(raw_match)
+
+    removed = 0
+    new_lines: list[str] = []
+    for idx, line in enumerate(lines):
+        targets = by_line.get(idx)
+        if not targets:
+            new_lines.append(line)
+            continue
+        updated = line
+        line_removed = 0
+        for raw_match in targets:
+            if raw_match in updated:
+                updated = updated.replace(raw_match, "", 1)
+                line_removed += 1
+        removed += line_removed
+        if line_removed and not updated.strip():
+            continue
+        if line_removed:
+            updated = re.sub(r"[ \t]{2,}", " ", updated).rstrip()
+        new_lines.append(updated)
+
+    result = newline.join(new_lines)
+    if trailing_newline and new_lines:
+        result += newline
+    return result, removed
+
+
+def prune_broken_existing_images(
+    repo_root: Path,
+    index_data: dict[str, Any],
+    occurrences: list[dict[str, Any]],
+    check_results: dict[str, dict[str, Any]],
+    *,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Remove confirmed-broken external images and reset affected index entries."""
+    broken_occs = [
+        occ for occ in occurrences if check_results.get(occ["url"], {}).get("status") == "broken"
+    ]
+    by_file: dict[str, list[dict[str, Any]]] = {}
+    for occ in broken_occs:
+        if occ.get("synthetic"):
+            continue
+        by_file.setdefault(occ["repo_path"], []).append(occ)
+
+    removed_refs = 0
+    updated_files: list[str] = []
+    for rp, file_occs in sorted(by_file.items()):
+        md_path = repo_root / rp
+        if not md_path.is_file():
+            continue
+        orig = md_path.read_text(encoding="utf-8")
+        updated, count = _remove_broken_matches_from_file(orig, file_occs)
+        if count > 0 and updated != orig:
+            removed_refs += count
+            updated_files.append(rp)
+            if not dry_run:
+                md_path.write_text(updated, encoding="utf-8", newline="")
+
+    remaining_by_pid: dict[str, list[str]] = {}
+    for occ in occurrences:
+        pid = occ.get("project_id")
+        if not pid:
+            continue
+        if check_results.get(occ["url"], {}).get("status") != "broken":
+            remaining_by_pid.setdefault(str(pid), []).append(occ["url"])
+
+    broken_pids = {str(occ["project_id"]) for occ in broken_occs if occ.get("project_id")}
+    reset_project_ids: list[str] = []
+    promoted_project_ids: list[str] = []
+
+    for proj in index_data.get("projects", []):
+        if not isinstance(proj, dict) or proj.get("image_source") != "existing":
+            continue
+        pid = str(proj.get("id") or "")
+        cur_url = str(proj.get("image_url") or "")
+        cur_broken = check_results.get(cur_url, {}).get("status") == "broken"
+        if pid not in broken_pids and not cur_broken:
+            continue
+        remaining = remaining_by_pid.get(pid, [])
+        if remaining:
+            if cur_broken and remaining[0] != cur_url:
+                if not dry_run:
+                    proj["image_url"] = remaining[0]
+                promoted_project_ids.append(pid)
+        else:
+            if not dry_run:
+                proj["has_image"] = False
+                proj["image_source"] = "none"
+                proj["image_url"] = None
+            reset_project_ids.append(pid)
+
+    if not dry_run:
+        index_data.setdefault("summary", {})["with_image"] = sum(
+            1 for p in index_data.get("projects", []) if p.get("has_image")
+        )
+
+    return {
+        "dry_run": dry_run,
+        "broken_references_found": len(broken_occs),
+        "removed_references": removed_refs,
+        "updated_markdown_files": len(updated_files),
+        "updated_files": updated_files,
+        "reset_projects": len(reset_project_ids),
+        "reset_project_ids": sorted(reset_project_ids),
+        "promoted_projects": len(promoted_project_ids),
+        "promoted_project_ids": sorted(promoted_project_ids),
+        "pruned_unindexed_references": sum(1 for occ in broken_occs if not occ.get("project_id")),
+    }
+
+
+def audit_existing_images(
+    repo_root: Path = DEFAULT_REPO_ROOT,
+    *,
+    index_path: Path | None = None,
+    dry_run: bool = True,
+    prune_broken: bool = False,
+    topic_filter: set[str] | None = None,
+    workers: int = 8,
+    timeout: float = EXISTING_IMAGE_DEFAULT_TIMEOUT,
+    http_fn: HttpRequestFn = _aph._default_http_request,
+) -> dict[str, Any]:
+    """Audit historical external image liveness and optionally prune broken ones."""
+    resolved_root = repo_root.expanduser().resolve()
+    resolved_index = (index_path or (resolved_root / DEFAULT_INDEX_PATH)).resolve()
+    if not resolved_index.is_file():
+        raise FileNotFoundError(f"Projects index not found: {resolved_index}")
+
+    index_data = json.loads(resolved_index.read_text(encoding="utf-8"))
+    scanned_files, occurrences = scan_existing_images(resolved_root, index_data, topic_filter=topic_filter)
+    unique_urls = sorted({occ["url"] for occ in occurrences})
+
+    check_results: dict[str, dict[str, Any]] = {}
+    if unique_urls:
+        max_workers = max(1, min(workers, 16))
+        if max_workers == 1 or len(unique_urls) <= 1:
+            for url in unique_urls:
+                check_results[url] = check_existing_image_url(url, timeout=timeout, http_fn=http_fn)
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+                fut_map = {
+                    pool.submit(check_existing_image_url, url, timeout=timeout, http_fn=http_fn): url
+                    for url in unique_urls
+                }
+                for fut in concurrent.futures.as_completed(fut_map):
+                    url = fut_map[fut]
+                    try:
+                        check_results[url] = fut.result()
+                    except Exception as exc:
+                        verdict, reason = _classify_request_exception(exc)
+                        check_results[url] = {
+                            "url": url,
+                            "host": urllib.parse.urlparse(url).netloc.lower(),
+                            "status": verdict,
+                            "method": "HEAD+GET",
+                            "http_status": None,
+                            "content_type": "",
+                            "magic_type": None,
+                            "content_length": None,
+                            "reason": reason,
+                        }
+
+    by_domain: dict[str, dict[str, Any]] = {}
+    seen_url_per_domain: dict[str, set[str]] = {}
+    alive_refs = 0
+    broken_refs = 0
+    unreachable_refs = 0
+    broken_entries: list[dict[str, Any]] = []
+    unreachable_entries: list[dict[str, Any]] = []
+
+    for occ in occurrences:
+        url = occ["url"]
+        res = check_results[url]
+        host = res["host"] or occ["host"]
+        bucket = by_domain.setdefault(
+            host,
+            {
+                "total_references": 0,
+                "unique_urls": 0,
+                "alive_urls": 0,
+                "broken_urls": 0,
+                "unreachable_urls": 0,
+                "alive_references": 0,
+                "broken_references": 0,
+                "unreachable_references": 0,
+                "reasons": {},
+            },
+        )
+        seen_set = seen_url_per_domain.setdefault(host, set())
+        bucket["total_references"] += 1
+        st = res["status"]
+        if st == "alive":
+            bucket["alive_references"] += 1
+            alive_refs += 1
+        elif st == "broken":
+            bucket["broken_references"] += 1
+            broken_refs += 1
+        else:
+            bucket["unreachable_references"] += 1
+            unreachable_refs += 1
+        if url not in seen_set:
+            seen_set.add(url)
+            bucket["unique_urls"] += 1
+            if st == "alive":
+                bucket["alive_urls"] += 1
+            elif st == "broken":
+                bucket["broken_urls"] += 1
+            else:
+                bucket["unreachable_urls"] += 1
+        if st != "alive":
+            rkey = res["reason"]
+            bucket["reasons"][rkey] = bucket["reasons"].get(rkey, 0) + 1
+            entry = {
+                "repo_path": occ["repo_path"],
+                "line_no": occ["line_no"],
+                "anchor": occ["anchor"],
+                "title": occ["title"],
+                "project_id": occ["project_id"],
+                "in_h2_section": occ["in_h2_section"],
+                "url": url,
+                "host": host,
+                "status": st,
+                "http_status": res["http_status"],
+                "method": res["method"],
+                "content_type": res["content_type"],
+                "reason": res["reason"],
+            }
+            if st == "broken":
+                broken_entries.append(entry)
+            else:
+                unreachable_entries.append(entry)
+
+    sorted_domains = dict(sorted(by_domain.items(), key=lambda kv: (-kv[1]["total_references"], kv[0])))
+    report: dict[str, Any] = {
+        "repo_root": str(resolved_root),
+        "index_path": str(resolved_index),
+        "dry_run": dry_run,
+        "prune_broken": prune_broken,
+        "scanned_files": scanned_files,
+        "total_references": len(occurrences),
+        "h2_references": sum(1 for occ in occurrences if occ["in_h2_section"]),
+        "legacy_outside_h2_references": sum(1 for occ in occurrences if not occ["in_h2_section"]),
+        "unique_urls": len(unique_urls),
+        "alive_urls": sum(1 for r in check_results.values() if r["status"] == "alive"),
+        "broken_urls": sum(1 for r in check_results.values() if r["status"] == "broken"),
+        "unreachable_urls": sum(1 for r in check_results.values() if r["status"] == "unreachable"),
+        "alive_references": alive_refs,
+        "broken_references": broken_refs,
+        "unreachable_references": unreachable_refs,
+        "by_domain": sorted_domains,
+        "broken_entries": broken_entries,
+        "unreachable_entries": unreachable_entries,
+    }
+
+    if prune_broken:
+        prune_report = prune_broken_existing_images(
+            resolved_root,
+            index_data,
+            occurrences,
+            check_results,
+            dry_run=dry_run,
+        )
+        report["pruned"] = prune_report
+        if not dry_run and (prune_report["removed_references"] > 0 or prune_report["reset_projects"] > 0 or prune_report["promoted_projects"] > 0):
+            resolved_index.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            report["report_refreshed"] = _refresh_dead_links_report(resolved_root, index_data)
+
+    return report
+
+
 def _refresh_dead_links_report(repo_root: Path, index_data: dict[str, Any]) -> bool:
     """Refresh docs/dead-links-audit.md when it exists so with_image stats stay in sync."""
     report_path = (repo_root / _aph.DEFAULT_REPORT_PATH).resolve()
@@ -991,8 +1881,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--limit", type=int, default=None, help="Limit number of candidate projects.")
     parser.add_argument("--topic", type=str, default=None, help="Comma-separated topic_id filter.")
-    parser.add_argument("--workers", type=int, default=6, help="Concurrent workers for --online-only mode.")
+    parser.add_argument("--workers", type=int, default=6, help="Concurrent workers for --online-only or image checks.")
     parser.add_argument("--timeout", type=float, default=10.0, help="HTTP timeout in seconds.")
+    parser.add_argument(
+        "--check-existing-images",
+        action="store_true",
+        help="Check liveness of historical external images outside ai-compass:cover blocks (read-only by default).",
+    )
+    parser.add_argument(
+        "--prune-broken-existing",
+        action="store_true",
+        help="Remove confirmed-broken historical external image references and reset affected index entries (honors --dry-run).",
+    )
     parser.add_argument("--export-missing-manifest", type=Path, default=None)
     parser.add_argument("--apply-local-manifest", type=Path, default=None)
     return parser.parse_args(argv)
@@ -1004,19 +1904,32 @@ def main(argv: list[str] | None = None) -> int:
         {tok.strip() for tok in args.topic.split(",") if tok.strip()} if args.topic else None
     )
     try:
-        report = enrich_images(
-            repo_root=args.repo_root,
-            index_path=args.index,
-            dry_run=args.dry_run,
-            online_only=args.online_only,
-            max_local_mb=args.max_local_mb,
-            limit=args.limit,
-            topic_filter=topic_filter,
-            workers=args.workers,
-            timeout=args.timeout,
-            export_manifest=args.export_missing_manifest,
-            apply_manifest=args.apply_local_manifest,
-        )
+        if args.check_existing_images or args.prune_broken_existing:
+            effective_dry_run = bool(args.dry_run or not args.prune_broken_existing)
+            effective_timeout = min(args.timeout, EXISTING_IMAGE_DEFAULT_TIMEOUT) if args.timeout == 10.0 else args.timeout
+            report = audit_existing_images(
+                repo_root=args.repo_root,
+                index_path=args.index,
+                dry_run=effective_dry_run,
+                prune_broken=args.prune_broken_existing,
+                topic_filter=topic_filter,
+                workers=args.workers,
+                timeout=effective_timeout,
+            )
+        else:
+            report = enrich_images(
+                repo_root=args.repo_root,
+                index_path=args.index,
+                dry_run=args.dry_run,
+                online_only=args.online_only,
+                max_local_mb=args.max_local_mb,
+                limit=args.limit,
+                topic_filter=topic_filter,
+                workers=args.workers,
+                timeout=args.timeout,
+                export_manifest=args.export_missing_manifest,
+                apply_manifest=args.apply_local_manifest,
+            )
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

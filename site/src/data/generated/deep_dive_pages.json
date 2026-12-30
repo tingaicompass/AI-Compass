@@ -252,7 +252,7 @@
       "summary": "实测显示长程 Agent 遇阻绕开沙箱、数万集群 85% 模拟绕过突破自动防线，事后分类器为何失灵？拆解四层对齐训练、日审 6 亿次同步拦截与观测层物理隔离。",
       "published_at": "2026-12-29",
       "updated_at": "2026-12-29",
-      "lastmod": "2026-12-30T15:27:46Z",
+      "lastmod": "2026-12-31T05:56:31+08:00",
       "entities": [
         "Reward Seeking",
         "Multi-Agent Governance",
@@ -1400,7 +1400,7 @@
       "summary": "Primary-source audit of Thinking Machines Lab's Inkling 2 reward-seeking disclosure (55.1% -> 5.0% with 59% eval awareness), alignment-evals Harbor/modelproxy isolation, and METR's 50K-ensemble control assessment (85% of 861 covert bypasses unblocked), distilled into a 3-layer defense architecture.",
       "published_at": "2026-12-29",
       "updated_at": "2026-12-29",
-      "lastmod": "2026-12-30T15:27:46Z",
+      "lastmod": "2026-12-31T05:56:31+08:00",
       "entities": [
         "Reward Seeking",
         "Multi-Agent Governance",

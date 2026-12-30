@@ -1,10 +1,10 @@
 # GitHub Issue 资源收录台账
 
-> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。2026-12-21 核对 #92–#95 的投稿正文及各项目的一手资料。2026-12-26 核对 #80、#96–#101、#103–#107 的投稿正文及各项目的一手资料。
+> 首批数据来源：`https://api.github.com/repos/tingaicompass/AI-Compass/issues?state=all`，抓取日期为 2026-11-06；2026-11-16 补录 #27、#31、#32。2026-11-27 核对 GitHub 开放申请列表、#34–#46 的投稿正文及各项目的一手资料。2026-12-04 核对 #47–#49、#51–#59 的投稿正文及各项目的一手资料。2026-12-09 核对 #28–#30、#60–#64 的投稿正文及各项目的一手资料。2026-12-14 核对 #65–#70、#72–#76 的投稿正文及各项目的一手资料。2026-12-19 核对 #77–#79、#81–#87、#89–#91 的投稿正文及各项目的一手资料。2026-12-21 核对 #92–#95 的投稿正文及各项目的一手资料。2026-12-26 核对 #80、#96–#101、#103–#107 的投稿正文及各项目的一手资料。2026-12-31 核对 #80、#108–#121、#123–#125、#127–#129 共 21 条开放申请的投稿正文及各项目的一手资料。
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），累计已收录 95 条（台账另记录 1 条暂不收录申请）。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。2026-12-26 批次 11 条已收录申请均已发布公开收录回执并按完成关闭（#80 判定暂不收录，仍保持 open）。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），2026-12-31 核对 21 条（沿用 #80 并新增 20 条：新增收录 19 条、已有条目正文更正/复用 1 条 #116、拟礼貌婉拒 1 条 #80），累计已收录/复用 115 条（台账另记录 1 条暂不收录/拟礼貌婉拒申请）。状态记录各批次核对时的结果。2026-11-27 批次 13 条均已关闭，点击「已回复」可查看各条申请的公开收录回执；2026-12-04 批次按本次要求不发布 GitHub 回复；收录完成后用户要求关闭，12 条均已按完成关闭，因此没有 issuecomment 回执链接。2026-12-09 批次 8 条均已发布收录回执并按完成关闭。2026-12-14 批次 11 条均已发布收录回执并按完成关闭。2026-12-19 批次 13 条均已发布收录回执并按完成关闭。2026-12-21 批次 4 条均已发布收录回执并按完成关闭。2026-12-26 批次 11 条已收录申请均已发布公开收录回执并按完成关闭（#80 判定暂不收录，仍保持 open）。2026-12-31 批次 21 条目前仅完成本地收录、正文更正与回执计划准备，尚未执行远端评论或关闭，状态暂均记为 open。创建日期使用 UTC。
 
 ## 汇总
 
@@ -80,7 +80,7 @@
 | [77](https://github.com/tingaicompass/AI-Compass/issues/77) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/77#issuecomment-7864351634) | `duyunzhoudyz` | 2026-12-14T06:37:53Z | [云舟API · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-77) |
 | [78](https://github.com/tingaicompass/AI-Compass/issues/78) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/78#issuecomment-7864352564) | `cotrimvanda180-dot` | 2026-12-14T13:26:21Z | [YisamaAPI · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-78) |
 | [79](https://github.com/tingaicompass/AI-Compass/issues/79) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/79#issuecomment-7864353549) | `jiangqizheng` | 2026-12-15T05:50:20Z | [MeetNewAI · LLM 测评榜](../1.2%20LLM%E6%B5%8B%E8%AF%84%E6%A6%9C/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%84%E6%A6%9C.md#github-issue-79) |
-| [80](https://github.com/tingaicompass/AI-Compass/issues/80) | open | `Pocketaigc` | 2026-12-15T06:36:30Z | 暂不收录（decline：非 AI 核心项目，主体为商业 Reddit 营销发帖与评论投放平台） |
+| [80](https://github.com/tingaicompass/AI-Compass/issues/80) | open | `Pocketaigc` | 2026-12-15T06:36:30Z | 拟礼貌婉拒（decline：非 AI 核心项目，主体为商业 Reddit 营销发帖与评论投放平台，且配套仓库 0 Stars；待授权回执） |
 | [81](https://github.com/tingaicompass/AI-Compass/issues/81) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/81#issuecomment-7864354571) | `DrHuiDengfeng` | 2026-12-16T11:12:05Z | [AI CHINA Academy · 学习平台](../9.%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0/%E5%AD%A6%E4%B9%A0%E5%B9%B3%E5%8F%B0.md#github-issue-81) |
 | [82](https://github.com/tingaicompass/AI-Compass/issues/82) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/82#issuecomment-7864355595) | `madebyzan` | 2026-12-16T14:47:35Z | [Knovum · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-82) |
 | [83](https://github.com/tingaicompass/AI-Compass/issues/83) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/83#issuecomment-7864356535) | `nbb2025` | 2026-12-16T15:41:21Z | [iAgent · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-83) |
@@ -106,6 +106,57 @@
 | [105](https://github.com/tingaicompass/AI-Compass/issues/105) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/105#issuecomment-8081859641) | `CharlesHarry7` | 2026-12-25T18:03:56Z | [aivd.ai · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-105) |
 | [106](https://github.com/tingaicompass/AI-Compass/issues/106) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/106#issuecomment-8081860905) | `yygmind` | 2026-12-26T00:45:54Z | [AIGC Ultra Prompt · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-106) |
 | [107](https://github.com/tingaicompass/AI-Compass/issues/107) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/107#issuecomment-8081862043) | `al-global-tech` | 2026-12-26T00:54:37Z | [MartLLM · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-107) |
+| [108](https://github.com/tingaicompass/AI-Compass/issues/108) | open | `princehuang` | 2026-12-26T09:18:12Z | [ImgAI · 图像生成与编辑](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md#github-issue-108) |
+| [109](https://github.com/tingaicompass/AI-Compass/issues/109) | open | `Renanuya` | 2026-12-26T12:19:15Z | [buymeatokens · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-109) |
+| [110](https://github.com/tingaicompass/AI-Compass/issues/110) | open | `icodeeasyai` | 2026-12-26T12:50:17Z | [I Code Easy（ICE） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-110) |
+| [111](https://github.com/tingaicompass/AI-Compass/issues/111) | open | `xwdeshenghuo` | 2026-12-26T13:05:39Z | [数卡星球 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-111) |
+| [112](https://github.com/tingaicompass/AI-Compass/issues/112) | open | `JiuYue0820` | 2026-12-26T15:58:14Z | [Aelunae · GUI 与浏览器操作 Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-112) |
+| [113](https://github.com/tingaicompass/AI-Compass/issues/113) | open | `ali-master` | 2026-12-26T19:45:24Z | [MikroTik MCP · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-113) |
+| [114](https://github.com/tingaicompass/AI-Compass/issues/114) | open | `wlgljh` | 2026-12-26T20:05:51Z | [飞梁API（TokenLynk） · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-114) |
+| [115](https://github.com/tingaicompass/AI-Compass/issues/115) | open | `qiaoke203` | 2026-12-27T09:48:07Z | [搜盘岛年终总结采访提示词 · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-115) |
+| [116](https://github.com/tingaicompass/AI-Compass/issues/116) | open | `cscxigua` | 2026-12-27T16:44:37Z | [水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73) |
+| [117](https://github.com/tingaicompass/AI-Compass/issues/117) | open | `jimmysenior` | 2026-12-27T16:55:35Z | [LobbyClip · 视频生成](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md#github-issue-117) |
+| [118](https://github.com/tingaicompass/AI-Compass/issues/118) | open | `badjilounes` | 2026-12-27T23:25:50Z | [Sofia MCP · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-118) |
+| [119](https://github.com/tingaicompass/AI-Compass/issues/119) | open | `abdumutalipabay0` | 2026-12-27T23:32:43Z | [itwalks · AI Robot](../3.7%20AI%20Robot/3.AIRobot.md#github-issue-119) |
+| [120](https://github.com/tingaicompass/AI-Compass/issues/120) | open | `HaopengZhang96` | 2026-12-28T04:50:18Z | [ASM · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-120) |
+| [121](https://github.com/tingaicompass/AI-Compass/issues/121) | open | `Cedar15243` | 2026-12-28T10:36:51Z | [DODO Code 编程任务成本对比工具 · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-121) |
+| [123](https://github.com/tingaicompass/AI-Compass/issues/123) | open | `wanggeorge978-web` | 2026-12-29T03:30:06Z | [轻画 AI（LightCanvas AI） · 图像生成与编辑](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md#github-issue-123) |
+| [124](https://github.com/tingaicompass/AI-Compass/issues/124) | open | `chendaleiQ` | 2026-12-29T07:13:47Z | [Codex Reset Tracker · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-124) |
+| [125](https://github.com/tingaicompass/AI-Compass/issues/125) | open | `Moresyl` | 2026-12-29T08:43:28Z | [AstraDesk · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-125) |
+| [127](https://github.com/tingaicompass/AI-Compass/issues/127) | open | `arberx` | 2026-12-30T05:20:45Z | [Canonry · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-127) |
+| [128](https://github.com/tingaicompass/AI-Compass/issues/128) | open | `gnawbit` | 2026-12-30T14:00:22Z | [TabRetake · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-128) |
+| [129](https://github.com/tingaicompass/AI-Compass/issues/129) | open | `xujinlong76-star` | 2026-12-30T19:09:28Z | [58q8 山羊胡导航 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-129) |
+
+## 增量收录（2026-12-31）
+
+以下为本批 21 条开放投稿的整理摘要（其中 `#80` 沿用 2026-12-26 详情节并保持暂不收录口径，其余 20 条为本批新进申请）。本批按最新策略（仅拒绝 D 档与硬红线）**新增收录 19 条**（`#108`、`#109`、`#110`、`#111`、`#112`、`#113`、`#114`、`#115`、`#117`、`#118`、`#119`、`#120`、`#121`、`#123`、`#124`、`#125`、`#127`、`#128`、`#129`），**已有条目正文更正/复用 1 条**（`#116` 复用并更正 `#github-issue-73`），**拟礼貌婉拒 1 条**（`#80` SeedTopic）。当前仅完成本地写入与回执计划 dry-run 校验，尚未执行远端评论或关闭。
+
+### 本批已收录 / 更正明细（20 条，均为 `open` 待发布回执）
+
+- **#108 ImgAI**（`princehuang`，2026-12-26T09:18:12Z）：[ImgAI · 图像生成与编辑](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md#github-issue-108)（关联：`4.AI 应用/4.AI应用.md`）
+- **#109 buymeatokens**（`Renanuya`，2026-12-26T12:19:15Z）：[buymeatokens · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-109)
+- **#110 I Code Easy（ICE）**（`icodeeasyai`，2026-12-26T12:50:17Z）：[I Code Easy（ICE） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-110)
+- **#111 数卡星球**（`xwdeshenghuo`，2026-12-26T13:05:39Z）：[数卡星球 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-111)
+- **#112 Aelunae**（`JiuYue0820`，2026-12-26T15:58:14Z）：[Aelunae · GUI 与浏览器操作 Agent](../3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md#github-issue-112)
+- **#113 MikroTik MCP**（`ali-master`，2026-12-26T19:45:24Z）：[MikroTik MCP · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-113)
+- **#114 飞梁API（TokenLynk）**（`wlgljh`，2026-12-26T20:05:51Z）：[飞梁API（TokenLynk） · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-114)（暂缺官方封面图，待补）
+- **#115 搜盘岛年终总结采访提示词**（`qiaoke203`，2026-12-27T09:48:07Z）：[搜盘岛年终总结采访提示词 · Prompt 工程](../1.1%20Prompt%E5%B7%A5%E7%A8%8B/2.Prompt%E5%B7%A5%E7%A8%8B.md#github-issue-115)（暂缺官方封面图，待补）
+- **#116 水果 AI 中转站（#73）计费说明更正**（`cscxigua`，2026-12-27T16:44:37Z）：[水果 AI 中转站 · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-73)（只读核对 2026-12-31 官网价格页、模型目录 JSON 与 Claude Code 接入教程后仅更新第二段计费口径，未新增 `#github-issue-116` 独立锚点）
+- **#117 LobbyClip**（`jimmysenior`，2026-12-27T16:55:35Z）：[LobbyClip · 视频生成](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md#github-issue-117)
+- **#118 Sofia MCP**（`badjilounes`，2026-12-27T23:25:50Z）：[Sofia MCP · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-118)
+- **#119 itwalks**（`abdumutalipabay0`，2026-12-27T23:32:43Z）：[itwalks · AI Robot](../3.7%20AI%20Robot/3.AIRobot.md#github-issue-119)
+- **#120 ASM（Angle-Scheduled Muon，ICLR 2027）**（`HaopengZhang96`，2026-12-28T04:50:18Z）：[ASM · LLM 训练框架](../2.1%20LLM%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6/2.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E6%A1%86%E6%9E%B6.md#github-issue-120)
+- **#121 DODO Code 编程任务成本对比工具**（`Cedar15243`，2026-12-28T10:36:51Z）：[DODO Code 编程任务成本对比工具 · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-121)（暂缺官方封面图，待补）
+- **#123 轻画 AI（LightCanvas AI）**（`wanggeorge978-web`，2026-12-29T03:30:06Z）：[轻画 AI（LightCanvas AI） · 图像生成与编辑](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.1%20%E5%9B%BE%E5%83%8F%E7%94%9F%E6%88%90%E4%B8%8E%E7%BC%96%E8%BE%91.md#github-issue-123)（已去除原始投稿链接中的推广跟踪参数）
+- **#124 Codex Reset Tracker**（`chendaleiQ`，2026-12-29T07:13:47Z）：[Codex Reset Tracker · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-124)
+- **#125 AstraDesk**（`Moresyl`，2026-12-29T08:43:28Z）：[AstraDesk · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-125)（关联：`3.2 Agent/3.2.2 GUI与浏览器操作Agent.md`）
+- **#127 Canonry**（`arberx`，2026-12-30T05:20:45Z）：[Canonry · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-127)（关联：`5.AI产品/5.AI产品.md`）
+- **#128 TabRetake**（`gnawbit`，2026-12-30T14:00:22Z）：[TabRetake · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-128)（关联：`11.Skills/11.skills.md`）
+- **#129 58q8 山羊胡导航**（`xujinlong76-star`，2026-12-30T19:09:28Z）：[58q8 山羊胡导航 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-129)（已去除原始投稿链接中的推广跟踪参数）
+
+### 本批拟礼貌婉拒明细（1 条，待授权回执）
+
+- **#80 SeedTopic**（`Pocketaigc`，2026-12-15T06:36:30Z）：非 AI 核心项目，主体为商业 Reddit 营销发帖与评论投放平台，且配套仓库 0 Stars（详情见下方 2026-12-26 小节）
 
 ## 增量收录（2026-12-26）
 
