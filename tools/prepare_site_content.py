@@ -1492,6 +1492,11 @@ def _assert_clean_public_url(raw_url: str, context: str) -> str:
     return cleaned
 
 
+VIDEO_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
+BILIBILI_BVID_RE = re.compile(r"^BV[0-9A-Za-z]{8,14}$")
+YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,20}$")
+
+
 def _assert_not_placeholder_video_id(video_id: str, context: str) -> str:
     vid = (video_id or "").strip()
     if not vid:
@@ -1502,13 +1507,56 @@ def _assert_not_placeholder_video_id(video_id: str, context: str) -> str:
     return vid
 
 
+def _extract_valid_bvid(zh_spec: dict[str, Any], context: str) -> str | None:
+    zh_embed = zh_spec.get("embed")
+    if not zh_embed:
+        return None
+    if not isinstance(zh_embed, dict):
+        raise ValueError(f"{context}: embed must be a mapping")
+    platform = str(zh_embed.get("platform") or "").strip().lower()
+    raw_bvid = str(zh_embed.get("bvid") or "").strip()
+    if not platform and not raw_bvid:
+        return None
+    if platform != "bilibili":
+        raise ValueError(f"{context}: embed.platform must be 'bilibili'")
+    bvid = _assert_not_placeholder_video_id(raw_bvid, context)
+    if not BILIBILI_BVID_RE.match(bvid):
+        raise ValueError(f"{context}: invalid Bilibili bvid {bvid!r}")
+    return bvid
+
+
+def _extract_valid_youtube_id(en_spec: dict[str, Any], context: str) -> str | None:
+    en_embed = en_spec.get("embed")
+    if not en_embed:
+        return None
+    if not isinstance(en_embed, dict):
+        raise ValueError(f"{context}: embed must be a mapping")
+    platform = str(en_embed.get("platform") or "").strip().lower()
+    raw_yt_id = str(en_embed.get("youtube_id") or "").strip()
+    if not platform and not raw_yt_id:
+        return None
+    if platform != "youtube":
+        raise ValueError(f"{context}: embed.platform must be 'youtube'")
+    yt_id = _assert_not_placeholder_video_id(raw_yt_id, context)
+    if not YOUTUBE_ID_RE.match(yt_id):
+        raise ValueError(f"{context}: invalid YouTube video id {yt_id!r}")
+    return yt_id
+
+
 def prepare_video_pages_from_catalog(
     *,
     repo_root: Path,
     git_map: dict[str, str],
     catalog_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Build bilingual video pages from the clean public YAML catalog (no full transcripts)."""
+    """Build bilingual or single-locale video companion pages from the public YAML catalog.
+
+    Supports both ``videos:`` (curated dual-locale entries) and ``companions:``
+    (single-sided ZH-only, single-sided EN-only, or dual-locale companion entries).
+    Never fabricates missing platform IDs or dead cross-locale links: entries with a
+    real Bilibili BVID or YouTube ID emit ``VideoObject`` and enter ``video-sitemap.xml``;
+    entries with valid public watch links but no embeddable player emit ``TechArticle``.
+    """
     resolved_catalog = (
         catalog_path.resolve()
         if catalog_path is not None
@@ -1521,6 +1569,11 @@ def prepare_video_pages_from_catalog(
     if not isinstance(payload, dict) or not isinstance(payload.get("videos"), list):
         raise ValueError(f"{resolved_catalog}: expected top-level mapping with 'videos' list")
 
+    raw_companions = payload.get("companions")
+    if raw_companions is not None and not isinstance(raw_companions, list):
+        raise ValueError(f"{resolved_catalog}: 'companions' must be a list when present")
+    companions_list = raw_companions or []
+
     try:
         rel_catalog = resolved_catalog.relative_to(repo_root.resolve()).as_posix()
         catalog_lastmod = resolve_file_lastmod(repo_root, rel_catalog, git_map)
@@ -1531,14 +1584,21 @@ def prepare_video_pages_from_catalog(
     zh_videos: list[dict[str, Any]] = []
     en_videos: list[dict[str, Any]] = []
     seen_slugs: set[str] = set()
+    companions_count = 0
 
-    for raw_item in payload["videos"]:
+    tagged_items: list[tuple[str, Any]] = [
+        ("video", item) for item in payload["videos"]
+    ] + [("companion", item) for item in companions_list]
+
+    for entry_kind, raw_item in tagged_items:
         if not isinstance(raw_item, dict):
-            raise ValueError(f"{resolved_catalog}: each video entry must be a mapping")
+            raise ValueError(f"{resolved_catalog}: each {entry_kind} entry must be a mapping")
         slug = str(raw_item.get("slug") or "").strip()
-        if not slug or slug in seen_slugs:
-            raise ValueError(f"{resolved_catalog}: missing or duplicate slug {slug!r}")
+        if not slug or not VIDEO_SLUG_RE.match(slug) or slug in seen_slugs:
+            raise ValueError(f"{resolved_catalog}: missing, invalid, or duplicate slug {slug!r}")
         seen_slugs.add(slug)
+        if entry_kind == "companion":
+            companions_count += 1
 
         featured_on_root = bool(raw_item.get("featured_on_root", False))
         published_at = str(raw_item.get("published_at") or catalog_lastmod).strip()
@@ -1547,54 +1607,119 @@ def prepare_video_pages_from_catalog(
             raise ValueError(f"{slug}: duration_sec must be > 0")
         aspect_ratio = str(raw_item.get("aspect_ratio") or "16:9").strip()
         tags = [str(t).strip() for t in (raw_item.get("tags") or []) if str(t).strip()]
+        for tag in tags:
+            _assert_privacy_clean(f"{slug}.tags", tag)
 
-        zh_spec = raw_item.get("zh") or {}
-        en_spec = raw_item.get("en") or {}
-        if not isinstance(zh_spec, dict) or not isinstance(en_spec, dict):
-            raise ValueError(f"{slug}: both 'zh' and 'en' sections are required")
+        raw_zh = raw_item.get("zh")
+        raw_en = raw_item.get("en")
+        if raw_zh is not None and not isinstance(raw_zh, dict):
+            raise ValueError(f"{slug}: 'zh' section must be a mapping")
+        if raw_en is not None and not isinstance(raw_en, dict):
+            raise ValueError(f"{slug}: 'en' section must be a mapping")
 
-        # Validate YouTube ID from EN spec (also gives a verified public thumbnail for both locales)
-        en_embed = en_spec.get("embed") or {}
-        if en_embed.get("platform") != "youtube":
-            raise ValueError(f"{slug}.en: embed.platform must be 'youtube'")
-        yt_id = _assert_not_placeholder_video_id(str(en_embed.get("youtube_id") or ""), f"{slug}.en")
-        shared_thumb_url = f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg"
+        zh_spec: dict[str, Any] | None = raw_zh if isinstance(raw_zh, dict) and raw_zh else None
+        en_spec: dict[str, Any] | None = raw_en if isinstance(raw_en, dict) and raw_en else None
 
-        # Validate Bilibili BVID from ZH spec
-        zh_embed = zh_spec.get("embed") or {}
-        if zh_embed.get("platform") != "bilibili":
-            raise ValueError(f"{slug}.zh: embed.platform must be 'bilibili'")
-        bvid = str(zh_embed.get("bvid") or "").strip()
-        if not re.match(r"^BV[0-9A-Za-z]{8,14}$", bvid):
-            raise ValueError(f"{slug}.zh: invalid Bilibili bvid {bvid!r}")
+        if entry_kind == "video" and (zh_spec is None or en_spec is None):
+            raise ValueError(f"{slug}: both 'zh' and 'en' sections are required in 'videos'")
+        if zh_spec is None and en_spec is None:
+            raise ValueError(f"{slug}: at least one of 'zh' or 'en' section is required")
 
-        for lang_key, spec, bucket in (("zh", zh_spec, zh_videos), ("en", en_spec, en_videos)):
+        bvid = _extract_valid_bvid(zh_spec, f"{slug}.zh") if zh_spec is not None else None
+        yt_id = _extract_valid_youtube_id(en_spec, f"{slug}.en") if en_spec is not None else None
+
+        if entry_kind == "video":
+            if not bvid:
+                raise ValueError(f"{slug}.zh: embed.platform must be 'bilibili' with valid bvid")
+            if not yt_id:
+                raise ValueError(f"{slug}.en: embed.platform must be 'youtube' with valid youtube_id")
+
+        explicit_thumb_raw = str(raw_item.get("thumbnail_url") or "").strip()
+        shared_thumb_url: str | None = (
+            _assert_clean_public_url(explicit_thumb_raw, f"{slug}.thumbnail_url")
+            if explicit_thumb_raw
+            else (f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg" if yt_id else None)
+        )
+
+        has_bilingual_twin = bool(zh_spec is not None and en_spec is not None)
+
+        locale_specs: list[tuple[str, dict[str, Any], list[dict[str, Any]]]] = []
+        if zh_spec is not None:
+            locale_specs.append(("zh", zh_spec, zh_videos))
+        if en_spec is not None:
+            locale_specs.append(("en", en_spec, en_videos))
+
+        for lang_key, spec, bucket in locale_specs:
             title = str(spec.get("title") or "").strip()
             summary = str(spec.get("summary") or "").strip()
             if not title or not summary:
                 raise ValueError(f"{slug}.{lang_key}: title and summary are required")
+            _assert_privacy_clean(f"{slug}.{lang_key}.title", title)
+            _assert_privacy_clean(f"{slug}.{lang_key}.summary", summary)
 
             raw_links = spec.get("links") or []
-            if not raw_links:
-                raise ValueError(f"{slug}.{lang_key}: at least one public watch link is required")
+            if not isinstance(raw_links, list):
+                raise ValueError(f"{slug}.{lang_key}: links must be a list")
             platform_links: list[dict[str, str]] = []
+            seen_urls: set[str] = set()
             for link in raw_links:
+                if not isinstance(link, dict):
+                    continue
                 p_name = str(link.get("platform") or "").strip()
                 p_label = str(link.get("label") or p_name).strip()
                 p_url = _assert_clean_public_url(str(link.get("url") or ""), f"{slug}.{lang_key}.{p_name}")
-                platform_links.append({"platform": p_name, "label": p_label, "url": p_url})
+                _assert_privacy_clean(f"{slug}.{lang_key}.link.platform", p_name)
+                _assert_privacy_clean(f"{slug}.{lang_key}.link.label", p_label)
+                if p_url in seen_urls:
+                    continue
+                seen_urls.add(p_url)
+                platform_links.append({"platform": p_name or "Watch", "label": p_label or p_name or "Watch", "url": p_url})
 
-            if lang_key == "zh":
+            if not platform_links:
+                if lang_key == "zh" and bvid:
+                    platform_links.append(
+                        {
+                            "platform": "Bilibili",
+                            "label": "在 B 站观看",
+                            "url": f"https://www.bilibili.com/video/{bvid}/",
+                        }
+                    )
+                elif lang_key == "en" and yt_id:
+                    platform_links.append(
+                        {
+                            "platform": "YouTube",
+                            "label": "Watch on YouTube",
+                            "url": f"https://www.youtube.com/watch?v={yt_id}",
+                        }
+                    )
+                else:
+                    raise ValueError(f"{slug}.{lang_key}: at least one public watch link or real embed id is required")
+
+            embed_platform: str | None = None
+            embed_url: str | None = None
+            watch_url: str = platform_links[0]["url"]
+            has_real_player = False
+
+            if lang_key == "zh" and bvid:
                 embed_platform = "bilibili"
                 embed_url = (
                     f"https://player.bilibili.com/player.html?bvid={bvid}"
                     "&page=1&high_quality=1&autoplay=0"
                 )
                 watch_url = f"https://www.bilibili.com/video/{bvid}/"
-            else:
+                has_real_player = True
+            elif lang_key == "en" and yt_id:
                 embed_platform = "youtube"
                 embed_url = f"https://www.youtube-nocookie.com/embed/{yt_id}"
                 watch_url = platform_links[0]["url"]
+                has_real_player = True
+
+            locale_thumb_raw = str(spec.get("thumbnail_url") or "").strip()
+            thumbnail_url = (
+                _assert_clean_public_url(locale_thumb_raw, f"{slug}.{lang_key}.thumbnail_url")
+                if locale_thumb_raw
+                else shared_thumb_url
+            )
 
             chapters_out: list[dict[str, Any]] = []
             for ch in spec.get("chapters") or []:
@@ -1602,10 +1727,13 @@ def prepare_video_pages_from_catalog(
                 end_sec = int(ch["end_sec"])
                 ch_title = str(ch["title"]).strip()
                 ch_summary = str(ch.get("summary") or "").strip()
+                _assert_privacy_clean(f"{slug}.{lang_key}.chapter.title", ch_title)
+                _assert_privacy_clean(f"{slug}.{lang_key}.chapter.summary", ch_summary)
                 ts_label = str(ch.get("timestamp") or _format_sec_timestamp(start_sec)).strip()
-                if lang_key == "zh":
+                watch_jump: str | None = None
+                if lang_key == "zh" and bvid:
                     watch_jump = f"https://www.bilibili.com/video/{bvid}/?t={start_sec}"
-                else:
+                elif lang_key == "en" and yt_id:
                     watch_jump = f"https://www.youtube.com/watch?v={yt_id}&t={start_sec}s"
                 chapters_out.append(
                     {
@@ -1644,15 +1772,15 @@ def prepare_video_pages_from_catalog(
                     "embed_platform": embed_platform,
                     "embed_url": embed_url,
                     "watch_url": watch_url,
-                    "thumbnail_url": shared_thumb_url,
+                    "thumbnail_url": thumbnail_url,
                     "platform_links": platform_links,
                     "chapters": chapters_out,
-                    "has_real_embeddable_player": True,
-                    "schema_type": "VideoObject",
-                    "include_in_video_sitemap": True,
+                    "has_real_embeddable_player": has_real_player,
+                    "schema_type": "VideoObject" if has_real_player else "TechArticle",
+                    "include_in_video_sitemap": has_real_player,
                     "upload_date": published_at,
                     "lastmod": published_at,
-                    "has_bilingual_twin": True,
+                    "has_bilingual_twin": has_bilingual_twin,
                 }
             )
 
@@ -1660,10 +1788,13 @@ def prepare_video_pages_from_catalog(
         "zh_videos": zh_videos,
         "en_videos": en_videos,
         "stats": {
-            "total_works": len(zh_videos),
+            "total_works": len(seen_slugs),
             "featured_on_root_count": sum(1 for v in zh_videos if v["featured_on_root"]),
             "zh_embeddable_count": sum(1 for v in zh_videos if v["has_real_embeddable_player"]),
             "en_embeddable_count": sum(1 for v in en_videos if v["has_real_embeddable_player"]),
+            "companions_count": companions_count,
+            "zh_total": len(zh_videos),
+            "en_total": len(en_videos),
         },
     }
 
@@ -2061,6 +2192,7 @@ def prepare_deep_dive_pages(
         # Optional native English body markdown
         en_body_html = ""
         en_toc: list[dict[str, Any]] = []
+        en_reading_minutes = reading_minutes
         md_en_name = str(raw_item.get("markdown_file_en") or "").strip()
         if md_en_name:
             md_en_abs = (catalog_dir / md_en_name).resolve()
@@ -2074,6 +2206,7 @@ def prepare_deep_dive_pages(
                 raw_en_md = md_en_abs.read_text(encoding="utf-8")
                 _assert_privacy_clean(f"{slug}.markdown_file_en", raw_en_md)
                 if not CJK_CHAR_RE.search(raw_en_md):
+                    en_reading_minutes = _estimate_reading_minutes(raw_en_md)
                     en_body_html, en_toc = _attach_toc_ids(
                         render_markdown_to_html(
                             raw_en_md, skip_first_h1=True, table_aria_label="Data table"
@@ -2148,7 +2281,7 @@ def prepare_deep_dive_pages(
                 "toc": en_toc,
                 "body_html": en_body_html,
                 "has_full_body": bool(en_body_html),
-                "reading_minutes": reading_minutes,
+                "reading_minutes": en_reading_minutes,
                 "related_weekly_issue": related_issue,
                 "related_weekly_slug": matched_en_ov["slug"] if matched_en_ov else rel_weekly_slug,
                 "related_weekly_title": rel_weekly_title_en,
@@ -2442,11 +2575,39 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="Path to public deep-dive catalog YAML (defaults to content-meta/deep-dives/catalog.yaml).",
     )
+    parser.add_argument(
+        "--register-companion",
+        type=str,
+        default=None,
+        help=(
+            "Optional JSON file path (or '-' for stdin) describing a published video companion "
+            "to idempotently register into content-meta/videos/catalog.yaml before preparing site content."
+        ),
+    )
+    parser.add_argument(
+        "--register-only",
+        action="store_true",
+        help="When combined with --register-companion, validate and update catalog.yaml without regenerating site JSON.",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.register_companion:
+        try:
+            import register_video_companion as _reg
+        except ImportError:  # pragma: no cover
+            from tools import register_video_companion as _reg  # type: ignore[no-redef]
+        payload = _reg.load_companion_json(args.register_companion)
+        reg_result = _reg.register_video_companion(
+            payload,
+            catalog_path=args.video_catalog or (args.repo_root / "content-meta" / "videos" / "catalog.yaml"),
+            repo_root=args.repo_root,
+        )
+        if args.register_only:
+            print(json.dumps(reg_result, ensure_ascii=False, indent=2))
+            return 0
     summary = prepare_site_content(
         repo_root=args.repo_root,
         out_dir=args.out_dir,

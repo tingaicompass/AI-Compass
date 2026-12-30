@@ -19,15 +19,18 @@ const { video } = Astro.props;
 const relPath = `/en/videos/${video.slug}/`;
 const zhRelPath = `/zh/videos/${video.slug}/`;
 const isVertical = video.aspect_ratio === '9:16';
+const hreflangs = video.has_bilingual_twin
+  ? bilingualHreflangs(zhRelPath, relPath, zhRelPath)
+  : [];
 ---
 <BaseLayout
   title={video.title}
   description={video.description}
   lang="en"
   relPath={relPath}
-  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  hreflangs={hreflangs}
   jsonLd={buildVideoJsonLd(video, relPath)}
-  switchLangPath={zhRelPath}
+  switchLangPath={video.has_bilingual_twin ? zhRelPath : '/zh/videos/'}
 >
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href={sitePath('/en/')}>Home</a> / <a href={sitePath('/en/videos/')}>Videos</a>
@@ -43,14 +46,16 @@ const isVertical = video.aspect_ratio === '9:16';
     </div>
     <h1>{video.title}</h1>
     <p class="lead">{video.description}</p>
-    <div class="meta-row">
-      <a class="pill blue" href={sitePath(zhRelPath)} lang="zh-CN">
-        中文版（B 站 / 国内平台）→
-      </a>
-    </div>
+    {video.has_bilingual_twin && (
+      <div class="meta-row">
+        <a class="pill blue" href={sitePath(zhRelPath)} lang="zh-CN">
+          中文版（B 站 / 国内平台）→
+        </a>
+      </div>
+    )}
   </section>
 
-  {video.embed_url && (
+  {video.embed_url ? (
     <section class="sec" aria-labelledby="en-player-heading">
       <div class="sec-head">
         <div>
@@ -80,39 +85,71 @@ const isVertical = video.aspect_ratio === '9:16';
             {lnk.label} ↗
           </a>
         ))}
-        <a class="platform-btn" href={sitePath(zhRelPath)} lang="zh-CN">
-          中文版（B 站 / 国内平台）→
-        </a>
+        {video.has_bilingual_twin && (
+          <a class="platform-btn" href={sitePath(zhRelPath)} lang="zh-CN">
+            中文版（B 站 / 国内平台）→
+          </a>
+        )}
       </div>
     </section>
+  ) : (
+    video.platform_links.length > 0 && (
+      <section class="sec" aria-labelledby="en-watch-links-heading">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">WATCH LINKS</div>
+            <h2 class="sec-title" id="en-watch-links-heading">Watch on Official Channels</h2>
+          </div>
+        </div>
+        <div class="platform-links" aria-label="Watch on overseas platforms">
+          {video.platform_links.map((lnk, idx) => (
+            <a
+              class={idx === 0 ? 'platform-btn primary' : 'platform-btn'}
+              href={lnk.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {lnk.label} ↗
+            </a>
+          ))}
+          {video.has_bilingual_twin && (
+            <a class="platform-btn" href={sitePath(zhRelPath)} lang="zh-CN">
+              中文版（B 站 / 国内平台）→
+            </a>
+          )}
+        </div>
+      </section>
+    )
   )}
 
-  <section class="sec" aria-labelledby="en-chapters-heading">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">CHAPTER TIMELINE</div>
-        <h2 class="sec-title" id="en-chapters-heading">Chapter Highlights ({video.chapters.length} Sections)</h2>
+  {video.chapters.length > 0 && (
+    <section class="sec" aria-labelledby="en-chapters-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">CHAPTER TIMELINE</div>
+          <h2 class="sec-title" id="en-chapters-heading">Chapter Highlights ({video.chapters.length} Sections)</h2>
+        </div>
       </div>
-    </div>
-    <ul class="chapter-list">
-      {video.chapters.map((ch) => (
-        <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
-          <div class="meta-row">
-            <a class="pill ok mono-badge" href={ch.anchor_href}>
-              {ch.timestamp}
-            </a>
-            <strong>{ch.title}</strong>
-            {ch.watch_jump_url && (
-              <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
-                Jump on YouTube ({ch.timestamp}) ↗
+      <ul class="chapter-list">
+        {video.chapters.map((ch) => (
+          <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
+            <div class="meta-row">
+              <a class="pill ok mono-badge" href={ch.anchor_href}>
+                {ch.timestamp}
               </a>
-            )}
-          </div>
-          {ch.summary && <p>{ch.summary}</p>}
-        </li>
-      ))}
-    </ul>
-  </section>
+              <strong>{ch.title}</strong>
+              {ch.watch_jump_url && (
+                <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+                  Jump on YouTube ({ch.timestamp}) ↗
+                </a>
+              )}
+            </div>
+            {ch.summary && <p>{ch.summary}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <div class="back-bar">
     <a class="btn btn-surface" href={sitePath('/en/videos/')}>← Back to Video Breakdowns</a>

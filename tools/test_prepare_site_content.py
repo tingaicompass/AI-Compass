@@ -440,10 +440,18 @@ def test_brand_profile_new_bilingual_deep_dives_and_ten_en_interviews(tmp_path: 
 
     dd = json.loads((out_dir / "deep_dive_pages.json").read_text(encoding="utf-8"))
     en_dd_by_slug = {a["slug"]: a for a in dd["en_articles"]}
-    for slug in ("agentic-rag-engineering", "qdrant-vs-milvus-vs-pgvector"):
+    assert len(en_dd_by_slug) >= 5
+    for slug in (
+        "agentic-rag-engineering",
+        "qdrant-vs-milvus-vs-pgvector",
+        "ling-harness",
+        "glm54-loop-transformer",
+        "skill-supply-chain",
+    ):
         assert slug in en_dd_by_slug
         art = en_dd_by_slug[slug]
         assert art["has_full_body"] is True
+        assert len(art["body_html"]) > 2000
         assert len(art["faq"]) >= 3
         blob = art["title"] + " " + art["summary"] + " " + art["body_html"]
         assert not any("\u4e00" <= ch <= "\u9fff" for ch in blob), f"Chinese leak in EN deep-dive {slug}"
@@ -453,3 +461,148 @@ def test_brand_profile_new_bilingual_deep_dives_and_ten_en_interviews(tmp_path: 
     for art in iv["en_articles"]:
         blob = art["title"] + " " + art["summary"] + " " + art["body_html"]
         assert not any("\u4e00" <= ch <= "\u9fff" for ch in blob), f"Chinese leak in EN interview {art['slug']}"
+
+
+def test_single_sided_video_companions_and_registration_cli(tmp_path: Path) -> None:
+    """Verify single-sided ZH/EN companions (VideoObject & TechArticle) and idempotent registration CLI."""
+    import register_video_companion as reg  # noqa: E402
+
+    catalog = tmp_path / "catalog.yaml"
+    catalog.write_text(
+        "schema_version: '1.0'\n"
+        "updated_at: '2026-12-30'\n"
+        "videos: []\n"
+        "companions:\n"
+        "  - slug: zh-douyin-only-demo\n"
+        "    duration_sec: 75\n"
+        "    aspect_ratio: '9:16'\n"
+        "    tags: ['AI Agent']\n"
+        "    zh:\n"
+        "      title: '抖音单端实测伴生页'\n"
+        "      summary: '仅包含公开抖音观看链接，绝不伪造 B 站或 YouTube ID。'\n"
+        "      links:\n"
+        "        - platform: '抖音'\n"
+        "          label: '在抖音观看'\n"
+        "          url: 'https://www.douyin.com/video/7722109062611012900'\n",
+        encoding="utf-8",
+    )
+
+    # 1. Register single-sided ZH Bilibili companion
+    res1 = reg.register_video_companion(
+        {
+            "slug": "bili-single-companion",
+            "locale": "zh",
+            "title": "B 站单端伴生页示例",
+            "summary": "拿到真实 BVID 后自动注册，未发海外端时不伪造 YouTube。",
+            "duration_sec": 120,
+            "aspect_ratio": "16:9",
+            "bvid": "BV1oPSxzuENV",
+            "tags": ["Coding Agent"],
+        },
+        catalog_path=catalog,
+        repo_root=REPO_ROOT,
+    )
+    assert res1["status"] == "registered"
+    assert res1["locales"] == ["zh"]
+    assert res1["has_bilingual_twin"] is False
+    assert res1["schema_types"] == {"zh": "VideoObject"}
+
+    # 2. Idempotent re-registration produces unchanged
+    res2 = reg.register_video_companion(
+        {
+            "slug": "bili-single-companion",
+            "locale": "zh",
+            "title": "B 站单端伴生页示例",
+            "summary": "拿到真实 BVID 后自动注册，未发海外端时不伪造 YouTube。",
+            "duration_sec": 120,
+            "aspect_ratio": "16:9",
+            "bvid": "BV1oPSxzuENV",
+            "tags": ["Coding Agent"],
+        },
+        catalog_path=catalog,
+        repo_root=REPO_ROOT,
+    )
+    assert res2["status"] == "unchanged"
+
+    # 3. Register single-sided EN YouTube companion
+    res3 = reg.register_video_companion(
+        {
+            "slug": "yt-single-companion",
+            "locale": "en",
+            "title": "YouTube Single-Sided Companion Walkthrough",
+            "summary": "Registered with a real YouTube ID without fabricating any Bilibili BVID.",
+            "duration_sec": 95,
+            "aspect_ratio": "16:9",
+            "youtube_id": "A3NKZHA0vuo",
+            "tags": ["LLM Infra"],
+        },
+        catalog_path=catalog,
+        repo_root=REPO_ROOT,
+    )
+    assert res3["status"] == "registered"
+    assert res3["locales"] == ["en"]
+    assert res3["has_bilingual_twin"] is False
+    assert res3["schema_types"] == {"en": "VideoObject"}
+
+    # 4. Upgrade bili-single-companion by adding EN YouTube later -> becomes bilingual
+    res4 = reg.register_video_companion(
+        {
+            "slug": "bili-single-companion",
+            "locale": "en",
+            "title": "Bilibili Companion Upgraded to Bilingual",
+            "summary": "Now includes a verified YouTube ID alongside the existing Bilibili entry.",
+            "youtube_id": "KFxowT9xYK4",
+        },
+        catalog_path=catalog,
+        repo_root=REPO_ROOT,
+    )
+    assert res4["status"] == "updated"
+    assert res4["locales"] == ["zh", "en"]
+    assert res4["has_bilingual_twin"] is True
+    assert res4["schema_types"] == {"zh": "VideoObject", "en": "VideoObject"}
+
+    # 5. Prepare video bundle from updated catalog and verify all invariants
+    bundle = mod.prepare_video_pages_from_catalog(repo_root=REPO_ROOT, git_map={}, catalog_path=catalog)
+    zh_by_slug = {v["slug"]: v for v in bundle["zh_videos"]}
+    en_by_slug = {v["slug"]: v for v in bundle["en_videos"]}
+
+    assert bundle["stats"]["companions_count"] == 3
+    assert bundle["stats"]["total_works"] == 3
+
+    # Non-embeddable Douyin-only companion emits TechArticle, no embed_url, no fake video-sitemap entry
+    douyin = zh_by_slug["zh-douyin-only-demo"]
+    assert douyin["schema_type"] == "TechArticle"
+    assert douyin["has_real_embeddable_player"] is False
+    assert douyin["embed_url"] is None
+    assert douyin["include_in_video_sitemap"] is False
+    assert douyin["has_bilingual_twin"] is False
+    assert "zh-douyin-only-demo" not in en_by_slug
+
+    # Single-sided EN YouTube companion has real player & no zh twin
+    yt_only = en_by_slug["yt-single-companion"]
+    assert yt_only["schema_type"] == "VideoObject"
+    assert yt_only["has_real_embeddable_player"] is True
+    assert yt_only["include_in_video_sitemap"] is True
+    assert yt_only["has_bilingual_twin"] is False
+    assert "yt-single-companion" not in zh_by_slug
+
+    # Upgraded companion is now bilingual
+    assert zh_by_slug["bili-single-companion"]["has_bilingual_twin"] is True
+    assert en_by_slug["bili-single-companion"]["has_bilingual_twin"] is True
+
+    # 6. Reject placeholder YouTube ID & creator admin URL without corrupting catalog
+    before_bytes = catalog.read_bytes()
+    with pytest.raises(ValueError, match="placeholder"):
+        reg.register_video_companion(
+            {
+                "slug": "bad-placeholder",
+                "locale": "en",
+                "title": "Bad Placeholder",
+                "summary": "Should be rejected.",
+                "duration_sec": 60,
+                "youtube_id": "M7lc1" + "UVf-VE",
+            },
+            catalog_path=catalog,
+            repo_root=REPO_ROOT,
+        )
+    assert catalog.read_bytes() == before_bytes

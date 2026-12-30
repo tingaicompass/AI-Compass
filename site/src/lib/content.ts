@@ -154,7 +154,7 @@ export interface VideoEntry {
   duration_label: string;
   aspect_ratio: string;
   tags: string[];
-  embed_platform: 'bilibili' | 'youtube';
+  embed_platform: 'bilibili' | 'youtube' | null;
   embed_url: string | null;
   watch_url: string | null;
   thumbnail_url: string | null;

@@ -19,15 +19,18 @@ const { video } = Astro.props;
 const relPath = `/zh/videos/${video.slug}/`;
 const enRelPath = `/en/videos/${video.slug}/`;
 const isVertical = video.aspect_ratio === '9:16';
+const hreflangs = video.has_bilingual_twin
+  ? bilingualHreflangs(relPath, enRelPath, relPath)
+  : [];
 ---
 <BaseLayout
   title={video.title}
   description={video.description}
   lang="zh-CN"
   relPath={relPath}
-  hreflangs={bilingualHreflangs(relPath, enRelPath, relPath)}
+  hreflangs={hreflangs}
   jsonLd={buildVideoJsonLd(video, relPath)}
-  switchLangPath={enRelPath}
+  switchLangPath={video.has_bilingual_twin ? enRelPath : '/en/videos/'}
 >
   <nav class="breadcrumb" aria-label="面包屑导航">
     <a href={sitePath('/zh/')}>首页</a> / <a href={sitePath('/zh/videos/')}>视频专栏</a>
@@ -43,14 +46,16 @@ const isVertical = video.aspect_ratio === '9:16';
     </div>
     <h1>{video.title}</h1>
     <p class="lead">{video.description}</p>
-    <div class="meta-row">
-      <a class="pill blue" href={sitePath(enRelPath)} lang="en">
-        English Edition (YouTube / X / TikTok) →
-      </a>
-    </div>
+    {video.has_bilingual_twin && (
+      <div class="meta-row">
+        <a class="pill blue" href={sitePath(enRelPath)} lang="en">
+          English Edition (YouTube / X / TikTok) →
+        </a>
+      </div>
+    )}
   </section>
 
-  {video.embed_url && (
+  {video.embed_url ? (
     <section class="sec" aria-labelledby="player-heading">
       <div class="sec-head">
         <div>
@@ -80,39 +85,71 @@ const isVertical = video.aspect_ratio === '9:16';
             {lnk.label} ↗
           </a>
         ))}
-        <a class="platform-btn" href={sitePath(enRelPath)}>
-          海外平台（YouTube / X / TikTok）→
-        </a>
+        {video.has_bilingual_twin && (
+          <a class="platform-btn" href={sitePath(enRelPath)}>
+            海外平台（YouTube / X / TikTok）→
+          </a>
+        )}
       </div>
     </section>
+  ) : (
+    video.platform_links.length > 0 && (
+      <section class="sec" aria-labelledby="watch-links-heading">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">WATCH LINKS</div>
+            <h2 class="sec-title" id="watch-links-heading">平台观看入口</h2>
+          </div>
+        </div>
+        <div class="platform-links" aria-label="国内平台观看入口">
+          {video.platform_links.map((lnk, idx) => (
+            <a
+              class={idx === 0 ? 'platform-btn primary' : 'platform-btn'}
+              href={lnk.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {lnk.label} ↗
+            </a>
+          ))}
+          {video.has_bilingual_twin && (
+            <a class="platform-btn" href={sitePath(enRelPath)}>
+              海外平台（YouTube / X / TikTok）→
+            </a>
+          )}
+        </div>
+      </section>
+    )
   )}
 
-  <section class="sec" aria-labelledby="chapters-heading">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">CHAPTER TIMELINE</div>
-        <h2 class="sec-title" id="chapters-heading">分章看点导览（共 {video.chapters.length} 节）</h2>
+  {video.chapters.length > 0 && (
+    <section class="sec" aria-labelledby="chapters-heading">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">CHAPTER TIMELINE</div>
+          <h2 class="sec-title" id="chapters-heading">分章看点导览（共 {video.chapters.length} 节）</h2>
+        </div>
       </div>
-    </div>
-    <ul class="chapter-list">
-      {video.chapters.map((ch) => (
-        <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
-          <div class="meta-row">
-            <a class="pill ok mono-badge" href={ch.anchor_href}>
-              {ch.timestamp}
-            </a>
-            <strong>{ch.title}</strong>
-            {ch.watch_jump_url && (
-              <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
-                在 B 站从 {ch.timestamp} 播放 ↗
+      <ul class="chapter-list">
+        {video.chapters.map((ch) => (
+          <li class="chapter-item" id={`chapter-${ch.start_sec}`}>
+            <div class="meta-row">
+              <a class="pill ok mono-badge" href={ch.anchor_href}>
+                {ch.timestamp}
               </a>
-            )}
-          </div>
-          {ch.summary && <p>{ch.summary}</p>}
-        </li>
-      ))}
-    </ul>
-  </section>
+              <strong>{ch.title}</strong>
+              {ch.watch_jump_url && (
+                <a class="pill blue" href={ch.watch_jump_url} rel="noopener noreferrer" target="_blank">
+                  在 B 站从 {ch.timestamp} 播放 ↗
+                </a>
+              )}
+            </div>
+            {ch.summary && <p>{ch.summary}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <div class="back-bar">
     <a class="btn btn-surface" href={sitePath('/zh/videos/')}>← 返回视频专栏列表</a>

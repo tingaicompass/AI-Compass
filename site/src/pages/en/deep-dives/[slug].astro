@@ -48,7 +48,7 @@ const weeklyIsZhOnly = Boolean(article.related_weekly_url?.startsWith('/zh/'));
       )}
       <span class="pill mono-badge">Published {article.published_at.slice(0, 10)}</span>
       <span class="pill mono-badge">Updated {article.lastmod.slice(0, 10)}</span>
-      <span class="pill ok">{article.reading_minutes} min full read (ZH)</span>
+      <span class="pill ok">{article.has_full_body ? `${article.reading_minutes} min read` : `${article.reading_minutes} min full read (ZH)`}</span>
     </div>
     <h1>{article.title}</h1>
     <p class="lead">{article.summary}</p>

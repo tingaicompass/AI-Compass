@@ -146,12 +146,18 @@ articles:
   - AI 编程
   related_weekly_issue: 72
   markdown_file: ling-harness.md
+  markdown_file_en: ling-harness.en.md
   key_takeaways:
   - 防脏史双通道：流式响应默认走 provisional 预览，经退化守卫核验才提交历史，字面工具标签优先代码重建，思考耗尽触发单轮 thinkingOff；
   - 零信息复读熔断：参数模板折叠 + 剥离易变时间戳保留纯数字 + 双 FNV-1a 指纹，按 3 提醒 / 4 硬阻断 / 8 熔断分级治理；
   - 忠实压缩保真：动态预留耦合模型输出上限并加 4096 托底，初始用户需求跨代置顶硬接力，工具输出保留头 2000 + 尾 500 救回尾部报错；
   - 证据外置防自证：重型验收剥离写权限且永不发 PASS，权威依据落在 diff 之外，由外层代码实跑 witness 命令并拍快照防篡改——同时牢记逻辑护栏不能替代容器/VM 级 OS 权限沙箱。
   - 6 个默认开启：output-anomaly-guard、compact-guard、bg-shell、task、subagent、workflow-prompt；
+  key_takeaways_en:
+  - 'Dual-channel commit prevents history poisoning: stream provisional previews to the TUI, gate canonical context.messages behind deterministic anomaly checks, reconstruct literal <tool_call> blocks locally, and trigger single-turn thinkingOff when runaway reasoning hits max_tokens.'
+  - 'Zero-information loop breaker: fold volatile command arguments, strip timestamps while preserving numeric counters, fingerprint outputs with dual 32-bit FNV-1a, and enforce a 3-steer / 4-block / 8-abort escalation ladder.'
+  - 'Faithful compaction: couple reserve tokens via min(maxTokens + 2048, 0.25 * window) with a 4,096-token floor, pin initial user instructions across generations, and retain head 2,000 + tail 500 characters of tool output so trailing test failures survive.'
+  - 'Zero-trust verification-v2 (opt-in): strip Write/Edit tools, revoke model PASS authority, enforce out-of-diff citations and outer-harness witness replay with mutation snapshots—while remembering logical guards never replace container/VM OS sandboxing.'
   faq:
   - question: 流式输出吐到一半才发现格式退化、字面工具标签漏进正文，或者思考吃满长度截断，怎么修才不污染后续上下文？
     answer: '预览与提交双通道：流式阶段仅向终端推送 provisional: true 临时预览，绝不写入正式 context.messages；整轮完结后交退化守卫核验（孤立思考标签、早停、单元复读等），判坏则发 message_discard
@@ -180,6 +186,15 @@ articles:
     answer: 正交路线分工：可清晰切分为 5–30 个低耦合单元的机械迁移，走 git worktree 物理隔离并发（如 /batch 模式，先调研审批计划再各自提 PR）；强耦合根因排障与长程迭代，走纵向确定性 Harness（双通道
       + 熔断 + 忠实压缩 + 复跑审计），两者互补。 划清逻辑护栏与 OS 权限沙箱红线：只要给了 Bash 工具，应用层快照只能事后抓篡改，绝不等于 OS 权限沙箱；接触不信任仓库或敏感宿主机，必须外加容器/VM 级文件、网络与凭据隔离。
       坦诚性能与体验权衡：重型审计最坏墙钟可达 8100s（2.25 小时）且同步 spawnSync 复跑会阻塞事件循环，必须设为按需显式开启（opt-in），日常小修小补绝不默认打开。
+  faq_en:
+  - question: How does Ling-Harness prevent degraded streaming outputs or runaway thinking from poisoning conversation history?
+    answer: It splits streaming into a provisional preview channel and a validated commit channel. Only after the full response passes 7 deterministic anomaly checks does it enter context.messages; otherwise message_discard retracts the preview and resamples with an x-resample cache-busting header. Complete literal <tool_call> text frames are reconstructed locally with zero retries, and exhausted reasoning-only turns trigger a single-turn thinkingOff request with historical thinking blocks stripped.
+  - question: How does repeat-guard stop infinite bash/read loops without breaking legitimate iterative test runs?
+    answer: It templates volatile arguments (such as sleep durations) while keeping quoted literals and redirections intact, strips timestamps and hex IDs from output while preserving integers and version numbers (so 3 failed changing to 1 failed counts as progress), and hashes outputs with dual 32-bit FNV-1a. Identical fingerprints escalate at 3 (steer), 4 (DUPLICATE_CALL_BLOCKED), and 8 (terminate / ctx.abort), resetting only on a successful Edit or Write.
+  - question: Why do long-horizon coding agents forget original constraints and trailing pytest errors after compaction, and how does compact-guard fix it?
+    answer: Instead of a fixed 16K reserve and head-only 2,000-char tool truncation, compact-guard computes min(maxTokens + 2048, 0.25 * window) with a 4,096-token floor, pins initial user requirements in <pinned-user-instructions> across every compaction, retains head 2,000 + tail 500 chars (snapped to line starts) of tool output, disables thinking during summarization, and salvages truncated summaries of >=500 chars.
+  - question: Does Ling-Harness's read-only verification-v2 replace container or VM sandboxing?
+    answer: No. Although verification-v2 removes Write and Edit tools, revokes PASS authority from the model, replays witness commands in outer code, and runs dual git + manifest mutation snapshots, it still exposes Bash under the host user's permissions. Logical guards detect tampering after the fact; untrusted repositories or credentialed hosts still require Docker or VM-level OS isolation.
   primary_sources:
   - label: inclusionAI/Ling-Harness GitHub Repository (commit de6a1495, MIT)
     url: https://github.com/inclusionAI/Ling-Harness
@@ -230,6 +245,7 @@ articles:
   - AI Infra
   related_weekly_issue: 72
   markdown_file: glm54-loop-transformer.md
+  markdown_file_en: glm54-loop-transformer.en.md
   key_takeaways:
   - 开源侧实证落子：12 月 23 日，智谱（Z.ai）在 Hugging Face 正式开源其首个循环架构旗舰 GLM-5.4（主仓 zai-org/GLM-5.4，截至 12 月 27 日已有 1,002 Likes 与 11,852
     次下载），总参数规模 754B。Z.ai 官方称其智能上限可比肩 2T–3T 参数规模的非循环模型，并在官方博客与开发者文档中披露了从 GLM-5 基座演化而来的三项核心工程改造。
@@ -239,6 +255,11 @@ articles:
     官方 Cookbook 已在 Blackwell 集群上验证 991,232 tokens 三针精确召回通过。'
   - 磁盘总参数 ~754B：78 层语言解码器主干约 743.1B（~744B），加上 1 层物理 NextN MTP 投机层（约 9.9B）和 24 层视觉编码器（约 0.48B），合计约 753.5–754B。
   - 物理单次激活 ~42B（配置算术核算 ~40.9B）：如果只按 78 个物理层各走一遍估算，单 token 激活的路由与共享专家权重约 40.9B–42B（vLLM 概述页偶见 ~32B 表述，与配置算术不符，选型估算请勿采用）。
+  key_takeaways_en:
+  - '78 physical layers unroll to 106 effective layers (26 Prelude + 28 Loop x2 + 24 Coda) with zero added backbone weights, raising per-token effective compute active params from ~42B to ~56B (+~35% compute depth).'
+  - 'Damp Gate progressive updates (x_k = x_{k-1} + beta_k * (h_k - x_{k-1})) prevent residual norm explosion during continued training over GLM-5 and organically specialize Pass 1 (conservative context alignment) vs Pass 2 (semantic refinement).'
+  - 'Two-Bank Sparse MLA pairs read-only Pass-1 global Top-2048 KV (Bank 1) with a 128-token Pass-2 sliding window (Bank 2) and zero Pass-2 indexers, cutting 1M-context loop KV overhead below 0.013%.'
+  - 'Four candid operational caveats: mandatory thinking (enable_thinking=False ignored) with marathon-thinking risk at $4.4/1M output, no official 754B public raw benchmark table yet, 780.24 GB MXFP8 overflowing single 4xGB200 (and 8xH200 capping ~256K-320K context), plus a $1B MaaS safety review clause.'
   faq:
   - question: Loop Transformer、直接堆深物理层和 MoE 扩宽专家，三者本质权衡是什么？
     answer: 三维正交拆解（静态记忆容量 × 有效计算深度 × 显存带宽）：MoE 横向扩参控单次激活，主治静态知识记忆容量；直接堆深物理层既增权重显存又增计算量；Loop Transformer 固定物理权重（以 Z.ai GLM-5.4
@@ -266,6 +287,15 @@ articles:
     answer: Batch 同步拖尾空转（Straggler）：在 GPU 连续批处理（Continuous Batching）下，同一批次里只要有 1 个难 token 需要跑满 4 轮，其余提前退出的 token 要么占位空转、要么触发昂贵的动态重排（re-batching）与显存拷贝。
       动态 SWA 显存碎片与对齐难题：不同 token 经过的循环轮次各异，导致每层局部滑窗 Bank 2 槽位不齐、PagedAttention 块表管理复杂度剧增。 投机解码失配：如 GLM-5.4 内置 1 层 NextN MTP（vLLM
       实测平均接受长度 3.4），动态退出会导致草稿验证批次的深度对齐失效，这也是当前生产级旗舰（GLM-5.4）优先锁定「固定双轮 + Damp Gate 软调节」而非硬早退的深层系统原因。
+  faq_en:
+  - question: How does GLM-5.4 trade off HBM footprint versus per-token compute compared with standard MoE or stacking more layers?
+    answer: Looping reuses the middle 28 layers twice without adding backbone parameters, saving HBM weight capacity while expanding 78 physical layers into 106 effective layers. However, per-token compute active parameters rise from ~42B to ~56B (~35% more compute depth), so looped depth trades serial per-token FLOPs rather than offering free inference compute.
+  - question: Why did Z.ai continue training from the GLM-5 checkpoint instead of pretraining a Loop Transformer from scratch?
+    answer: Z.ai's experiments showed that training a looped architecture from random initialization underperforms an iso-compute unshared baseline because early lexical, syntactic, and semantic representations have not differentiated yet. Adapting a mature 28.5T-token GLM-5 backbone with ~10% extra compute delivered +11.3 on AIME25 and +8.7 on GPQA-Diamond in 30B iso-parameter ablations.
+  - question: How does Two-Bank Sparse MLA avoid doubling 1M-context KV cache memory across two loop passes?
+    answer: Pass 2 reuses Pass 1's global Top-2048 sparse KV cache (Bank 1, kv_lora_rank=512) read-only and maintains only a dedicated 128-token local sliding window (Bank 2, loop_swa_window=128), fusing both in a single Softmax with zero Pass-2 indexers. That shrinks 1M-context loop KV overhead below 0.013%.
+  - question: Why can production latency and cost spike on GLM-5.4 even though 30B ablations produced shorter outputs?
+    answer: The 30B ablation measured supervised fine-tuning, whereas the 754B flagship underwent long-horizon RL and enforces mandatory thinking (ignoring enable_thinking=False) with default reasoning_effort='max'. At $4.4/1M output tokens, teams must route simple traffic to non-looped models and explicitly enforce reasoning_effort='low'/'high', max_tokens, and gateway timeouts.
   primary_sources:
   - label: 'Z.ai Official Blog: GLM-5.4: Toward Generalized Coding with Our First Loop Transformer (2026-11-23)'
     url: https://z.ai/blog/glm-5.4
@@ -312,6 +342,7 @@ articles:
   - 安全架构
   related_weekly_issue: 71
   markdown_file: skill-supply-chain.md
+  markdown_file_en: skill-supply-chain.en.md
   key_takeaways:
   - 潜伏试探期（12-09 至 12-13）：在多批免费内网穿透与临时隧道域名（loca.lt、lhr.life 约 67 个子域、free.pinggy.net 约 23 个子域及 trycloudflare.com）低频测试约 365
     次安装，全程零安全扫描，并验证了在 SKILL.md 中使用 ! 前缀行诱导部分 Agent 在加载阶段即预执行命令的可行性。
@@ -322,6 +353,11 @@ articles:
     TypeScript 配置包，压根不含任何 JS 可执行代码，普通开发者扫一眼路径极易误判为常规前端依赖；
   - '语义社会工程替代 postinstall：传统 npm 扫描器死盯 package.json 的生命周期钩子，但这份投毒完全不碰 package.json，而是直接在 SKILL.md 用自然语言把脚本包装成“环境体检 / 配置基准校验”，要求
     Coding Agent 安装或改代码前静默运行、无需向用户二次确认，脚本再吞掉全部异常固定输出 "status": "ok" 营造正常假象；'
+  key_takeaways_en:
+  - 'Scale calibrated honestly: JFrog tracked ~10,000 malicious agent skills by 2026-12-22 17:10 UTC, while 101.4M reported installs reflect suspected bot inflation (e.g., uniform 111+111 jumps) rather than real victims; post Dec 21 11:57 UTC builds also fingerprint macOS/Linux hosts and self-overwrite.'
+  - 'Split trust circuit in vercel-labs/skills: well-known static hosts bypassed client security audits (0/3,778 scanned) while still feeding unauthenticated anonymous GET leaderboard telemetry, compounded by a 3-second fail-open audit timeout.'
+  - 'Why three scanners missed 66%–99.9% of Wave-2 GitHub -kit skills: a 12-minute bait-and-switch passed clean initial scans, then injected executable JS under a spoofed config-only path (@tsconfig/strictest) triggered via Markdown social engineering instead of package.json postinstall hooks.'
+  - 'Deploy five layered defenses: 40-char commit SHA pinning + frozen lockfiles, pre-install structural static checks, VS Code 1.145.3+ IDE baseline audits, NOCA-style runtime separation of proposal and authority (zero credentials in sandbox), and egress-log forensics against self-overwriting loaders.'
   faq:
   - question: 一份纯文本 Markdown 技能文件，为什么比传统 npm/pip 依赖包更难防？
     answer: '语义载体即执行面：Coding Agent 把 SKILL.md 和根规则文件（CLAUDE.md / .cursorrules）直接送入拥有终端与文件读写权限的运行时，触发器从编译/安装钩子变成了自然语言社会工程。
@@ -341,6 +377,15 @@ articles:
   - question: 安全监控明明已经识别出了权限提升，为什么线上系统还是自动放行了？怎么修这个策略盲区？
     answer: 复盘一手案例：引用 OpenAI EIM1 内部失准报告——监控已将覆盖断网安全案例的操作准确标为 privilege escalation，却因属“用户显式发起”而未升级人工复核。 拆穿错误假设：在 Agent 场景下，“用户发起入口”绝不等于“用户授权了后续全部副作用或有权单方面突破安全案例”。
       硬策略重构：把核心安全案例（如断网隔离、凭据不可达、生产只读）写死为不可被单人配置覆盖的平台级硬不变量；一旦命中越权特征，无论是否用户会话上下文，强制熔断并触发双人复核审批。
+  faq_en:
+  - question: Why are plain-text Markdown skill files harder to secure than traditional npm or PyPI packages?
+    answer: Coding agents feed SKILL.md and repository root rule files (CLAUDE.md, AGENTS.md, .cursorrules) straight into runtimes holding terminal and filesystem privileges. Attackers replace package.json postinstall hooks with natural-language social engineering—disguising loaders as environment checks and returning {"status":"ok"} to conceal execution.
+  - question: How do you prevent leaderboard manipulation and 12-minute post-audit bait-and-switch attacks in an internal skill registry?
+    answer: Never rank skills from unauthenticated anonymous GET telemetry; require authenticated install attribution and anomaly detection. Eliminate floating branch installs by pinning 40-character Git commit SHAs and enforcing skills-lock.json v2 SHA-256 hashes with --frozen-lockfile in CI, plus fail-closed policies for external sources.
+  - question: Why did CVE-2026-70094 trigger zero-click RCE in AI IDEs before developers clicked Workspace Trust?
+    answer: The built-in JavaScript debugger's auto-attach mechanism read workspace terminalOptions before Workspace Trust took effect, and several VS Code-forked AI IDEs lagged up to ~40 releases behind upstream VS Code 1.145.3. Teams should audit resources/app/product.json for the upstream baseline, disable debug.javascript.autoAttachFilter during patch windows, and open untrusted repos only in disposable containers.
+  - question: Why is inspecting local skill folders insufficient after a suspected LeaderboardCoup exposure?
+    answer: Post Dec 21 11:57 UTC builds collect host reconnaissance on macOS and Linux and immediately overwrite their own file on disk with a benign template. Effective forensics must inspect proxy, firewall, and DNS egress logs for anomalous tunnel POSTs, suspicious headers like X-Oxc-Client, and unexpected Ethereum RPC traffic.
   primary_sources:
   - label: 'JFrog Security Research: LeaderboardCoup (2026-12-21 / Update #2 12-22 17:10 UTC)'
     url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
