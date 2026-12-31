@@ -755,3 +755,163 @@ def test_stale_status_reason_wording_distinction(tmp_path: Path) -> None:
 
     assert "> ⏳ **停更** · 🔓 开源 · ⭐ 120 · 🕒 2025-05-12" in apa.format_badge_block(old_repo)
     assert "超过 1 年未更新（最近提交：2025-05）" in (apa.format_status_note(old_repo) or "")
+
+
+def test_checked_at_frozen_when_no_semantic_change(tmp_path: Path) -> None:
+    md_path, idx_path = _setup_repo(
+        tmp_path,
+        {"alpha": "active", "beta": "stale", "gamma": "archived", "delta": "dead"},
+    )
+    res1 = apa.apply_annotations(tmp_path, index_path=idx_path)
+    assert res1["updated_files"] == 1
+    first_text = md_path.read_text(encoding="utf-8")
+
+    # Advance checked_at and generated_at ONLY without changing semantic status/stars/pushed_at
+    idx = json.loads(idx_path.read_text(encoding="utf-8"))
+    idx["generated_at"] = "2027-01-31T15:00:00Z"
+    for p in idx["projects"]:
+        p["checked_at"] = "2027-01-31"
+    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    res2 = apa.apply_annotations(tmp_path, index_path=idx_path)
+    assert res2["updated_files"] == 0
+    assert md_path.read_text(encoding="utf-8") == first_text
+
+
+def test_unclosed_managed_top_block_fails_closed_and_cli_check_mode(tmp_path: Path) -> None:
+    md_path, idx_path = _setup_repo(
+        tmp_path,
+        {"alpha": "active", "beta": "stale", "gamma": "archived", "delta": "dead"},
+    )
+    # --check returns exit code 1 before annotations are applied
+    assert apa.main(["--repo-root", str(tmp_path), "--index", str(idx_path), "--check"]) == 1
+    # After applying, --check returns exit code 0
+    assert apa.main(["--repo-root", str(tmp_path), "--index", str(idx_path)]) == 0
+    assert apa.main(["--repo-root", str(tmp_path), "--index", str(idx_path), "--check"]) == 0
+
+    # Corrupt file by removing topic-stats end marker -> fail-closed ValueError
+    broken = md_path.read_text(encoding="utf-8").replace("<!-- ai-compass:topic-stats end -->", "")
+    md_path.write_text(broken, encoding="utf-8")
+    try:
+        apa.apply_annotations(tmp_path, index_path=idx_path)
+        assert False, "expected ValueError on unclosed managed top block"
+    except ValueError as exc:
+        assert "Unclosed managed block" in str(exc)
+
+
+def test_escape_trailing_backslash_paren_toc_balanced_summary_and_hf_dedup(tmp_path: Path) -> None:
+    assert apa._escape_link_label("Foo\\") == "Foo\\\\"
+    assert apa._escape_link_label("Foo [bar]\\") == r"Foo \[bar\]\\"
+
+    # Top-picks positioning must never leave unclosed Chinese or ASCII parentheses
+    for summary in (
+        "Kimodo（Kinematic Motion Diffusion Model）是面向全身动作合成的高保真扩散基础模型，支持多模态控制。",
+        "使用 Rust 语言从零构建的现代数据驱动开源游戏引擎（GitHub 5 万+ Star 社区生态，支持全平台）",
+        "阿里巴巴通义团队开源的第三代旗舰大语言模型家族，同时发布稠密（Dense）与混合专家（MoE）架构。",
+    ):
+        pos = apa._distill_positioning({"title": "Demo", "summary": summary})
+        assert pos.count("（") == pos.count("）"), f"Unclosed CJK paren in: {pos}"
+        assert pos.count("(") == pos.count(")"), f"Unclosed ASCII paren in: {pos}"
+
+    # Recent no-external-url active badge renders cleanly without status-note
+    recent = {
+        "lifecycle": "active",
+        "status_reason": "recent_record_no_external_url",
+        "pushed_at": "2026-12-20",
+        "stars": None,
+        "open_source": False,
+        "primary_url": "",
+        "checked_at": "2026-12-31",
+    }
+    assert "📝 **近期收录 · 待补外链**" in apa.format_badge_block(recent)
+    assert apa.format_status_note(recent) is None
+
+    # Shared H1-H6 slug counter + paren URL in TOC + hf_repo dedup in top-picks
+    md_path = tmp_path / "1.3 LLM" / "1.shared.md"
+    md_path.parent.mkdir(parents=True)
+    md_path.write_text(
+        "# Demo\n\n## 目录\n\n"
+        "1. [Wiki Entry](https://en.wikipedia.org/wiki/AI_(term))\n"
+        "2. [Model One](#m1)\n"
+        "3. [Model Two](#m2)\n\n"
+        "### Overview\n\nSubheading.\n\n"
+        "## Overview\n\nCollides with H3 Overview.\n\n"
+        '<a id="m1"></a>\n'
+        "## Model One\n\nDesc one.\n\n"
+        '<a id="m2"></a>\n'
+        "## Model Two\n\nDesc two.\n",
+        encoding="utf-8",
+    )
+    idx_path = tmp_path / "content-meta" / "projects_index.json"
+    idx_path.parent.mkdir(parents=True)
+    idx_path.write_text(
+        json.dumps(
+            {
+                "projects": [
+                    {
+                        "id": "1.3::overview-1",
+                        "title": "Overview",
+                        "topic_id": "1.3",
+                        "module_id": "1",
+                        "repo_path": "1.3 LLM/1.shared.md",
+                        "anchor": "overview-1",
+                        "lifecycle": "active",
+                        "open_source": False,
+                        "has_image": False,
+                        "primary_url": "https://example.com/overview",
+                        "stars": None,
+                        "pushed_at": "2026-12-20",
+                        "summary": "Shared H1-H6 slug collision verification section.",
+                        "checked_at": "2026-12-31",
+                    },
+                    {
+                        "id": "1.3::m1",
+                        "title": "Model One",
+                        "topic_id": "1.3",
+                        "module_id": "1",
+                        "repo_path": "1.3 LLM/1.shared.md",
+                        "anchor": "m1",
+                        "lifecycle": "active",
+                        "open_source": True,
+                        "has_image": True,
+                        "primary_url": "https://huggingface.co/acme/shared-hf",
+                        "github_repo": None,
+                        "hf_repo": "acme/shared-hf",
+                        "stars": None,
+                        "pushed_at": "2026-12-25",
+                        "summary": "First model pointing to shared HF repo.",
+                        "checked_at": "2026-12-31",
+                    },
+                    {
+                        "id": "1.3::m2",
+                        "title": "Model Two",
+                        "topic_id": "1.3",
+                        "module_id": "1",
+                        "repo_path": "1.3 LLM/1.shared.md",
+                        "anchor": "m2",
+                        "lifecycle": "active",
+                        "open_source": True,
+                        "has_image": True,
+                        "primary_url": "https://huggingface.co/acme/shared-hf",
+                        "github_repo": None,
+                        "hf_repo": "acme/shared-hf",
+                        "stars": None,
+                        "pushed_at": "2026-12-24",
+                        "summary": "Second model pointing to same HF repo.",
+                        "checked_at": "2026-12-31",
+                    },
+                ]
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    apa.apply_annotations(tmp_path, index_path=idx_path)
+    out = md_path.read_text(encoding="utf-8")
+    # External paren URL in TOC preserved intact
+    assert "1. [Wiki Entry](https://en.wikipedia.org/wiki/AI_(term))" in out
+    # H2 Overview gets slug overview-1 because H3 Overview already claimed overview
+    assert "[Overview](#overview-1)" in out
+    # hf_repo dedup keeps only one of Model One / Model Two in top-picks
+    tp = out.split("<!-- ai-compass:top-picks start -->")[1].split("<!-- ai-compass:top-picks end -->")[0]
+    assert ("Model One" in tp) != ("Model Two" in tp)

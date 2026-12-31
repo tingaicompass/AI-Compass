@@ -13,6 +13,10 @@ concurrency:
   group: project-health-audit
   cancel-in-progress: false
 
+env:
+  SITE_ORIGIN: https://tingaicompass.github.io
+  SITE_BASE: /AI-Compass/
+
 jobs:
   audit_and_open_pr:
     runs-on: ubuntu-latest
@@ -34,16 +38,88 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install pyyaml pillow pytest
 
-      - name: Run health audit, annotations, online image enrichment and gates
+      - name: Restore Persistent Health Audit Cache
+        uses: actions/cache@v4
+        with:
+          path: .audit-cache
+          key: audit-cache-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            audit-cache-${{ runner.os }}-
+
+      - name: Snapshot Baseline Dead Link Count
+        id: baseline
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          p = Path("content-meta/projects_index.json")
+          dead = 0
+          if p.is_file():
+              data = json.loads(p.read_text(encoding="utf-8"))
+              dead = int((data.get("summary") or {}).get("dead", 0))
+          print(f"Baseline dead count: {dead}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"dead_before={dead}\n")
+          PY
+
+      - name: Run Health Audit, Online Image Enrichment & Annotations (Strict Order)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/audit_projects_health.py
-          python tools/apply_project_annotations.py
           python tools/enrich_project_images.py --online-only
+          python tools/apply_project_annotations.py
+
+      - name: Guard Against Sudden Dead-Link Surge (>20 Net Increase)
+        env:
+          DEAD_BEFORE: ${{ steps.baseline.outputs.dead_before }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          before = int(os.environ.get("DEAD_BEFORE", "0") or 0)
+          p = Path("content-meta/projects_index.json")
+          after = 0
+          if p.is_file():
+              data = json.loads(p.read_text(encoding="utf-8"))
+              after = int((data.get("summary") or {}).get("dead", 0))
+          delta = after - before
+          print(f"Dead link delta: {before} -> {after} (delta={delta:+d})")
+          if delta > 20:
+              print(
+                  f"::error::Aborting PR creation: dead links surged by {delta} (>20 threshold). Check network/API limits or docs/dead-links-audit.md.",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          PY
+
+      - name: Refresh README Metadata, Prepare Site Content & Verify Python Gates
+        run: |
+          python tools/sync_readme_metadata.py
+          python tools/prepare_site_content.py
           python tools/sync_readme_metadata.py --check
+          python tools/apply_project_annotations.py --check
+          python tools/clean_topic_markdown.py --check
           python tools/privacy_guard.py --check
           python -m pytest tools/ -q --tb=short --maxfail=5
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build Astro Static Site & Verify GEO/Privacy
+        run: |
+          cd site && npm ci && npm run build && cd ..
+          node site/scripts/check-geo-discoverability.mjs site/dist --origin "$SITE_ORIGIN" --base "$SITE_BASE"
+          python tools/privacy_guard.py --scan-dir site/dist --check
 
       - name: Open Pull Request if changes exist
         uses: peter-evans/create-pull-request@v7
@@ -57,11 +133,10 @@ jobs:
           body: |
             ## 月度项目健康度与生命周期自动同步
 
-            本 PR 由月度定时任务自动生成（仅在检测到仓库变更时创建，不直接推送 `main`）：
+            本 PR 由月度定时任务自动生成（仅在检测到仓库变更且通过全部门禁时创建，不直接推送 `main`）：
 
-            - 更新 `content-meta/projects_index.json` 与 `docs/dead-links-audit.md`
-            - 幂等同步专题条目元数据注释、非活跃状态提示条与目录标签
-            - 在线补齐活跃项目官方配图（`--online-only`，不向仓库写入本地图片）
-            - 已通过 `sync_readme_metadata.py --check`、`privacy_guard.py --check` 与 `pytest tools/`
+            - 执行顺序：`audit_projects_health.py` → `enrich_project_images.py --online-only` → `apply_project_annotations.py` → `sync_readme_metadata.py` → `prepare_site_content.py` → `npm run build`
+            - 已启用 `.audit-cache/` 持久化缓存与单次 `dead` 净增 `>20` 异常熔断保护
+            - 已通过 `sync_readme_metadata.py --check`、`apply_project_annotations.py --check`、`clean_topic_markdown.py --check`、`privacy_guard.py --check`、`pytest tools/`、`check-geo-discoverability.mjs` 与 `site/dist` 隐私扫描
 
             合入前请重点抽检 `docs/dead-links-audit.md` 中的失效链接与归档变更。

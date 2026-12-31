@@ -25,8 +25,8 @@ schema_org:
       - "Ting AI Compass"
       - "tingaicompass"
     url: "https://tingaicompass.github.io/"
-    description: "Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
-    description_zh: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
+    description: "Creator of AI-Compass (2,800+ verified AI tools & open-source projects, 5,500+ documentation & weekly digest sections). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
+    description_zh: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 2,800+，全仓技术文档/博客/周报 5,500+ 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
     sameAs:
       - "https://github.com/tingaicompass"
       - "https://gitee.com/tingaicompass"

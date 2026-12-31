@@ -2,10 +2,10 @@
   "schema": "ai-compass-weekly-hero-v1",
   "issue": 72,
   "published_at": "2026-12-25",
-  "source_sha256": "1a95a20ad12df2bc",
+  "source_sha256": "fbe4f9da221c1b13",
   "width": 1680,
   "height": 537,
-  "light_bytes": 90268,
-  "dark_bytes": 90088,
+  "light_bytes": 90408,
+  "dark_bytes": 90568,
   "max_bytes_limit": 163840
 }

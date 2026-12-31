@@ -7,8 +7,8 @@ github_repository_metadata:
   homepage_target: "https://tingaicompass.github.io/AI-Compass/"
   homepage_note: "Live bilingual Astro knowledge hub on GitHub Pages (https://tingaicompass.github.io/AI-Compass/)."
   description_bilingual: "AI-Compass — Full-Stack AI Navigation, Weekly Frontier Digests & Coding Agent Knowledge Skill | 全栈 AI 技术导航、每周前沿速览与可挂载本地知识库"
-  description_zh: "全栈 AI 技术导航与知识生态系统：周度前沿速览、5,100+ 一手精选专题、原创博客与可挂载 Coding Agent 本地知识库"
-  description_en: "Full-stack AI navigation & knowledge ecosystem: weekly frontier digests, 5,100+ curated primary-source entries, original engineering guides, and a mountable Coding Agent skill."
+  description_zh: "全栈 AI 技术导航与知识生态系统：周度前沿速览、2,800+ 核心已核验开源/工具项目、5,500+ 全仓技术文档/博客/周报章节与可挂载 Coding Agent 本地知识库"
+  description_en: "Full-stack AI navigation & knowledge ecosystem: weekly frontier digests, 2,800+ verified core AI projects, 5,500+ documentation & weekly digest sections, and a mountable Coding Agent skill."
   recommended_features:
     has_pages: true
     has_discussions: true

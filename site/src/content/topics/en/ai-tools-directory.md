@@ -143,7 +143,7 @@ faqs:
   - question: "What should teams verify before using free LLM API tiers from quota trackers?"
     answer: "Check three items on the provider's official page: whether the grant is true SDK-callable API credit or web-only points, exact RPM/TPM rate limits and expiration dates, and whether free-tier prompts may be logged or used for model training."
   - question: "How does AI-Compass complement external tool directories?"
-    answer: "External directories focus on rapid daily listings and endpoint probes, whereas AI-Compass pairs 5,100+ primary-source entries with weekly frontier digests, source-code deep-dives, and a one-line mountable local Coding Agent Skill."
+    answer: "External directories focus on rapid daily listings and endpoint probes, whereas AI-Compass pairs 2,800+ verified core AI projects and 5,500+ documentation & weekly digest sections with source-code deep-dives and a one-line mountable local Coding Agent Skill."
 ---
 
 ## Three-Step Directory Hygiene Checklist

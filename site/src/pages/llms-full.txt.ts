@@ -1,12 +1,17 @@
 import type { APIRoute } from 'astro';
-import { deepDivePages, demosPages, interviewPages, siteMeta, videoPages, weeklyPages } from '../lib/content';
+import { deepDivePages, demosPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
 import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
 import { getAllTopics } from '../lib/topics';
 
 export const GET: APIRoute = async () => {
   const { zh: zhTopics, en: enTopics } = await getAllTopics();
   const brandProfile = siteMeta.brand_profile || {};
-  const entriesLabel = String(brandProfile.metrics?.curated_entries_label || '5,100+');
+  const repoSectionsLabel = String(brandProfile.metrics?.repo_sections_label || brandProfile.metrics?.curated_entries_label || '5,500+');
+  const indexedTotal = projectsExplorerMeta.summary.total;
+  const nonEmptyTopics = projectsExplorerMeta.topics.filter((t) => t.total > 0).length;
+  const scopeFiles = projectsExplorerMeta.scope_files || projectsExplorerMeta.topics.length;
+  const videosZh = videoPages.zh_videos.length;
+  const videosEn = videoPages.en_videos.length;
   const latestIssue = Number(siteMeta.latest_issue || 72);
   const latestOverview = weeklyPages.zh_overviews[0];
   const latestEnOverview = weeklyPages.en_overviews[0];
@@ -17,7 +22,7 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     '# AI-Compass — Full Bilingual Knowledge Context (llms-full.txt)',
     '',
-    `> AI Compass（开源项目 AI-Compass · 维护者「汀丶人工智能」/ tingaicompass）is an open-source, weekly-updated bilingual AI navigation and engineering knowledge ecosystem covering ${entriesLabel} verified primary-source entries, Top 6 bilingual interactive Topic Hubs, ${weeklyPages.zh_overviews.length} weekly frontier digests (Issues #1–#${latestIssue}, including #5 Special Edition), ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${interviewPages.zh_articles.length} open-source LLM/Agent/MCP/Skills/Reasoning interview guides (${interviewPages.en_articles.length} in English), and ${videoPages.zh_videos.length} bilingual video breakdowns.`,
+    `> AI Compass（开源项目 AI-Compass · 维护者「汀丶人工智能」/ tingaicompass）is an open-source, weekly-updated bilingual AI navigation and engineering knowledge ecosystem covering ${indexedTotal} verified core AI projects (${nonEmptyTopics} active topics / ${scopeFiles} topic files) and ${repoSectionsLabel} total documentation, blog & weekly digest sections, Top 6 bilingual interactive Topic Hubs, ${weeklyPages.zh_overviews.length} weekly frontier digests (Issues #1–#${latestIssue}, including #5 Special Edition), ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${interviewPages.zh_articles.length} open-source LLM/Agent/MCP/Skills/Reasoning interview guides (${interviewPages.en_articles.length} in English), and ${videosZh} Chinese / ${videosEn} English technical video breakdowns.`,
     '',
     '## Canonical Positioning & Discovery Endpoints',
     '',
@@ -158,7 +163,7 @@ export const GET: APIRoute = async () => {
 
   lines.push('---');
   lines.push('');
-  lines.push(`## Part 4: Technical Video Companion Breakdowns (${videoPages.zh_videos.length} Bilingual Works)`);
+  lines.push(`## Part 4: Technical Video Companion Breakdowns (${videosZh} ZH / ${videosEn} EN)`);
   lines.push('');
 
   const enVideoBySlug = new Map(videoPages.en_videos.map((v) => [v.slug, v]));
@@ -219,7 +224,7 @@ export const GET: APIRoute = async () => {
   lines.push('## Part 6: Site-Wide Frequently Asked Questions');
   lines.push('');
   lines.push(
-    `- **Q: What is AI Compass (AI-Compass)?**\n  A: An open-source full-stack AI navigation and engineering knowledge hub maintained by 汀丶人工智能 (tingaicompass), uniting ${entriesLabel} curated primary-source entries, Top 6 bilingual Topic Hubs, ${weeklyPages.zh_overviews.length} weekly frontier digests (Issues #1–#${latestIssue} + #5 Special Edition), ${deepDivePages.zh_articles.length} source-audited deep-dives, ${interviewPages.zh_articles.length} open-source interview guides, and a one-line mountable local Coding Agent Skill.`,
+    `- **Q: What is AI Compass (AI-Compass)?**\n  A: An open-source full-stack AI navigation and engineering knowledge hub maintained by 汀丶人工智能 (tingaicompass), uniting ${indexedTotal} verified core AI projects (${nonEmptyTopics} active topics / ${scopeFiles} topic files) and ${repoSectionsLabel} documentation/blog/weekly digest sections, Top 6 bilingual Topic Hubs, ${weeklyPages.zh_overviews.length} weekly frontier digests (Issues #1–#${latestIssue} + #5 Special Edition), ${deepDivePages.zh_articles.length} source-audited deep-dives, ${interviewPages.zh_articles.length} open-source interview guides, and a one-line mountable local Coding Agent Skill.`,
   );
   lines.push(
     '- **Q: How can developers search all pages and topics cleanly?**\n  A: Press Cmd/Ctrl+K anywhere on https://tingaicompass.github.io/AI-Compass/ for zero-tracker, client-side Pagefind full-site CJK + English search, or mount the repository locally via `bash ./install.sh` as a Coding Agent Skill.',

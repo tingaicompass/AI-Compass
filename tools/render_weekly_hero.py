@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -58,18 +59,29 @@ class WeeklyHeroData:
     source_sha256: str
 
 
+def _strip_matching_quotes(value: str) -> str:
+    s = value.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in {"'", '"'}:
+        return s[1:-1].strip()
+    return s
+
+
 def _parse_frontmatter(text: str) -> dict[str, str]:
-    if not text.startswith("---\n"):
+    norm = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not norm.startswith("---\n"):
         return {}
-    end = text.find("\n---\n", 4)
+    end = norm.find("\n---\n", 4)
     if end == -1:
-        return {}
+        if norm.endswith("\n---"):
+            end = len(norm) - 4
+        else:
+            return {}
     meta: dict[str, str] = {}
-    for line in text[4:end].splitlines():
+    for line in norm[4:end].splitlines():
         if ":" not in line:
             continue
         k, v = line.split(":", 1)
-        meta[k.strip()] = v.strip()
+        meta[k.strip()] = _strip_matching_quotes(v)
     return meta
 
 
@@ -82,30 +94,20 @@ def _strip_md(text: str) -> str:
 
 
 def _shorten_project_label(raw: str) -> str:
+    """Derive a concise display label from any project/item heading without issue-specific hardcodes."""
     s = _strip_md(raw)
-    # Extract canonical concise project/model name whenever recognized
-    canonical_patterns = [
-        (r"GLM-[\d.]+", lambda m: m.group(0)),
-        (r"Hy[\d.]+\s*flash", lambda m: m.group(0)),
-        (r"Hy World \d+", lambda m: m.group(0)),
-        (r"SenseNova Decision \d+B", lambda m: "Decision " + m.group(0).split()[-1]),
-        (r"Agent-Venus", lambda m: "Agent-Venus"),
-        (r"MiniCPM-o\s*[\d.]+", lambda m: m.group(0)),
-        (r"Ling-Harness", lambda m: "Ling-Harness"),
-        (r"Freefall", lambda m: "Freefall"),
-        (r"/batch", lambda m: "/batch"),
-        (r"Inkling \d+", lambda m: m.group(0)),
-        (r"JFrog.*?(Qwen\d+)", lambda m: f"JFrog {m.group(1)}"),
-        (r"METR", lambda m: "METR 85%"),
-        (r"WiREBench", lambda m: "WiREBench"),
-        (r"Lean\s*(?:4\s*)?黄金库", lambda _m: "Lean 4 黄金库"),
-    ]
-    for pat, fn in canonical_patterns:
-        m = re.search(pat, s)
-        if m:
-            return fn(m)
-    s = re.split(r"\s+[–—-]\s+|，|：", s, maxsplit=1)[0].strip()
-    return s[:15].rstrip("· ")
+    s = re.sub(r"^\[[^\]]+\]\s*", "", s).strip()
+    head = re.split(r"\s+[–—-]\s+|[，：:（(]", s, maxsplit=1)[0].strip()
+    # Trim trailing marketing/verb phrases for readability on compact cards
+    head = re.sub(r"\s+(?:开源发布|正式开源|发布|推出|披露|上线|实测|演示).*$", "", head).strip()
+    candidate = head or s
+    if len(candidate) <= 22:
+        return candidate.rstrip("· ")
+    # Prefer cutting cleanly at whitespace when possible
+    clipped = candidate[:22]
+    if " " in clipped[6:]:
+        clipped = clipped.rsplit(" ", 1)[0]
+    return clipped.rstrip("· ,、")
 
 
 def _clean_lead_excerpt(lead: str, max_chars: int = 165) -> str:
@@ -143,7 +145,7 @@ def _extract_readme_curated(repo_root: Path, issue: int) -> dict[str, Any] | Non
     if not readme_path.is_file():
         return None
     text = readme_path.read_text(encoding="utf-8")
-    m_sec = re.search(r"###\s*🔭本期.*?(?=\n-----------------------|\n## 🧭|\Z)", text, re.DOTALL)
+    m_sec = re.search(r"###\s*🔭\s*本期.*?(?=\n-----------------------|\n## 🧭|\Z)", text, re.DOTALL)
     if not m_sec:
         return None
     block = m_sec.group(0)
@@ -154,12 +156,15 @@ def _extract_readme_curated(repo_root: Path, issue: int) -> dict[str, Any] | Non
     m_date = re.search(r"第\s*\d+\s*期\s*·\s*(\d{4}-\d{2}-\d{2})", block)
     published_at = m_date.group(1) if m_date else ""
 
-    m_stats = re.search(r">\s*\*\*(\d+)\*\*\s*条收录\s*·\s*\*\*(\d+)\*\*\s*条精选[^\n]*约\s*\*\*(\d+)\*\*\s*分钟", block)
-    stats_label = (
-        f"{m_stats.group(1)} 收录 · {m_stats.group(2)} 精选 · 约 {m_stats.group(3)} 分钟"
-        if m_stats
-        else ""
+    m_stats = re.search(
+        r">\s*\*\*(\d+)\*\*\s*条(?:独立内容|收录)\s*·\s*\*\*(\d+)\*\*\s*条(?:核心)?精选[^\n]*?(?:约\s*\*\*(\d+)\*\*\s*分钟|(\d+)\s*分钟)",
+        block,
     )
+    if m_stats:
+        mins = m_stats.group(3) or m_stats.group(4)
+        stats_label = f"{m_stats.group(1)} 收录 · {m_stats.group(2)} 精选 · 约 {mins} 分钟"
+    else:
+        stats_label = ""
 
     m_theme = re.search(r"####\s*本期主线\s*\n+\*\*([^\n*]+)\*\*\s*\n+([^\n#]+)", block)
     headline = _strip_md(m_theme.group(1)) if m_theme else ""
@@ -192,15 +197,16 @@ def _extract_readme_curated(repo_root: Path, issue: int) -> dict[str, Any] | Non
     for idx, title in tracks_raw[:4]:
         projs = sub_projects.get(idx, [])[:3]
         subtitle = " · ".join(projs) if projs else f"AI Compass Track {idx}"
-        # Keep title crisp and complete without mid-phrase ellipsis
-        short_title = (
-            title.replace("正在", "")
-            .replace("开源模型的成本—能力前沿", "成本前沿")
-            .replace("智能体安全推向训练期与供应链双前线", "安全推向双前线")
-            .replace("拓展 AI 在空间与科研的工程边界", "拓展工程边界")
-        )
+        short_title = re.sub(r"正在", "", title).strip()
         if len(short_title) > 28:
-            short_title = short_title[:27].rstrip("，、 与和的") + "…"
+            # Prefer breaking at a punctuation clause boundary before falling back to char cut
+            cut = ""
+            for sep in ("，", "；", "、", " "):
+                pos = short_title.rfind(sep, 10, 28)
+                if pos > 0:
+                    cut = short_title[:pos].rstrip("，；、 ")
+                    break
+            short_title = cut or (short_title[:27].rstrip("，、 与和的") + "…")
         tracks.append(WeeklyTrack(index=idx, title=short_title, subtitle=subtitle))
 
     if len(tracks) < 4 or not headline:
@@ -215,46 +221,53 @@ def _extract_readme_curated(repo_root: Path, issue: int) -> dict[str, Any] | Non
 
 
 def _extract_signal_tags(issue_md: str, tracks: list[WeeklyTrack]) -> tuple[list[str], list[str]]:
-    """Extract concise, verifiable signal metric tags from the issue text."""
-    light_tags: list[str] = []
-    dark_tags: list[str] = []
-
-    patterns_light = [
-        (r"(\d+B)[^。\n]{0,20}GLM-5\.4|GLM-5\.4[^。\n]{0,20}(\d+B)", lambda m: f"GLM-5.4 · {m.group(1) or m.group(2)} Loop"),
-        (r"OSWorld\s*2\.1[^0-9]{0,12}(\d+(?:\.\d+)?%)", lambda m: f"OSWorld {m.group(1)}"),
-        (r"(?:41ms/)?(\d+ms)[^。；\n]{0,12}", lambda m: f"{m.group(1)} 视觉决策"),
-        (r"(\d+%)\s*未被自动拦截", lambda m: f"METR {m.group(1)} 盲区"),
-    ]
-    for pat, fmt in patterns_light:
-        m = re.search(pat, issue_md)
-        if m:
-            light_tags.append(fmt(m))
-
-    patterns_dark = [
-        (r"(\d+B)[^。\n]{0,20}GLM-5\.4|GLM-5\.4[^。\n]{0,20}(\d+B)", lambda m: f"GLM-5.4 · {m.group(1) or m.group(2)} Loop"),
-        (r"OSWorld\s*2\.1[^0-9]{0,12}(\d+(?:\.\d+)?%)", lambda m: f"OSWorld {m.group(1)}"),
-        (r"GGUF|chat_template", lambda _m: "GGUF 模板校验"),
-        (r"沙箱|物理隔离|权限", lambda _m: "动作物理隔离"),
-    ]
-    for pat, fmt in patterns_dark:
-        m = re.search(pat, issue_md)
-        if m:
-            dark_tags.append(fmt(m))
-
-    # Deterministic fallback from track subtitles if an issue uses different topics
-    fallback_pool: list[str] = []
+    """Extract concise, verifiable signal tags generically from track subtitles and issue metrics."""
+    project_pool: list[str] = []
     for tr in tracks:
         for tok in tr.subtitle.split(" · "):
             t = tok.strip()
-            if t and t not in fallback_pool:
-                fallback_pool.append(t[:18])
+            if t and t != "AI Compass Weekly" and not t.startswith("AI Compass Track") and t not in project_pool:
+                project_pool.append(t[:18])
+
+    # Extract real quantitative tokens present in headings / highlight lines only (avoid hallucinated labels).
+    highlight_scope = "\n".join(
+        ln for ln in issue_md.splitlines()
+        if ln.lstrip().startswith(("#", "-", "*")) and not ln.strip().startswith("- 来源")
+    )
+    metric_patterns: tuple[tuple[str, str], ...] = (
+        (r"\b([A-Za-z][A-Za-z0-9._-]{1,12}\s+\d+(?:\.\d+)?%)\b", "{0}"),
+        (r"\b(\d+(?:\.\d+)?ms)\b", "{0} 延迟"),
+        (r"\b(\d+(?:\.\d+)?[BM]-A\d+(?:\.\d+)?B)\b", "MoE {0}"),
+        (r"\b(\d+(?:\.\d+)?[MTK]\s*(?:上下文|context))\b", "{0}"),
+        (r"\b(Apache\s*2\.0|MIT|BSD-3-Clause)\b", "{0} 开源"),
+    )
+    metric_pool: list[str] = []
+    for pat, tmpl in metric_patterns:
+        for m in re.finditer(pat, highlight_scope, re.IGNORECASE):
+            val = re.sub(r"\s+", " ", m.group(1)).strip()
+            tag = tmpl.format(val)[:18]
+            if tag and tag not in metric_pool and tag not in project_pool:
+                metric_pool.append(tag)
+            if len(metric_pool) >= 6:
+                break
+        if len(metric_pool) >= 6:
+            break
+
+    light_tags: list[str] = []
+    for cand in project_pool[:3] + metric_pool + project_pool[3:]:
+        if cand not in light_tags:
+            light_tags.append(cand)
+        if len(light_tags) >= 4:
+            break
+
+    dark_tags: list[str] = []
+    for cand in metric_pool[:3] + project_pool + metric_pool[3:]:
+        if cand not in dark_tags:
+            dark_tags.append(cand)
+        if len(dark_tags) >= 4:
+            break
 
     for bucket in (light_tags, dark_tags):
-        for fb in fallback_pool:
-            if len(bucket) >= 4:
-                break
-            if fb not in bucket:
-                bucket.append(fb)
         while len(bucket) < 4:
             bucket.append("AI Compass Weekly")
 
@@ -283,7 +296,10 @@ def extract_weekly_hero_data(repo_root: Path, *, issue_override: int | None = No
         raise FileNotFoundError(f"Missing weekly issue file: {issue_path}")
 
     issue_text = issue_path.read_text(encoding="utf-8")
-    published_at = fm.get("published_at") or fm.get("last_updated") or "2026-12-25"
+    published_at = fm.get("published_at") or fm.get("last_updated") or ""
+    if not published_at:
+        m_issue_date = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", issue_text[:600])
+        published_at = m_issue_date.group(1) if m_issue_date else ""
 
     # Default parsing straight from weeklyHighlights/<issue>.md
     h1_match = re.search(r"^#\s+(.+)$", issue_text, re.MULTILINE)
@@ -425,7 +441,7 @@ def build_hero_html(data: WeeklyHeroData, *, mode: str, art_path: Path) -> str:
     art_kicker = (
         f"WEEKLY SIGNAL SNAPSHOT · ISSUE #{data.issue}"
         if mode == "light"
-        else f"AGENT SECURITY & FRONTIER LOOP · #{data.issue}"
+        else f"FRONTIER ENGINEERING DIGEST · #{data.issue}"
     )
 
     # Smart natural line break on Chinese comma when headline is two-part
@@ -653,7 +669,7 @@ html, body {{
       <div>
         <div class="eyebrow-row">
           <span class="chip chip-main">AI COMPASS WEEKLY · ISSUE {data.issue}</span>
-          <span class="chip chip-stat">{html.escape(data.published_at)}</span>
+          {f'<span class="chip chip-stat">{html.escape(data.published_at)}</span>' if data.published_at else ''}
           <span class="chip chip-stat">{html.escape(data.stats_label)}</span>
         </div>
         <div class="headline">{headline_html}</div>
@@ -701,40 +717,68 @@ def _render_html_to_webp(html_doc: str, out_webp: Path, chrome_bin: str) -> tupl
         png_path = tmp / "card.png"
         html_path.write_text(html_doc, encoding="utf-8")
 
-        subprocess.run(
-            [
-                chrome_bin,
-                "--headless=new",
-                "--disable-gpu",
-                "--no-sandbox",
-                "--use-mock-keychain",
-                "--password-store=basic",
-                "--hide-scrollbars",
-                f"--window-size={VIEWPORT_W},{VIEWPORT_H}",
-                "--force-device-scale-factor=2",
-                f"--screenshot={png_path}",
-                html_path.as_uri(),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+        last_err = ""
+        for attempt in range(2):
+            profile_dir = tmp / f"chrome-profile-{attempt}"
+            if png_path.exists():
+                png_path.unlink(missing_ok=True)
+            proc = subprocess.run(
+                [
+                    chrome_bin,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--no-first-run",
+                    "--no-default-browser-check",
+                    "--use-mock-keychain",
+                    "--password-store=basic",
+                    "--hide-scrollbars",
+                    f"--user-data-dir={profile_dir}",
+                    f"--window-size={VIEWPORT_W},{VIEWPORT_H}",
+                    "--force-device-scale-factor=2",
+                    f"--screenshot={png_path}",
+                    html_path.as_uri(),
+                ],
+                check=False,
+                timeout=60,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            if proc.returncode == 0 and png_path.is_file() and png_path.stat().st_size > 0:
+                break
+            last_err = (proc.stderr or "").strip()[-400:]
+            if attempt == 0:
+                time.sleep(0.5)
+        else:
+            raise RuntimeError(
+                f"Headless Chrome failed to render weekly hero after retry: {last_err or 'empty output'}"
+            )
 
         with Image.open(png_path) as img:
-            rgb = img.convert("RGB")
-            if rgb.width > OUTPUT_W:
-                rgb = rgb.resize((OUTPUT_W, OUTPUT_H), Image.Resampling.LANCZOS)
-            width, height = rgb.size
+            base_rgb = img.convert("RGB")
+            # Try full 2x Retina width first, then gracefully downscale if WebP still exceeds MAX_WEBP_BYTES.
+            resize_tiers: tuple[tuple[int, tuple[int, ...]], ...] = (
+                (OUTPUT_W, (86, 82, 78, 72, 66, 60)),
+                (1440, (74, 68, 60, 52)),
+                (1240, (68, 60, 52, 46)),
+                (1040, (64, 56, 48, 42)),
+            )
+            last_size = 0
+            for target_w, qualities in resize_tiers:
+                if base_rgb.width > target_w:
+                    target_h = int(round(target_w * VIEWPORT_H / VIEWPORT_W))
+                    candidate = base_rgb.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                else:
+                    candidate = base_rgb
+                width, height = candidate.size
+                for quality in qualities:
+                    candidate.save(out_webp, format="WEBP", quality=quality, method=6)
+                    last_size = out_webp.stat().st_size
+                    if last_size <= MAX_WEBP_BYTES:
+                        return last_size, width, height
 
-            # Encode WebP with adaptive quality ensuring <= MAX_WEBP_BYTES (160 KB)
-            for quality in (86, 82, 78, 72, 66, 60):
-                rgb.save(out_webp, format="WEBP", quality=quality, method=6)
-                size = out_webp.stat().st_size
-                if size <= MAX_WEBP_BYTES:
-                    return size, width, height
-
-            size = out_webp.stat().st_size
-            raise RuntimeError(f"{out_webp.name} exceeds {MAX_WEBP_BYTES} bytes ({size} bytes)")
+            raise RuntimeError(f"{out_webp.name} exceeds {MAX_WEBP_BYTES} bytes ({last_size} bytes)")
 
 
 def is_valid_webp(path: Path) -> bool:

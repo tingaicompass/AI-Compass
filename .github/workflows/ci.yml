@@ -1,0 +1,74 @@
+name: CI Quality, Metadata & Site Build Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SITE_ORIGIN: https://tingaicompass.github.io
+  SITE_BASE: /AI-Compass/
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout AI-Compass
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml pillow pytest
+
+      - name: Run Python Unit Tests & Repository Hygiene Gates
+        run: |
+          python -m pytest tools/ -q --tb=short --maxfail=5
+          python tools/sync_readme_metadata.py --check
+          python tools/apply_project_annotations.py --check
+          python tools/clean_topic_markdown.py --check
+          python tools/privacy_guard.py --check
+
+      - name: Check Orphan Project Preview Images
+        run: |
+          python tools/enrich_project_images.py --gc-orphans --dry-run --check
+
+      - name: Prepare Astro Site Content
+        run: |
+          python tools/prepare_site_content.py
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install Astro Dependencies & Build Static Site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check Static Site GEO Discoverability & Privacy
+        run: |
+          node site/scripts/check-geo-discoverability.mjs site/dist --origin "$SITE_ORIGIN" --base "$SITE_BASE"
+          python tools/privacy_guard.py --scan-dir site/dist --check

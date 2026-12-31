@@ -1,6 +1,6 @@
 # AI-Compass
 
-> AI Compass（开源项目 AI-Compass · 汀丶人工智能）is a bilingual, weekly-updated full-stack AI navigation and engineering knowledge ecosystem covering 5,100+ curated primary-source entries across foundation models, multimodal AI, AI agents, RAG, MCP/A2A protocols, training/inference infrastructure, original technical guides, 30 LLM/Agent interview pages, and a mountable Coding Agent local skill.
+> AI Compass（开源项目 AI-Compass · 汀丶人工智能）is a bilingual, weekly-updated full-stack AI navigation and engineering knowledge ecosystem covering 2,800+ verified core AI projects and 5,500+ total documentation, blog & weekly digest sections across foundation models, multimodal AI, AI agents, RAG, MCP/A2A protocols, training/inference infrastructure, original technical guides, 30 LLM/Agent interview pages, and a mountable Coding Agent local skill.
 
 - Canonical Bilingual Knowledge Hub: https://tingaicompass.github.io/AI-Compass/
 - Host Root Portal: https://tingaicompass.github.io/
@@ -21,7 +21,7 @@
 - [README (English)](https://github.com/tingaicompass/AI-Compass/blob/main/README-EN.md): English overview, quickstart, latest weekly digest, and five-pillar atlas.
 - [Coding Agent Skill (`SKILL.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/SKILL.md): Retrieval routing and answering contract for local Coding Agents.
 - [One-Line Skill Install (`Install.md`)](https://github.com/tingaicompass/AI-Compass/blob/main/Install.md): Safe symlink setup for Codex, Claude Code, and compatible agents.
-- [Brand Profile & Metrics Source (`content-meta/brand_profile.yaml`)](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml): Single source of truth for canonical metrics (`5,100+` entries, Issue 72, 30 interview pages) and 5-tier maintainer bios.
+- [Brand Profile & Metrics Source (`content-meta/brand_profile.yaml`)](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml): Single source of truth for canonical metrics (`2,800+` verified core projects / `5,500+` documentation & weekly digest sections, Issue 72, 30 interview pages) and 5-tier maintainer bios.
 - [Canonical Entity & Profile Metadata](https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/entities.yaml): Structured Schema.org entity graph (`Person` / `SoftwareSourceCode` / `WebSite`) and verified channel URLs (`content-meta/profiles.yaml`).
 
 ## Top 6 Bilingual Topic Hubs (Interactive Selection Guides)

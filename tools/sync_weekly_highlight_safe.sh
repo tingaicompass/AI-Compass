@@ -19,6 +19,9 @@ fi
 # Parse wrapper-only local site flags (never auto-commits or auto-pushes) and forward the rest.
 needs_external_router=1
 is_readonly=0
+is_cleanup_only=0
+is_topic_sync_only=0
+repo_root_overridden=0
 rebuild_site=0
 check_root_site=0
 sync_root_site=0
@@ -29,6 +32,35 @@ while (( $# > 0 )); do
   arg="$1"
   shift
   case "$arg" in
+    --repo-root)
+      if (( $# == 0 )); then
+        print -u2 "missing value for --repo-root"
+        exit 2
+      fi
+      REPO_ROOT="$1"
+      repo_root_overridden=1
+      forward_args+=("$arg" "$1")
+      shift
+      ;;
+    --repo-root=*)
+      REPO_ROOT="${arg#--repo-root=}"
+      if [[ -z "$REPO_ROOT" ]]; then
+        print -u2 "missing value for --repo-root"
+        exit 2
+      fi
+      repo_root_overridden=1
+      forward_args+=("$arg")
+      ;;
+    --cleanup-only)
+      needs_external_router=0
+      is_readonly=1
+      is_cleanup_only=1
+      forward_args+=("$arg")
+      ;;
+    --topic-sync-only)
+      is_topic_sync_only=1
+      forward_args+=("$arg")
+      ;;
     --rebuild-site|--with-site-build)
       rebuild_site=1
       ;;
@@ -69,18 +101,23 @@ while (( $# > 0 )); do
   esac
 done
 
+if (( repo_root_overridden == 1 )); then
+  HERO_SCRIPT="${REPO_ROOT}/tools/render_weekly_hero.py"
+  META_SCRIPT="${REPO_ROOT}/tools/sync_readme_metadata.py"
+  PREPARE_SITE_SCRIPT="${REPO_ROOT}/tools/prepare_site_content.py"
+fi
+
 refresh_weekly_hero() {
-  if (( is_readonly == 0 )) && [[ -f "$HERO_SCRIPT" ]]; then
-    print -u2 "[ai-compass] refreshing dual-mode Plan W-A weekly hero cards & README metadata"
-    python3 "$HERO_SCRIPT" --repo-root "$REPO_ROOT"
-    if [[ -f "$META_SCRIPT" ]]; then
-      python3 "$META_SCRIPT" --repo-root "$REPO_ROOT" >/dev/null
-    fi
+  if (( is_readonly == 0 && is_cleanup_only == 0 && is_topic_sync_only == 0 )) \
+    && [[ -f "$HERO_SCRIPT" ]] \
+    && [[ -f "${REPO_ROOT}/weeklyHighlights/latest.md" ]]; then
+    print -u2 "[ai-compass] refreshing dual-mode Plan W-A weekly hero cards"
+    python3 "$HERO_SCRIPT" --repo-root "$REPO_ROOT" >&2
   fi
 }
 
 run_local_site_post_hooks() {
-  if (( is_readonly == 1 )); then
+  if (( is_readonly == 1 || is_cleanup_only == 1 )); then
     return 0
   fi
 
@@ -90,10 +127,10 @@ run_local_site_post_hooks() {
       exit 1
     fi
     print -u2 "[ai-compass] regenerating site content bundles & building local Astro site (no push)"
-    python3 "$PREPARE_SITE_SCRIPT" --repo-root "$REPO_ROOT" >/dev/null
+    python3 "$PREPARE_SITE_SCRIPT" --repo-root "$REPO_ROOT" >&2
     (
       cd "${REPO_ROOT}/site"
-      npm run build
+      npm run build >&2
     )
   fi
 
@@ -105,11 +142,11 @@ run_local_site_post_hooks() {
     fi
     if (( sync_root_site == 1 )); then
       print -u2 "[ai-compass] syncing local host-root site metadata (no commit/push)"
-      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT"
+      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" >&2
     fi
     if (( check_root_site == 1 )); then
       print -u2 "[ai-compass] verifying host-root site sync via --check"
-      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" --check
+      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" --check >&2
     fi
   fi
 }

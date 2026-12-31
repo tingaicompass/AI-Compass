@@ -1,16 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { deepDivePages, interviewPages, siteMeta, videoPages, weeklyPages } from '../../lib/content';
+import { deepDivePages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../../lib/content';
 import { buildCoreEntityGraph } from '../../lib/jsonld';
 import { bilingualHreflangs, sitePath } from '../../lib/siteUrl';
 import { getTopicsByLocale } from '../../lib/topics';
 
 const latestEn = weeklyPages.en_overviews[0];
 const featuredTopics = await getTopicsByLocale('en');
-const entriesLabel = String(siteMeta.brand_profile?.metrics?.curated_entries_label || '5,100+');
+const indexedProjectsTotal = projectsExplorerMeta.summary.total;
+const indexedProjectsLabel = indexedProjectsTotal > 0 ? indexedProjectsTotal.toLocaleString() : String(siteMeta.brand_profile?.metrics?.indexed_projects_label || '2,800+');
+const repoSectionsLabel = String(siteMeta.brand_profile?.metrics?.repo_sections_label || siteMeta.brand_profile?.metrics?.curated_entries_label || '5,500+');
 const enBio =
   siteMeta.brand_profile?.bios?.en ||
-  'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.';
+  `Creator of AI-Compass (${indexedProjectsLabel} verified AI tools & open-source projects, ${repoSectionsLabel} documentation & weekly digest sections). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.`;
 const GH_BLOB = 'https://github.com/tingaicompass/AI-Compass/blob/main';
 
 const rolePlaybooks = [
@@ -76,7 +78,7 @@ const rolePlaybooks = [
 ---
 <BaseLayout
   title="AI Compass English Hub — Open-Source AI Digests, Interview Tracks & Video Breakdowns"
-  description={`Bilingual static knowledge hub for AI-Compass (${entriesLabel} curated primary-source entries): curated English weekly AI frontier digests, ${deepDivePages.en_articles.length} technical deep-dives, ${interviewPages.en_articles.length} production LLM & Agent interview guides, and engineering video breakdowns.`}
+  description={`Bilingual static knowledge hub for AI-Compass (${indexedProjectsLabel} verified core AI projects, ${repoSectionsLabel} documentation & weekly digest sections): curated English weekly AI frontier digests, ${deepDivePages.en_articles.length} technical deep-dives, ${interviewPages.en_articles.length} production LLM & Agent interview guides, and engineering video breakdowns.`}
   lang="en"
   relPath="/en/"
   hreflangs={bilingualHreflangs('/zh/', '/en/', '/')}
@@ -142,10 +144,10 @@ const rolePlaybooks = [
         </button>
       </div>
       <ul class="hero-metrics" role="list">
-        <li class="metric-item"><strong>{entriesLabel}</strong><span>Verified Open-Source Entries</span></li>
+        <li class="metric-item"><strong>{indexedProjectsLabel}</strong><span>Verified Core Projects</span></li>
+        <li class="metric-item"><strong>{repoSectionsLabel}</strong><span>Doc &amp; Weekly Sections</span></li>
         <li class="metric-item"><strong>#{siteMeta.latest_issue}</strong><span>Latest Weekly Issue ({weeklyPages.en_overviews.length} EN)</span></li>
         <li class="metric-item"><strong>{interviewPages.en_articles.length}</strong><span>English Interview Guides</span></li>
-        <li class="metric-item"><strong>{deepDivePages.en_articles.length}</strong><span>Bilingual Deep-Dives</span></li>
       </ul>
     </div>
   </section>

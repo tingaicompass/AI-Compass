@@ -6,7 +6,12 @@ import { getAllTopics } from '../lib/topics';
 export const GET: APIRoute = async () => {
   const { zh: zhTopics, en: enTopics } = await getAllTopics();
   const brandProfile = siteMeta.brand_profile || {};
-  const entriesLabel = String(brandProfile.metrics?.curated_entries_label || '5,100+');
+  const repoSectionsLabel = String(brandProfile.metrics?.repo_sections_label || brandProfile.metrics?.curated_entries_label || '5,500+');
+  const indexedTotal = projectsExplorerMeta.summary.total;
+  const nonEmptyTopics = projectsExplorerMeta.topics.filter((t) => t.total > 0).length;
+  const scopeFiles = projectsExplorerMeta.scope_files || projectsExplorerMeta.topics.length;
+  const videosZh = videoPages.zh_videos.length;
+  const videosEn = videoPages.en_videos.length;
   const latestIssue = Number(siteMeta.latest_issue || 72);
   const latestOverview = weeklyPages.zh_overviews[0];
   const latestEnOverview = weeklyPages.en_overviews[0];
@@ -30,7 +35,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     '# AI-Compass',
     '',
-    `> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub covering ${entriesLabel} curated primary-source AI entries, Top ${zhTopics.length} bilingual interactive Topic Hubs, ${digestCountLabel}, ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${totalZhInterviews} open-source LLM/Agent/MCP/Skills/Reasoning interview pages (${classicInterviews.length} classic + ${modernInterviews.length} modern 2026 tracks + 1 roadmap overview; ${totalEnInterviews} in English), and bilingual technical video breakdowns.`,
+    `> AI Compass（开源项目 AI-Compass · 汀丶人工智能）bilingual static knowledge hub covering ${indexedTotal} verified core AI projects (${nonEmptyTopics} active topics / ${scopeFiles} topic files) and ${repoSectionsLabel} documentation, blog & weekly digest sections, Top ${zhTopics.length} bilingual interactive Topic Hubs, ${digestCountLabel}, ${deepDivePages.zh_articles.length} bilingual technical deep-dives, ${totalZhInterviews} open-source LLM/Agent/MCP/Skills/Reasoning interview pages (${classicInterviews.length} classic + ${modernInterviews.length} modern 2026 tracks + 1 roadmap overview; ${totalEnInterviews} in English), and ${videosZh} Chinese / ${videosEn} English technical video breakdowns.`,
     '',
     `- Official Bilingual Portal (Host Root): ${SITE_ORIGIN}/`,
     `- Canonical Docs Site: ${canonicalUrl('/')}`,
@@ -139,7 +144,7 @@ export const GET: APIRoute = async () => {
       (art) => `- [${art.title}](${canonicalUrl(`/zh/interview/${art.slug}/`)})`,
     ),
     '',
-    '## Technical Video Breakdowns (ZH & EN)',
+    `## Technical Video Breakdowns (${videosZh} ZH / ${videosEn} EN)`,
     '',
     ...videoPages.zh_videos.map(
       (v) => `- [${v.title}](${canonicalUrl(`/zh/videos/${v.slug}/`)})`,

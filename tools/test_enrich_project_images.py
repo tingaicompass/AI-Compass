@@ -678,3 +678,184 @@ def test_audit_and_prune_broken_existing_images(tmp_path: Path) -> None:
     assert by_id["2.0::partial-dead"]["has_image"] is True
     assert by_id["2.0::partial-dead"]["image_url"] == "https://i.postimg.cc/alive-second.png"
     assert by_id["2.0::has-cover"]["has_image"] is True
+
+
+def test_insert_cover_skips_badge_block_preventing_double_badge(tmp_path: Path) -> None:
+    """Regression test for P0-3: apply -> enrich -> apply must never duplicate badge or status-note."""
+    from tools import apply_project_annotations as apa
+
+    md_path = tmp_path / "3.2 Agent" / "3.2.1 demo.md"
+    md_path.parent.mkdir(parents=True)
+    md_path.write_text(
+        "# Demo\n\n## 目录\n\n1. [Alpha](#alpha)\n\n"
+        '<a id="alpha"></a>\n'
+        "## Alpha\n\n"
+        "Alpha body.\n",
+        encoding="utf-8",
+    )
+    proj = {
+        "id": "3.2.1::alpha",
+        "title": "Alpha",
+        "topic_id": "3.2.1",
+        "module_id": "3",
+        "repo_path": "3.2 Agent/3.2.1 demo.md",
+        "anchor": "alpha",
+        "primary_url": "https://github.com/acme/alpha",
+        "github_repo": "acme/alpha",
+        "open_source": True,
+        "stars": 300,
+        "pushed_at": "2026-12-20",
+        "lifecycle": "active",
+        "status_reason": "github_active_within_365d",
+        "has_image": False,
+        "image_url": "",
+        "image_source": "none",
+        "summary": "Alpha demo tool.",
+        "checked_at": "2026-12-31",
+    }
+    idx_path = tmp_path / "content-meta" / "projects_index.json"
+    idx_path.parent.mkdir(parents=True)
+    idx_path.write_text(json.dumps({"projects": [proj]}, ensure_ascii=False), encoding="utf-8")
+
+    # Step 1: apply_project_annotations inserts meta + badge
+    apa.apply_annotations(tmp_path, index_path=idx_path)
+    text_after_apply1 = md_path.read_text(encoding="utf-8")
+    assert text_after_apply1.count("<!-- ai-compass:badge start -->") == 1
+
+    # Step 2: enrich inserts cover AFTER meta + badge (never between them!)
+    text_after_enrich, changed = epi.insert_cover_into_text(
+        text_after_apply1, proj, "https://raw.githubusercontent.com/acme/alpha/main/hero.png"
+    )
+    assert changed is True
+    assert text_after_enrich.index("<!-- ai-compass:meta ") < text_after_enrich.index("<!-- ai-compass:badge start -->")
+    assert text_after_enrich.index("<!-- ai-compass:badge end -->") < text_after_enrich.index("<!-- ai-compass:cover start -->")
+    md_path.write_text(text_after_enrich, encoding="utf-8")
+
+    # Step 3: re-running apply_project_annotations must NOT duplicate badge
+    apa.apply_annotations(tmp_path, index_path=idx_path)
+    final_text = md_path.read_text(encoding="utf-8")
+    assert final_text.count("<!-- ai-compass:badge start -->") == 1
+    assert final_text.count("<!-- ai-compass:cover start -->") == 1
+
+
+def test_apply_local_manifest_rejects_traversal_slug_and_oversized_webp(tmp_path: Path) -> None:
+    import pytest
+
+    _, idx_path = _setup_fixture(tmp_path)
+    src_png = tmp_path / "render.png"
+    src_png.write_bytes(_make_png_bytes(800, 420, (50, 100, 150)))
+
+    # Path traversal and uppercase/invalid slugs must be rejected without writing files
+    manifest = tmp_path / "bad_slug.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "items": [
+                    {"id": "3.2.1::alpha", "source_path": str(src_png), "slug": "../escape"},
+                    {"id": "3.2.1::beta", "source_path": str(src_png), "slug": "UPPER_BAD"},
+                    {"id": "3.2.1::gamma", "source_path": str(src_png), "slug": "nested/dir"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    report = epi.enrich_images(tmp_path, index_path=idx_path, apply_manifest=manifest)
+    assert report["apply_manifest"]["applied"] == 0
+    assert len(report["apply_manifest"]["errors"]) == 3
+    assert all(e["error"].startswith("invalid_slug:") for e in report["apply_manifest"]["errors"])
+    assert not (tmp_path / "picture" / "escape.webp").exists()
+
+    # convert_image_bytes_to_webp must raise ValueError instead of silently writing an oversized WebP
+    dest = tmp_path / "picture" / "projects" / "too-big.webp"
+    with pytest.raises(ValueError, match="max_bytes"):
+        epi.convert_image_bytes_to_webp(_make_png_bytes(800, 420, (12, 34, 56)), dest, max_bytes=10)
+    assert not dest.exists()
+
+
+def test_headers_case_400_451_dns_reverse_offset_delete_hf_branch_and_gc_orphans(tmp_path: Path) -> None:
+    import socket
+    import urllib.error
+
+    # 400, 451, and DNS failures degrade conservatively to unreachable (never broken)
+    def err_http(url: str, **kwargs: Any) -> tuple[int, dict[str, str], bytes]:
+        if url.endswith("/400.png"):
+            return 400, {}, b""
+        if url.endswith("/451.png"):
+            raise urllib.error.HTTPError(url, 451, "Unavailable For Legal Reasons", hdrs=None, fp=None)  # type: ignore[arg-type]
+        if url.endswith("/dns.png"):
+            raise urllib.error.URLError(socket.gaierror("temp dns failure"))
+        if url.endswith("/no-cl-huge.png"):
+            if kwargs.get("method") == "HEAD":
+                return 200, {"Content-Type": "image/png"}, b""  # Mixed-case header, no Content-Length
+            return 200, {"Content-Type": "image/png"}, b"\x89PNG\r\n\x1a\n" + (b"x" * (epi.MAX_REMOTE_IMAGE_BYTES + 10))
+        raise AssertionError(url)
+
+    assert epi.check_existing_image_url("https://e.example/400.png", http_fn=err_http)["status"] == "unreachable"
+    assert epi.check_existing_image_url("https://e.example/451.png", http_fn=err_http)["status"] == "unreachable"
+    assert epi.check_existing_image_url("https://e.example/dns.png", http_fn=err_http)["status"] == "unreachable"
+
+    # Missing Content-Length + oversized stream must be rejected in online_only mode
+    ok, _, _ = epi._try_accept_or_cache_image(
+        "https://e.example/no-cl-huge.png",
+        slug="huge",
+        remote_source="site_og",
+        referer=None,
+        repo_root=tmp_path,
+        online_only=True,
+        max_local_bytes=1024 * 1024,
+        timeout=5.0,
+        http_fn=err_http,
+    )
+    assert ok is False
+
+    # Reverse column-offset deletion deletes the exact second occurrence without touching the first
+    line = "keep ![a](https://ex/a.png) and drop ![a](https://ex/a.png) tail\n"
+    second_start = line.rindex("![a]")
+    second_end = second_start + len("![a](https://ex/a.png)")
+    cleaned, count = epi._remove_broken_matches_from_file(
+        line,
+        [{"line_no": 1, "col_start": second_start, "col_end": second_end, "raw_match": "![a](https://ex/a.png)"}],
+    )
+    assert count == 1
+    assert cleaned == "keep ![a](https://ex/a.png) and drop tail\n"
+
+    # HF README auto-detects non-main default branch (master)
+    def hf_http(url: str, **kwargs: Any) -> tuple[int, dict[str, str], bytes]:
+        if url == "https://huggingface.co/api/models/acme/legacy-hf":
+            return 200, {}, json.dumps({"defaultBranch": "master"}).encode()
+        if url == "https://huggingface.co/acme/legacy-hf/raw/master/README.md":
+            return 200, {}, b"![arch](docs/arch.png)\n"
+        if url == "https://huggingface.co/acme/legacy-hf/resolve/master/docs/arch.png":
+            return 200, {"Content-Type": "image/png", "Content-Length": "40000"}, b""
+        return 404, {}, b""
+
+    ok_hf, hf_url, hf_src = epi.resolve_image_for_project(
+        {"topic_id": "1.3", "anchor": "legacy-hf", "hf_repo": "acme/legacy-hf", "primary_url": "https://huggingface.co/acme/legacy-hf"},
+        repo_root=tmp_path,
+        online_only=True,
+        http_fn=hf_http,
+    )
+    assert ok_hf is True
+    assert hf_url == "https://huggingface.co/acme/legacy-hf/resolve/master/docs/arch.png"
+    assert hf_src == "site_og"
+
+    # --gc-orphans dry-run / --check / --apply
+    media_dir = tmp_path / "picture" / "projects"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    (media_dir / "used.webp").write_bytes(b"RIFF\x00\x00\x00\x00WEBP")
+    (media_dir / "orphan1.webp").write_bytes(b"RIFF\x00\x00\x00\x00WEBP")
+    (tmp_path / "content-meta").mkdir(parents=True, exist_ok=True)
+    idx = tmp_path / "content-meta" / "projects_index.json"
+    idx.write_text(json.dumps({"projects": [{"id": "1::u", "image_url": "picture/projects/used.webp"}]}), encoding="utf-8")
+
+    dry_gc = epi.gc_orphan_images(tmp_path, index_path=idx, apply=False)
+    assert dry_gc["orphan_count"] == 1
+    assert dry_gc["orphans"] == ["orphan1.webp"]
+    assert (media_dir / "orphan1.webp").is_file()
+    assert epi.main(["--repo-root", str(tmp_path), "--index", str(idx), "--gc-orphans", "--check"]) == 1
+
+    apply_gc = epi.gc_orphan_images(tmp_path, index_path=idx, apply=True)
+    assert apply_gc["deleted_count"] == 1
+    assert not (media_dir / "orphan1.webp").exists()
+    assert (media_dir / "used.webp").is_file()
+    assert epi.main(["--repo-root", str(tmp_path), "--index", str(idx), "--gc-orphans", "--check"]) == 0

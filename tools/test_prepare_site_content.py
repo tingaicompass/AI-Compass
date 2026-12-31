@@ -478,16 +478,24 @@ def test_brand_profile_new_bilingual_deep_dives_and_ten_en_interviews(tmp_path: 
 
     site_meta = json.loads((out_dir / "site_meta.json").read_text(encoding="utf-8"))
     bp = site_meta["brand_profile"]
-    assert bp["metrics"]["curated_entries_label"] == "5,100+"
+    assert bp["metrics"]["curated_entries_label"] == "5,500+"
+    assert bp["metrics"]["repo_sections_label"] == "5,500+"
+    assert bp["metrics"]["core_topics"] == 55
+    assert bp["metrics"]["scope_files"] == 57
+    assert bp["metrics"]["active_main_slots"] == 56
+    assert bp["metrics"]["active_total_slots"] == 58
+    assert bp["metrics"]["total_slots"] == 63
+    assert bp["metrics"]["independent_platforms"] == 35
     assert bp["metrics"]["latest_weekly_issue"] == 72
     assert bp["metrics"]["interview_guides_total"] == 30
     for tier in ("long", "medium", "short", "showcase", "en"):
         assert bp["bios"][tier]
 
     gh_meta = site_meta["github_repository_metadata"]
-    assert "5,100+" in gh_meta["description_zh"]
-    assert "5,100+" in gh_meta["description_en"]
+    assert "2,800+" in gh_meta["description_zh"] and "5,500+" in gh_meta["description_zh"]
+    assert "2,800+" in gh_meta["description_en"] and "5,500+" in gh_meta["description_en"]
     assert "3,900+" not in json.dumps(site_meta, ensure_ascii=False)
+    assert "5,100+" not in json.dumps(site_meta, ensure_ascii=False)
 
     profiles = site_meta["profiles"]["profiles"]
     assert profiles["huaweicloud"]["url"] == "https://huaweicloud.atomgit.com/u/sinat_39620217"
@@ -807,12 +815,183 @@ def test_prepare_projects_explorer_syncs_local_media_and_sanitizes_urls(tmp_path
     payload = json.loads((data_out / "projects_explorer.json").read_text(encoding="utf-8"))
     by_id = {p["id"]: p for p in payload["projects"]}
     assert by_id["3.2.1::local-img"]["image_url"] == "/AI-Compass/projects-media/demo-preview.webp"
-    assert by_id["3.2.1::local-img"]["has_image"] is True
-    assert by_id["3.2.1::unsafe-url"]["primary_url"] == ""
-    assert by_id["3.2.1::unsafe-url"]["image_url"] is None
-    assert by_id["3.2.1::unsafe-url"]["has_image"] is False
-    assert by_id["3.2.1::traversal"]["image_url"] is None
-    assert by_id["3.2.1::traversal"]["has_image"] is False
+    assert by_id["3.2.1::unsafe-url"].get("primary_url", "") == ""
+    assert by_id["3.2.1::unsafe-url"].get("image_url") is None
+    assert not by_id["3.2.1::unsafe-url"].get("has_image")
+    assert by_id["3.2.1::traversal"].get("image_url") is None
+    assert not by_id["3.2.1::traversal"].get("has_image")
+    # Verify slim row schema omits duplicated topic metadata, unused audit fields, and default falsy values
+    row = by_id["3.2.1::local-img"]
+    for dropped_key in (
+        "topic_title_zh",
+        "topic_title_en",
+        "module_id",
+        "repo_path",
+        "image_source",
+        "source_channel",
+        "checked_at",
+        "archived",
+        "anchor",
+        "primary_url",
+        "has_image",
+        "status_reason",
+    ):
+        assert dropped_key not in row
+
+
+def test_render_markdown_strips_html_comments_outside_fences_only() -> None:
+    md = (
+        "# Title\n\n"
+        "<!-- Reviewed: 2026-12-01 -->\n\n"
+        "Visible paragraph <!-- inline note --> end.\n\n"
+        "<!--\nmulti-line\ncomment\n-->\n\n"
+        "```html\n"
+        "<!-- keep comment inside code block -->\n"
+        "<div>ok</div>\n"
+        "```\n"
+    )
+    rendered = mod.render_markdown_to_html(md)
+    assert "Reviewed:" not in rendered
+    assert "inline note" not in rendered
+    assert "multi-line" not in rendered
+    assert "Visible paragraph" in rendered
+    assert "&lt;!-- keep comment inside code block --&gt;" in rendered
+
+
+def test_classic_21_image_is_outside_code_fence() -> None:
+    path = REPO_ROOT / "11.blog" / "3.LLM_Interview" / "classic-21-后训练词表扩充指南.md"
+    in_fence = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            assert "![" not in line, f"Found markdown image inside code fence: {line}"
+
+
+def test_prepare_projects_explorer_cleans_titles_blocks_http_img_and_skips_orphans(tmp_path: Path) -> None:
+    pic_dir = tmp_path / "picture" / "projects"
+    pic_dir.mkdir(parents=True)
+    (pic_dir / "used.webp").write_bytes(b"RIFFusedWEBP")
+    (pic_dir / "orphan.webp").write_bytes(b"RIFForphWEBP")
+
+    meta_src = tmp_path / "content-meta"
+    meta_src.mkdir(parents=True)
+    (meta_src / "projects_index.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "generated_at": "2026-12-30T12:00:00Z",
+                "scope_files": 57,
+                "topics": [
+                    {
+                        "topic_id": "8.7.2",
+                        "module_id": "8",
+                        "module_title_zh": "数据",
+                        "module_title_en": "Data",
+                        "title_zh": ".开源图谱技术工具",
+                        "title_en": "KG Tools",
+                        "repo_path": "8.7/a.md",
+                        "total": 1,
+                        "active": 1,
+                    },
+                    {
+                        "topic_id": "10.paddle.2",
+                        "module_id": "10",
+                        "module_title_zh": "企业",
+                        "module_title_en": "Enterprise",
+                        "title_zh": "paddle2",
+                        "title_en": "Baidu PaddlePaddle (Part 2)",
+                        "repo_path": "10.paddle/paddle2.md",
+                        "total": 1,
+                        "active": 0,
+                    },
+                ],
+                "projects": [
+                    {
+                        "id": "8.7.2::ok",
+                        "title": "UsedLocal",
+                        "topic_id": "8.7.2",
+                        "topic_title_zh": ".开源图谱技术工具",
+                        "module_id": "8",
+                        "repo_path": "8.7/a.md",
+                        "anchor": "ok",
+                        "primary_url": "https://example.org",
+                        "open_source": True,
+                        "lifecycle": "active",
+                        "status_reason": "recent_record_no_external_url",
+                        "has_image": True,
+                        "image_url": "picture/projects/used.webp",
+                    },
+                    {
+                        "id": "10.paddle.2::http-img",
+                        "title": "InsecureImg",
+                        "topic_id": "10.paddle.2",
+                        "anchor": "http-img",
+                        "primary_url": "http://legacy.example.org",
+                        "open_source": False,
+                        "lifecycle": "stale",
+                        "status_reason": "site_alive_no_update_record",
+                        "has_image": True,
+                        "image_url": "http://legacy.example.org/banner.png",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    meta_out = tmp_path / "generated"
+    data_out = tmp_path / "public" / "data"
+    media_out = tmp_path / "public" / "projects-media"
+
+    meta = mod.prepare_projects_explorer(
+        repo_root=tmp_path,
+        meta_out_dir=meta_out,
+        public_data_out_dir=data_out,
+        public_media_out_dir=media_out,
+        site_base="/custom/",
+    )
+    assert meta["data_path"] == "/custom/data/projects_explorer.json"
+    assert meta["media_copied_count"] == 1
+    assert (media_out / "used.webp").is_file()
+    assert not (media_out / "orphan.webp").exists()
+
+    topics_by_id = {t["topic_id"]: t for t in meta["topics"]}
+    assert topics_by_id["8.7.2"]["title_zh"] == "开源图谱技术工具"
+    assert topics_by_id["10.paddle.2"]["title_zh"] == "飞桨 PaddlePaddle（下）"
+
+    payload = json.loads((data_out / "projects_explorer.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in payload["projects"]}
+    assert by_id["8.7.2::ok"]["image_url"] == "/custom/projects-media/used.webp"
+    assert by_id["8.7.2::ok"]["status_reason"] == "recent_record_no_external_url"
+    assert by_id["10.paddle.2::http-img"].get("image_url") is None
+    assert not by_id["10.paddle.2::http-img"].get("has_image")
+    assert by_id["10.paddle.2::http-img"]["primary_url"] == "http://legacy.example.org"
+
+
+def test_prepare_site_content_forwards_site_base_to_explorer(tmp_path: Path) -> None:
+    _write_site_metadata(tmp_path)
+    pic_dir = tmp_path / "picture" / "projects"
+    pic_dir.mkdir(parents=True)
+    (pic_dir / "item.webp").write_bytes(b"RIFFitemWEBP")
+    (tmp_path / "content-meta" / "projects_index.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "generated_at": "2026-12-30T00:00:00Z",
+                "scope_files": 1,
+                "topics": [{"topic_id": "1.1", "module_id": "1", "title_zh": "T", "title_en": "T", "repo_path": "1/a.md", "total": 1, "active": 1}],
+                "projects": [{"id": "1.1::a", "title": "A", "topic_id": "1.1", "anchor": "a", "primary_url": "https://example.org", "lifecycle": "active", "has_image": True, "image_url": "picture/projects/item.webp"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_dir = tmp_path / "generated"
+    mod.prepare_site_content(repo_root=tmp_path, out_dir=out_dir, site_base="/sub/")
+    meta = json.loads((out_dir / "projects_explorer_meta.json").read_text(encoding="utf-8"))
+    payload = json.loads((out_dir / "public" / "data" / "projects_explorer.json").read_text(encoding="utf-8"))
+    assert meta["data_path"] == "/sub/data/projects_explorer.json"
+    assert payload["projects"][0]["image_url"] == "/sub/projects-media/item.webp"
 
 
 def test_seo_uniqueness_and_agent_reward_seeking_deep_dive(tmp_path: Path) -> None:

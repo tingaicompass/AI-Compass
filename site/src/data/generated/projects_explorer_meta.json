@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:01:36Z",
+  "generated_at": "2026-12-31T01:33:11Z",
   "scope_files": 57,
   "data_path": "/AI-Compass/data/projects_explorer.json",
-  "media_copied_count": 280,
+  "media_copied_count": 257,
   "summary": {
     "total": 2859,
-    "active": 2135,
-    "stale": 632,
-    "archived": 81,
-    "dead": 11,
-    "with_image": 2301,
-    "open_source": 1900
+    "active": 2407,
+    "stale": 362,
+    "archived": 58,
+    "dead": 32,
+    "with_image": 2283,
+    "open_source": 1864
   },
   "topics": [
     {
@@ -23,7 +23,7 @@
       "title_en": "Prompt Engineering",
       "repo_path": "1.1 Prompt工程/2.Prompt工程.md",
       "total": 24,
-      "active": 17
+      "active": 21
     },
     {
       "topic_id": "1.2",
@@ -34,7 +34,7 @@
       "title_en": "LLM Leaderboards",
       "repo_path": "1.2 LLM测评榜/1.大模型测评榜.md",
       "total": 12,
-      "active": 10
+      "active": 12
     },
     {
       "topic_id": "1.3",
@@ -45,7 +45,7 @@
       "title_en": "Language Models",
       "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
       "total": 219,
-      "active": 155
+      "active": 199
     },
     {
       "topic_id": "1.4",
@@ -67,7 +67,7 @@
       "title_en": "Image Generation & Editing",
       "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
       "total": 107,
-      "active": 76
+      "active": 95
     },
     {
       "topic_id": "1.4.2",
@@ -78,7 +78,7 @@
       "title_en": "Video Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
       "total": 137,
-      "active": 91
+      "active": 124
     },
     {
       "topic_id": "1.4.3",
@@ -89,7 +89,7 @@
       "title_en": "Digital Humans & Character Animation",
       "repo_path": "1.4 LLM合集-多模态/1.4.3 数字人与角色动画.md",
       "total": 28,
-      "active": 20
+      "active": 22
     },
     {
       "topic_id": "1.4.4",
@@ -100,7 +100,7 @@
       "title_en": "3D & World Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
       "total": 85,
-      "active": 70
+      "active": 77
     },
     {
       "topic_id": "1.4.5",
@@ -111,7 +111,7 @@
       "title_en": "TTS & Voice Cloning",
       "repo_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
       "total": 47,
-      "active": 36
+      "active": 40
     },
     {
       "topic_id": "1.4.6",
@@ -122,7 +122,7 @@
       "title_en": "ASR & Realtime Voice",
       "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
       "total": 87,
-      "active": 69
+      "active": 84
     },
     {
       "topic_id": "1.4.7",
@@ -133,7 +133,7 @@
       "title_en": "Music & Audio Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
       "total": 37,
-      "active": 21
+      "active": 31
     },
     {
       "topic_id": "1.4.8",
@@ -155,7 +155,7 @@
       "title_en": "Omni Foundation Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
       "total": 75,
-      "active": 64
+      "active": 65
     },
     {
       "topic_id": "2.0",
@@ -177,7 +177,7 @@
       "title_en": "LLM Training Frameworks",
       "repo_path": "2.1 LLM训练框架/2.大模型训练框架.md",
       "total": 50,
-      "active": 48
+      "active": 50
     },
     {
       "topic_id": "2.2",
@@ -188,7 +188,7 @@
       "title_en": "LLM Inference & Deployment",
       "repo_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
       "total": 102,
-      "active": 86
+      "active": 99
     },
     {
       "topic_id": "2.3",
@@ -199,7 +199,7 @@
       "title_en": "LLM Evaluation Frameworks",
       "repo_path": "2.3 LLM评估框架/2.LLM模型评估.md",
       "total": 74,
-      "active": 66
+      "active": 70
     },
     {
       "topic_id": "2.4",
@@ -210,7 +210,7 @@
       "title_en": "RLHF & Post-Training",
       "repo_path": "2.4 RLHF/2.RLHF.md",
       "total": 19,
-      "active": 16
+      "active": 17
     },
     {
       "topic_id": "3.0",
@@ -221,7 +221,7 @@
       "title_en": "MCP + A2A Protocols",
       "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
       "total": 64,
-      "active": 58
+      "active": 60
     },
     {
       "topic_id": "3.1",
@@ -232,7 +232,7 @@
       "title_en": "RAG & Workflow",
       "repo_path": "3.1 RAG+workflow/3.RAG+workflow.md",
       "total": 39,
-      "active": 33
+      "active": 35
     },
     {
       "topic_id": "3.2",
@@ -254,7 +254,7 @@
       "title_en": "Coding Agents",
       "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
       "total": 87,
-      "active": 70
+      "active": 82
     },
     {
       "topic_id": "3.2.2",
@@ -265,7 +265,7 @@
       "title_en": "GUI & Browser Agents",
       "repo_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
       "total": 63,
-      "active": 60
+      "active": 62
     },
     {
       "topic_id": "3.2.3",
@@ -276,7 +276,7 @@
       "title_en": "Multi-Agent Collaboration",
       "repo_path": "3.2 Agent/3.2.3 多智能体协作.md",
       "total": 43,
-      "active": 34
+      "active": 43
     },
     {
       "topic_id": "3.2.4",
@@ -287,7 +287,7 @@
       "title_en": "Agent Frameworks & Platforms",
       "repo_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
       "total": 66,
-      "active": 60
+      "active": 59
     },
     {
       "topic_id": "3.2.5",
@@ -298,7 +298,7 @@
       "title_en": "Memory Tools & Infrastructure",
       "repo_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md",
       "total": 70,
-      "active": 64
+      "active": 68
     },
     {
       "topic_id": "3.2.6",
@@ -309,7 +309,7 @@
       "title_en": "Research & Data Analysis Agents",
       "repo_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
       "total": 57,
-      "active": 52
+      "active": 55
     },
     {
       "topic_id": "3.2.7",
@@ -320,7 +320,7 @@
       "title_en": "Enterprise & Vertical Agents",
       "repo_path": "3.2 Agent/3.2.7 企业办公垂直Agent.md",
       "total": 81,
-      "active": 50
+      "active": 81
     },
     {
       "topic_id": "3.2.8",
@@ -331,7 +331,7 @@
       "title_en": "General & Personal Agents",
       "repo_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md",
       "total": 55,
-      "active": 41
+      "active": 53
     },
     {
       "topic_id": "3.3",
@@ -342,7 +342,7 @@
       "title_en": "DeepSearch",
       "repo_path": "3.3 DeepSearch/3.DeepSearch.md",
       "total": 22,
-      "active": 15
+      "active": 17
     },
     {
       "topic_id": "3.4",
@@ -364,7 +364,7 @@
       "title_en": "NLP2SQL",
       "repo_path": "3.5 NLP2SQL/3.NL2SQL.md",
       "total": 14,
-      "active": 11
+      "active": 12
     },
     {
       "topic_id": "3.6",
@@ -386,7 +386,7 @@
       "title_en": "AI Robot & Embodied AI",
       "repo_path": "3.7 AI Robot/3.AIRobot.md",
       "total": 63,
-      "active": 55
+      "active": 59
     },
     {
       "topic_id": "11.skills",
@@ -397,7 +397,7 @@
       "title_en": "Coding Agent Skills",
       "repo_path": "11.Skills/11.skills.md",
       "total": 62,
-      "active": 56
+      "active": 53
     },
     {
       "topic_id": "4.apps",
@@ -408,7 +408,7 @@
       "title_en": "AI Applications",
       "repo_path": "4.AI 应用/4.AI应用.md",
       "total": 190,
-      "active": 107
+      "active": 136
     },
     {
       "topic_id": "5.products",
@@ -419,7 +419,7 @@
       "title_en": "AI Products",
       "repo_path": "5.AI产品/5.AI产品.md",
       "total": 190,
-      "active": 105
+      "active": 138
     },
     {
       "topic_id": "7.projects",
@@ -430,7 +430,7 @@
       "title_en": "AI Open-Source Projects",
       "repo_path": "7.AI项目推荐/7.AI项目推荐.md",
       "total": 38,
-      "active": 37
+      "active": 38
     },
     {
       "topic_id": "0.nav",
@@ -452,7 +452,7 @@
       "title_en": "AI Databases",
       "repo_path": "8.1 AI数据库/8.AI数据库.md",
       "total": 18,
-      "active": 17
+      "active": 18
     },
     {
       "topic_id": "8.2",
@@ -474,7 +474,7 @@
       "title_en": "Machine Learning",
       "repo_path": "8.3 ML/ML.md",
       "total": 45,
-      "active": 24
+      "active": 23
     },
     {
       "topic_id": "8.4",
@@ -496,7 +496,7 @@
       "title_en": "Recommender Systems",
       "repo_path": "8.5 RecommenderSystem/推荐系统.md",
       "total": 31,
-      "active": 18
+      "active": 19
     },
     {
       "topic_id": "8.6",
@@ -507,7 +507,7 @@
       "title_en": "Reinforcement Learning",
       "repo_path": "8.6 RL/RL.md",
       "total": 34,
-      "active": 27
+      "active": 25
     },
     {
       "topic_id": "8.7",
@@ -518,29 +518,29 @@
       "title_en": "Knowledge Graphs",
       "repo_path": "8.7 KnowledgeGraph/图谱.md",
       "total": 29,
-      "active": 15
+      "active": 13
     },
     {
       "topic_id": "8.7.2",
       "module_id": "8",
       "module_title_zh": "数据与经典机器学习",
       "module_title_en": "Data & Classic ML",
-      "title_zh": ".开源图谱技术工具",
+      "title_zh": "开源图谱技术工具",
       "title_en": "Knowledge Graph Tools",
       "repo_path": "8.7 KnowledgeGraph/图谱2.md",
       "total": 33,
-      "active": 6
+      "active": 4
     },
     {
       "topic_id": "8.7.3",
       "module_id": "8",
       "module_title_zh": "数据与经典机器学习",
       "module_title_en": "Data & Classic ML",
-      "title_zh": ".知识图谱系统",
+      "title_zh": "知识图谱系统",
       "title_en": "Knowledge Graph Platforms",
       "repo_path": "8.7 KnowledgeGraph/图谱3.md",
       "total": 10,
-      "active": 4
+      "active": 3
     },
     {
       "topic_id": "9.academic",
@@ -573,7 +573,7 @@
       "title_en": "Game Engines & 3D Infrastructure",
       "repo_path": "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
       "total": 18,
-      "active": 17
+      "active": 18
     },
     {
       "topic_id": "10.datawhale",
@@ -617,7 +617,7 @@
       "title_en": "Alibaba Open Source",
       "repo_path": "10.阿里开源/阿里.md",
       "total": 21,
-      "active": 18
+      "active": 17
     },
     {
       "topic_id": "10.paddle",
@@ -628,18 +628,18 @@
       "title_en": "Baidu PaddlePaddle",
       "repo_path": "10.paddle/paddle1.md",
       "total": 17,
-      "active": 9
+      "active": 6
     },
     {
       "topic_id": "10.paddle.2",
       "module_id": "10",
       "module_title_zh": "企业开源生态",
       "module_title_en": "Enterprise Open Source",
-      "title_zh": "paddle2",
+      "title_zh": "飞桨 PaddlePaddle（下）",
       "title_en": "Baidu PaddlePaddle (Part 2)",
       "repo_path": "10.paddle/paddle2.md",
       "total": 68,
-      "active": 34
+      "active": 11
     }
   ]
 }

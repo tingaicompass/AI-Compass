@@ -108,7 +108,7 @@ const searchConfig = {
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     {jsonLdItems.map((block) => (
-      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />
     ))}
   </head>
   <body>

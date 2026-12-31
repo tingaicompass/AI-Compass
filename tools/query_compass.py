@@ -17,6 +17,10 @@ DEFAULT_INDEX_PATH = "content-meta/projects_index.json"
 VALID_STATUSES = frozenset({"active", "stale", "archived", "dead"})
 
 
+def _is_real_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def load_index(index_path: Path) -> dict[str, Any]:
     """Load and validate content-meta/projects_index.json."""
     if not index_path.is_file():
@@ -30,10 +34,14 @@ def load_index(index_path: Path) -> dict[str, Any]:
 
 
 def _parse_status_filter(status_arg: str, include_stale: bool) -> set[str]:
+    if not isinstance(status_arg, str) or not status_arg.strip():
+        raise ValueError("status filter must not be empty; use active, all, or comma-separated statuses.")
     raw = status_arg.strip().lower()
     if raw == "all":
         return set(VALID_STATUSES)
     statuses = {tok.strip() for tok in raw.split(",") if tok.strip()}
+    if not statuses:
+        raise ValueError("status filter must not be empty; use active, all, or comma-separated statuses.")
     if include_stale:
         statuses.add("stale")
     unknown = statuses - VALID_STATUSES
@@ -50,10 +58,10 @@ def _match_topic(topic_id: str, filters: set[str]) -> bool:
 
 
 def _relevance_score(project: dict[str, Any], terms: list[str]) -> tuple[int, int, str]:
+    stars_val = project.get("stars") if _is_real_int(project.get("stars")) else -1
     if not terms:
-        stars = project.get("stars") if isinstance(project.get("stars"), int) else -1
         pushed = str(project.get("pushed_at") or "")
-        return (stars, 1 if project.get("lifecycle") == "active" else 0, pushed)
+        return (stars_val, 1 if project.get("lifecycle") == "active" else 0, pushed)
 
     title = str(project.get("title") or "").lower()
     gh = str(project.get("github_repo") or "").lower()
@@ -78,8 +86,7 @@ def _relevance_score(project: dict[str, Any], terms: list[str]) -> tuple[int, in
             score += 8
     if project.get("lifecycle") == "active":
         score += 5
-    stars = project.get("stars") if isinstance(project.get("stars"), int) else -1
-    return (score, stars, str(project.get("pushed_at") or ""))
+    return (score, stars_val, str(project.get("pushed_at") or ""))
 
 
 def query_projects(
@@ -93,13 +100,27 @@ def query_projects(
     open_source_only: bool = False,
     min_stars: int | None = None,
     has_image: bool = False,
+    status_reason: str | None = None,
+    license_filter: str | None = None,
     sort_by: str | None = None,
     limit: int = 15,
 ) -> dict[str, Any]:
     """Filter and rank projects from index_data without mutating inputs."""
+    if not _is_real_int(limit) or limit <= 0:
+        raise ValueError(f"limit must be a positive integer, got: {limit!r}")
+    if min_stars is not None:
+        if not _is_real_int(min_stars) or min_stars < 0:
+            raise ValueError(f"min_stars must be a non-negative integer, got: {min_stars!r}")
+
     allowed_statuses = _parse_status_filter(status, include_stale)
     topic_filters = {t.strip() for t in topic.split(",") if t.strip()} if topic else set()
     module_filters = {m.strip() for m in module.split(",") if m.strip()} if module else set()
+    reason_filters = (
+        {r.strip().lower() for r in status_reason.split(",") if r.strip()} if status_reason else set()
+    )
+    license_filters = (
+        {lic.strip().lower() for lic in license_filter.split(",") if lic.strip()} if license_filter else set()
+    )
     terms = [t.lower() for t in query.split() if t.strip()]
 
     matched: list[dict[str, Any]] = []
@@ -111,13 +132,17 @@ def query_projects(
             continue
         if module_filters and str(proj.get("module_id") or "") not in module_filters:
             continue
+        if reason_filters and str(proj.get("status_reason") or "").strip().lower() not in reason_filters:
+            continue
+        if license_filters and str(proj.get("license") or "").strip().lower() not in license_filters:
+            continue
         if open_source_only and not proj.get("open_source"):
             continue
         if has_image and not proj.get("has_image"):
             continue
         if min_stars is not None:
             stars = proj.get("stars")
-            if not isinstance(stars, int) or stars < min_stars:
+            if not _is_real_int(stars) or stars < min_stars:
                 continue
         if terms:
             haystack = " ".join(
@@ -142,14 +167,14 @@ def query_projects(
         matched.sort(
             key=lambda p: (
                 str(p.get("pushed_at") or ""),
-                p.get("stars") if isinstance(p.get("stars"), int) else -1,
+                p.get("stars") if _is_real_int(p.get("stars")) else -1,
             ),
             reverse=True,
         )
     elif effective_sort == "stars":
         matched.sort(
             key=lambda p: (
-                p.get("stars") if isinstance(p.get("stars"), int) else -1,
+                p.get("stars") if _is_real_int(p.get("stars")) else -1,
                 str(p.get("pushed_at") or ""),
             ),
             reverse=True,
@@ -157,7 +182,7 @@ def query_projects(
     else:
         matched.sort(key=lambda p: _relevance_score(p, terms), reverse=True)
 
-    capped = matched[:limit] if limit and limit > 0 else matched
+    capped = matched[:limit]
     return {
         "schema_version": index_data.get("schema_version", 1),
         "generated_at": index_data.get("generated_at", ""),
@@ -166,6 +191,8 @@ def query_projects(
             "topic": sorted(topic_filters),
             "module": sorted(module_filters),
             "status": sorted(allowed_statuses),
+            "status_reason": sorted(reason_filters),
+            "license": sorted(license_filters),
             "open_source_only": open_source_only,
             "min_stars": min_stars,
             "has_image": has_image,
@@ -189,7 +216,7 @@ def format_text_output(payload: dict[str, Any]) -> str:
         return "\n".join(lines)
 
     for idx, proj in enumerate(payload["results"], start=1):
-        stars = f"★{proj['stars']:,}" if isinstance(proj.get("stars"), int) else "n/a"
+        stars = f"★{proj['stars']:,}" if _is_real_int(proj.get("stars")) else "n/a"
         pushed = proj.get("pushed_at") or "unknown"
         lc = proj.get("lifecycle", "unknown")
         topic = proj.get("topic_id", "")
@@ -218,12 +245,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="active",
         help="Lifecycle filter: active (default), all, or comma-separated active,stale,archived,dead.",
     )
+    parser.add_argument(
+        "--status-reason",
+        type=str,
+        default=None,
+        help="Comma-separated status_reason filter (e.g. recent_record_no_external_url).",
+    )
+    parser.add_argument(
+        "--license",
+        type=str,
+        default=None,
+        dest="license_filter",
+        help="Comma-separated SPDX license filter (e.g. MIT,Apache-2.0).",
+    )
     parser.add_argument("--include-stale", action="store_true", help="Include stale entries in addition to --status.")
     parser.add_argument("--open-source-only", action="store_true", help="Only return open-source entries.")
     parser.add_argument("--min-stars", type=int, default=None, help="Minimum GitHub star count.")
     parser.add_argument("--has-image", action="store_true", help="Only return entries with preview images.")
     parser.add_argument("--sort", choices=("stars", "pushed", "relevance"), default=None)
-    parser.add_argument("--limit", type=int, default=15, help="Maximum number of results (default: 15).")
+    parser.add_argument("--limit", type=int, default=15, help="Maximum number of results (default: 15, must be > 0).")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     return parser.parse_args(argv)
 
@@ -243,6 +283,8 @@ def main(argv: list[str] | None = None) -> int:
             open_source_only=args.open_source_only,
             min_stars=args.min_stars,
             has_image=args.has_image,
+            status_reason=args.status_reason,
+            license_filter=args.license_filter,
             sort_by=args.sort,
             limit=args.limit,
         )

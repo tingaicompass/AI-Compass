@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
 """Synchronize dynamic badges, issue numbers, module entry counts, and hygiene gates in README files.
 
-Counting calibration (verified against the AI-Compass repository v1 baseline):
-- Per-topic counts (`TOPIC_COUNT_PATHS`): exact count of Markdown level-2 headings
-  (`^##\\s+`) in each canonical topic file. This matches every v1 baseline metric
-  1-for-1:
-    1.4=622, 1.3=146, 2.1=17, 2.2=59, 2.3=60, 3.0=16, 3.1=22, 3.2=303,
-    3.7=28, 4.apps=136, 5.products=177, 7.projects=129, 11.skills=19.
-  Every new item inserted by `sync_weekly_highlight.py` or `ai-compass-issues-adopt`
-  adds exactly one `## <title>` section heading, so counts grow monotonically by +1
-  per curated entry without jumping or over-counting.
-- Repository total (`total_entries_raw` -> `total_entries_label`): sum of `^##\\s+`
-  headings across all `.md` files inside numbered top-level directories (`0.*`–`11.*`),
-  excluding the repeated page chrome (`目录` / `💬技术博客` / `📍社交媒体`) on the split
-  sub-topic pages of 1.4 / 3.2. After the weekly-section pseudo-H2 cleanup it is 3,890 at
-  Issue 70, floored to the nearest hundred (`3,800+`) when >= 100.
+Counting calibration (D3-A honest dual-metric contract):
+- Core verified project index (`indexed_projects_total`, `non_empty_topics`, `scope_files`):
+  loaded directly from `content-meta/projects_index.json` when present (single source of truth
+  for audited open-source/product entries).
+- Per-topic counts (`TOPIC_COUNT_PATHS` + `MULTI_FILE_TOPICS` + `DIRECTORY_AGGREGATED_TOPICS`):
+  exact count of Markdown level-2 headings (`^##\\s+`) outside fenced code blocks and excluding
+  repeated page chrome headings (`目录` / `💬技术博客` / `📍社交媒体`) uniformly across all files.
+- Repository Markdown sections total (`repo_markdown_sections_total` / `total_entries_raw`):
+  sum of clean non-fenced, non-chrome H2 headings across all numbered top-level directories
+  (`0.*`–`12.*`) plus curated weekly issue reports under `weeklyHighlights/` (excluding
+  `INDEX.md`, `TEMPLATE.md`, `latest.md`), floored to the nearest hundred (`5,500+`) when >= 100.
 
 Hygiene validation (`--check`):
 - Verifies README-EN.md Weekly Highlights section contains zero leaked Chinese prose.
 - Verifies external links in READMEs and `content-meta/profiles.yaml` have zero dirty tracking
   parameters (`xsec_token`, `share_token`, `spm=`).
 - Verifies `picture/main/wx.png` is a valid PNG smaller than 100KB (`< 102400` bytes).
-- Verifies relative links in READMEs resolve to existing paths and contain no broken
-  `3.Agent.md#<anchor>` jumps to migrated sub-topic items.
+- Verifies relative links (Markdown links, double/single-quoted `href`, stripping `?query`),
+  local `<img>` `src` attributes resolve to existing paths, and zero mis-directed
+  `3.Agent.md#<anchor>` jumps remain.
+- Verifies paired `<!-- AUTO:... -->` / `<!-- /AUTO:... -->` and `_START` / `_END` markers.
 - Verifies required metadata and governance files (`content-meta/*.yaml`, `CITATION.cff`,
-  `LICENSE`, `THIRD_PARTY_NOTICES.md`, `llms.txt`) exist and are well-formed.
+  `LICENSE`, `THIRD_PARTY_NOTICES.md`, `llms.txt`) exist and are well-formed (warns loudly
+  when PyYAML is unavailable).
 """
 from __future__ import annotations
 
@@ -54,11 +54,12 @@ except ImportError:  # pragma: no cover - fallback when imported as package
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TARGET_FILES = ("README.md", "README-EN.md")
 
-H2_HEADING_PATTERN = re.compile(r"^##\s+", re.MULTILINE)
-H2_TITLE_PATTERN = re.compile(r"^##\s+(.*?)\s*$", re.MULTILINE)
+FENCE_OPEN_CLOSE_PATTERN = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})(.*)$")
+H2_LINE_PATTERN = re.compile(r"^##\s+(.*?)\s*$")
 # Standard page chrome (table of contents + shared footer) carried by every topic page.
 PAGE_CHROME_H2 = frozenset({"目录", "💬技术博客", "📍社交媒体"})
 NUMBERED_DIR_PATTERN = re.compile(r"^\d+")
+WEEKLY_META_FILES = frozenset({"INDEX.md", "TEMPLATE.md", "latest.md"})
 
 # Canonical mapping from AUTO:COUNT_{ZH,EN}:<key> keys to repository-relative paths.
 TOPIC_COUNT_PATHS: dict[str, str] = {
@@ -82,11 +83,23 @@ TOPIC_COUNT_PATHS: dict[str, str] = {
     "4.apps": "4.AI 应用/4.AI应用.md",
     "5.products": "5.AI产品/5.AI产品.md",
     "7.projects": "7.AI项目推荐/7.AI项目推荐.md",
+    "10.datawhale": "10.Datawhale/Datawhale.md",
+    "10.huawei": "10.华为开源/华为.md",
+    "10.tencent": "10.腾讯/腾讯.md",
+    "10.ali": "10.阿里开源/阿里.md",
+    "10.paddle": "10.paddle/paddle1.md",
     "11.skills": "11.Skills/11.skills.md",
-    "12.gamedev": "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
+    "12.gamedev": "12.AI游戏开发/AI游戏开发.md",
 }
 
 DIRECTORY_AGGREGATED_TOPICS = frozenset({"1.4", "3.2"})
+MULTI_FILE_TOPICS: dict[str, tuple[str, ...]] = {
+    "10.paddle": ("10.paddle/paddle1.md", "10.paddle/paddle2.md"),
+    "12.gamedev": (
+        "12.AI游戏开发/AI游戏开发.md",
+        "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
+    ),
+}
 
 SIMPLE_MARKER_PATTERN = re.compile(
     r"(<!-- AUTO:(?P<name>[A-Z0-9_]+) -->)(.*?)(<!-- /AUTO:(?P=name) -->)",
@@ -108,7 +121,13 @@ DIRTY_LINK_PATTERN = re.compile(
     re.IGNORECASE,
 )
 CJK_CHAR_PATTERN = re.compile(r"[\u4e00-\u9fff]")
-MARKDOWN_OR_HTML_LINK_PATTERN = re.compile(r'(?:\]\(|href=")(?P<target>[^)"]+)')
+MARKDOWN_LINK_PATTERN = re.compile(r"\]\((?P<target>[^)]+)\)")
+HTML_HREF_PATTERN = re.compile(r"""\bhref\s*=\s*(?:"(?P<dq>[^"]*)"|'(?P<sq>[^']*)')""", re.IGNORECASE)
+HTML_IMG_SRC_PATTERN = re.compile(
+    r"""<img\b[^>]*?\bsrc\s*=\s*(?:"(?P<dq>[^"]*)"|'(?P<sq>[^']*)')""",
+    re.IGNORECASE,
+)
+AUTO_TOKEN_PATTERN = re.compile(r"<!--\s*(?P<closing>/)?AUTO:(?P<name>[A-Z0-9_:.-]+)\s*-->")
 MD_LINK_TARGET_STRIP_PATTERN = re.compile(r"\]\([^)]+\)")
 REQUIRED_GOVERNANCE_FILES: tuple[str, ...] = (
     "content-meta/brand_profile.yaml",
@@ -129,22 +148,63 @@ class RepoMetadata:
     prev_issue: int
     total_entries_raw: int
     total_entries_label: str
+    numbered_sections_total: int
+    weekly_sections_total: int
+    repo_markdown_sections_total: int
+    indexed_projects_total: int
+    non_empty_topics: int
+    scope_files: int
     topic_counts: dict[str, int]
 
 
+def _iter_non_fenced_lines(text: str):
+    """Yield lines outside CommonMark fenced code blocks (backtick or tilde)."""
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    for line in text.replace("\r\n", "\n").replace("\r", "\n").splitlines():
+        m = FENCE_OPEN_CLOSE_PATTERN.match(line)
+        if m:
+            tok = m.group(1)
+            rest = m.group(2)
+            if not in_fence:
+                in_fence = True
+                fence_char = tok[0]
+                fence_len = len(tok)
+                continue
+            if tok[0] == fence_char and len(tok) >= fence_len and not rest.strip():
+                in_fence = False
+                fence_char = ""
+                fence_len = 0
+                continue
+        if not in_fence:
+            yield line
+
+
+def _strip_matching_quotes(value: str) -> str:
+    s = value.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in {"'", '"'}:
+        return s[1:-1].strip()
+    return s
+
+
 def parse_frontmatter(text: str) -> dict[str, str]:
-    """Parse flat key: value frontmatter from weeklyHighlights/latest.md."""
-    if not text.startswith("---\n"):
+    """Parse flat key: value frontmatter from weeklyHighlights/latest.md (CRLF & quote safe)."""
+    norm = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not norm.startswith("---\n"):
         return {}
-    end = text.find("\n---\n", 4)
+    end = norm.find("\n---\n", 4)
     if end == -1:
-        return {}
+        if norm.endswith("\n---"):
+            end = len(norm) - 4
+        else:
+            return {}
     meta: dict[str, str] = {}
-    for line in text[4:end].splitlines():
+    for line in norm[4:end].splitlines():
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        meta[key.strip()] = value.strip()
+        meta[key.strip()] = _strip_matching_quotes(value)
     return meta
 
 
@@ -161,15 +221,19 @@ def parse_latest_issue(repo_root: Path) -> int:
 
 
 def count_markdown_h2(path: Path) -> int:
-    """Count Markdown level-2 headings (`^##\\s+`) in a topic file."""
+    """Count clean H2 headings outside fenced code blocks, excluding PAGE_CHROME_H2."""
     text = path.read_text(encoding="utf-8", errors="ignore")
-    return len(H2_HEADING_PATTERN.findall(text))
+    total = 0
+    for line in _iter_non_fenced_lines(text):
+        m = H2_LINE_PATTERN.match(line)
+        if m and m.group(1).strip() not in PAGE_CHROME_H2:
+            total += 1
+    return total
 
 
 def count_subpage_h2(path: Path) -> int:
-    """Count entry H2s of a sub-topic page, excluding repeated page chrome headings."""
-    text = path.read_text(encoding="utf-8", errors="ignore")
-    return sum(1 for title in H2_TITLE_PATTERN.findall(text) if title not in PAGE_CHROME_H2)
+    """Count entry H2s of a sub-topic page, excluding code fences and page chrome headings."""
+    return count_markdown_h2(path)
 
 
 def count_topic_h2(index_path: Path, *, aggregate_dir: bool = False) -> int:
@@ -182,6 +246,31 @@ def count_topic_h2(index_path: Path, *, aggregate_dir: bool = False) -> int:
             continue
         total += count_subpage_h2(sibling)
     return total
+
+
+def _read_projects_index_metrics(repo_root: Path) -> tuple[int, int, int]:
+    """Read (indexed_projects_total, non_empty_topics, scope_files) from projects_index.json."""
+    index_path = repo_root / "content-meta" / "projects_index.json"
+    if not index_path.is_file():
+        return 0, 0, 0
+    try:
+        loaded = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return 0, 0, 0
+    if not isinstance(loaded, dict):
+        return 0, 0, 0
+    raw_projects = loaded.get("projects")
+    summary = loaded.get("summary") if isinstance(loaded.get("summary"), dict) else {}
+    if isinstance(raw_projects, list):
+        indexed_total = len(raw_projects)
+    else:
+        indexed_total = int(summary.get("total") or 0)
+    raw_topics = loaded.get("topics") if isinstance(loaded.get("topics"), list) else []
+    non_empty_topics = sum(
+        1 for t in raw_topics if isinstance(t, dict) and int(t.get("total") or 0) > 0
+    )
+    scope_files = int(loaded.get("scope_files") or len(raw_topics) or 0)
+    return indexed_total, non_empty_topics, scope_files
 
 
 def format_total_entries_label(total_raw: int) -> str:
@@ -197,45 +286,54 @@ def collect_repo_metadata(
     *,
     issue_override: int | None = None,
 ) -> RepoMetadata:
-    """Scan repository topics and latest weekly metadata deterministically."""
+    """Scan repository topics, weekly digests, projects index, and latest weekly metadata."""
     resolved_root = repo_root.expanduser().resolve()
     latest_issue = issue_override if issue_override is not None else parse_latest_issue(resolved_root)
     prev_issue = max(0, latest_issue - 1)
 
     topic_counts: dict[str, int] = {}
     for key, rel_path in TOPIC_COUNT_PATHS.items():
+        if key in MULTI_FILE_TOPICS:
+            paths = [resolved_root / rp for rp in MULTI_FILE_TOPICS[key] if (resolved_root / rp).is_file()]
+            if paths:
+                topic_counts[key] = sum(count_markdown_h2(p) for p in paths)
+            continue
         target = resolved_root / rel_path
         if target.is_file():
             topic_counts[key] = count_topic_h2(target, aggregate_dir=key in DIRECTORY_AGGREGATED_TOPICS)
 
-    subpages: set[Path] = set()
-    for key in DIRECTORY_AGGREGATED_TOPICS:
-        index_path = (resolved_root / TOPIC_COUNT_PATHS[key]).resolve() if key in TOPIC_COUNT_PATHS else None
-        if index_path is not None and index_path.is_file():
-            subpages.update(
-                sibling.resolve()
-                for sibling in index_path.parent.glob("*.md")
-                if sibling.resolve() != index_path
-            )
-
-    total_raw = 0
+    numbered_sections_total = 0
     for child in sorted(resolved_root.iterdir()):
         if not child.is_dir() or not NUMBERED_DIR_PATTERN.match(child.name):
             continue
         for md_file in sorted(child.rglob("*.md")):
             if not md_file.is_file():
                 continue
-            if md_file.resolve() in subpages:
-                total_raw += count_subpage_h2(md_file)
-            else:
-                total_raw += count_markdown_h2(md_file)
+            numbered_sections_total += count_markdown_h2(md_file)
 
-    total_label = format_total_entries_label(total_raw)
+    weekly_sections_total = 0
+    weekly_dir = resolved_root / "weeklyHighlights"
+    if weekly_dir.is_dir():
+        for md_file in sorted(weekly_dir.glob("*.md")):
+            if not md_file.is_file() or md_file.name in WEEKLY_META_FILES:
+                continue
+            weekly_sections_total += count_markdown_h2(md_file)
+
+    repo_sections_total = numbered_sections_total + weekly_sections_total
+    total_label = format_total_entries_label(repo_sections_total)
+    indexed_projects_total, non_empty_topics, scope_files = _read_projects_index_metrics(resolved_root)
+
     return RepoMetadata(
         latest_issue=latest_issue,
         prev_issue=prev_issue,
-        total_entries_raw=total_raw,
+        total_entries_raw=repo_sections_total,
         total_entries_label=total_label,
+        numbered_sections_total=numbered_sections_total,
+        weekly_sections_total=weekly_sections_total,
+        repo_markdown_sections_total=repo_sections_total,
+        indexed_projects_total=indexed_projects_total,
+        non_empty_topics=non_empty_topics,
+        scope_files=scope_files,
         topic_counts=topic_counts,
     )
 
@@ -246,6 +344,9 @@ def build_simple_replacements(metadata: RepoMetadata) -> dict[str, str]:
     prev_issue = metadata.prev_issue
     total_label = metadata.total_entries_label
     total_urlencoded = quote(total_label, safe="")
+    indexed_total = metadata.indexed_projects_total
+    indexed_label = format_total_entries_label(indexed_total) if indexed_total > 0 else total_label
+    indexed_exact = f"{indexed_total:,}" if indexed_total > 0 else ""
 
     weekly_badge = (
         '<a href="./weeklyHighlights/latest.md">'
@@ -253,20 +354,37 @@ def build_simple_replacements(metadata: RepoMetadata) -> dict[str, str]:
         f'?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue {issue}" />'
         "</a>"
     )
-    entries_badge_zh = (
-        '<a href="#-五大模块全景导航">'
-        f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
-        f'?style=flat-square&logo=bookstack&logoColor=white" '
-        f'alt="{total_label} Curated Entries" />'
-        "</a>"
-    )
-    entries_badge_en = (
-        '<a href="#-five-pillar-atlas">'
-        f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
-        f'?style=flat-square&logo=bookstack&logoColor=white" '
-        f'alt="{total_label} Curated Entries" />'
-        "</a>"
-    )
+    if indexed_total > 0:
+        badge_value = quote(indexed_label, safe="")
+        entries_badge_zh = (
+            '<a href="#-五大模块全景导航">'
+            f'<img src="https://img.shields.io/badge/Verified%20Projects-{badge_value}-4F46E5'
+            f'?style=flat-square&logo=bookstack&logoColor=white" '
+            f'alt="{indexed_exact} Verified AI Projects" />'
+            "</a>"
+        )
+        entries_badge_en = (
+            '<a href="#-five-pillar-atlas">'
+            f'<img src="https://img.shields.io/badge/Verified%20Projects-{badge_value}-4F46E5'
+            f'?style=flat-square&logo=bookstack&logoColor=white" '
+            f'alt="{indexed_exact} Verified AI Projects" />'
+            "</a>"
+        )
+    else:
+        entries_badge_zh = (
+            '<a href="#-五大模块全景导航">'
+            f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
+            f'?style=flat-square&logo=bookstack&logoColor=white" '
+            f'alt="{total_label} Curated Entries" />'
+            "</a>"
+        )
+        entries_badge_en = (
+            '<a href="#-five-pillar-atlas">'
+            f'<img src="https://img.shields.io/badge/Curated%20Entries-{total_urlencoded}-4F46E5'
+            f'?style=flat-square&logo=bookstack&logoColor=white" '
+            f'alt="{total_label} Curated Entries" />'
+            "</a>"
+        )
 
     weekly_hero_zh = (
         '\n<p align="center">\n'
@@ -301,6 +419,18 @@ def build_simple_replacements(metadata: RepoMetadata) -> dict[str, str]:
         "ISSUE_NUM": str(issue),
         "PREV_ISSUE_NUM": str(prev_issue),
         "TOTAL_ENTRIES": total_label,
+        "REPO_SECTIONS": total_label,
+        "REPO_SECTIONS_RAW": f"{metadata.repo_markdown_sections_total:,}",
+        **(
+            {
+                "INDEXED_PROJECTS": indexed_exact,
+                "INDEXED_PROJECTS_LABEL": indexed_label,
+                "NON_EMPTY_TOPICS": str(metadata.non_empty_topics),
+                "SCOPE_FILES": str(metadata.scope_files),
+            }
+            if indexed_total > 0
+            else {}
+        ),
     }
 
 
@@ -357,6 +487,58 @@ def _extract_en_weekly_section(text: str) -> str:
     return "\n".join(chunks)
 
 
+def _clean_local_target(raw_target: str) -> str:
+    target = raw_target.strip()
+    if target.startswith("<") and target.endswith(">"):
+        target = target[1:-1].strip()
+    else:
+        # Strip optional markdown link title like: ./file.md "title"
+        target = re.split(r'\s+["\']', target, maxsplit=1)[0].strip()
+    # Strip fragment and query string before checking local filesystem existence.
+    target = target.partition("#")[0].partition("?")[0]
+    return target
+
+
+def _check_auto_marker_closure(text: str) -> list[str]:
+    """Validate that all AUTO markers outside code fences are properly paired and closed."""
+    stack: list[str] = []
+    block_open: list[str] = []
+    errors: list[str] = []
+
+    for line in _iter_non_fenced_lines(text):
+        for match in AUTO_TOKEN_PATTERN.finditer(line):
+            closing = bool(match.group("closing"))
+            name = match.group("name")
+            if not closing and name.endswith("_START"):
+                block_open.append(name[: -len("_START")])
+                continue
+            if not closing and name.endswith("_END"):
+                base = name[: -len("_END")]
+                if base in block_open:
+                    block_open.remove(base)
+                else:
+                    errors.append(f"Unmatched AUTO block end marker: {name}")
+                continue
+            if not closing:
+                stack.append(name)
+            else:
+                if not stack:
+                    errors.append(f"Unmatched closing marker: /AUTO:{name}")
+                elif stack[-1] == name:
+                    stack.pop()
+                elif name in stack:
+                    errors.append(f"Misnested closing marker: /AUTO:{name} (expected /AUTO:{stack[-1]})")
+                    stack.remove(name)
+                else:
+                    errors.append(f"Unmatched closing marker: /AUTO:{name}")
+
+    for unclosed in stack:
+        errors.append(f"Unclosed AUTO marker: AUTO:{unclosed}")
+    for unclosed_block in block_open:
+        errors.append(f"Unclosed AUTO block marker: AUTO:{unclosed_block}_START")
+    return errors
+
+
 def validate_repo_hygiene(
     repo_root: Path,
     *,
@@ -365,6 +547,7 @@ def validate_repo_hygiene(
     """Run deterministic repository hygiene checks required by `--check`."""
     resolved_root = repo_root.expanduser().resolve()
     issues: list[dict[str, str]] = []
+    warnings: list[dict[str, str]] = []
     checks: dict[str, dict[str, object]] = {}
 
     # 1. README-EN.md weekly section must have zero Chinese prose leakage.
@@ -437,20 +620,42 @@ def validate_repo_hygiene(
         "limit_bytes": WX_PNG_MAX_BYTES,
     }
 
-    # 4. Core relative links exist and zero mis-directed `3.Agent.md#<anchor>` jumps.
+    # 4. Core relative links (markdown, double/single-quoted href, ?query stripped) and local <img> src exist;
+    #    zero mis-directed `3.Agent.md#<anchor>` jumps.
     broken_links: list[dict[str, str]] = []
     bad_agent_links: list[dict[str, str]] = []
+    broken_imgs: list[dict[str, str]] = []
+    auto_marker_errors: list[dict[str, str]] = []
     for rel_name in target_files:
         path = resolved_root / rel_name
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
-        for match in MARKDOWN_OR_HTML_LINK_PATTERN.finditer(text):
-            raw_target = match.group("target").strip()
-            if not raw_target or raw_target.startswith(("http://", "https://", "mailto:", "#")):
+
+        for err in _check_auto_marker_closure(text):
+            auto_marker_errors.append({"path": rel_name, "detail": err})
+            issues.append({
+                "check": "auto_markers_closed",
+                "path": rel_name,
+                "detail": err,
+            })
+
+        non_fenced = "\n".join(_iter_non_fenced_lines(text))
+
+        link_targets: list[str] = [m.group("target").strip() for m in MARKDOWN_LINK_PATTERN.finditer(non_fenced)]
+        for hm in HTML_HREF_PATTERN.finditer(non_fenced):
+            val = hm.group("dq") if hm.group("dq") is not None else hm.group("sq")
+            if val is not None:
+                link_targets.append(val.strip())
+
+        for raw_target in link_targets:
+            if not raw_target or raw_target.startswith(("http://", "https://", "mailto:", "data:", "#")):
                 continue
-            file_part, _, frag = raw_target.partition("#")
-            decoded_file = unquote(file_part)
+            file_part_no_frag, _, frag = raw_target.partition("#")
+            clean_part = _clean_local_target(file_part_no_frag)
+            if not clean_part:
+                continue
+            decoded_file = unquote(clean_part)
             if decoded_file.endswith("3.Agent.md") and frag:
                 bad_agent_links.append({"path": rel_name, "target": raw_target})
                 issues.append({
@@ -466,15 +671,46 @@ def validate_repo_hygiene(
                     "path": rel_name,
                     "detail": f"Broken relative link: {raw_target}",
                 })
+
+        for im in HTML_IMG_SRC_PATTERN.finditer(non_fenced):
+            raw_src = (im.group("dq") if im.group("dq") is not None else im.group("sq") or "").strip()
+            if not raw_src or raw_src.startswith(("http://", "https://", "data:", "//", "#")):
+                continue
+            clean_src = _clean_local_target(raw_src)
+            if not clean_src:
+                continue
+            decoded_src = unquote(clean_src)
+            resolved_img = (path.parent / decoded_src).resolve()
+            if not resolved_img.is_file():
+                broken_imgs.append({"path": rel_name, "src": raw_src})
+                issues.append({
+                    "check": "local_img_assets",
+                    "path": rel_name,
+                    "detail": f"Missing local <img> src: {raw_src}",
+                })
+
     checks["core_links_and_agent_routes"] = {
         "passed": not broken_links and not bad_agent_links,
         "broken_count": len(broken_links),
         "bad_agent_anchor_count": len(bad_agent_links),
     }
+    checks["local_img_assets"] = {
+        "passed": not broken_imgs,
+        "broken_img_count": len(broken_imgs),
+    }
+    checks["auto_markers_closed"] = {
+        "passed": not auto_marker_errors,
+        "error_count": len(auto_marker_errors),
+    }
 
     # 5. Required governance & metadata files present and valid.
     missing_gov: list[str] = []
     invalid_yaml: list[str] = []
+    yaml_available = yaml is not None
+    if not yaml_available:
+        msg = "PyYAML is not installed; skipping YAML syntax validation for governance files."
+        warnings.append({"check": "required_governance_files", "path": "content-meta/", "detail": msg})
+        print(f"Warning: {msg}", file=sys.stderr)
     for rel_path in REQUIRED_GOVERNANCE_FILES:
         target = resolved_root / rel_path
         if not target.is_file() or not target.read_text(encoding="utf-8", errors="ignore").strip():
@@ -501,6 +737,7 @@ def validate_repo_hygiene(
         "passed": not missing_gov and not invalid_yaml,
         "missing": missing_gov,
         "invalid_yaml": invalid_yaml,
+        "yaml_available": yaml_available,
     }
 
     # 6. Privacy & internal-info leakage guard across repository files.
@@ -550,6 +787,8 @@ def validate_repo_hygiene(
         "passed": len(issues) == 0,
         "issue_count": len(issues),
         "issues": issues,
+        "warning_count": len(warnings),
+        "warnings": warnings,
         "checks": checks,
     }
 
@@ -568,10 +807,15 @@ def sync_readme_metadata(
     metadata = collect_repo_metadata(resolved_root, issue_override=issue_override)
 
     hero_render_result: dict[str, object] | None = None
+    hero_warning: str | None = None
     if render_hero and not dry_run and not check:
-        hero_render_result = _render_weekly_hero.render_weekly_hero(
-            resolved_root, issue_override=metadata.latest_issue
-        )
+        try:
+            hero_render_result = _render_weekly_hero.render_weekly_hero(
+                resolved_root, issue_override=metadata.latest_issue
+            )
+        except FileNotFoundError as exc:
+            hero_warning = f"Skipped weekly hero rendering: {exc}"
+            print(f"Warning: {hero_warning}", file=sys.stderr)
 
     file_reports: dict[str, dict[str, object]] = {}
     changed_files: list[str] = []
@@ -611,9 +855,13 @@ def sync_readme_metadata(
         if uses_hero and assets_ready:
             hc = _render_weekly_hero.check_weekly_hero(resolved_root, issue_override=metadata.latest_issue)
             if not hc["passed"]:
-                hero_render_result = _render_weekly_hero.render_weekly_hero(
-                    resolved_root, issue_override=metadata.latest_issue
-                )
+                try:
+                    hero_render_result = _render_weekly_hero.render_weekly_hero(
+                        resolved_root, issue_override=metadata.latest_issue
+                    )
+                except FileNotFoundError as exc:
+                    hero_warning = f"Skipped auto weekly hero refresh: {exc}"
+                    print(f"Warning: {hero_warning}", file=sys.stderr)
 
     validation = validate_repo_hygiene(resolved_root, target_files=target_files)
 
@@ -623,6 +871,12 @@ def sync_readme_metadata(
         "prev_issue": metadata.prev_issue,
         "total_entries_raw": metadata.total_entries_raw,
         "total_entries_label": metadata.total_entries_label,
+        "numbered_sections_total": metadata.numbered_sections_total,
+        "weekly_sections_total": metadata.weekly_sections_total,
+        "repo_markdown_sections_total": metadata.repo_markdown_sections_total,
+        "indexed_projects_total": metadata.indexed_projects_total,
+        "non_empty_topics": metadata.non_empty_topics,
+        "scope_files": metadata.scope_files,
         "topic_counts": dict(sorted(metadata.topic_counts.items())),
         "files": file_reports,
         "changed_files": changed_files,
@@ -633,6 +887,8 @@ def sync_readme_metadata(
     }
     if hero_render_result is not None:
         report["weekly_hero_render"] = hero_render_result
+    if hero_warning is not None:
+        report["weekly_hero_warning"] = hero_warning
     return report
 
 

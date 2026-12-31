@@ -6,16 +6,21 @@ shields, star charts, avatars, and tiny icons), validate reachability and conten
 and fall back to ``https://opengraph.githubassets.com/1/<owner>/<repo>``.
 
 Tier 2 (Non-GitHub): Extract ``og:image`` / ``twitter:image`` from official pages or top
-real images from HuggingFace READMEs. Direct stable links <= 1.5 MB are hotlinked; hotlink-
-protected or oversized images can be resized to <= 800px, <= 60 KB WebP in ``picture/projects/``
-when ``--online-only`` is not set and total directory size remains within ``--max-local-mb``.
+real images from HuggingFace READMEs (with automatic default-branch detection). Direct
+stable links <= 1.5 MB are hotlinked; hotlink-protected or oversized images can be resized
+to <= 800px, <= 60 KB WebP in ``picture/projects/`` when ``--online-only`` is not set and
+total directory size remains within ``--max-local-mb``.
 
 Tier 3 (Offline manifest): Export remaining missing active entries via
 ``--export-missing-manifest`` and apply externally rendered local images via
-``--apply-local-manifest`` (converted to <= 800px, <= 60 KB WebP).
+``--apply-local-manifest`` (converted to <= 800px, <= 60 KB WebP with strict slug validation).
 
-Writes idempotent ``<!-- ai-compass:cover start/end -->`` blocks into Markdown and updates
-``has_image``, ``image_url``, ``image_source``, and ``summary.with_image`` in
+Orphan GC: Inspect or remove unreferenced local files under ``picture/projects/`` via
+``--gc-orphans`` (dry-run by default; pass ``--apply`` to delete or ``--check`` for CI).
+
+Writes idempotent ``<!-- ai-compass:cover start/end -->`` blocks into Markdown (always
+preserving ``meta -> badge -> status-note -> cover`` ordering) and updates ``has_image``,
+``image_url``, ``image_source``, and ``summary.with_image`` in
 ``content-meta/projects_index.json``.
 """
 from __future__ import annotations
@@ -24,6 +29,7 @@ import argparse
 import base64
 import concurrent.futures
 import datetime as dt
+import hashlib
 import html
 import http.client
 import io
@@ -48,6 +54,11 @@ except ImportError:  # pragma: no cover - optional when only --online-only is us
     Image = None  # type: ignore[assignment]
 
 try:
+    import _markdown_contract as _mc
+except ImportError:  # pragma: no cover - fallback when imported as package
+    from tools import _markdown_contract as _mc  # type: ignore[no-redef]
+
+try:
     import audit_projects_health as _aph
 except ImportError:  # pragma: no cover - fallback when imported as package
     from tools import audit_projects_health as _aph  # type: ignore[no-redef]
@@ -70,12 +81,13 @@ DEFAULT_MAX_LOCAL_MB = 50.0
 EXISTING_IMAGE_DEFAULT_TIMEOUT = 8.0
 EXISTING_IMAGE_GET_BYTES = 4096
 
-COVER_START_MARKER = "<!-- ai-compass:cover start -->"
-COVER_END_MARKER = "<!-- ai-compass:cover end -->"
-COVER_BLOCK_RE = re.compile(
-    r"<!--\s*ai-compass:cover\s+start\s*-->.*?<!--\s*ai-compass:cover\s+end\s*-->",
-    re.DOTALL,
-)
+SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
+LOCAL_MEDIA_REF_RE = re.compile(r"picture/projects/([A-Za-z0-9._-]+)")
+GC_SKIP_DIRS = frozenset({".git", "site", "node_modules", ".audit-cache", "__pycache__"})
+
+COVER_START_MARKER = _mc.COVER_START_MARKER
+COVER_END_MARKER = _mc.COVER_END_MARKER
+COVER_BLOCK_RE = _mc.COVER_BLOCK_RE
 META_TAG_RE = re.compile(r"<meta\b[^>]*>", re.IGNORECASE)
 ATTR_RE = re.compile(r"""([a-zA-Z0-9_:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""")
 GITHUB_BLOB_RE = re.compile(
@@ -115,11 +127,21 @@ STOP_TITLE_TOKENS = frozenset(
 HttpRequestFn = Callable[..., tuple[int, dict[str, str], bytes]]
 
 
+def _norm_headers(headers: dict[str, str] | None) -> dict[str, str]:
+    if not headers:
+        return {}
+    return {str(k).lower(): str(v) for k, v in headers.items()}
+
+
 def _parse_html_attrs(tag: str) -> dict[str, str]:
     attrs: dict[str, str] = {}
     for m in ATTR_RE.finditer(tag):
         key = m.group(1).lower()
-        val = m.group(2) if m.group(2) is not None else (m.group(3) if m.group(3) is not None else (m.group(4) or ""))
+        val = (
+            m.group(2)
+            if m.group(2) is not None
+            else (m.group(3) if m.group(3) is not None else (m.group(4) or ""))
+        )
         attrs[key] = html.unescape(val.strip())
     return attrs
 
@@ -181,8 +203,7 @@ def extract_readme_image_candidates(
 ) -> list[str]:
     """Extract top real (non-badge) image candidates from README Markdown/HTML."""
     head = "\n".join(readme_text.splitlines()[:max_lines])
-    # Strip fenced code blocks.
-    head = re.sub(r"(?ms)^(`{3,}|~{3,}).*?^\1\s*$", "", head)
+    head = _mc.strip_fenced_code_blocks(head)
     raw_pairs: list[tuple[int, str, str]] = []
 
     for m in _aph.MD_IMAGE_RE.finditer(head):
@@ -223,13 +244,19 @@ def convert_image_bytes_to_webp(
     max_width: int = MAX_IMAGE_WIDTH,
     max_bytes: int = MAX_WEBP_BYTES,
 ) -> int:
-    """Resize image bytes to <= max_width and save as WebP <= max_bytes."""
+    """Resize image bytes to <= max_width and save as WebP <= max_bytes.
+
+    Raises ``ValueError`` (without writing to disk) if even the smallest/lowest-quality
+    encoding still exceeds ``max_bytes``.
+    """
     if Image is None:
         raise RuntimeError("Pillow is required to convert images to WebP")
+    if max_bytes <= 0:
+        raise ValueError(f"max_bytes must be positive, got {max_bytes}")
+
     with Image.open(io.BytesIO(raw_bytes)) as img:
         if img.mode not in ("RGB", "RGBA"):
             img = img.convert("RGBA" if "A" in img.mode else "RGB")
-        # Composite alpha onto clean white background for compact predictable WebP.
         if img.mode == "RGBA":
             bg = Image.new("RGB", img.size, (255, 255, 255))
             bg.paste(img, mask=img.split()[-1])
@@ -238,12 +265,12 @@ def convert_image_bytes_to_webp(
             working = img.copy()
 
         width_steps = [min(working.width, max_width)]
-        for w in (720, 640, 560, 480, 400):
+        for w in (720, 640, 560, 480, 400, 360, 320):
             if w < width_steps[0]:
                 width_steps.append(w)
 
-        quality_steps = (82, 74, 66, 58, 50, 42, 34, 26)
-        best_blob = b""
+        quality_steps = (82, 74, 66, 58, 50, 42, 34, 26, 20)
+        best_size: int | None = None
         for target_w in width_steps:
             if target_w < working.width:
                 target_h = max(1, int(round(working.height * (target_w / working.width))))
@@ -254,16 +281,16 @@ def convert_image_bytes_to_webp(
                 buf = io.BytesIO()
                 resized.save(buf, format="WEBP", quality=q, method=6)
                 blob = buf.getvalue()
-                if not best_blob or len(blob) < len(best_blob):
-                    best_blob = blob
+                if best_size is None or len(blob) < best_size:
+                    best_size = len(blob)
                 if len(blob) <= max_bytes:
                     dest_path.parent.mkdir(parents=True, exist_ok=True)
                     dest_path.write_bytes(blob)
                     return len(blob)
 
-        dest_path.parent.mkdir(parents=True, exist_ok=True)
-        dest_path.write_bytes(best_blob)
-        return len(best_blob)
+        raise ValueError(
+            f"Converted WebP exceeds max_bytes limit ({best_size or 0} > {max_bytes}) for {dest_path.name}"
+        )
 
 
 def convert_local_asset_to_webp(
@@ -306,8 +333,12 @@ def _probe_image_url(
     referer: str | None = None,
     http_fn: HttpRequestFn = _aph._default_http_request,
     fetch_body: bool = False,
+    max_body_bytes: int | None = None,
 ) -> tuple[bool, str, int | None, bytes]:
     """Verify an image URL returns HTTP 200 with image/* content type.
+
+    Performs case-insensitive header lookup and enforces hard byte read caps when
+    ``Content-Length`` is absent.
 
     Returns ``(ok, content_type, content_length, body_bytes)``.
     """
@@ -317,9 +348,10 @@ def _probe_image_url(
 
     if not fetch_body:
         try:
-            status, resp_headers, _ = http_fn(url, method="HEAD", headers=headers, timeout=timeout, max_read_bytes=0)
+            status, raw_headers, _ = http_fn(url, method="HEAD", headers=headers, timeout=timeout, max_read_bytes=0)
+            resp_headers = _norm_headers(raw_headers)
             ct = resp_headers.get("content-type", "").split(";", 1)[0].strip().lower()
-            cl_raw = resp_headers.get("content-length", "")
+            cl_raw = resp_headers.get("content-length", "").strip()
             cl = int(cl_raw) if cl_raw.isdigit() else None
             if status == 200 and ct.startswith("image/") and ct != "image/x-icon":
                 if cl is not None and cl < MIN_IMAGE_BYTES and ct != "image/svg+xml":
@@ -329,21 +361,44 @@ def _probe_image_url(
                 pass  # Retry with GET below.
             elif status != 200:
                 return False, ct, cl, b""
-        except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            UnicodeError,
+            ValueError,
+        ):
             pass
 
     try:
-        limit = MAX_DOWNLOAD_BYTES if fetch_body else MIN_IMAGE_BYTES * 2
-        status, resp_headers, body = http_fn(url, method="GET", headers=headers, timeout=timeout, max_read_bytes=limit)
+        hard_cap = max_body_bytes if max_body_bytes is not None else (MAX_DOWNLOAD_BYTES if fetch_body else MIN_IMAGE_BYTES * 2)
+        read_limit = hard_cap + 1 if fetch_body else hard_cap
+        status, raw_headers, body = http_fn(url, method="GET", headers=headers, timeout=timeout, max_read_bytes=read_limit)
+        resp_headers = _norm_headers(raw_headers)
         ct = resp_headers.get("content-type", "").split(";", 1)[0].strip().lower()
-        cl_raw = resp_headers.get("content-length", "")
+        cl_raw = resp_headers.get("content-length", "").strip()
         cl = int(cl_raw) if cl_raw.isdigit() else (len(body) if fetch_body else None)
+        if fetch_body and len(body) > hard_cap:
+            return False, ct, len(body), b""
         if status == 200 and ct.startswith("image/") and ct != "image/x-icon":
-            if ct != "image/svg+xml" and (cl is not None and cl < MIN_IMAGE_BYTES or (body and len(body) < MIN_IMAGE_BYTES and (cl is None or cl < MIN_IMAGE_BYTES))):
+            if ct != "image/svg+xml" and (
+                (cl is not None and cl < MIN_IMAGE_BYTES)
+                or (body and len(body) < MIN_IMAGE_BYTES and (cl is None or cl < MIN_IMAGE_BYTES))
+            ):
                 return False, ct, cl, b""
             return True, ct, cl, body
         return False, ct, cl, b""
-    except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        OSError,
+        UnicodeError,
+        ValueError,
+    ):
         return False, "", None, b""
 
 
@@ -382,7 +437,15 @@ def _fetch_github_readme(
                 readme_dir = posixpath.dirname(m.group(2))
             if text:
                 return text, branch, readme_dir
-    except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        OSError,
+        UnicodeError,
+        ValueError,
+    ):
         pass
 
     raw_url = f"https://raw.githubusercontent.com/{owner_repo}/HEAD/README.md"
@@ -390,8 +453,80 @@ def _fetch_github_readme(
         status, _, raw = http_fn(raw_url, method="GET", headers={}, timeout=timeout, max_read_bytes=512 * 1024)
         if status == 200 and raw:
             return raw.decode("utf-8", errors="replace"), "HEAD", ""
-    except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        http.client.HTTPException,
+        TimeoutError,
+        OSError,
+        UnicodeError,
+        ValueError,
+    ):
         pass
+    return None
+
+
+def _fetch_hf_readme(
+    hf_repo: str,
+    kind: str,
+    *,
+    timeout: float,
+    http_fn: HttpRequestFn,
+) -> tuple[str, str, str] | None:
+    """Fetch a HuggingFace README with automatic default-branch detection (main/master/custom).
+
+    Returns ``(readme_text, branch, base_prefix)`` or ``None``.
+    """
+    base_prefix = f"https://huggingface.co/{'' if kind == 'models' else kind + '/'}{hf_repo}"
+    branches: list[str] = []
+
+    # Probe HF Hub API first for explicit default branch if present.
+    api_url = f"https://huggingface.co/api/{kind}/{urllib.parse.quote(hf_repo, safe='/')}"
+    try:
+        status, _, raw = http_fn(
+            api_url,
+            method="GET",
+            headers={"Accept": "application/json"},
+            timeout=timeout,
+            max_read_bytes=64 * 1024,
+        )
+        if status == 200 and raw:
+            meta = json.loads(raw.decode("utf-8", errors="replace"))
+            if isinstance(meta, dict):
+                for key in ("defaultBranch", "default_branch", "branch"):
+                    b = str(meta.get(key) or "").strip()
+                    if b and b not in branches:
+                        branches.append(b)
+    except Exception:
+        pass
+
+    for fallback_branch in ("main", "master"):
+        if fallback_branch not in branches:
+            branches.append(fallback_branch)
+
+    for branch in branches:
+        for readme_name in ("README.md", "readme.md"):
+            hf_readme_url = f"{base_prefix}/raw/{urllib.parse.quote(branch, safe='')}/{readme_name}"
+            try:
+                status, _, raw = http_fn(
+                    hf_readme_url,
+                    method="GET",
+                    headers={},
+                    timeout=timeout,
+                    max_read_bytes=256 * 1024,
+                )
+                if status == 200 and raw:
+                    return raw.decode("utf-8", errors="replace"), branch, base_prefix
+            except (
+                urllib.error.HTTPError,
+                urllib.error.URLError,
+                http.client.HTTPException,
+                TimeoutError,
+                OSError,
+                UnicodeError,
+                ValueError,
+            ):
+                continue
     return None
 
 
@@ -410,8 +545,22 @@ def _try_accept_or_cache_image(
     """Validate candidate_url; hotlink if clean <=1.5MB, else optionally cache as local WebP."""
     ok, ct, cl, _ = _probe_image_url(candidate_url, timeout=timeout, referer=None, http_fn=http_fn, fetch_body=False)
     if ok and ct != "image/svg+xml":
-        if cl is None or cl <= MAX_REMOTE_IMAGE_BYTES:
-            return True, candidate_url, remote_source
+        if cl is not None:
+            if cl <= MAX_REMOTE_IMAGE_BYTES:
+                return True, candidate_url, remote_source
+        else:
+            # Missing Content-Length: enforce bounded read so arbitrarily huge images cannot slip through.
+            sized_ok, sized_ct, sized_len, sized_body = _probe_image_url(
+                candidate_url,
+                timeout=timeout,
+                referer=None,
+                http_fn=http_fn,
+                fetch_body=True,
+                max_body_bytes=MAX_REMOTE_IMAGE_BYTES,
+            )
+            if sized_ok and sized_ct != "image/svg+xml" and (sized_len is None or sized_len <= MAX_REMOTE_IMAGE_BYTES):
+                if len(sized_body) <= MAX_REMOTE_IMAGE_BYTES:
+                    return True, candidate_url, remote_source
 
     if online_only or Image is None:
         return False, "", "none"
@@ -421,13 +570,13 @@ def _try_accept_or_cache_image(
     if current_size >= max_local_bytes:
         return False, "", "none"
 
-    # Attempt download (with Referer fallback for hotlink-protected assets).
     dl_ok, dl_ct, _, body = _probe_image_url(
         candidate_url,
         timeout=timeout,
         referer=None if ok else referer,
         http_fn=http_fn,
         fetch_body=True,
+        max_body_bytes=MAX_DOWNLOAD_BYTES,
     )
     if not dl_ok or not body or dl_ct == "image/svg+xml":
         return False, "", "none"
@@ -436,6 +585,7 @@ def _try_accept_or_cache_image(
     try:
         written = convert_image_bytes_to_webp(body, dest_path)
     except Exception:
+        dest_path.unlink(missing_ok=True)
         return False, "", "none"
     if current_size + written > max_local_bytes:
         dest_path.unlink(missing_ok=True)
@@ -444,11 +594,19 @@ def _try_accept_or_cache_image(
 
 
 def make_project_slug(project: dict[str, Any]) -> str:
-    """Produce a stable unique slug for local image filenames under picture/projects/."""
-    raw = f"{project.get('topic_id', 't')}-{project.get('anchor', 'item')}"
-    cleaned = re.sub(r"[^a-zA-Z0-9-]+", "-", raw.lower()).strip("-")
-    cleaned = re.sub(r"-{2,}", "-", cleaned)
-    return (cleaned[:64].rstrip("-") or "project")
+    """Produce a stable unique safe slug for local image filenames under picture/projects/."""
+    topic_part = re.sub(r"[^a-zA-Z0-9-]+", "-", str(project.get("topic_id") or "t").lower()).strip("-")
+    anchor_raw = str(project.get("anchor") or "item")
+    anchor_ascii = re.sub(r"[^a-zA-Z0-9-]+", "-", anchor_raw.lower()).strip("-")
+    if len(anchor_ascii) < 3:
+        digest = hashlib.sha1(anchor_raw.encode("utf-8")).hexdigest()[:8]
+        anchor_ascii = f"{anchor_ascii}-{digest}" if anchor_ascii else f"item-{digest}"
+    raw = f"{topic_part}-{anchor_ascii}" if topic_part else anchor_ascii
+    cleaned = re.sub(r"-{2,}", "-", raw).strip("-")
+    cleaned = cleaned[:64].rstrip("-")
+    if not cleaned or not cleaned[0].isalnum():
+        cleaned = f"p-{hashlib.sha1(raw.encode('utf-8')).hexdigest()[:8]}"
+    return cleaned
 
 
 def parse_github_org(url: str) -> str | None:
@@ -510,7 +668,7 @@ def _rank_org_repos(repos: list[dict[str, Any]], project: dict[str, Any]) -> lis
             continue
         seen.add(full_name.lower())
         stars = repo.get("stargazers_count")
-        star_val = int(stars) if isinstance(stars, int) else 0
+        star_val = int(stars) if isinstance(stars, int) and not isinstance(stars, bool) else 0
         exact_match = 1 if repo_name.lower() in title_tokens else 0
         scored.append((-exact_match, -star_val, full_name))
     scored.sort()
@@ -549,7 +707,14 @@ def _fetch_github_org_repos(
             if idx == 0 and exc.code == 404:
                 continue
             return []
-        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            UnicodeError,
+            ValueError,
+        ):
             return []
     return []
 
@@ -649,15 +814,15 @@ def resolve_image_for_project(
             if ok:
                 return True, final_url, src
         try:
-            status, resp_headers, raw = http_fn(
+            status, raw_headers, raw = http_fn(
                 primary_url,
                 method="GET",
                 headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
                 timeout=timeout,
                 max_read_bytes=MAX_HTML_BYTES,
             )
-            norm_headers = {k.lower(): v for k, v in resp_headers.items()}
-            ct = norm_headers.get("content-type", "").lower()
+            resp_headers = _norm_headers(raw_headers)
+            ct = resp_headers.get("content-type", "").lower()
             if status == 200 and raw and ("html" in ct or not ct):
                 page_html = raw.decode("utf-8", errors="replace")
                 for cand in extract_meta_og_images(page_html, primary_url):
@@ -676,52 +841,60 @@ def resolve_image_for_project(
                     )
                     if ok:
                         return True, final_url, src
-        except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            UnicodeError,
+            ValueError,
+        ):
             pass
 
-    # Tier 2a: HuggingFace README top image
+    # Tier 2a: HuggingFace README top image (auto-detecting default branch)
     if isinstance(hf_repo, str) and hf_repo:
         kind = "models"
         m = re.search(r"huggingface\.co/(models|datasets|spaces)/", primary_url, re.IGNORECASE)
         if m:
             kind = m.group(1).lower()
-        base_prefix = f"https://huggingface.co/{'' if kind == 'models' else kind + '/'}{hf_repo}"
-        hf_readme_url = f"{base_prefix}/raw/main/README.md"
-        try:
-            status, _, raw = http_fn(hf_readme_url, method="GET", headers={}, timeout=timeout, max_read_bytes=256 * 1024)
-            if status == 200 and raw:
-                text = raw.decode("utf-8", errors="replace")
-                candidates = extract_readme_image_candidates(
-                    text,
-                    resolver=lambda u: u if u.startswith(("http://", "https://")) else f"{base_prefix}/resolve/main/{u.lstrip('./')}",
+        hf_info = _fetch_hf_readme(hf_repo, kind, timeout=timeout, http_fn=http_fn)
+        if hf_info is not None:
+            text, branch, base_prefix = hf_info
+            candidates = extract_readme_image_candidates(
+                text,
+                resolver=lambda u: (
+                    u
+                    if u.startswith(("http://", "https://"))
+                    else f"{base_prefix}/resolve/{urllib.parse.quote(branch, safe='')}/{u.lstrip('./')}"
+                ),
+            )
+            for cand in candidates:
+                ok, final_url, src = _try_accept_or_cache_image(
+                    cand,
+                    slug=slug,
+                    remote_source="site_og",
+                    referer=base_prefix,
+                    repo_root=repo_root,
+                    online_only=online_only,
+                    max_local_bytes=max_local_bytes,
+                    timeout=timeout,
+                    http_fn=http_fn,
                 )
-                for cand in candidates:
-                    ok, final_url, src = _try_accept_or_cache_image(
-                        cand,
-                        slug=slug,
-                        remote_source="site_og",
-                        referer=base_prefix,
-                        repo_root=repo_root,
-                        online_only=online_only,
-                        max_local_bytes=max_local_bytes,
-                        timeout=timeout,
-                        http_fn=http_fn,
-                    )
-                    if ok:
-                        return True, final_url, src
-        except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
-            pass
+                if ok:
+                    return True, final_url, src
 
     # Tier 2b: Official site og:image / twitter:image
     if primary_url.startswith(("http://", "https://")) and "github.com/" not in primary_url.lower():
         try:
-            status, resp_headers, raw = http_fn(
+            status, raw_headers, raw = http_fn(
                 primary_url,
                 method="GET",
                 headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"},
                 timeout=timeout,
                 max_read_bytes=MAX_HTML_BYTES,
             )
+            resp_headers = _norm_headers(raw_headers)
             ct = resp_headers.get("content-type", "").lower()
             if status == 200 and raw and ("html" in ct or not ct):
                 page_html = raw.decode("utf-8", errors="replace")
@@ -739,7 +912,15 @@ def resolve_image_for_project(
                     )
                     if ok:
                         return True, final_url, src
-        except (urllib.error.HTTPError, urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, UnicodeError, ValueError):
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            UnicodeError,
+            ValueError,
+        ):
             pass
 
     return False, "", "none"
@@ -770,58 +951,45 @@ def insert_cover_into_text(
     project: dict[str, Any],
     img_src: str,
 ) -> tuple[str, bool]:
-    """Idempotently insert or update ai-compass:cover inside the matching H2 section."""
+    """Idempotently insert or update ai-compass:cover inside the matching H2 section.
+
+    Always places the cover block after ``meta``, ``badge``, and ``status-note`` blocks
+    (enforcing ``meta -> badge -> status-note -> cover`` ordering) so subsequent
+    ``apply_project_annotations`` runs never duplicate ``badge`` or ``status-note``.
+    """
     newline = "\r\n" if "\r\n" in text and text.count("\r\n") >= text.count("\n") // 2 else "\n"
     trailing_newline = text.endswith(("\n", "\r\n"))
     lines = text.splitlines()
     target_anchor = str(project.get("anchor") or "").strip()
     target_title_key = _apa._normalize_title_key(str(project.get("title") or ""))
 
-    headings: list[tuple[int, str]] = []
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for idx, line in enumerate(lines):
-        fm = _aph.FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
-        hm = _aph.H2_RE.match(line)
-        if hm:
-            headings.append((idx, hm.group(1).strip()))
+    doc_headings = _mc.scan_document_heading_slugs(lines)
+    boundary_lines = [(idx, lvl, title, slug) for idx, lvl, title, slug in doc_headings if lvl in (1, 2)]
+    footer_line: int | None = None
+    for idx, line in _mc.iter_non_fenced_lines(lines):
+        if _aph.FOOTER_START_RE.match(line):
+            footer_line = idx
+            break
 
     cover_block = format_cover_block(img_src, str(project.get("title") or ""))
     cover_lines = cover_block.splitlines()
-    used_anchors: dict[str, int] = {}
+    seen_final_anchors: set[str] = set()
 
-    # Pass 1: collect all non-chrome sections with deduplicated anchors matching audit_projects_health.
-    sections: list[tuple[int, int, str, str]] = []
-    for pos, (h_idx, title) in enumerate(headings):
-        if title in _aph.PAGE_CHROME_H2:
+    # Pass 1: collect all non-chrome H2 sections with boundaries & anchors matching audit_projects_health.
+    sections: list[tuple[int, int, str, str, str]] = []
+    for pos, (h_idx, level, title, gh_slug) in enumerate(boundary_lines):
+        if level != 2 or title in _aph.PAGE_CHROME_H2:
             continue
-        end_idx = headings[pos + 1][0] if pos + 1 < len(headings) else len(lines)
-        sec_end = end_idx
-        if pos + 1 < len(headings):
-            trim = end_idx - 1
-            while trim > h_idx:
-                s = lines[trim].strip()
-                if not s or _aph.HRULE_RE.match(s) or _aph.ANCHOR_TAG_RE.fullmatch(s) or (
-                    s.startswith("<!--")
-                    and s.endswith("-->")
-                    and ("github-issue-resource" in s or "ai-compass-weekly-highlight-sync" in s)
-                ):
-                    trim -= 1
-                    continue
-                break
-            sec_end = trim + 1
+        if footer_line is not None and h_idx >= footer_line:
+            break
+        next_boundary = boundary_lines[pos + 1][0] if pos + 1 < len(boundary_lines) else len(lines)
+        if footer_line is not None and footer_line < next_boundary:
+            raw_end = footer_line
+            has_next = False
+        else:
+            raw_end = next_boundary
+            has_next = pos + 1 < len(boundary_lines)
+        sec_end = _aph._trim_section_end(lines, h_idx + 1, raw_end) if has_next else raw_end
 
         _, pre_anchor = _aph._collect_pre_context(lines, h_idx)
         sec_anchor = pre_anchor
@@ -831,22 +999,26 @@ def insert_cover_into_text(
             if am:
                 sec_anchor = am.group(1).strip()
         if not sec_anchor:
-            sec_anchor = _aph.slugify_title(title)
+            sec_anchor = gh_slug
 
-        count = used_anchors.get(sec_anchor, 0) + 1
-        used_anchors[sec_anchor] = count
-        if count > 1:
-            sec_anchor = f"{sec_anchor}-{count}"
-        sections.append((h_idx, sec_end, title, sec_anchor))
+        base_anchor = sec_anchor
+        suffix = 2
+        while sec_anchor in seen_final_anchors:
+            sec_anchor = f"{base_anchor}-{suffix}"
+            suffix += 1
+        seen_final_anchors.add(sec_anchor)
+        sections.append((h_idx, sec_end, title, sec_anchor, gh_slug))
 
-    # Pass 2: strictly prefer exact anchor match; only fall back to title if anchor is absent.
+    # Pass 2: strictly prefer exact anchor match; fall back to gh_slug / legacy ASCII slug / title.
     target = next((s for s in sections if target_anchor and s[3] == target_anchor), None)
+    if target is None and target_anchor:
+        target = next((s for s in sections if s[4] == target_anchor or _aph.slugify_title(s[2]) == target_anchor), None)
     if target is None and target_title_key:
         target = next((s for s in sections if _apa._normalize_title_key(s[2]) == target_title_key), None)
     if target is None:
         return text, False
 
-    h_idx, sec_end, _, _ = target
+    h_idx, sec_end, _, _, _ = target
     sec_text = "\n".join(lines[h_idx:sec_end])
     if COVER_BLOCK_RE.search(sec_text):
         new_sec_text = COVER_BLOCK_RE.sub(cover_block, sec_text, count=1)
@@ -854,7 +1026,15 @@ def insert_cover_into_text(
             return text, False
         lines[h_idx:sec_end] = new_sec_text.splitlines()
     else:
-        # Place after H2 + anchor comments + ai-compass:meta + status-note block.
+        # Place after H2 + anchor comments + ai-compass:meta + ai-compass:badge + ai-compass:status-note.
+        managed_starts = (
+            _mc.BADGE_START_MARKER,
+            _mc.STATUS_START_MARKER,
+        )
+        managed_ends = {
+            _mc.BADGE_START_MARKER: _mc.BADGE_END_MARKER,
+            _mc.STATUS_START_MARKER: _mc.STATUS_END_MARKER,
+        }
         insert_at = _aph.find_header_insert_offset(lines, h_idx + 1, sec_end)
         while insert_at < sec_end:
             s = lines[insert_at].strip()
@@ -863,18 +1043,19 @@ def insert_cover_into_text(
                 while look < sec_end and not lines[look].strip():
                     look += 1
                 if look < sec_end and (
-                    _apa.META_LINE_RE.match(lines[look])
-                    or lines[look].strip() == _apa.STATUS_START_MARKER
+                    _mc.META_LINE_RE.match(lines[look])
+                    or lines[look].strip() in managed_starts
                 ):
                     insert_at = look
                     continue
                 break
-            if _apa.META_LINE_RE.match(lines[insert_at]):
+            if _mc.META_LINE_RE.match(lines[insert_at]):
                 insert_at += 1
                 continue
-            if s == _apa.STATUS_START_MARKER:
+            if s in managed_ends:
+                end_marker = managed_ends[s]
                 end_marker_idx = insert_at + 1
-                while end_marker_idx < sec_end and lines[end_marker_idx].strip() != _apa.STATUS_END_MARKER:
+                while end_marker_idx < sec_end and lines[end_marker_idx].strip() != end_marker:
                     end_marker_idx += 1
                 insert_at = min(end_marker_idx + 1, sec_end)
                 continue
@@ -922,6 +1103,17 @@ def export_missing_manifest(index_data: dict[str, Any], out_path: Path) -> dict[
     return payload
 
 
+def _validate_safe_slug(slug: str, media_dir: Path) -> Path | None:
+    """Validate slug matches ``^[a-z0-9][a-z0-9-]{0,120}$`` and stays within media_dir."""
+    if not SAFE_SLUG_RE.fullmatch(slug):
+        return None
+    resolved_media = media_dir.resolve()
+    dest_path = (resolved_media / f"{slug}.webp").resolve()
+    if not dest_path.is_relative_to(resolved_media):
+        return None
+    return dest_path
+
+
 def apply_local_manifest(
     repo_root: Path,
     index_data: dict[str, Any],
@@ -937,7 +1129,7 @@ def apply_local_manifest(
         raise ValueError(f"Invalid manifest format: {manifest_path}")
 
     max_local_bytes = int(max_local_mb * 1024 * 1024)
-    media_dir = repo_root / LOCAL_MEDIA_REL_DIR
+    media_dir = (repo_root / LOCAL_MEDIA_REL_DIR).resolve()
     projects_by_id = {p["id"]: p for p in index_data.get("projects", []) if "id" in p}
     projects_by_ref = {
         (p.get("repo_path"), p.get("anchor")): p for p in index_data.get("projects", [])
@@ -968,9 +1160,12 @@ def apply_local_manifest(
         if not src_path.is_absolute():
             src_path = (manifest_path.parent / src_path).resolve()
 
-        slug = str(entry.get("slug") or make_project_slug(proj))
+        slug = str(entry.get("slug") or make_project_slug(proj)).strip()
+        dest_path = _validate_safe_slug(slug, media_dir)
+        if dest_path is None:
+            errors.append({"id": proj["id"], "error": f"invalid_slug:{slug}"})
+            continue
         dest_rel = f"{LOCAL_MEDIA_REL_DIR}/{slug}.webp"
-        dest_path = repo_root / dest_rel
 
         if not dry_run:
             before_size = dir_size_bytes(media_dir)
@@ -992,7 +1187,7 @@ def apply_local_manifest(
         md_path = repo_root / rp
         if md_path.is_file():
             if rp not in md_cache:
-                md_cache[rp] = md_path.read_text(encoding="utf-8")
+                md_cache[rp] = md_path.read_bytes().decode("utf-8")
             img_src = _markdown_img_src(dest_rel, md_path, repo_root)
             updated_text, changed = insert_cover_into_text(md_cache[rp], proj, img_src)
             if changed:
@@ -1006,7 +1201,7 @@ def apply_local_manifest(
 
     if not dry_run:
         for rp in sorted(md_dirty):
-            (repo_root / rp).write_text(md_cache[rp], encoding="utf-8", newline="")
+            (repo_root / rp).write_bytes(md_cache[rp].encode("utf-8"))
 
     index_data.setdefault("summary", {})["with_image"] = sum(
         1 for p in index_data.get("projects", []) if p.get("has_image")
@@ -1016,6 +1211,72 @@ def apply_local_manifest(
         "skipped": skipped,
         "updated_markdown_files": len(md_dirty),
         "errors": errors,
+    }
+
+
+def gc_orphan_images(
+    repo_root: Path = DEFAULT_REPO_ROOT,
+    *,
+    index_path: Path | None = None,
+    apply: bool = False,
+) -> dict[str, Any]:
+    """Find (and optionally delete with ``apply=True``) unreferenced files in ``picture/projects/``."""
+    resolved_root = repo_root.expanduser().resolve()
+    media_dir = (resolved_root / LOCAL_MEDIA_REL_DIR).resolve()
+    resolved_index = (index_path or (resolved_root / DEFAULT_INDEX_PATH)).resolve()
+
+    local_files = (
+        sorted(p for p in media_dir.iterdir() if p.is_file())
+        if media_dir.is_dir()
+        else []
+    )
+    referenced: set[str] = set()
+
+    if resolved_index.is_file():
+        try:
+            index_data = json.loads(resolved_index.read_text(encoding="utf-8"))
+            for proj in index_data.get("projects", []):
+                if not isinstance(proj, dict):
+                    continue
+                img_url = str(proj.get("image_url") or "")
+                m = LOCAL_MEDIA_REF_RE.search(img_url)
+                if m:
+                    referenced.add(m.group(1))
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    for path in resolved_root.rglob("*.md"):
+        if not path.is_file() or path.is_symlink():
+            continue
+        rel_parts = path.relative_to(resolved_root).parts
+        if any(part in GC_SKIP_DIRS for part in rel_parts):
+            continue
+        try:
+            txt = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for m in LOCAL_MEDIA_REF_RE.finditer(txt):
+            referenced.add(m.group(1))
+
+    orphan_paths = [p for p in local_files if p.name not in referenced]
+    orphan_bytes = sum(p.stat().st_size for p in orphan_paths)
+    deleted_count = 0
+    if apply:
+        for p in orphan_paths:
+            p.unlink(missing_ok=True)
+            deleted_count += 1
+
+    return {
+        "repo_root": str(resolved_root),
+        "media_dir": LOCAL_MEDIA_REL_DIR,
+        "dry_run": not apply,
+        "apply": apply,
+        "total_local_files": len(local_files),
+        "referenced_files": len([p for p in local_files if p.name in referenced]),
+        "orphan_count": len(orphan_paths),
+        "orphan_bytes": orphan_bytes,
+        "deleted_count": deleted_count,
+        "orphans": [p.name for p in orphan_paths],
     }
 
 
@@ -1047,9 +1308,14 @@ def _looks_like_html(data: bytes) -> bool:
 
 
 def _classify_request_exception(exc: BaseException) -> tuple[str, str]:
+    """Classify request errors conservatively: only confirmed 404/410 are ``broken``.
+
+    HTTP 400/451 and transient DNS failures degrade to ``unreachable`` so
+    ``--prune-broken-existing`` does not delete valid historical images.
+    """
     if isinstance(exc, urllib.error.HTTPError):
         code = int(exc.code)
-        if code in (400, 404, 410, 451):
+        if code in (404, 410):
             return "broken", f"http_{code}"
         return "unreachable", f"http_{code}"
     if isinstance(exc, (TimeoutError, socket.timeout)):
@@ -1057,11 +1323,11 @@ def _classify_request_exception(exc: BaseException) -> tuple[str, str]:
     if isinstance(exc, ssl.SSLError):
         return "unreachable", f"ssl_error:{exc}"
     if isinstance(exc, socket.gaierror):
-        return "broken", f"dns_error:{exc}"
+        return "unreachable", f"dns_error:{exc}"
     if isinstance(exc, urllib.error.URLError):
         reason = exc.reason
         if isinstance(reason, socket.gaierror):
-            return "broken", f"dns_error:{reason}"
+            return "unreachable", f"dns_error:{reason}"
         if isinstance(reason, (TimeoutError, socket.timeout)):
             return "unreachable", "timeout"
         if isinstance(reason, ssl.SSLError):
@@ -1081,13 +1347,13 @@ def check_existing_image_url(
     Attempts HEAD first, then automatically falls back to GET (reading up to 4 KB)
     to validate ``Content-Type: image/*`` or leading image magic bytes.
     """
-    host = urllib.parse.urlparse(url).netloc.lower()
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
     headers = {"Accept": "image/*,*/*;q=0.8"}
     try:
-        status, resp_headers, _ = http_fn(url, method="HEAD", headers=headers, timeout=timeout, max_read_bytes=0)
-        norm_headers = {k.lower(): v for k, v in resp_headers.items()}
+        status, raw_headers, _ = http_fn(url, method="HEAD", headers=headers, timeout=timeout, max_read_bytes=0)
+        norm_headers = _norm_headers(raw_headers)
         ct = norm_headers.get("content-type", "").split(";", 1)[0].strip().lower()
-        cl_raw = str(norm_headers.get("content-length", "")).strip()
+        cl_raw = norm_headers.get("content-length", "").strip()
         cl = int(cl_raw) if cl_raw.isdigit() else None
         if status == 200 and ct.startswith("image/") and ct != "image/x-icon" and (cl is None or cl >= 100):
             return {
@@ -1105,7 +1371,7 @@ def check_existing_image_url(
         pass
 
     try:
-        status, resp_headers, body = http_fn(
+        status, raw_headers, body = http_fn(
             url,
             method="GET",
             headers=headers,
@@ -1127,9 +1393,9 @@ def check_existing_image_url(
             "reason": reason,
         }
 
-    norm_headers = {k.lower(): v for k, v in resp_headers.items()}
+    norm_headers = _norm_headers(raw_headers)
     ct = norm_headers.get("content-type", "").split(";", 1)[0].strip().lower()
-    cl_raw = str(norm_headers.get("content-length", "")).strip()
+    cl_raw = norm_headers.get("content-length", "").strip()
     cl = int(cl_raw) if cl_raw.isdigit() else None
 
     if status in (200, 206):
@@ -1195,7 +1461,8 @@ def check_existing_image_url(
             "reason": f"non_image_content_type:{ct or 'unknown'}",
         }
 
-    verdict = "broken" if status in (400, 404, 410, 451) else "unreachable"
+    # Only confirmed 404/410 are marked broken; 400/451/403/5xx degrade to unreachable.
+    verdict = "broken" if status in (404, 410) else "unreachable"
     return {
         "url": url,
         "host": host,
@@ -1303,20 +1570,15 @@ def scan_existing_images(
         current_h1 = ""
 
         for idx, line in enumerate(lines):
-            fm = _aph.FENCE_RE.match(line)
-            if fm and not in_comment:
-                marker = fm.group(1)
-                if not in_fence:
-                    in_fence = True
-                    fence_char = marker[0]
-                    fence_len = len(marker)
-                elif marker[0] == fence_char and len(marker) >= fence_len:
-                    in_fence = False
-                continue
-            if in_fence:
+            if not in_comment:
+                is_f, in_fence, fence_char, fence_len = _mc.fence_transition(
+                    line, in_fence, fence_char, fence_len
+                )
+                if is_f or in_fence:
+                    continue
+            elif in_fence:
                 continue
 
-            # Track cover block markers before stripping comments, keeping column offsets exact.
             line_for_scan = line
             if in_cover:
                 end_pos = line_for_scan.find(COVER_END_MARKER)
@@ -1360,8 +1622,10 @@ def scan_existing_images(
                         "repo_path": topic.repo_path,
                         "topic_id": topic.topic_id,
                         "line_no": idx + 1,
+                        "col_start": start,
+                        "col_end": end,
                         "url": url,
-                        "host": urllib.parse.urlparse(url).netloc.lower(),
+                        "host": (urllib.parse.urlparse(url).hostname or "").lower(),
                         "alt": alt,
                         "syntax": syntax,
                         "raw_match": raw_match,
@@ -1374,7 +1638,6 @@ def scan_existing_images(
                     }
                 )
 
-    # Ensure every index entry tagged image_source=="existing" with http(s) URL is checked.
     for proj in projects:
         if not isinstance(proj, dict) or proj.get("image_source") != "existing":
             continue
@@ -1389,8 +1652,10 @@ def scan_existing_images(
                 "repo_path": rp,
                 "topic_id": str(proj.get("topic_id") or ""),
                 "line_no": 0,
+                "col_start": None,
+                "col_end": None,
                 "url": url,
-                "host": urllib.parse.urlparse(url).netloc.lower(),
+                "host": (urllib.parse.urlparse(url).hostname or "").lower(),
                 "alt": "",
                 "syntax": "index_only",
                 "raw_match": "",
@@ -1411,18 +1676,18 @@ def _remove_broken_matches_from_file(
     text: str,
     broken_occs: list[dict[str, Any]],
 ) -> tuple[str, int]:
-    """Remove specific broken external image spans from Markdown text cleanly."""
+    """Remove specific broken external image spans by reverse column-offset slicing."""
     newline = "\r\n" if "\r\n" in text and text.count("\r\n") >= text.count("\n") // 2 else "\n"
     trailing_newline = text.endswith(("\n", "\r\n"))
     lines = text.splitlines()
 
-    by_line: dict[int, list[str]] = {}
+    by_line: dict[int, list[dict[str, Any]]] = {}
     for occ in broken_occs:
         line_no = int(occ.get("line_no") or 0)
         raw_match = str(occ.get("raw_match") or "")
         if line_no <= 0 or not raw_match:
             continue
-        by_line.setdefault(line_no - 1, []).append(raw_match)
+        by_line.setdefault(line_no - 1, []).append(occ)
 
     removed = 0
     new_lines: list[str] = []
@@ -1431,12 +1696,35 @@ def _remove_broken_matches_from_file(
         if not targets:
             new_lines.append(line)
             continue
+
         updated = line
         line_removed = 0
-        for raw_match in targets:
+
+        indexed_spans = [
+            (int(o["col_start"]), int(o["col_end"]), str(o["raw_match"]))
+            for o in targets
+            if isinstance(o.get("col_start"), int) and isinstance(o.get("col_end"), int)
+        ]
+        fallback_matches = [
+            str(o["raw_match"])
+            for o in targets
+            if not (isinstance(o.get("col_start"), int) and isinstance(o.get("col_end"), int))
+        ]
+
+        # Delete exact offset spans in reverse order so earlier column offsets remain valid.
+        for start, end, raw_match in sorted(indexed_spans, key=lambda item: item[0], reverse=True):
+            if 0 <= start < end <= len(updated) and updated[start:end] == raw_match:
+                updated = updated[:start] + updated[end:]
+                line_removed += 1
+            elif raw_match in updated:
+                updated = updated.replace(raw_match, "", 1)
+                line_removed += 1
+
+        for raw_match in fallback_matches:
             if raw_match in updated:
                 updated = updated.replace(raw_match, "", 1)
                 line_removed += 1
+
         removed += line_removed
         if line_removed and not updated.strip():
             continue
@@ -1474,13 +1762,13 @@ def prune_broken_existing_images(
         md_path = repo_root / rp
         if not md_path.is_file():
             continue
-        orig = md_path.read_text(encoding="utf-8")
+        orig = md_path.read_bytes().decode("utf-8")
         updated, count = _remove_broken_matches_from_file(orig, file_occs)
         if count > 0 and updated != orig:
             removed_refs += count
             updated_files.append(rp)
             if not dry_run:
-                md_path.write_text(updated, encoding="utf-8", newline="")
+                md_path.write_bytes(updated.encode("utf-8"))
 
     remaining_by_pid: dict[str, list[str]] = {}
     for occ in occurrences:
@@ -1575,7 +1863,7 @@ def audit_existing_images(
                         verdict, reason = _classify_request_exception(exc)
                         check_results[url] = {
                             "url": url,
-                            "host": urllib.parse.urlparse(url).netloc.lower(),
+                            "host": (urllib.parse.urlparse(url).hostname or "").lower(),
                             "status": verdict,
                             "method": "HEAD+GET",
                             "http_status": None,
@@ -1686,8 +1974,12 @@ def audit_existing_images(
             dry_run=dry_run,
         )
         report["pruned"] = prune_report
-        if not dry_run and (prune_report["removed_references"] > 0 or prune_report["reset_projects"] > 0 or prune_report["promoted_projects"] > 0):
-            resolved_index.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if not dry_run and (
+            prune_report["removed_references"] > 0
+            or prune_report["reset_projects"] > 0
+            or prune_report["promoted_projects"] > 0
+        ):
+            _aph._atomic_write_text(resolved_index, json.dumps(index_data, ensure_ascii=False, indent=2) + "\n")
             report["report_refreshed"] = _refresh_dead_links_report(resolved_root, index_data)
 
     return report
@@ -1698,7 +1990,7 @@ def _refresh_dead_links_report(repo_root: Path, index_data: dict[str, Any]) -> b
     report_path = (repo_root / _aph.DEFAULT_REPORT_PATH).resolve()
     if not report_path.is_file():
         return False
-    report_path.write_text(_aph.render_dead_links_report(index_data), encoding="utf-8")
+    _aph._atomic_write_text(report_path, _aph.render_dead_links_report(index_data))
     return True
 
 
@@ -1748,7 +2040,7 @@ def enrich_images(
         report["enriched"] += manifest_report["applied"]
         report["updated_markdown_files"] += manifest_report["updated_markdown_files"]
         if not dry_run:
-            resolved_index.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            _aph._atomic_write_text(resolved_index, json.dumps(index_data, ensure_ascii=False, indent=2) + "\n")
             report["report_refreshed"] = _refresh_dead_links_report(resolved_root, index_data)
         if export_manifest is not None:
             exp = export_missing_manifest(index_data, export_manifest.resolve())
@@ -1773,7 +2065,6 @@ def enrich_images(
     if not dry_run and targets:
         max_workers = max(1, min(workers, 12))
         if max_workers == 1 or len(targets) <= 1 or not online_only:
-            # Serialize when writing local WebPs so --max-local-mb accounting is exact.
             for proj in targets:
                 try:
                     results[proj["id"]] = resolve_image_for_project(
@@ -1834,7 +2125,7 @@ def enrich_images(
         md_path = resolved_root / rp
         if md_path.is_file():
             if rp not in md_cache:
-                md_cache[rp] = md_path.read_text(encoding="utf-8")
+                md_cache[rp] = md_path.read_bytes().decode("utf-8")
             md_src = _markdown_img_src(img_url, md_path, resolved_root)
             updated_text, changed = insert_cover_into_text(md_cache[rp], proj, md_src)
             if changed:
@@ -1850,8 +2141,8 @@ def enrich_images(
 
     if not dry_run:
         for rp in sorted(md_dirty):
-            (resolved_root / rp).write_text(md_cache[rp], encoding="utf-8", newline="")
-        resolved_index.write_text(json.dumps(index_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            (resolved_root / rp).write_bytes(md_cache[rp].encode("utf-8"))
+        _aph._atomic_write_text(resolved_index, json.dumps(index_data, ensure_ascii=False, indent=2) + "\n")
         report["report_refreshed"] = _refresh_dead_links_report(resolved_root, index_data)
 
     if export_manifest is not None:
@@ -1868,6 +2159,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--repo-root", type=Path, default=DEFAULT_REPO_ROOT)
     parser.add_argument("--index", type=Path, default=None, help="Override path to projects_index.json.")
     parser.add_argument("--dry-run", action="store_true", help="Inspect targets without network calls or writes.")
+    parser.add_argument("--apply", action="store_true", help="Apply destructive operations such as --gc-orphans.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verification mode for --gc-orphans: exit with code 1 if any orphan media file exists.",
+    )
+    parser.add_argument(
+        "--gc-orphans",
+        action="store_true",
+        help="Inspect or remove unreferenced files in picture/projects/ (dry-run by default; pass --apply to delete).",
+    )
     parser.add_argument(
         "--online-only",
         action="store_true",
@@ -1904,9 +2206,27 @@ def main(argv: list[str] | None = None) -> int:
         {tok.strip() for tok in args.topic.split(",") if tok.strip()} if args.topic else None
     )
     try:
+        if args.gc_orphans:
+            do_apply = bool(args.apply and not args.dry_run and not args.check)
+            report = gc_orphan_images(
+                repo_root=args.repo_root,
+                index_path=args.index,
+                apply=do_apply,
+            )
+            if args.check:
+                report["check"] = True
+                report["passed"] = report["orphan_count"] == 0
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+            if args.check and report["orphan_count"] > 0:
+                return 1
+            return 0
         if args.check_existing_images or args.prune_broken_existing:
             effective_dry_run = bool(args.dry_run or not args.prune_broken_existing)
-            effective_timeout = min(args.timeout, EXISTING_IMAGE_DEFAULT_TIMEOUT) if args.timeout == 10.0 else args.timeout
+            effective_timeout = (
+                min(args.timeout, EXISTING_IMAGE_DEFAULT_TIMEOUT)
+                if args.timeout == 10.0
+                else args.timeout
+            )
             report = audit_existing_images(
                 repo_root=args.repo_root,
                 index_path=args.index,

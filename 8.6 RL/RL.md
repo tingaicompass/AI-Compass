@@ -8,7 +8,7 @@
 - [深度强化学习：原理与实践](https://github.com/chenzomi12/Deep-Reinforcement-Learning)
 
 <!-- ai-compass:topic-stats start -->
-> 📊 **专题健康度**：收录 **34** 项 · 🟢 活跃 **27** 项（79%） · 🔓 开源 **33** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-30** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
+> 📊 **专题健康度**：收录 **34** 项 · 🟢 活跃 **25** 项（74%） · 🔓 开源 **31** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-31** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
 <!-- ai-compass:topic-stats end -->
 
 <!-- ai-compass:top-picks start -->
@@ -34,9 +34,9 @@
 3. [0.RAY](#ray)
 4. [DI-ENGINE](#di-engine)
 5. [ElegantRL “小雅”](#elegantrl)
-6. [MARL库推荐](#marl)
+6. [MARL库推荐](#marl) [已失效]
 7. [SLM Lab](#slm-lab)
-8. [Spinning Up in Deep RL](#spinning-up-in-deep-rl) [已归档]
+8. [Spinning Up in Deep RL](#spinning-up-in-deep-rl) [停更]
 9. [Stable Baselines3](#stable-baselines3)
 10. [天授tianshou](#tianshou)
 11. [强化学习库](#item-bf3d0365)
@@ -44,12 +44,12 @@
 13. [0.强化学习gym案例合集--简单调用即可](#0强化学习gym案例合集--简单调用即可)
 14. [智能体算法](#item-b35010e9) [已归档]
 15. [单智能体算法](#item-37a5d059) [停更]
-16. [多智能体算法](#item-39125b05)
+16. [多智能体算法](#item-39125b05) [停更]
 17. [5. RL项目案例](#5-rl项目案例)
 18. [AI玩王者荣耀](#ai-037c4095)
-19. [基于DDPG算法的股票量化交易](#ddpg) [已归档]
+19. [基于DDPG算法的股票量化交易](#ddpg) [停更]
 20. [强化学习下五子棋](#item-40f25058) [已归档]
-21. [强化学习打扑克](#item-53555af5) [已归档]
+21. [强化学习打扑克](#item-53555af5) [停更]
 22. [量化交易](#item-1d031314)
 23. [MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎](#curated-2026-mujoco)
 24. [CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库](#curated-2026-cleanrl)
@@ -260,10 +260,13 @@ ElegantRL的核心技术原理建立在现代深度强化学习范式之上，�
 
 <a id="marl"></a>
 ## MARL库推荐
-<!-- ai-compass:meta status=active pushed=2026-11-14 stars=972 checked=2026-12-30 -->
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 972 · 🕒 2026-11-14 · 🔗 [GitHub](https://github.com/PKU-MARL/HARL)
+> ⚠️ **已失效** · 🔓 开源 · 🔗 [GitHub](https://github.com/PKU-MARL/Model-Based-MARL)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-31），已登记至维护清理清单。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -343,12 +346,12 @@ SLM Lab的核心技术原理在于其**模块化设计**和对**PyTorch深度学
 
 <a id="spinning-up-in-deep-rl"></a>
 ## Spinning Up in Deep RL
-<!-- ai-compass:meta status=archived pushed=2024-08-05 stars=12072 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 12.1k · 🕒 2024-08-05 · 🔗 [GitHub](https://github.com/openai/spinningup/blob/master/readme.md)
+> ⏳ **停更** · 🔓 开源 · 🔗 [GitHub](https://github.com/openai/spinningup/blob/master/readme.md)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -692,16 +695,13 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 
 <a id="item-39125b05"></a>
 ## 多智能体算法
-<!-- ai-compass:meta status=active pushed=2026-12-17 stars=5696 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 5.7k · 🕒 2026-12-17 · 🔗 [官网/文档](https://aistudio.baidu.com/aistudio/projectdetail/637951?channelType=0&channel=0)
+> ⏳ **停更** · 🔗 [官网/文档](https://aistudio.baidu.com/aistudio/projectdetail/637951?channelType=0&channel=0)
 <!-- ai-compass:badge end -->
-
-<!-- ai-compass:cover start -->
-<p align="center">
-  <img src="https://raw.githubusercontent.com/google-deepmind/open_spiel/master/docs/_static/OpenSpielC.png" alt="多智能体算法 预览" width="760" loading="lazy" />
-</p>
-<!-- ai-compass:cover end -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+<!-- ai-compass:status-note end -->
 
 ### 简介
 本内容综合介绍了多智能体强化学习（MARL）领域的两种主要算法：多智能体深度确定性策略梯度（MADDPG）和QMIX算法。MADDPG作为DDPG在多智能体环境中的扩展，旨在解决混合合作-竞争环境下的强化学习挑战。QMIX则是一种基于值函数的多智能体强化学习算法，采用中心化学习、分布式执行的模式。此外，内容也提及了百度飞桨AI Studio这一人工智能学习与实训平台，为深度学习项目提供开发环境和算力支持。
@@ -825,12 +825,12 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 
 <a id="ddpg"></a>
 ## 基于DDPG算法的股票量化交易
-<!-- ai-compass:meta status=archived pushed=2024-07-25 stars=3684 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 3.7k · 🕒 2024-07-25 · 🔗 [GitHub](https://github.com/PaddlePaddle/awesome-DeepLearning/blob/master/examples/DDPG%20for%20Stock%20Trading/README.md)
+> ⏳ **停更** · 🔓 开源 · 🔗 [GitHub](https://github.com/PaddlePaddle/awesome-DeepLearning/blob/master/examples/DDPG%20for%20Stock%20Trading/README.md)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-07），仅供历史参考。
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -901,12 +901,12 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 
 <a id="item-53555af5"></a>
 ## 强化学习打扑克
-<!-- ai-compass:meta status=archived pushed=2024-06-26 stars=3605 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 3.6k · 🕒 2024-06-26 · 🔗 [官网/文档](https://douzero.org/)
+> ⏳ **停更** · 🔗 [官网/文档](https://douzero.org/)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -1612,7 +1612,6 @@ BenchMARL 将 MARL 实验抽象为 Experiment、Algorithm、Task 与 Model 四�
 * 技术论文：https://arxiv.org/abs/2312.01472
 
 ------------------------------------------------------------
-
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
 

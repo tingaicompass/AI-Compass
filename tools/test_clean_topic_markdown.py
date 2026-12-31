@@ -483,3 +483,57 @@ def test_url_fixes_json_replace_and_insert_and_report(tmp_path: Path) -> None:
     ctm.run_cleaner(tmp_path, files=[rel], apply=True, url_fixes_json=fixes_path)
     out2 = md_path.read_text(encoding="utf-8")
     assert out2.count("https://github.com/acme/beta-tool") == 1
+
+
+def test_xin_safe_words_url_token_boundary_crlf_alias_mask_and_check_exit(tmp_path: Path) -> None:
+    rel = "1.3 LLM合集-语言/edge.md"
+    # Preserve CRLF, protect normal Chinese words starting with 新, avoid prefix URL corruption
+    raw_crlf = (
+        "# 语言模型\r\n\r\n"
+        "## 新体验 – 智能工作台\r\n\r\n"
+        "* 官网：https://example.com/a\r\n"
+        "* 文档：https://example.com/a/docs\r\n"
+        "* 其他：https://example.com/abc\r\n\r\n"
+        "## 新开源模型评测\r\n\r\n"
+        "| 名称 | 锚点 |\r\n"
+        "| --- | --- |\r\n"
+        '| A | <a id="table-anchor"></a> |\r\n\r\n'
+        "## 新升级工具链\r\n\r\n"
+        "内容。\r\n\r\n"
+        "## 新特性说明\r\n\r\n"
+        "内容。\r\n"
+    )
+    md_path = tmp_path / rel
+    md_path.parent.mkdir(parents=True, exist_ok=True)
+    md_path.write_bytes(raw_crlf.encode("utf-8"))
+
+    # Ordinary Markdown table must NOT be masked as an alias jump table
+    mask = ctm._is_alias_span_mask(raw_crlf.splitlines())
+    table_idx = next(i for i, ln in enumerate(raw_crlf.splitlines()) if "table-anchor" in ln)
+    assert mask[table_idx] is False
+
+    # Normal Chinese words starting with 新 must remain untouched and --check returns 0
+    assert ctm.main(["--repo-root", str(tmp_path), "--files", rel, "--check"]) == 0
+
+    # URL token boundary replacement must NOT corrupt https://example.com/a/docs or https://example.com/abc
+    fixes = tmp_path / "fixes.json"
+    fixes.write_text(
+        json.dumps(
+            {"fixes": [{"repo_path": rel, "old_url": "https://example.com/a", "new_url": "https://example.com/new"}]}
+        ),
+        encoding="utf-8",
+    )
+    # --check must exit 1 when pending changes exist
+    assert ctm.main(["--repo-root", str(tmp_path), "--files", rel, "--url-fixes-json", str(fixes), "--check"]) == 1
+
+    ctm.run_cleaner(tmp_path, files=[rel], apply=True, url_fixes_json=fixes)
+    after_bytes = md_path.read_bytes()
+    assert b"\r\n" in after_bytes  # CRLF preserved!
+    after_text = after_bytes.decode("utf-8")
+    assert "官网：https://example.com/new\r\n" in after_text
+    assert "文档：https://example.com/a/docs\r\n" in after_text
+    assert "其他：https://example.com/abc\r\n" in after_text
+    assert "## 新体验 – 智能工作台" in after_text
+    assert "## 新开源模型评测" in after_text
+    assert "## 新升级工具链" in after_text
+    assert "## 新特性说明" in after_text

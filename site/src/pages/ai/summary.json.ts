@@ -15,8 +15,13 @@ export const GET: APIRoute = () => {
   const brandProfile = siteMeta.brand_profile || {};
   const bios = brandProfile.bios || {};
   const metrics = brandProfile.metrics || {};
-  const entriesLabel = String(metrics.curated_entries_label || '5,100+');
-  const coreTopics = Number(metrics.core_topics || siteMeta.route_counts?.topics || 68);
+  const repoSectionsLabel = String(metrics.repo_sections_label || metrics.curated_entries_label || '5,500+');
+  const indexedProjectsTotal = projectsExplorerMeta.summary.total;
+  const nonEmptyTopics = projectsExplorerMeta.topics.filter((t) => t.total > 0).length;
+  const scopeFiles = projectsExplorerMeta.scope_files || projectsExplorerMeta.topics.length;
+  const coreTopics = nonEmptyTopics || Number(metrics.core_topics || 55);
+  const videosZhCount = videoPages.zh_videos.length;
+  const videosEnCount = videoPages.en_videos.length;
   const latestIssue = Number(siteMeta.latest_issue || metrics.latest_weekly_issue || 72);
   const staticPages = getAllSitemapEntries().length;
   const updatedAt = String(brandProfile.updated_at || siteMeta.meta_lastmod || '2026-12-29').slice(0, 10);
@@ -36,13 +41,13 @@ export const GET: APIRoute = () => {
     url: canonicalUrl('/'),
     host_root: `${SITE_ORIGIN}/`,
     description:
-      `AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库：收录 ${entriesLabel} 一手精选开源 AI 条目、` +
-      `${coreTopics} 个核心专题、更新至第 ${latestIssue} 期每周前沿速览、${interviewPages.zh_articles.length} 篇 LLM/Agent 面试指南（含 ${interviewPages.en_articles.length} 篇英文版）、` +
-      `${deepDivePages.zh_articles.length} 篇中英双语源码/选型深度拆解与 ${videoPages.zh_videos.length} 组技术视频专栏，共 ${staticPages} 个零框架静态 HTML 页面。`,
+      `AI Compass（开源项目 AI-Compass · 汀丶人工智能）双语静态知识库：核心已核验开源/工具项目 ${indexedProjectsTotal} 条（覆盖 ${coreTopics} 个非空核心专题 / ${scopeFiles} 份专题文件），` +
+      `全仓技术文档、博客与周报共 ${repoSectionsLabel} 章节；更新至第 ${latestIssue} 期每周前沿速览、${interviewPages.zh_articles.length} 篇 LLM/Agent 面试指南（含 ${interviewPages.en_articles.length} 篇英文版）、` +
+      `${deepDivePages.zh_articles.length} 篇中英双语源码/选型深度拆解，以及中文 ${videosZhCount} 组 / 英文 ${videosEnCount} 组技术视频专栏，共 ${staticPages} 个零框架静态 HTML 页面。`,
     description_en:
-      `AI Compass (open-source AI-Compass by tingaicompass) bilingual static knowledge hub featuring ${entriesLabel} curated primary-source AI entries, ` +
-      `${coreTopics} core topics, ${latestIssue} weekly frontier issues, ${interviewPages.zh_articles.length} LLM/Agent interview pages (${interviewPages.en_articles.length} in English), ` +
-      `${deepDivePages.zh_articles.length} bilingual technical deep-dives, and ${videoPages.en_videos.length} technical video breakdowns across ${staticPages} static pages.`,
+      `AI Compass (open-source AI-Compass by tingaicompass) bilingual static knowledge hub featuring ${indexedProjectsTotal} verified core AI projects across ${coreTopics} active topics (${scopeFiles} topic files) and ${repoSectionsLabel} total documentation, blog & weekly digest sections, ` +
+      `${latestIssue} weekly frontier issues, ${interviewPages.zh_articles.length} LLM/Agent interview pages (${interviewPages.en_articles.length} in English), ` +
+      `${deepDivePages.zh_articles.length} bilingual technical deep-dives, and ${videosZhCount} Chinese / ${videosEnCount} English technical video breakdowns across ${staticPages} static pages.`,
     languages: ['zh-CN', 'en'],
     updated_at: updatedAt,
     maintainer: {
@@ -52,24 +57,28 @@ export const GET: APIRoute = () => {
       github: 'https://github.com/tingaicompass',
       bio_zh:
         bios.long ||
-        '一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。',
+        `一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 ${indexedProjectsTotal} 条，全仓技术文档/博客/周报 ${repoSectionsLabel} 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。`,
       bio_en:
         bios.en ||
-        'Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.',
+        `Creator of AI-Compass (${indexedProjectsTotal} verified AI tools & open-source projects, ${repoSectionsLabel} documentation & weekly digest sections). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks.`,
       profiles_registry: 'https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/profiles.yaml',
       brand_profile: 'https://github.com/tingaicompass/AI-Compass/blob/main/content-meta/brand_profile.yaml',
     },
     metrics: {
-      curated_entries: entriesLabel,
+      curated_entries: repoSectionsLabel,
+      repo_markdown_sections_label: repoSectionsLabel,
       core_topics: coreTopics,
+      non_empty_topics: nonEmptyTopics,
+      scope_files: scopeFiles,
       latest_weekly_issue: latestIssue,
       interview_guides_zh: interviewPages.zh_articles.length,
       interview_guides_en: interviewPages.en_articles.length,
       deep_dives: deepDivePages.zh_articles.length,
       interactive_demos: demosPages.stats.total_demos,
-      videos: videoPages.zh_videos.length,
+      videos_zh: videosZhCount,
+      videos_en: videosEnCount,
       bilingual_static_pages: staticPages,
-      indexed_projects_total: projectsExplorerMeta.summary.total,
+      indexed_projects_total: indexedProjectsTotal,
       indexed_projects_active: projectsExplorerMeta.summary.active,
       indexed_projects_open_source: projectsExplorerMeta.summary.open_source,
       indexed_projects_with_image: projectsExplorerMeta.summary.with_image,

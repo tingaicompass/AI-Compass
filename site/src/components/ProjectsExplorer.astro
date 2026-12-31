@@ -15,6 +15,14 @@ const otherRelPath = isZh ? '/en/explore/' : '/zh/explore/';
 const meta = projectsExplorerMeta;
 const summary = meta.summary;
 const hasData = summary.total > 0;
+const nonEmptyTopics = meta.topics.filter((t) => t.total > 0).length;
+const scopeFiles = meta.scope_files || meta.topics.length;
+const topicScopeLabelZh = nonEmptyTopics > 0 && scopeFiles > 0 && nonEmptyTopics !== scopeFiles
+  ? `${nonEmptyTopics} 个非空专题 / ${scopeFiles} 份文件`
+  : `${scopeFiles} 个核心专题`;
+const topicScopeLabelEn = nonEmptyTopics > 0 && scopeFiles > 0 && nonEmptyTopics !== scopeFiles
+  ? `${nonEmptyTopics} active topics / ${scopeFiles} files`
+  : `${scopeFiles} core topics`;
 const dataUrl = sitePath('/data/projects_explorer.json');
 const siteBase = sitePath('/');
 const updatedDate = /^\d{4}-\d{2}-\d{2}/.test(meta.generated_at || '')
@@ -43,8 +51,8 @@ const pageTitle = isZh
   ? '交互式项目浏览器 — 按活跃度、专题与 Stars 筛选 AI 开源生态'
   : 'Interactive Projects Explorer — Filter Curated AI Projects by Activity & Stars';
 const pageDescription = isZh
-  ? `AI Compass 交互式项目浏览器：覆盖 ${meta.scope_files || 58} 个核心专题、共 ${summary.total} 条收录项目（近一年活跃 ${summary.active} 条、开源 ${summary.open_source} 条、含预览图 ${summary.with_image} 条），默认优先展示活跃维护项目，支持实时搜索、专题联动筛选与 GitHub 一手锚点回链。`
-  : `AI Compass Interactive Projects Explorer: browse ${summary.total} curated AI projects across ${meta.scope_files || 58} core topics (${summary.active} active within 1 year, ${summary.open_source} open source, ${summary.with_image} with previews). Defaults to active projects with instant search, topic filters, and direct GitHub source anchors.`;
+  ? `AI Compass 交互式项目浏览器：覆盖 ${topicScopeLabelZh}、共 ${summary.total} 条收录项目（近一年活跃 ${summary.active} 条、开源 ${summary.open_source} 条、含预览图 ${summary.with_image} 条），默认优先展示活跃维护项目，支持实时搜索、专题联动筛选、跨专题去重与 GitHub 一手锚点回链。`
+  : `AI Compass Interactive Projects Explorer: browse ${summary.total} curated AI projects across ${topicScopeLabelEn} (${summary.active} active within 1 year, ${summary.open_source} open source, ${summary.with_image} with previews). Defaults to active projects with instant search, topic filters, cross-topic deduplication, and direct GitHub source anchors.`;
 
 const breadcrumbs = isZh
   ? [
@@ -100,9 +108,16 @@ const clientConfig = {
         allModules: '全部模块',
         allTopics: '全部细分专题',
         active: '活跃',
+        recentNoUrl: '近期收录 · 待补外链',
+        linkPending: '待补外链',
+        aliveNoDate: '存活无日期',
+        probeUnavailable: '暂不可达 · 待复核',
         stale: '停更 >1年',
         archived: '已归档',
+        inactiveOver2y: '超 2 年未更新',
         dead: '已失效',
+        dupTpl: '跨 {n} 专题',
+        dupTitleTpl: '同时收录于：{topics}',
         openSource: '开源',
         closedSource: '闭源 / 在线',
         primaryLink: '官网 / 仓库 ↗',
@@ -125,9 +140,16 @@ const clientConfig = {
         allModules: 'All Modules',
         allTopics: 'All Topics',
         active: 'Active',
+        recentNoUrl: 'Recent · Link Pending',
+        linkPending: 'Link Pending',
+        aliveNoDate: 'Alive · No Date',
+        probeUnavailable: 'Probe Unavail.',
         stale: 'Stale (>1y)',
         archived: 'Archived',
+        inactiveOver2y: 'Inactive (>2y)',
         dead: 'Dead',
+        dupTpl: 'In {n} topics',
+        dupTitleTpl: 'Also listed in: {topics}',
         openSource: 'Open Source',
         closedSource: 'Closed / SaaS',
         primaryLink: 'Website / Repo ↗',
@@ -177,7 +199,7 @@ const clientConfig = {
               : 'Awaiting Index Sync'}
         </span>
         <span class="pill mono-badge">
-          {isZh ? `${meta.scope_files || 58} 个核心专题` : `${meta.scope_files || 58} Core Topics`}
+          {isZh ? topicScopeLabelZh : topicScopeLabelEn}
         </span>
       </div>
       <h1>{isZh ? 'AI Compass 交互式项目浏览器' : 'AI Compass Interactive Projects Explorer'}</h1>
@@ -191,7 +213,7 @@ const clientConfig = {
         <li class="xp-stat-card">
           <span class="xp-stat-label">{isZh ? '总收录项目' : 'Total Projects'}</span>
           <strong class="xp-stat-val">{summary.total.toLocaleString()}</strong>
-          <span class="xp-stat-sub">{isZh ? `覆盖 ${meta.scope_files || 58} 专题` : `${meta.scope_files || 58} topics`}</span>
+          <span class="xp-stat-sub">{isZh ? `覆盖 ${nonEmptyTopics || scopeFiles} 专题` : `${nonEmptyTopics || scopeFiles} topics`}</span>
         </li>
         <li class="xp-stat-card xp-stat-active">
           <span class="xp-stat-label">{isZh ? '近一年活跃' : 'Active (≤1 yr)'}</span>
@@ -275,10 +297,10 @@ const clientConfig = {
             {isZh ? `全部 (${summary.total})` : `All (${summary.total})`}
           </button>
           <button type="button" class="xp-status-chip" data-status="stale" aria-pressed="false">
-            {isZh ? `停更 >1年 (${summary.stale})` : `Stale >1y (${summary.stale})`}
+            {isZh ? `待复核/停更 (${summary.stale})` : `Pending/Stale (${summary.stale})`}
           </button>
           <button type="button" class="xp-status-chip" data-status="archived" aria-pressed="false">
-            {isZh ? `已归档 (${summary.archived})` : `Archived (${summary.archived})`}
+            {isZh ? `归档/超2年 (${summary.archived})` : `Archived/>2y (${summary.archived})`}
           </button>
           {summary.dead > 0 && (
             <button type="button" class="xp-status-chip" data-status="dead" aria-pressed="false">
@@ -287,10 +309,16 @@ const clientConfig = {
           )}
         </div>
 
-        <label class="xp-toggle">
-          <input type="checkbox" id="xp-os-only" />
-          <span>{isZh ? '仅看开源' : 'Open source only'}</span>
-        </label>
+        <div class="xp-toggles-row">
+          <label class="xp-toggle">
+            <input type="checkbox" id="xp-os-only" />
+            <span>{isZh ? '仅看开源' : 'Open source only'}</span>
+          </label>
+          <label class="xp-toggle">
+            <input type="checkbox" id="xp-dedupe" />
+            <span>{isZh ? '跨专题去重' : 'Dedupe repos'}</span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -367,13 +395,21 @@ const clientConfig = {
       const isZh = cfg.locale === 'zh';
       const L = cfg.labels || {};
       const PAGE_SIZE = cfg.pageSize || 24;
-      const BASE = cfg.siteBase || '/';
+      const normalizeBase = (raw) => {
+        let v = String(raw || '/').trim();
+        if (!v || v === '/') return '/';
+        if (!v.startsWith('/')) v = `/${v}`;
+        if (!v.endsWith('/')) v = `${v}/`;
+        return v.replace(/\/{2,}/g, '/');
+      };
+      const BASE = normalizeBase(cfg.siteBase);
 
       const searchInput = document.getElementById('xp-search');
       const topicSelect = document.getElementById('xp-topic-select');
       const sortSelect = document.getElementById('xp-sort-select');
       const resetBtn = document.getElementById('xp-reset-btn');
       const osCheckbox = document.getElementById('xp-os-only');
+      const dedupeCheckbox = document.getElementById('xp-dedupe');
       const moduleWrap = document.getElementById('xp-module-chips');
       const statusWrap = document.getElementById('xp-status-chips');
       const countEl = document.getElementById('xp-count');
@@ -383,23 +419,64 @@ const clientConfig = {
       const emptyDesc = document.getElementById('xp-empty-desc');
       const paginationEl = document.getElementById('xp-pagination');
 
-      const params = new URLSearchParams(window.location.search);
       const validStatuses = new Set(['active', 'all', 'stale', 'archived', 'dead']);
       const validSorts = new Set(['stars', 'pushed', 'default']);
 
-      const state = {
-        q: params.get('q') || '',
-        module: params.get('module') || 'all',
-        topic: params.get('topic') || 'all',
-        status: validStatuses.has(params.get('status') || '') ? params.get('status') : 'active',
-        os: params.get('os') === '1',
-        sort: validSorts.has(params.get('sort') || '') ? params.get('sort') : 'stars',
-        page: Math.max(1, parseInt(params.get('page') || '1', 10) || 1),
-      };
-
       let allProjects = [];
       let allTopics = Array.isArray(cfg.topics) ? cfg.topics : [];
+      let topicsMap = new Map();
+      let validModules = new Set();
+      let validTopicIds = new Set();
       let loaded = false;
+
+      const rebuildTopicIndex = (topicsList) => {
+        topicsMap = new Map();
+        validModules = new Set();
+        validTopicIds = new Set();
+        for (const t of topicsList) {
+          if (!t || !t.topic_id) continue;
+          topicsMap.set(t.topic_id, t);
+          validTopicIds.add(t.topic_id);
+          if (t.module_id) validModules.add(t.module_id);
+        }
+      };
+      rebuildTopicIndex(allTopics);
+
+      const state = {
+        q: '',
+        module: 'all',
+        topic: 'all',
+        status: 'active',
+        os: false,
+        dedupe: false,
+        sort: 'stars',
+        page: 1,
+      };
+
+      const readStateFromUrl = () => {
+        const params = new URLSearchParams(window.location.search);
+        const rawMod = params.get('module') || 'all';
+        const rawTopic = params.get('topic') || 'all';
+        const rawStatus = params.get('status') || 'active';
+        const rawSort = params.get('sort') || 'stars';
+        const rawPage = parseInt(params.get('page') || '1', 10);
+
+        state.q = (params.get('q') || '').slice(0, 120);
+        state.module = rawMod === 'all' || validModules.size === 0 || validModules.has(rawMod) ? rawMod : 'all';
+        state.topic = rawTopic === 'all' || validTopicIds.size === 0 || validTopicIds.has(rawTopic) ? rawTopic : 'all';
+        if (state.module !== 'all' && state.topic !== 'all') {
+          const tObj = topicsMap.get(state.topic);
+          if (tObj && tObj.module_id !== state.module) {
+            state.topic = 'all';
+          }
+        }
+        state.status = validStatuses.has(rawStatus) ? rawStatus : 'active';
+        state.os = params.get('os') === '1';
+        state.dedupe = params.get('dedupe') === '1';
+        state.sort = validSorts.has(rawSort) ? rawSort : 'stars';
+        state.page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+      };
+      readStateFromUrl();
 
       const formatStars = (n) => {
         if (typeof n !== 'number' || Number.isNaN(n)) return '';
@@ -415,20 +492,30 @@ const clientConfig = {
           .map((seg) => encodeURIComponent(seg))
           .join('/');
 
+      const hasTraversal = (segment) => {
+        try {
+          const decoded = decodeURIComponent(segment);
+          return decoded.split('/').includes('..') || decoded.includes('\\');
+        } catch {
+          return true;
+        }
+      };
+
       const resolveImageUrl = (raw) => {
         if (!raw) return null;
         const val = String(raw).trim();
         if (!val || val.startsWith('//')) return null;
-        if (/^https?:\/\//i.test(val)) return val;
+        if (/^https:\/\//i.test(val)) return val;
+        if (/^http:\/\//i.test(val)) return null;
         const idx = val.indexOf('/projects-media/');
         if (idx >= 0) {
           const mediaRel = val.slice(idx + 1);
-          return mediaRel.split('/').includes('..') ? null : `${BASE}${mediaRel}`;
+          return hasTraversal(mediaRel) ? null : `${BASE}${mediaRel}`;
         }
         if (val.startsWith('projects-media/')) {
-          return val.split('/').includes('..') ? null : `${BASE}${val}`;
+          return hasTraversal(val) ? null : `${BASE}${val}`;
         }
-        if (val.startsWith(BASE)) return val;
+        if (BASE !== '/' && val.startsWith(BASE) && !hasTraversal(val)) return val;
         return null;
       };
 
@@ -438,17 +525,42 @@ const clientConfig = {
         return /^https?:\/\//i.test(val) ? val : null;
       };
 
-      const statusLabel = (lc) => {
-        if (lc === 'active') return L.active || 'Active';
-        if (lc === 'stale') return L.stale || 'Stale';
-        if (lc === 'archived') return L.archived || 'Archived';
-        if (lc === 'dead') return L.dead || 'Dead';
-        return lc;
+      const classifyStatus = (proj) => {
+        const lc = proj.lifecycle || 'active';
+        const reason = proj.status_reason || '';
+        if (lc === 'active') {
+          if (reason === 'recent_record_no_external_url') {
+            return { label: L.recentNoUrl || 'Recent · Link Pending', cls: 'xp-badge-pending' };
+          }
+          return { label: L.active || 'Active', cls: 'xp-badge-active' };
+        }
+        if (lc === 'stale') {
+          if (reason === 'no_url_found' || reason === 'recent_record_no_external_url') {
+            return { label: L.linkPending || 'Link Pending', cls: 'xp-badge-pending' };
+          }
+          if (reason === 'site_alive_no_update_record') {
+            return { label: L.aliveNoDate || 'Alive · No Date', cls: 'xp-badge-nodate' };
+          }
+          if (reason === 'site_probe_unavailable_conservative_stale') {
+            return { label: L.probeUnavailable || 'Probe Unavail.', cls: 'xp-badge-nodate' };
+          }
+          return { label: L.stale || 'Stale (>1y)', cls: 'xp-badge-stale' };
+        }
+        if (lc === 'archived') {
+          if (proj.archived === true || reason === 'github_archived') {
+            return { label: L.archived || 'Archived', cls: 'xp-badge-archived' };
+          }
+          return { label: L.inactiveOver2y || 'Inactive (>2y)', cls: 'xp-badge-inactive2y' };
+        }
+        if (lc === 'dead') {
+          return { label: L.dead || 'Dead', cls: 'xp-badge-dead' };
+        }
+        return { label: lc, cls: '' };
       };
 
       const makePlaceholder = (proj) => {
         const box = document.createElement('div');
-        box.className = `xp-placeholder xp-mod-${String(proj.module_id || 'x').replace(/[^a-z0-9]/gi, '')}`;
+        box.className = `xp-placeholder xp-mod-${String(proj._module_id || 'x').replace(/[^a-z0-9]/gi, '')}`;
         const code = document.createElement('span');
         code.className = 'xp-placeholder-topic';
         code.textContent = proj.topic_id || 'AI';
@@ -495,9 +607,13 @@ const clientConfig = {
         const badges = document.createElement('div');
         badges.className = 'xp-badges';
 
+        const statusInfo = classifyStatus(proj);
         const statusBadge = document.createElement('span');
-        statusBadge.className = `xp-badge xp-badge-${proj.lifecycle || 'active'}`;
-        statusBadge.textContent = statusLabel(proj.lifecycle);
+        statusBadge.className = `xp-badge ${statusInfo.cls}`.trim();
+        if (proj.status_reason) {
+          statusBadge.title = proj.status_reason;
+        }
+        statusBadge.textContent = statusInfo.label;
         badges.appendChild(statusBadge);
 
         if (typeof proj.stars === 'number') {
@@ -522,12 +638,20 @@ const clientConfig = {
           badges.appendChild(osTag);
         }
 
+        if (proj._dup_count > 1) {
+          const dupBadge = document.createElement('span');
+          dupBadge.className = 'xp-badge xp-badge-dup';
+          dupBadge.textContent = (L.dupTpl || 'In {n} topics').replace('{n}', String(proj._dup_count));
+          dupBadge.title = (L.dupTitleTpl || '{topics}').replace('{topics}', proj._dup_topics.join(', '));
+          badges.appendChild(dupBadge);
+        }
+
         body.appendChild(badges);
 
         // Topic line
         const topicLine = document.createElement('div');
         topicLine.className = 'xp-card-topic';
-        const topicTitle = isZh ? proj.topic_title_zh : (proj.topic_title_en || proj.topic_title_zh);
+        const topicTitle = isZh ? proj._topic_title_zh : (proj._topic_title_en || proj._topic_title_zh);
         topicLine.textContent = proj.topic_id ? `${proj.topic_id} · ${topicTitle}` : topicTitle;
         body.appendChild(topicLine);
 
@@ -579,11 +703,11 @@ const clientConfig = {
           actions.appendChild(ext);
         }
 
-        if (proj.repo_path) {
+        if (proj._repo_path) {
           const anc = document.createElement('a');
           anc.className = 'xp-action';
           const hash = proj.anchor ? `#${encodeURIComponent(proj.anchor)}` : '';
-          anc.href = `${cfg.repoRootUrl}/blob/main/${encodeRepoPath(proj.repo_path)}${hash}`;
+          anc.href = `${cfg.repoRootUrl}/blob/main/${encodeRepoPath(proj._repo_path)}${hash}`;
           anc.target = '_blank';
           anc.rel = 'noopener noreferrer';
           anc.textContent = L.anchorLink || 'Topic Anchor ↗';
@@ -596,18 +720,22 @@ const clientConfig = {
         return card;
       };
 
-      const syncUrl = () => {
+      const syncUrl = (pushHistory = false) => {
         const next = new URLSearchParams();
         if (state.q.trim()) next.set('q', state.q.trim());
         if (state.module !== 'all') next.set('module', state.module);
         if (state.topic !== 'all') next.set('topic', state.topic);
         if (state.status !== 'active') next.set('status', state.status);
         if (state.os) next.set('os', '1');
+        if (state.dedupe) next.set('dedupe', '1');
         if (state.sort !== 'stars') next.set('sort', state.sort);
         if (state.page > 1) next.set('page', String(state.page));
         const qs = next.toString();
         const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-        window.history.replaceState(null, '', target);
+        const current = `${window.location.pathname}${window.location.search}`;
+        if (target === current) return;
+        if (pushHistory) window.history.pushState(null, '', target);
+        else window.history.replaceState(null, '', target);
       };
 
       const rebuildTopicOptions = () => {
@@ -639,6 +767,7 @@ const clientConfig = {
         if (searchInput && searchInput.value !== state.q) searchInput.value = state.q;
         if (sortSelect) sortSelect.value = state.sort;
         if (osCheckbox) osCheckbox.checked = state.os;
+        if (dedupeCheckbox) dedupeCheckbox.checked = state.dedupe;
         if (moduleWrap) {
           moduleWrap.querySelectorAll('[data-module]').forEach((btn) => {
             btn.setAttribute('aria-pressed', btn.getAttribute('data-module') === state.module ? 'true' : 'false');
@@ -678,9 +807,9 @@ const clientConfig = {
         ctrl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
       };
 
-      const render = () => {
+      const render = (urlMode = 'replace') => {
         if (!loaded || !gridEl || !emptyEl || !paginationEl || !countEl) return;
-        syncUrl();
+        if (urlMode !== 'none') syncUrl(urlMode === 'push');
 
         if (allProjects.length === 0) {
           gridEl.hidden = true;
@@ -697,32 +826,54 @@ const clientConfig = {
         for (let i = 0; i < allProjects.length; i += 1) {
           const p = allProjects[i];
           if (state.status !== 'all' && p.lifecycle !== state.status) continue;
-          if (state.module !== 'all' && p.module_id !== state.module) continue;
+          if (state.module !== 'all' && p._module_id !== state.module) continue;
           if (state.topic !== 'all' && p.topic_id !== state.topic) continue;
           if (state.os && !p.open_source) continue;
           if (q && !p._search.includes(q)) continue;
           filtered.push(p);
         }
 
+        let finalList = filtered;
+        if (state.dedupe) {
+          const seenKeys = new Set();
+          finalList = [];
+          const ranked = filtered.slice().sort((a, b) => {
+            const actA = a.lifecycle === 'active' ? 1 : 0;
+            const actB = b.lifecycle === 'active' ? 1 : 0;
+            if (actB !== actA) return actB - actA;
+            const sa = typeof a.stars === 'number' ? a.stars : -1;
+            const sb = typeof b.stars === 'number' ? b.stars : -1;
+            if (sb !== sa) return sb - sa;
+            return a._idx - b._idx;
+          });
+          for (const p of ranked) {
+            if (p._dup_key) {
+              if (seenKeys.has(p._dup_key)) continue;
+              seenKeys.add(p._dup_key);
+            }
+            finalList.push(p);
+          }
+        }
+
         if (state.sort === 'stars') {
-          filtered.sort((a, b) => {
+          finalList.sort((a, b) => {
             const sa = typeof a.stars === 'number' ? a.stars : -1;
             const sb = typeof b.stars === 'number' ? b.stars : -1;
             if (sb !== sa) return sb - sa;
             return a._idx - b._idx;
           });
         } else if (state.sort === 'pushed') {
-          filtered.sort((a, b) => {
+          finalList.sort((a, b) => {
             const pa = a.pushed_at || '';
             const pb = b.pushed_at || '';
             if (pb !== pa) return pb.localeCompare(pa);
             return a._idx - b._idx;
           });
         } else {
-          filtered.sort((a, b) => a._idx - b._idx);
+          finalList.sort((a, b) => a._idx - b._idx);
         }
 
-        const total = filtered.length;
+        const total = finalList.length;
         const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
         if (state.page > totalPages) state.page = totalPages;
 
@@ -742,7 +893,7 @@ const clientConfig = {
 
         const startIdx = (state.page - 1) * PAGE_SIZE;
         const endIdx = Math.min(total, startIdx + PAGE_SIZE);
-        const slice = filtered.slice(startIdx, endIdx);
+        const slice = finalList.slice(startIdx, endIdx);
 
         const frag = document.createDocumentFragment();
         slice.forEach((proj) => frag.appendChild(renderCard(proj)));
@@ -770,7 +921,7 @@ const clientConfig = {
         prevBtn.addEventListener('click', () => {
           if (state.page > 1) {
             state.page -= 1;
-            render();
+            render('push');
             scrollToControls();
           }
         });
@@ -792,7 +943,7 @@ const clientConfig = {
           btn.addEventListener('click', () => {
             if (state.page !== entry) {
               state.page = entry;
-              render();
+              render('push');
               scrollToControls();
             }
           });
@@ -807,7 +958,7 @@ const clientConfig = {
         nextBtn.addEventListener('click', () => {
           if (state.page < totalPages) {
             state.page += 1;
-            render();
+            render('push');
             scrollToControls();
           }
         });
@@ -825,7 +976,7 @@ const clientConfig = {
           searchTimer = window.setTimeout(() => {
             state.q = searchInput.value || '';
             state.page = 1;
-            render();
+            render('replace');
           }, 140);
         });
       }
@@ -834,7 +985,7 @@ const clientConfig = {
         topicSelect.addEventListener('change', () => {
           state.topic = topicSelect.value || 'all';
           state.page = 1;
-          render();
+          render('push');
         });
       }
 
@@ -842,7 +993,7 @@ const clientConfig = {
         sortSelect.addEventListener('change', () => {
           state.sort = sortSelect.value || 'stars';
           state.page = 1;
-          render();
+          render('push');
         });
       }
 
@@ -850,7 +1001,15 @@ const clientConfig = {
         osCheckbox.addEventListener('change', () => {
           state.os = Boolean(osCheckbox.checked);
           state.page = 1;
-          render();
+          render('push');
+        });
+      }
+
+      if (dedupeCheckbox) {
+        dedupeCheckbox.addEventListener('change', () => {
+          state.dedupe = Boolean(dedupeCheckbox.checked);
+          state.page = 1;
+          render('push');
         });
       }
 
@@ -861,7 +1020,7 @@ const clientConfig = {
           state.module = btn.getAttribute('data-module') || 'all';
           state.page = 1;
           syncControls();
-          render();
+          render('push');
         });
       }
 
@@ -872,7 +1031,7 @@ const clientConfig = {
           state.status = btn.getAttribute('data-status') || 'active';
           state.page = 1;
           syncControls();
-          render();
+          render('push');
         });
       }
 
@@ -883,12 +1042,19 @@ const clientConfig = {
           state.topic = 'all';
           state.status = 'active';
           state.os = false;
+          state.dedupe = false;
           state.sort = 'stars';
           state.page = 1;
           syncControls();
-          render();
+          render('push');
         });
       }
+
+      window.addEventListener('popstate', () => {
+        readStateFromUrl();
+        syncControls();
+        render('none');
+      });
 
       syncControls();
 
@@ -905,29 +1071,86 @@ const clientConfig = {
         })
         .then((data) => {
           const rawProjects = Array.isArray(data.projects) ? data.projects : [];
-          if (Array.isArray(data.topics) && data.topics.length > 0 && allTopics.length === 0) {
+          if (Array.isArray(data.topics) && data.topics.length > 0) {
             allTopics = data.topics;
-            rebuildTopicOptions();
+            rebuildTopicIndex(allTopics);
+            readStateFromUrl();
+            syncControls();
           }
-          allProjects = rawProjects.map((p, idx) => ({
-            ...p,
-            _idx: idx,
-            _search: [
-              p.title,
-              p.summary,
-              p.github_repo,
-              p.hf_repo,
-              p.topic_id,
-              p.topic_title_zh,
-              p.topic_title_en,
-              p.license,
-            ]
-              .filter(Boolean)
-              .join(' ')
-              .toLowerCase(),
-          }));
+
+          const dupGroups = new Map();
+          const enriched = rawProjects.map((p, idx) => {
+            const topicInfo = topicsMap.get(p.topic_id) || {};
+            const topicTitleZh = p.topic_title_zh || topicInfo.title_zh || '';
+            const topicTitleEn = p.topic_title_en || topicInfo.title_en || topicTitleZh;
+            const moduleId = p.module_id || topicInfo.module_id || '';
+            const repoPath = p.repo_path || topicInfo.repo_path || '';
+            const idStr = String(p.id || '');
+            const idSuffix = idStr.includes('::') ? idStr.split('::').slice(1).join('::') : '';
+            const anchor = p.anchor || idSuffix;
+            const ghRepo = p.github_repo ? String(p.github_repo).trim() : null;
+            const hfRepo = p.hf_repo ? String(p.hf_repo).trim() : null;
+            const primaryUrl = p.primary_url || (ghRepo ? `https://github.com/${ghRepo}` : '');
+            const imageUrl = p.image_url || (p.og && ghRepo ? `https://opengraph.githubassets.com/1/${ghRepo}` : null);
+            const hasImage = typeof p.has_image === 'boolean' ? p.has_image : Boolean(imageUrl);
+            const openSource = Boolean(p.open_source);
+            const archivedFlag = Boolean(p.archived);
+            const normPrimary = primaryUrl
+              ? String(primaryUrl).trim().replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase()
+              : '';
+            const dupKey = ghRepo
+              ? `gh:${ghRepo.toLowerCase()}`
+              : (hfRepo ? `hf:${hfRepo.toLowerCase()}` : (normPrimary ? `url:${normPrimary}` : ''));
+            if (dupKey) {
+              if (!dupGroups.has(dupKey)) dupGroups.set(dupKey, new Set());
+              if (p.topic_id) dupGroups.get(dupKey).add(p.topic_id);
+            }
+            return {
+              ...p,
+              anchor,
+              github_repo: ghRepo,
+              hf_repo: hfRepo,
+              primary_url: primaryUrl,
+              image_url: imageUrl,
+              has_image: hasImage,
+              open_source: openSource,
+              archived: archivedFlag,
+              _idx: idx,
+              _module_id: moduleId,
+              _repo_path: repoPath,
+              _topic_title_zh: topicTitleZh,
+              _topic_title_en: topicTitleEn,
+              _dup_key: dupKey,
+              _dup_count: 1,
+              _dup_topics: [],
+              _search: [
+                p.title,
+                p.summary,
+                ghRepo,
+                hfRepo,
+                p.topic_id,
+                topicTitleZh,
+                topicTitleEn,
+                p.license,
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase(),
+            };
+          });
+
+          for (const item of enriched) {
+            if (!item._dup_key) continue;
+            const groupTopics = dupGroups.get(item._dup_key);
+            if (groupTopics && groupTopics.size > 1) {
+              item._dup_count = groupTopics.size;
+              item._dup_topics = Array.from(groupTopics);
+            }
+          }
+
+          allProjects = enriched;
           loaded = true;
-          render();
+          render('replace');
         })
         .catch(() => {
           loaded = true;
@@ -1145,6 +1368,13 @@ const clientConfig = {
     border-block-start: 1px solid var(--line);
   }
 
+  .xp-toggles-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.1rem;
+  }
+
   .xp-toggle {
     display: inline-flex;
     align-items: center;
@@ -1330,6 +1560,31 @@ const clientConfig = {
     background: color-mix(in oklab, #dc2626 11%, transparent);
     color: #dc2626;
     border-color: color-mix(in oklab, #dc2626 30%, transparent);
+  }
+
+  .xp-badge-pending {
+    background: var(--chip-blue-bg);
+    color: var(--accent);
+    border-color: color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  .xp-badge-nodate {
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    border-color: var(--line-strong);
+  }
+
+  .xp-badge-inactive2y {
+    background: color-mix(in oklab, var(--amber) 10%, var(--surface-soft));
+    color: var(--amber);
+    border-color: color-mix(in oklab, var(--amber) 28%, transparent);
+  }
+
+  .xp-badge-dup {
+    font-family: var(--font-mono);
+    background: color-mix(in oklab, var(--indigo) 10%, var(--surface-soft));
+    color: var(--indigo);
+    border-color: color-mix(in oklab, var(--indigo) 24%, transparent);
   }
 
   @media (prefers-color-scheme: dark) {

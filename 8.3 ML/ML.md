@@ -11,7 +11,7 @@
 - [funNLP: 中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌词库、汽车零件词库、连续英文切割、各种中文词向量、公司名字大全、古诗词库、IT词库、财经词库、成语词库、地名词库、历史名人词库、诗词词库、医学词库、饮食词库、法律词库、汽车词库、动物词库、中文聊天语料、中文谣言数据、百度中文问答数据集、句子相似度匹配算法集合、bert资源、文本生成&摘要相关工具、cocoNLP信息抽取工具、国内电话号码正则匹配、清华大学XLORE:中英文跨语言百科知识图谱、清华大学人工智能技术系列报](https://github.com/dingidng/funNLP)
 
 <!-- ai-compass:topic-stats start -->
-> 📊 **专题健康度**：收录 **45** 项 · 🟢 活跃 **24** 项（53%） · 🔓 开源 **37** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-30** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
+> 📊 **专题健康度**：收录 **45** 项 · 🟢 活跃 **23** 项（51%） · 🔓 开源 **36** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-31** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
 <!-- ai-compass:topic-stats end -->
 
 <!-- ai-compass:top-picks start -->
@@ -22,12 +22,12 @@
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
 | [TimesFM](#curated-2026-timesfm) | 开源 ⭐36.8k | Google Research 研发的纯解码器时间序列预训练基础模型 | 2026-12-17 |
-| [XGBoost](#curated-2026-xgboost) | 开源 ⭐29.3k | 源于华盛顿大学研究并由 DMLC 社区维护的开源分布式梯度提升决策树（GBDT）框架 | 2026-12-28 |
+| [XGBoost](#curated-2026-xgboost) | 开源 ⭐29.3k | 源于华盛顿大学研究并由 DMLC 社区维护的开源分布式梯度提升决策树框架 | 2026-12-28 |
 | [haystack开源的NLP框架](#haystack-nlp) | 开源 ⭐27.4k | https://github.com/deepset-ai/haystack… | 2026-12-30 |
 | [LightGBM](#curated-2026-lightgbm) | 开源 ⭐19.1k | 由原核心作者及维护团队持续演进的高性能梯度提升决策树框架 | 2026-12-30 |
+| [模型参数自动调优](#item-95ba6298) | 开源 ⭐15.3k | optuna/optuna: A hyperparameter… | 2026-12-11 |
 | [PyMuPDF解析](#pymupdf) | 开源 ⭐11.4k | 内容围绕PyMuPDF展开，包括其在GitHub上的项目结构、安装使用方法… | 2026-12-30 |
 | [AutoGluon](#curated-2026-autogluon) | 开源 ⭐10.9k | 开源自动化机器学习旗舰框架，仅用三行 Python 代码即可在表格… | 2026-12-30 |
-| [sktime](#curated-2026-sktime) | 开源 ⭐10.2k | 时间序列全栈分析的开源 Python 框架 | 2026-12-28 |
 <!-- ai-compass:top-picks end -->
 
 ## 目录
@@ -36,7 +36,7 @@
 2. [0.机器学习算法](#0机器学习算法)
 3. [数据挖掘-机器学习知识](#item-0b1f4600) [已归档]
 4. [伪标签](#item-defe883e) [停更]
-5. [模型参数自动调优](#item-95ba6298) [已归档]
+5. [模型参数自动调优](#item-95ba6298)
 6. [0.NLP算法工具](#0nlp算法工具)
 7. [0.RASA开源机器学习框架，实现基于文本和语音的对话自动化](#rasa) [已归档]
 8. [0.RocketQA，用于信息检索和问题回答的密集检索，包括中文和英文的最先进模型。](#rocketqa) [已归档]
@@ -46,7 +46,7 @@
 12. [1.信息抽取（关键词抽取）](#item-c9bdbf0f) [已归档]
 13. [2.文本分类](#item-3b64b6f5) [已归档]
 14. [3.文本匹配](#item-d33b1fbf)
-15. [4.文本纠错](#item-c22246b8)
+15. [4.文本纠错](#item-c22246b8) [已失效]
 16. [7.搜索推荐](#item-83f08b5f) [已归档]
 17. [8.语音识别和语音合成模型](#item-1c2363de) [停更]
 18. [1.数据集成](#1数据集成)
@@ -58,9 +58,9 @@
 24. [HanLP](#hanlp) [停更]
 25. [NLTK](#nltk) [停更]
 26. [Synonyms-近义词](#synonyms)
-27. [spacy](#spacy)
+27. [spacy](#spacy) [停更]
 28. [哈工大LTP](#哈工大ltp)
-29. [百度DDParser](#ddparser) [已归档]
+29. [百度DDParser](#ddparser) [停更]
 30. [4.深度学习](#4深度学习)
 31. [飞桨lstm例子](#lstm) [停更]
 32. [4.数学建模](#item-9c35488c) [停更]
@@ -183,13 +183,16 @@
 
 <a id="item-95ba6298"></a>
 ## 模型参数自动调优
-<!-- ai-compass:meta status=archived pushed=2022-05-07 stars=490 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-11 stars=15319 checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 490 · 🕒 2022-05-07 · 🔗 [GitHub](https://github.com/shibing624/nlp-tutorial)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 15.3k · 🕒 2026-12-11 · 🔗 [官网/文档](https://mp.weixin.qq.com/s/Gzl288KbqL785FwCZJWIew)
 <!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-05），仅供历史参考。
-<!-- ai-compass:status-note end -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/optuna/optuna/master/docs/image/optuna-logo.png" alt="模型参数自动调优 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 - [optuna/optuna: A hyperparameter optimization framework](https://github.com/optuna/optuna)
 - [席卷Kaggle的调参神器，NN和树模型通吃！](https://mp.weixin.qq.com/s/Gzl288KbqL785FwCZJWIew)
@@ -496,10 +499,13 @@ labelit是一个用于基于主动学习进行文本和图像标注实验的Pyth
 
 <a id="item-c22246b8"></a>
 ## 4.文本纠错
-<!-- ai-compass:meta status=active pushed=2026-07-25 stars=6553 checked=2026-12-30 -->
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 6.6k · 🕒 2026-07-25 · 🔗 [GitHub](https://github.com/shibing624/pycorrector/blob/master/README.en.md)
+> ⚠️ **已失效** · 🔓 开源 · 🔗 [GitHub](https://github.com/shibing624/pycorrector/blob/master/README.en.md)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-31），已登记至维护清理清单。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -914,10 +920,13 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 
 <a id="spacy"></a>
 ## spacy
-<!-- ai-compass:meta status=active pushed=2026-03-20 stars=1926 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.9k · 🕒 2026-03-20 · 🔗 [GitHub](https://github.com/explosion/spacy-models/tags)
+> ⏳ **停更** · 🔓 开源 · 🔗 [GitHub](https://github.com/explosion/spacy-models/tags)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -969,12 +978,12 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 
 <a id="ddparser"></a>
 ## 百度DDParser
-<!-- ai-compass:meta status=archived pushed=2024-08-12 stars=14904 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 14.9k · 🕒 2024-08-12 · 🔗 [官网/文档](https://zhuanlan.zhihu.com/p/111800002)
+> ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/sinat_36226553/article/details/115370888)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-08），仅供历史参考。
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -1640,7 +1649,7 @@ LightGBM 是由原核心作者及维护团队持续演进的高性能梯度提�
 
 <!-- ai-compass:cover start -->
 <p align="center">
-  <img src="http://storage.mds.yandex.net/get-devtools-opensource/250854/catboost-logo.png" alt="CatBoost – 原生擅长类别特征处理、排序学习与高速 GPU 推理的开源梯度提升决策树库 预览" width="760" loading="lazy" />
+  <img src="https://storage.mds.yandex.net/get-devtools-opensource/250854/catboost-logo.png" alt="CatBoost – 原生擅长类别特征处理、排序学习与高速 GPU 推理的开源梯度提升决策树库 预览" width="760" loading="lazy" />
 </p>
 <!-- ai-compass:cover end -->
 
@@ -1932,7 +1941,6 @@ MLForecast 是 Nixtla 开源的面向大规模生产环境的机器学习时间�
 * GitHub 仓库：https://github.com/Nixtla/mlforecast
 
 ------------------------------------------------------------
-
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
 

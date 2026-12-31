@@ -15,9 +15,12 @@ brand:
   github_repo_url: "https://github.com/tingaicompass/AI-Compass"
   gitee_mirror_url: "https://gitee.com/tingaicompass/ai-compass"
 
-# Single source of truth for ecosystem-wide metrics
+# Single source of truth for ecosystem-wide metrics (D3-A honest dual-metric contract)
 metrics:
-  curated_entries_label: "5,100+"
+  curated_entries_label: "5,500+"
+  indexed_projects_total: 2859
+  indexed_projects_label: "2,800+"
+  repo_sections_label: "5,500+"
   latest_weekly_issue: 72
   interview_guides_total: 30
   interview_guides_classic: 25
@@ -25,18 +28,20 @@ metrics:
   interview_guides_overview: 1
   interview_guides_en: 10
   deep_dive_guides_total: 6
-  core_topics: 68
-  active_main_slots: 59
-  total_slots: 61
-  independent_platforms: 34
+  core_topics: 55
+  scope_files: 57
+  active_main_slots: 56
+  active_total_slots: 58
+  total_slots: 63
+  independent_platforms: 35
 
 # Locked Version A-Clean 5-tier maintainer bios
 bios:
-  long: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（累计收录 5,100+ 一手开源工具、论文与实战项目，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
+  long: "一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 2,800+，全仓技术文档/博客/周报 5,500+ 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。"
   medium: "AI Compass 作者｜一线 AI 工程实践者。持续分享大模型与 Agent 开源项目、架构源码拆解及大厂高频工程面经。"
   short: "AI Compass 作者｜大模型与 Agent 开源拆解与工程实战"
   showcase: "AI Compass 作者严选｜大模型与 Agent 实战手册、经典技术书与效率工具箱"
-  en: "Creator of AI-Compass (5,100+ verified open-source AI resources & weekly engineering digest). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
+  en: "Creator of AI-Compass (2,800+ verified AI tools & open-source projects, 5,500+ documentation & weekly digest sections). Hands-on teardowns of LLMs, AI Agents, and Coding Agents — real code and real benchmarks."
 
 # Tier constraints & recommended channel assignment
 bio_tiers:

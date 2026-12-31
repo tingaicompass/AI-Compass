@@ -3,6 +3,7 @@ import {
   deepDivePages,
   getAllSitemapEntries,
   interviewPages,
+  projectsExplorerMeta,
   siteMeta,
   weeklyPages,
 } from '../../lib/content';
@@ -11,8 +12,11 @@ import { canonicalUrl } from '../../lib/siteUrl';
 export const GET: APIRoute = () => {
   const brandProfile = siteMeta.brand_profile || {};
   const metrics = brandProfile.metrics || {};
-  const entriesLabel = String(metrics.curated_entries_label || '5,100+');
-  const coreTopics = Number(metrics.core_topics || siteMeta.route_counts?.topics || 68);
+  const repoSectionsLabel = String(metrics.repo_sections_label || metrics.curated_entries_label || '5,500+');
+  const indexedProjectsTotal = projectsExplorerMeta.summary.total;
+  const nonEmptyTopics = projectsExplorerMeta.topics.filter((t) => t.total > 0).length;
+  const scopeFiles = projectsExplorerMeta.scope_files || projectsExplorerMeta.topics.length;
+  const coreTopics = nonEmptyTopics || Number(metrics.core_topics || 55);
   const latestIssue = Number(siteMeta.latest_issue || metrics.latest_weekly_issue || 72);
   const staticPages = getAllSitemapEntries().length;
   const sameAsCount = Array.isArray(siteMeta.entities?.schema_org?.person?.sameAs)
@@ -30,8 +34,8 @@ export const GET: APIRoute = () => {
         id: 'what-is-ai-compass',
         question: 'AI Compass（开源项目 AI-Compass）提供哪些核心工程内容与知识库规模？',
         answer:
-          `AI Compass（维护者「汀丶人工智能」）是一个持续周更的开源全栈 AI 技术导航与双语知识库，累计收录 ${entriesLabel} 一手精选开源条目、${coreTopics} 个核心专题、` +
-          `更新至第 ${latestIssue} 期每周前沿速览、${interviewPages.zh_articles.length} 篇 LLM/Agent 高频面试页面（含 ${interviewPages.en_articles.length} 篇英文版）以及 ${deepDivePages.zh_articles.length} 篇中英双语源码与选型深度拆解。`,
+          `AI Compass（维护者「汀丶人工智能」）是一个持续周更的开源全栈 AI 技术导航与双语知识库：核心已核验开源/工具项目 ${indexedProjectsTotal} 条（覆盖 ${coreTopics} 个非空核心专题 / ${scopeFiles} 份专题文件），` +
+          `全仓技术文档、博客与周报共 ${repoSectionsLabel} 章节，更新至第 ${latestIssue} 期每周前沿速览、${interviewPages.zh_articles.length} 篇 LLM/Agent 高频面试页面（含 ${interviewPages.en_articles.length} 篇英文版）以及 ${deepDivePages.zh_articles.length} 篇中英双语源码与选型深度拆解。`,
       },
       {
         id: 'agentic-rag-and-vector-db-guides',

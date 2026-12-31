@@ -208,7 +208,6 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 | **Blender** | GPL-2.0+ / GPL-3.0 | 软件本身为 GPL，但创作者用 Blender 制作的 3D 模型、贴图与动画资产不受 GPL 传染，可自由商用 |
 
 ------------------------------------------------------------
-
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
 

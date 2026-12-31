@@ -34,7 +34,7 @@ Datawhale模块汇聚了国内领先的开源学习社区的优质教育资源�
 | [Easy-Vibe](#curated-2026-dw-easy-vibe) | 开源 ⭐20.8k | Datawhale 社区推出的一套面向零基础… | 2026-12-17 |
 | [All-in-RAG](#curated-2026-dw-all-in-rag) | 开源 ⭐13.9k | Datawhale 开源的检索增强生成（RAG）技术全栈教程 | 2026-11-16 |
 | [Vibe-Vibe](#curated-2026-dw-vibe-vibe) | 开源 ⭐6.4k | Datawhale 社区发起的系统化 AI 辅助编程开源教程 | 2026-04-30 |
-| [DIY-LLM](#curated-2026-dw-diy-llm) | 开源 ⭐3.3k | Datawhale 社区对标斯坦福 CS336（同步跟进 2025… | 2026-12-29 |
+| [DIY-LLM](#curated-2026-dw-diy-llm) | 开源 ⭐3.3k | Datawhale 社区对标斯坦福 CS336深度本土化重构的开源大模型全栈教程 | 2026-12-29 |
 | [Deep Agents 实战](#curated-2026-dw-deepagents-in-action) | 开源 ⭐3.1k | 《Deep Agents 实战》是由 LangChain 官方认证大使在… | 2026-12-30 |
 | [How-Agentic（从零开始设计智能体）](#curated-2026-dw-how-agentic) | 开源 ⭐2.6k | How-Agentic《从零开始设计智能体》是 Datawhale 社区在… | 2026-12-28 |
 <!-- ai-compass:top-picks end -->
@@ -931,7 +931,6 @@ Hugging-Infra（《模型之下》，原名 `llm-algo-leetcode`）是 Datawhale 
 * GitHub 仓库：https://github.com/datawhalechina/hugging-infra
 
 ------------------------------------------------------------
-
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
 

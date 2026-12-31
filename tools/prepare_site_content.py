@@ -769,6 +769,66 @@ def _render_inline_md(text: str) -> str:
     return escaped
 
 
+def _strip_html_comments_outside_fences(md_text: str) -> str:
+    """Strip HTML comments (single-line and multi-line) while leaving fenced code blocks untouched."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    in_comment = False
+
+    while i < n:
+        line = lines[i]
+        if not in_comment:
+            fm = FENCE_RE.match(line)
+            if fm:
+                marker = fm.group(1)
+                out.append(line)
+                i += 1
+                while i < n:
+                    out.append(lines[i])
+                    end_m = FENCE_RE.match(lines[i])
+                    i += 1
+                    if (
+                        end_m
+                        and end_m.group(1)[0] == marker[0]
+                        and len(end_m.group(1)) >= len(marker)
+                        and not end_m.group(2).strip()
+                    ):
+                        break
+                continue
+
+        pos = 0
+        cleaned_parts: list[str] = []
+        while pos < len(line):
+            if in_comment:
+                end_idx = line.find("-->", pos)
+                if end_idx == -1:
+                    pos = len(line)
+                else:
+                    in_comment = False
+                    pos = end_idx + 3
+            else:
+                start_idx = line.find("<!--", pos)
+                if start_idx == -1:
+                    cleaned_parts.append(line[pos:])
+                    pos = len(line)
+                else:
+                    cleaned_parts.append(line[pos:start_idx])
+                    in_comment = True
+                    pos = start_idx + 4
+
+        cleaned_line = "".join(cleaned_parts)
+        # Drop lines that were purely comment content so we don't inject spurious paragraph breaks.
+        if cleaned_line != line and not cleaned_line.strip():
+            i += 1
+            continue
+        out.append(cleaned_line)
+        i += 1
+
+    return "\n".join(out)
+
+
 def render_markdown_to_html(
     md_text: str,
     *,
@@ -776,7 +836,7 @@ def render_markdown_to_html(
     table_aria_label: str = "数据表",
 ) -> str:
     """Render technical Markdown (headings, code blocks, tables, lists, blockquotes, paragraphs) to clean static HTML."""
-    lines = md_text.splitlines()
+    lines = _strip_html_comments_outside_fences(md_text).splitlines()
     out: list[str] = []
     i = 0
     n = len(lines)
@@ -2858,17 +2918,88 @@ def _canonical_url(rel_path: str = "/") -> str:
     return _site_origin() + path
 
 
-def _sanitize_explorer_url(raw_url: Any) -> str | None:
+def _sanitize_explorer_url(raw_url: Any, *, require_https: bool = False) -> str | None:
     if not raw_url:
         return None
     text = str(raw_url).strip()
     if not text or not SAFE_HTTP_URL_RE.match(text):
         return None
+    if require_https and not text.lower().startswith("https://"):
+        return None
     return text
 
 
-def _sync_project_media_dir(repo_root: Path, public_media_dir: Path) -> set[str]:
-    """Copy local project preview assets from picture/projects/ to site/public/projects-media/."""
+_EXPLORER_TOPIC_TITLE_OVERRIDES: dict[str, tuple[str, str]] = {
+    "10.paddle.1": ("飞桨 PaddlePaddle（上）", "Baidu PaddlePaddle (Part 1)"),
+    "10.paddle.2": ("飞桨 PaddlePaddle（下）", "Baidu PaddlePaddle (Part 2)"),
+}
+
+
+def _normalize_explorer_topic_title(
+    topic_id: str,
+    title_zh: str,
+    title_en: str,
+) -> tuple[str, str]:
+    """Clean dirty leading punctuation and raw filename titles for Explorer topic dropdowns."""
+    override = _EXPLORER_TOPIC_TITLE_OVERRIDES.get(topic_id)
+    if override is not None:
+        return override
+    clean_zh = re.sub(r"^[.\s·_-]+", "", title_zh).strip()
+    clean_en = re.sub(r"^[.\s·_-]+", "", title_en).strip()
+    if clean_zh.lower() == "paddle2":
+        clean_zh = "飞桨 PaddlePaddle（下）"
+    elif clean_zh.lower() == "paddle1":
+        clean_zh = "飞桨 PaddlePaddle（上）"
+    return clean_zh or title_zh.strip(), clean_en or title_en.strip()
+
+
+def _collect_referenced_project_media(
+    repo_root: Path,
+    raw_projects: list[Any],
+    *,
+    include_markdown: bool = True,
+) -> set[str]:
+    """Collect `picture/projects/<file>` filenames referenced by projects_index (and optional core Markdown)."""
+    referenced: set[str] = set()
+    for item in raw_projects:
+        if not isinstance(item, dict):
+            continue
+        raw_img = str(item.get("image_url") or "").strip().replace("\\", "/")
+        if not raw_img:
+            continue
+        m_local = LOCAL_PROJECT_IMAGE_RE.match(raw_img)
+        if m_local:
+            fname = m_local.group(1)
+            if fname and fname not in {".", ".."}:
+                referenced.add(fname)
+
+    if include_markdown:
+        skip_parts = {".git", "node_modules", "site", "dist", ".audit-cache"}
+        md_img_re = re.compile(r"picture/projects/([^)\s\"'?#]+)")
+        for child in repo_root.iterdir():
+            if not child.is_dir() or child.name in skip_parts or not re.match(r"^\d+", child.name):
+                continue
+            for md_file in child.rglob("*.md"):
+                if not md_file.is_file():
+                    continue
+                try:
+                    txt = md_file.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                for m in md_img_re.finditer(txt):
+                    fname = m.group(1).strip()
+                    if fname and "/" not in fname and fname not in {".", ".."}:
+                        referenced.add(fname)
+    return referenced
+
+
+def _sync_project_media_dir(
+    repo_root: Path,
+    public_media_dir: Path,
+    *,
+    referenced_files: set[str] | None = None,
+) -> set[str]:
+    """Copy referenced local project preview assets from picture/projects/ to site/public/projects-media/."""
     src_dir = (repo_root / "picture" / "projects").resolve()
     copied: set[str] = set()
     if not src_dir.is_dir():
@@ -2881,6 +3012,8 @@ def _sync_project_media_dir(repo_root: Path, public_media_dir: Path) -> set[str]
         if not src_file.is_file() or src_file.is_symlink():
             continue
         if src_file.suffix.lower() not in ALLOWED_PROJECT_MEDIA_EXTS:
+            continue
+        if referenced_files is not None and src_file.name not in referenced_files:
             continue
         dest_file = public_media_dir / src_file.name
         if (
@@ -2913,10 +3046,6 @@ def prepare_projects_explorer(
     norm_base = _normalize_site_base(site_base)
     index_path = (projects_index_path or (repo_root / "content-meta" / "projects_index.json")).resolve()
 
-    copied_media: set[str] = set()
-    if public_media_out_dir is not None:
-        copied_media = _sync_project_media_dir(repo_root, public_media_out_dir)
-
     raw_data: dict[str, Any] = {}
     if index_path.is_file():
         loaded = json.loads(index_path.read_text(encoding="utf-8"))
@@ -2928,6 +3057,19 @@ def prepare_projects_explorer(
     scope_files = int(raw_data.get("scope_files") or 0)
     raw_topics = raw_data.get("topics") if isinstance(raw_data.get("topics"), list) else []
     raw_projects = raw_data.get("projects") if isinstance(raw_data.get("projects"), list) else []
+
+    copied_media: set[str] = set()
+    if public_media_out_dir is not None:
+        referenced_media = _collect_referenced_project_media(
+            repo_root,
+            raw_projects,
+            include_markdown=True,
+        )
+        copied_media = _sync_project_media_dir(
+            repo_root,
+            public_media_out_dir,
+            referenced_files=referenced_media,
+        )
 
     normalized_projects: list[dict[str, Any]] = []
     lifecycle_counts = {"active": 0, "stale": 0, "archived": 0, "dead": 0}
@@ -2950,7 +3092,8 @@ def prepare_projects_explorer(
                 if fname not in {".", ".."} and (public_media_out_dir is None or fname in copied_media):
                     image_url = f"{norm_base}projects-media/{quote(fname)}"
             else:
-                image_url = _sanitize_explorer_url(raw_img)
+                # Reject non-HTTPS external images to prevent Mixed Content warnings on HTTPS Pages.
+                image_url = _sanitize_explorer_url(raw_img, require_https=True)
 
         has_image = bool(item.get("has_image") and image_url)
         open_source = bool(item.get("open_source"))
@@ -2967,34 +3110,59 @@ def prepare_projects_explorer(
         if open_source:
             open_source_count += 1
 
-        normalized_projects.append(
-            {
-                "id": str(item.get("id") or ""),
-                "title": str(item.get("title") or "").strip(),
-                "topic_id": str(item.get("topic_id") or "").strip(),
-                "topic_title_zh": str(item.get("topic_title_zh") or "").strip(),
-                "topic_title_en": str(item.get("topic_title_en") or "").strip(),
-                "module_id": str(item.get("module_id") or "").strip(),
-                "repo_path": str(item.get("repo_path") or "").strip().replace("\\", "/"),
-                "anchor": str(item.get("anchor") or "").strip(),
-                "primary_url": _sanitize_explorer_url(item.get("primary_url")) or "",
-                "github_repo": str(item.get("github_repo")).strip() if item.get("github_repo") else None,
-                "hf_repo": str(item.get("hf_repo")).strip() if item.get("hf_repo") else None,
-                "open_source": open_source,
-                "stars": stars_val,
-                "pushed_at": str(item.get("pushed_at")).strip() if item.get("pushed_at") else None,
-                "archived": bool(item.get("archived")),
-                "lifecycle": lifecycle,
-                "status_reason": str(item.get("status_reason") or "").strip(),
-                "has_image": has_image,
-                "image_url": image_url,
-                "image_source": str(item.get("image_source") or "none").strip(),
-                "license": str(item.get("license")).strip() if item.get("license") else None,
-                "summary": str(item.get("summary") or "").strip()[:180],
-                "source_channel": str(item.get("source_channel") or "curated").strip(),
-                "checked_at": str(item.get("checked_at") or "").strip(),
-            }
-        )
+        # Slim row schema:
+        # - topic_title_zh/en, module_id, and repo_path live once in top-level topics[] (joined via topic_id).
+        # - Unused audit fields (image_source, source_channel, checked_at) and redundant has_image/null/false/""
+        #   fields are omitted; anchor matching id suffix, GitHub default primary_url, and GitHub OG image_url
+        #   are reconstructed client-side to cut Explorer JSON raw size by >=40%.
+        item_id = str(item.get("id") or "")
+        anchor = str(item.get("anchor") or "").strip()
+        primary_url = _sanitize_explorer_url(item.get("primary_url")) or ""
+        github_repo = str(item.get("github_repo")).strip() if item.get("github_repo") else None
+        hf_repo = str(item.get("hf_repo")).strip() if item.get("hf_repo") else None
+        archived_flag = bool(item.get("archived"))
+        status_reason = str(item.get("status_reason") or "").strip()
+        license_val = str(item.get("license")).strip() if item.get("license") else None
+        pushed_at = str(item.get("pushed_at")).strip() if item.get("pushed_at") else None
+        summary_val = str(item.get("summary") or "").strip()[:120]
+
+        row: dict[str, Any] = {
+            "id": item_id,
+            "title": str(item.get("title") or "").strip(),
+            "topic_id": str(item.get("topic_id") or "").strip(),
+            "lifecycle": lifecycle,
+        }
+        id_suffix = item_id.split("::", 1)[1] if "::" in item_id else ""
+        if anchor and anchor != id_suffix:
+            row["anchor"] = anchor
+        if primary_url and not (
+            github_repo and primary_url.rstrip("/").lower() == f"https://github.com/{github_repo.lower()}"
+        ):
+            row["primary_url"] = primary_url
+        if github_repo:
+            row["github_repo"] = github_repo
+        if hf_repo:
+            row["hf_repo"] = hf_repo
+        if open_source:
+            row["open_source"] = True
+        if stars_val is not None:
+            row["stars"] = stars_val
+        if pushed_at:
+            row["pushed_at"] = pushed_at
+        if archived_flag:
+            row["archived"] = True
+        if status_reason:
+            row["status_reason"] = status_reason
+        if has_image and image_url:
+            if github_repo and image_url == f"https://opengraph.githubassets.com/1/{github_repo}":
+                row["og"] = 1
+            else:
+                row["image_url"] = image_url
+        if license_val:
+            row["license"] = license_val
+        if summary_val:
+            row["summary"] = summary_val
+        normalized_projects.append(row)
 
     summary = {
         "total": len(normalized_projects),
@@ -3010,14 +3178,20 @@ def prepare_projects_explorer(
     for t in raw_topics:
         if not isinstance(t, dict):
             continue
+        tid = str(t.get("topic_id") or "").strip()
+        title_zh, title_en = _normalize_explorer_topic_title(
+            tid,
+            str(t.get("title_zh") or ""),
+            str(t.get("title_en") or ""),
+        )
         normalized_topics.append(
             {
-                "topic_id": str(t.get("topic_id") or "").strip(),
+                "topic_id": tid,
                 "module_id": str(t.get("module_id") or "").strip(),
                 "module_title_zh": str(t.get("module_title_zh") or "").strip(),
                 "module_title_en": str(t.get("module_title_en") or "").strip(),
-                "title_zh": str(t.get("title_zh") or "").strip(),
-                "title_en": str(t.get("title_en") or "").strip(),
+                "title_zh": title_zh,
+                "title_en": title_en,
                 "repo_path": str(t.get("repo_path") or "").strip().replace("\\", "/"),
                 "total": int(t.get("total") or 0),
                 "active": int(t.get("active") or 0),
@@ -3069,6 +3243,7 @@ def prepare_site_content(
     demos_dir: Path | None = None,
     strict_demos: bool = False,
     projects_index: Path | None = None,
+    site_base: str | None = None,
 ) -> dict[str, Any]:
     """Generate all deterministic JSON bundles consumed by the Astro static site."""
     resolved_root = repo_root.expanduser().resolve()
@@ -3191,6 +3366,7 @@ def prepare_site_content(
         public_data_out_dir=explorer_public_data,
         public_media_out_dir=explorer_public_media,
         projects_index_path=projects_index,
+        site_base=site_base,
     )
 
     # 5. Site metadata & entity/profile/topic catalog
@@ -3255,16 +3431,25 @@ def prepare_site_content(
         well_known_dir = resolved_root / "site" / "public" / ".well-known"
         well_known_dir.mkdir(parents=True, exist_ok=True)
         updated_date = str(brand_profile.get("updated_at") or meta_lastmod[:10] or "2026-12-29")
-        entries_label = str((brand_profile.get("metrics") or {}).get("curated_entries_label") or "5,100+")
-        site_url = _canonical_url()
+        metrics = brand_profile.get("metrics") or {}
+        entries_label = str(metrics.get("repo_sections_label") or metrics.get("curated_entries_label") or "5,500+")
+        indexed_total = int(projects_explorer_meta["summary"]["total"])
+        non_empty_topics = sum(1 for t in projects_explorer_meta["topics"] if int(t.get("total") or 0) > 0)
+        scope_files = int(projects_explorer_meta["scope_files"] or len(projects_explorer_meta["topics"]))
+        norm_base = _normalize_site_base(site_base)
+        site_url = _site_origin() + norm_base
         ai_txt_lines = [
             f"# AI Discovery Declaration for {site_url}",
-            f"# Standard reference: {_canonical_url('/llms.txt')}",
+            f"# Standard reference: {site_url}llms.txt",
             "",
             "Site-Name: AI Compass (AI-Compass · 汀丶人工智能)",
             f"Canonical-URL: {site_url}",
             f"Host-Root-URL: {_site_origin()}/",
             "Maintainer: 汀丶人工智能 (AI Compass / tingaicompass)",
+            f"Verified-Projects: {indexed_total}",
+            f"Active-Core-Topics: {non_empty_topics}",
+            f"Scope-Topic-Files: {scope_files}",
+            f"Repo-Markdown-Sections: {entries_label}",
             f"Curated-Entries: {entries_label}",
             f"Latest-Weekly-Issue: {latest_issue_num}",
             "Languages: zh-CN, en",
@@ -3278,17 +3463,17 @@ def prepare_site_content(
             "License-Documentation: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
             "",
             "# Machine-Readable Discovery Endpoints",
-            f"LLMs-Index: {_canonical_url('/llms.txt')}",
-            f"LLMs-Full-Context: {_canonical_url('/llms-full.txt')}",
-            f"Summary-JSON: {_canonical_url('/ai/summary.json')}",
-            f"FAQ-JSON: {_canonical_url('/ai/faq.json')}",
+            f"LLMs-Index: {site_url}llms.txt",
+            f"LLMs-Full-Context: {site_url}llms-full.txt",
+            f"Summary-JSON: {site_url}ai/summary.json",
+            f"FAQ-JSON: {site_url}ai/faq.json",
             f"Interactive-Demos: {demos_bundle['json_ld']['url']}",
-            f"Projects-Explorer-ZH: {_canonical_url('/zh/explore/')}",
-            f"Projects-Explorer-EN: {_canonical_url('/en/explore/')}",
-            f"Projects-Index-JSON: {_canonical_url('/data/projects_explorer.json')}",
-            f"Sitemap: {_canonical_url('/sitemap.xml')}",
-            f"Video-Sitemap: {_canonical_url('/video-sitemap.xml')}",
-            f"RSS-Feed: {_canonical_url('/rss.xml')}",
+            f"Projects-Explorer-ZH: {site_url}zh/explore/",
+            f"Projects-Explorer-EN: {site_url}en/explore/",
+            f"Projects-Index-JSON: {site_url}data/projects_explorer.json",
+            f"Sitemap: {site_url}sitemap.xml",
+            f"Video-Sitemap: {site_url}video-sitemap.xml",
+            f"RSS-Feed: {site_url}rss.xml",
             "",
             "# Canonical Repositories & Metadata",
             "GitHub-Repository: https://github.com/tingaicompass/AI-Compass",

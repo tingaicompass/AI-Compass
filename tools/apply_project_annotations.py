@@ -6,6 +6,8 @@ Reads ``content-meta/projects_index.json`` and updates each topic file in-place:
 1. Inserts or updates a single-line metadata HTML comment immediately below each indexed
    H2 heading (after any preserved anchor/source HTML comments):
    ``<!-- ai-compass:meta status=<lifecycle> pushed=<YYYY-MM-DD|unknown> stars=<int|na> checked=<YYYY-MM-DD> -->``
+   Freezes ``checked=<date>`` when semantic fields (``status``/``pushed``/``stars``) are
+   unchanged so routine audits produce zero noise diffs.
 2. Inserts or updates a visible single-line badge callout immediately below the meta
    comment (wrapped in ``<!-- ai-compass:badge start/end -->``).
 3. Inserts or updates a managed status callout block for ``stale``, ``archived``, or
@@ -15,7 +17,8 @@ Reads ``content-meta/projects_index.json`` and updates each topic file in-place:
    entries, backfills missing project H2 headings, preserves cross-file related links,
    and generates a ``## 目录`` section when a core topic lacks one.
 5. Inserts or updates a top-of-topic health overview bar
-   (``<!-- ai-compass:topic-stats start/end -->``).
+   (``<!-- ai-compass:topic-stats start/end -->``), freezing its audit date when counts
+   are unchanged.
 6. Generates a managed ``### ⚡ 核心选型速查矩阵`` block
    (``<!-- ai-compass:top-picks start/end -->``) for topics that do not already have a
    hand-curated unmanaged ``### ⚡ 核心选型速查矩阵`` section.
@@ -33,74 +36,41 @@ from typing import Any
 from urllib.parse import unquote, urlparse
 
 try:
+    import _markdown_contract as _mc
+except ImportError:  # pragma: no cover - fallback when imported as package
+    from tools import _markdown_contract as _mc  # type: ignore[no-redef]
+
+try:
     import audit_projects_health as _aph
 except ImportError:  # pragma: no cover - fallback when imported as package
     from tools import audit_projects_health as _aph  # type: ignore[no-redef]
 
-try:
-    from clean_topic_markdown import strip_dirty_xin_prefix as _strip_dirty_xin_prefix
-except ImportError:  # pragma: no cover - fallback when imported as package or standalone
-    try:
-        from tools.clean_topic_markdown import strip_dirty_xin_prefix as _strip_dirty_xin_prefix  # type: ignore[no-redef]
-    except ImportError:  # pragma: no cover - standalone fallback
-        _SAFE_XIN_PREFIXES: tuple[str, ...] = (
-            "新程", "新词", "新一代", "新加坡", "新智元", "新浪", "新华", "新闻",
-            "新东方", "新世界", "新范式", "新物种", "新锐", "新星", "新茶", "新媒",
-            "新芽", "新潮", "新基建", "新时代", "新经济", "新质", "新势力", "新型",
-            "新版本", "新功能", "新品", "新书", "新课", "新学", "新生", "新秀",
-            "新手", "新知", "新思", "新美", "新华三", "新松", "新希望", "新大陆",
-            "新世纪", "新篇章", "新突破", "新架构", "新模型", "新方案", "新方法",
-            "新框架", "新工具", "新平台",
-        )
-        _DIRTY_XIN_AFTER_PREFIXES: tuple[str, ...] = ("星火",)
-
-        def _strip_dirty_xin_prefix(title: str) -> tuple[str, bool]:
-            stripped = title.strip()
-            if len(stripped) < 2 or not stripped.startswith("新"):
-                return stripped, False
-            rest = stripped[1:]
-            if any(rest.startswith(brand) for brand in _DIRTY_XIN_AFTER_PREFIXES):
-                cleaned = rest.lstrip()
-                return (cleaned, True) if cleaned else (stripped, False)
-            if any(stripped.startswith(safe) for safe in _SAFE_XIN_PREFIXES):
-                return stripped, False
-            cleaned = rest.lstrip()
-            return (cleaned, True) if cleaned else (stripped, False)
+_strip_dirty_xin_prefix = _mc.strip_dirty_xin_prefix
 
 DEFAULT_REPO_ROOT = _aph.DEFAULT_REPO_ROOT
 DEFAULT_INDEX_PATH = _aph.DEFAULT_INDEX_PATH
 
-META_LINE_RE = re.compile(r"^\s*<!--\s*ai-compass:meta\b[^>]*-->\s*$")
-STATUS_START_MARKER = "<!-- ai-compass:status-note start -->"
-STATUS_END_MARKER = "<!-- ai-compass:status-note end -->"
-BADGE_START_MARKER = "<!-- ai-compass:badge start -->"
-BADGE_END_MARKER = "<!-- ai-compass:badge end -->"
-TOPIC_STATS_START_MARKER = "<!-- ai-compass:topic-stats start -->"
-TOPIC_STATS_END_MARKER = "<!-- ai-compass:topic-stats end -->"
-TOP_PICKS_START_MARKER = "<!-- ai-compass:top-picks start -->"
-TOP_PICKS_END_MARKER = "<!-- ai-compass:top-picks end -->"
+# Re-exported SSOT markers and regexes
+META_LINE_RE = _mc.META_LINE_RE
+META_FIELDS_RE = _mc.META_FIELDS_RE
+STATUS_START_MARKER = _mc.STATUS_START_MARKER
+STATUS_END_MARKER = _mc.STATUS_END_MARKER
+BADGE_START_MARKER = _mc.BADGE_START_MARKER
+BADGE_END_MARKER = _mc.BADGE_END_MARKER
+TOPIC_STATS_START_MARKER = _mc.TOPIC_STATS_START_MARKER
+TOPIC_STATS_END_MARKER = _mc.TOPIC_STATS_END_MARKER
+TOP_PICKS_START_MARKER = _mc.TOP_PICKS_START_MARKER
+TOP_PICKS_END_MARKER = _mc.TOP_PICKS_END_MARKER
 
 TOP_PICKS_HEADING = "### ⚡ 核心选型速查矩阵"
 EXPLORE_URL = "https://tingaicompass.github.io/AI-Compass/zh/explore/"
 
-BADGE_BLOCK_RE = re.compile(
-    r"<!--\s*ai-compass:badge\s+start\s*-->.*?<!--\s*ai-compass:badge\s+end\s*-->",
-    re.DOTALL,
-)
-STATUS_NOTE_BLOCK_RE = re.compile(
-    r"<!--\s*ai-compass:status-note\s+start\s*-->.*?<!--\s*ai-compass:status-note\s+end\s*-->",
-    re.DOTALL,
-)
-TOPIC_STATS_BLOCK_RE = re.compile(
-    r"<!--\s*ai-compass:topic-stats\s+start\s*-->.*?<!--\s*ai-compass:topic-stats\s+end\s*-->",
-    re.DOTALL,
-)
-TOP_PICKS_BLOCK_RE = re.compile(
-    r"<!--\s*ai-compass:top-picks\s+start\s*-->.*?<!--\s*ai-compass:top-picks\s+end\s*-->",
-    re.DOTALL,
-)
+BADGE_BLOCK_RE = _mc.BADGE_BLOCK_RE
+STATUS_NOTE_BLOCK_RE = _mc.STATUS_NOTE_BLOCK_RE
+TOPIC_STATS_BLOCK_RE = _mc.TOPIC_STATS_BLOCK_RE
+TOP_PICKS_BLOCK_RE = _mc.TOP_PICKS_BLOCK_RE
 
-H3_RE = re.compile(r"^###\s+(.*?)\s*$")
+H3_RE = _mc.H3_RE
 ANY_TOC_BOUNDARY_RE = re.compile(r"^(?:#{1,2}|#{4,6})\s+")
 VALID_ANCHOR_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 ISO_DATE_PREFIX_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})")
@@ -116,40 +86,21 @@ TOC_LINE_RE = re.compile(
     r"^(?P<prefix>\s*(?:(?P<num>\d+)\.|(?P<bullet>[-*]))\s+)(?P<body>.+?)(?P<comment>\s*<!--.*?-->)?\s*$"
 )
 TOC_LINK_RE = re.compile(
-    r"^\[(?P<label>(?:\\.|[^\]\\])+)\]\((?P<target>[^)]+)\)(?P<suffix>.*)$"
+    r"^\[(?P<label>(?:\\.|[^\]\\])+)\]\((?P<target>(?:[^()]*|\([^()]*\))+)\)(?P<suffix>.*)$"
 )
 ROUTE_COMMENT_RE = re.compile(r"<!--\s*(?:github-issue-resource|ai-compass-weekly-highlight-sync):")
 ESCAPED_BRACKET_RE = re.compile(r"\\([\[\]])")
 CATEGORY_SUMMARY_RE = re.compile(r"^分类[：:]")
 
-FOOTER_CHROME_EXACT = frozenset(
-    {
-        "参考链接",
-        "参考资料",
-        "参考文献",
-        "参考",
-        "交流群",
-        "技术交流群",
-        "微信交流群",
-        "加入交流群",
-        "赞赏",
-        "打赏",
-        "支持作者",
-        "赞助",
-        "免责声明",
-        "版权声明",
-        "致谢",
-        "贡献指南",
-        "更新日志",
-        "技术博客",
-        "社交媒体",
-        "关注公众号",
-        "联系我们",
-    }
+FOOTER_CHROME_EXACT = _mc.FOOTER_CHROME_EXACT
+FOOTER_CHROME_RE = _mc.FOOTER_CHROME_RE
+
+TOPIC_STATS_PARSE_RE = re.compile(
+    r"收录 \*\*(\d+)\*\* 项 · 🟢 活跃 \*\*(\d+)\*\* 项（(\d+)%）"
+    r" · 🔓 开源 \*\*(\d+)\*\* 项 · 🖼️ 活跃图文覆盖 \*\*(\d+)%\*\*"
+    r" · 🕒 巡检 \*\*(\d{4}-\d{2}-\d{2})\*\*"
 )
-FOOTER_CHROME_RE = re.compile(
-    r"^(?:[\U00010000-\U0010ffff\u2600-\u27bf\ufe0f]\s*)*(?:技术博客|社交媒体|交流群|赞赏|打赏|支持作者|参考(?:链接|资料|文献)?)\s*$"
-)
+DEAD_NOTE_DATE_RE = re.compile(r"原始链接当前无法访问（404/失效，巡检日期：(\d{4}-\d{2}-\d{2})）")
 
 BADGE_LIFECYCLE_LABELS: dict[str, str] = {
     "active": "🟢 **活跃**",
@@ -176,12 +127,12 @@ class _SectionInfo:
 
 def _is_footer_or_chrome_h2(title: str) -> bool:
     """Return True for non-project chrome or footer headings excluded from TOC backfill."""
-    stripped = title.strip()
-    if stripped in _aph.PAGE_CHROME_H2 or stripped in FOOTER_CHROME_EXACT:
-        return True
-    if FOOTER_CHROME_RE.match(stripped):
-        return True
-    return False
+    return _mc.is_footer_or_chrome_h2(title)
+
+
+def github_heading_slug(title: str, seen_counts: dict[str, int] | None = None) -> str:
+    """Compute a github-slugger compatible heading anchor (SSOT from _markdown_contract)."""
+    return _mc.github_heading_slug(title, seen_counts)
 
 
 def format_stars(stars: Any) -> str | None:
@@ -194,7 +145,7 @@ def format_stars(stars: Any) -> str | None:
 
 
 def _url_link_label(url: str) -> str:
-    host = urlparse(url).netloc.lower()
+    host = (urlparse(url).hostname or "").lower()
     if host in {"github.com", "www.github.com"}:
         return "GitHub"
     if host in {"huggingface.co", "www.huggingface.co"}:
@@ -213,6 +164,10 @@ def _escape_link_label(text: str) -> str:
     # Escape unescaped brackets so Markdown link syntax stays intact.
     cleaned = re.sub(r"(?<!\\)\[", r"\[", cleaned)
     cleaned = re.sub(r"(?<!\\)\]", r"\]", cleaned)
+    # Prevent a trailing odd run of backslashes from escaping the closing `]` of `[label](#anchor)`.
+    trailing_slashes = len(cleaned) - len(cleaned.rstrip("\\"))
+    if trailing_slashes % 2 == 1:
+        cleaned += "\\"
     return cleaned
 
 
@@ -240,8 +195,17 @@ def _valid_date_prefix(value: Any) -> str | None:
     return m.group(1) if m else None
 
 
-def format_meta_comment(project: dict[str, Any]) -> str:
-    """Format the canonical single-line ai-compass:meta HTML comment."""
+def format_meta_comment(
+    project: dict[str, Any],
+    *,
+    preserve_checked_from: str | None = None,
+) -> str:
+    """Format the canonical single-line ai-compass:meta HTML comment.
+
+    When ``preserve_checked_from`` carries an existing meta comment whose semantic
+    fields (``status``, ``pushed``, ``stars``) match the new values, the existing
+    ``checked`` date is frozen to eliminate noise-only diffs.
+    """
     status = str(project.get("lifecycle") or "stale")
     pushed = str(project.get("pushed_at") or "unknown")
     if len(pushed) >= 10 and pushed != "unknown":
@@ -249,6 +213,22 @@ def format_meta_comment(project: dict[str, Any]) -> str:
     stars_raw = project.get("stars")
     stars = str(stars_raw) if isinstance(stars_raw, int) and not isinstance(stars_raw, bool) else "na"
     checked = str(project.get("checked_at") or "unknown")[:10]
+
+    if preserve_checked_from:
+        old_m = META_FIELDS_RE.search(preserve_checked_from)
+        if old_m:
+            old_status = old_m.group("status")
+            old_pushed = old_m.group("pushed")
+            old_stars = old_m.group("stars")
+            old_checked = _valid_date_prefix(old_m.group("checked"))
+            if (
+                old_checked
+                and old_status == status
+                and old_pushed == pushed
+                and old_stars == stars
+            ):
+                checked = old_checked
+
     return f"<!-- ai-compass:meta status={status} pushed={pushed} stars={stars} checked={checked} -->"
 
 
@@ -256,7 +236,9 @@ def format_badge_block(project: dict[str, Any]) -> str:
     """Format the managed visible single-line metadata badge block."""
     lifecycle = str(project.get("lifecycle") or "stale")
     status_reason = str(project.get("status_reason") or "").strip()
-    if lifecycle == "stale" and status_reason == "no_url_found":
+    if lifecycle == "active" and status_reason == "recent_record_no_external_url":
+        status_label = "📝 **近期收录 · 待补外链**"
+    elif lifecycle == "stale" and status_reason == "no_url_found":
         status_label = "ℹ️ **待核验**"
     else:
         status_label = BADGE_LIFECYCLE_LABELS.get(lifecycle, "⏳ **停更**")
@@ -277,7 +259,11 @@ def format_badge_block(project: dict[str, Any]) -> str:
     return f"{BADGE_START_MARKER}\n{line}\n{BADGE_END_MARKER}"
 
 
-def format_status_note(project: dict[str, Any]) -> str | None:
+def format_status_note(
+    project: dict[str, Any],
+    *,
+    preserve_checked_from: str | None = None,
+) -> str | None:
     """Return managed status callout block for non-active projects, else None."""
     lifecycle = str(project.get("lifecycle") or "active")
     if lifecycle == "active":
@@ -290,7 +276,7 @@ def format_status_note(project: dict[str, Any]) -> str | None:
     if lifecycle == "stale":
         if status_reason == "no_url_found":
             quote = "> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。"
-        elif status_reason == "site_alive_no_update_record":
+        elif status_reason in ("site_alive_no_update_record", "site_anti_bot_no_update_record"):
             quote = "> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。"
         else:
             quote = (
@@ -303,6 +289,10 @@ def format_status_note(project: dict[str, Any]) -> str | None:
             "仅供历史参考。"
         )
     elif lifecycle == "dead":
+        if preserve_checked_from:
+            old_m = DEAD_NOTE_DATE_RE.search(preserve_checked_from)
+            if old_m:
+                checked = old_m.group(1)
         quote = (
             f"> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：{checked}），"
             "已登记至维护清理清单。"
@@ -315,8 +305,13 @@ def format_status_note(project: dict[str, Any]) -> str | None:
 def format_topic_stats_block(
     topic_projects: list[dict[str, Any]],
     fallback_checked_date: str = "unknown",
+    *,
+    preserve_checked_from: str | None = None,
 ) -> str | None:
-    """Format the top-of-topic health summary bar."""
+    """Format the top-of-topic health summary bar.
+
+    Freezes the displayed audit date when all statistical counters match ``preserve_checked_from``.
+    """
     total = len(topic_projects)
     if total == 0:
         return None
@@ -329,6 +324,13 @@ def format_topic_stats_block(
 
     checked_dates = [d for p in topic_projects if (d := _valid_date_prefix(p.get("checked_at")))]
     checked_date = max(checked_dates) if checked_dates else (_valid_date_prefix(fallback_checked_date) or "unknown")
+
+    if preserve_checked_from:
+        old_m = TOPIC_STATS_PARSE_RE.search(preserve_checked_from)
+        if old_m:
+            old_counts = tuple(int(old_m.group(i)) for i in range(1, 6))
+            if old_counts == (total, active_count, active_pct, oss_count, img_cov_pct):
+                checked_date = old_m.group(6)
 
     line = (
         f"> 📊 **专题健康度**：收录 **{total}** 项 · 🟢 活跃 **{active_count}** 项（{active_pct}%）"
@@ -348,7 +350,7 @@ def _short_project_name(title: str, max_len: int = 36) -> str:
             word_cut = cut.rsplit(" ", 1)[0].rstrip(" ,;，；、-")
             if len(word_cut) >= 12:
                 cut = word_cut
-        name = cut.rstrip(" ,;，；、-") + "…"
+        name = _balance_brackets(cut.rstrip(" ,;，；、-")) + "…"
     return name
 
 
@@ -362,8 +364,51 @@ def _format_project_kind(project: dict[str, Any]) -> str:
     return "闭源官网"
 
 
+_BRACKET_PAIRS: tuple[tuple[str, str], ...] = (
+    ("（", "）"),
+    ("(", ")"),
+    ("【", "】"),
+    ("《", "》"),
+)
+
+
+def _balance_brackets(text: str) -> str:
+    """Ensure truncated positioning text never leaves unclosed parentheses or brackets."""
+    out = text
+    had_ellipsis = out.endswith("…")
+    if had_ellipsis:
+        out = out[:-1]
+
+    changed = True
+    while changed:
+        changed = False
+        for open_ch, close_ch in _BRACKET_PAIRS:
+            stack: list[int] = []
+            for idx, ch in enumerate(out):
+                if ch == open_ch:
+                    stack.append(idx)
+                elif ch == close_ch and stack:
+                    stack.pop()
+            if stack:
+                # Trim from the earliest unclosed opening bracket cleanly.
+                cut_at = stack[0]
+                prefix = out[:cut_at].rstrip(" ,;，；、。:：-")
+                if prefix:
+                    out = prefix
+                else:
+                    # Fallback if text literally began with an unclosed bracket: close it.
+                    out = out + close_ch
+                changed = True
+                break
+
+    out = out.rstrip(" ,;，；、。:：")
+    if had_ellipsis and out and not out.endswith("…"):
+        out += "…"
+    return out
+
+
 def _distill_positioning(project: dict[str, Any], min_len: int = 25, max_len: int = 42) -> str:
-    """Extract a clean 25-42 char Chinese positioning phrase without mid-clause truncation."""
+    """Extract a clean 25-42 char Chinese positioning phrase without mid-clause truncation or unclosed parens."""
     raw = str(project.get("summary") or "").replace("\r", " ").replace("\n", " ")
     raw = re.sub(r"\s+", " ", raw).strip()
     title = str(project.get("title") or "").strip()
@@ -383,17 +428,17 @@ def _distill_positioning(project: dict[str, Any], min_len: int = 25, max_len: in
         if short_name:
             name_pat = re.escape(short_name)
             trimmed = re.sub(
-                rf"^(?:AI\s+)?{name_pat}(?:\s*[（(][^）)]{{1,48}}[）)])?\s*(?:是|为|作为)(?:一个|一款|一套|一种|面向)?\s*",
+                rf"^(?:AI\s+)?{name_pat}(?:\s*[（(][^）)]{{1,80}}[）)])?\s*(?:是|为|作为)(?:一个|一款|一套|一种|面向)?\s*",
                 "",
                 raw,
                 flags=re.IGNORECASE,
             ).strip()
             if trimmed and len(trimmed) >= 12:
                 raw = trimmed
-        # Also remove verbose parenthetical glosses if still too long.
+        # Remove verbose parenthetical glosses (including mixed-language aliases/acronyms) if still too long.
         if len(raw) > max_len:
-            no_paren = re.sub(r"\s*[（(][A-Za-z0-9\s\-_./+:,'&]{6,}[）)]", "", raw).strip()
-            if len(no_paren) >= 16:
+            no_paren = re.sub(r"\s*[（(][^（）()]{4,80}[）)]", "", raw).strip()
+            if len(no_paren) >= 14:
                 raw = no_paren
 
     # Pick complete sentences/clauses fitting cleanly within max_len.
@@ -401,7 +446,7 @@ def _distill_positioning(project: dict[str, Any], min_len: int = 25, max_len: in
     if sentences:
         first = sentences[0].rstrip("。！？；;，,、 ")
         if min_len <= len(first) <= max_len:
-            return first
+            return _balance_brackets(first)
         if len(first) < min_len:
             acc = first
             for nxt in sentences[1:]:
@@ -412,13 +457,13 @@ def _distill_positioning(project: dict[str, Any], min_len: int = 25, max_len: in
                 if len(joined) <= max_len:
                     acc = joined
                     if len(acc) >= min_len:
-                        return acc
+                        return _balance_brackets(acc)
                 else:
                     break
-            return acc
+            return _balance_brackets(acc)
         raw = first
 
-    # Split overly long first sentence on clause boundaries.
+    # Split overly long first sentence on clause boundaries (skipping delimiters inside parens).
     clauses = [c.strip() for c in re.split(r"[，,；;：:]", raw) if c.strip()]
     if clauses:
         acc = ""
@@ -427,32 +472,34 @@ def _distill_positioning(project: dict[str, Any], min_len: int = 25, max_len: in
             if len(cand) <= max_len:
                 acc = cand
                 if len(acc) >= min_len:
-                    return acc
+                    balanced = _balance_brackets(acc)
+                    if len(balanced) >= 14:
+                        return balanced
             else:
                 break
         if len(acc) >= 14:
-            return acc.rstrip("，,；;、。 ")
+            balanced = _balance_brackets(acc.rstrip("，,；;、。 "))
+            if len(balanced) >= 12:
+                return balanced
 
     # Softly avoid chopping the last 1-2 chars of a natural single phrase if close to max_len.
     if len(raw) <= max_len + 6:
-        return raw.rstrip(" ,;，；、。:：")
+        return _balance_brackets(raw.rstrip(" ,;，；、。:："))
 
-    # Prefer cutting at natural connector/boundary inside [min_len-4, max_len-1].
+    # Prefer cutting at natural connector/boundary inside [min_len-6, max_len-1].
     window = raw[: max_len - 1]
     for sep in ("，", "、", "的", "并", "与", "及", "和", " "):
         pos = window.rfind(sep, min_len - 6)
         if pos >= min_len - 6:
-            if sep in ("，", "、", " "):
-                return window[:pos].rstrip(" ,;，；、。:：") + "…"
-            if sep in ("并", "与", "及", "和"):
-                return window[:pos].rstrip(" ,;，；、。:：") + "…"
+            if sep in ("，", "、", " ", "并", "与", "及", "和"):
+                return _balance_brackets(window[:pos].rstrip(" ,;，；、。:：") + "…")
 
     cut = window
     if " " in cut and cut[-1].isascii() and len(raw) >= max_len and raw[max_len - 1].isascii():
         word_cut = cut.rsplit(" ", 1)[0].rstrip(" ,;，；、-")
         if len(word_cut) >= min_len - 6:
             cut = word_cut
-    return cut.rstrip(" ,;，；、。:：") + "…"
+    return _balance_brackets(cut.rstrip(" ,;，；、。:：") + "…")
 
 
 def format_top_picks_block(
@@ -473,10 +520,12 @@ def format_top_picks_block(
         pushed = _valid_date_prefix(proj.get("pushed_at")) or ""
         has_img = 1 if proj.get("has_image") else 0
         is_oss = 1 if proj.get("open_source") else 0
+        has_url = 1 if _project_primary_url(proj) else 0
         has_summary = 1 if len(str(proj.get("summary") or "").strip()) >= 15 else 0
         is_category = 1 if CATEGORY_SUMMARY_RE.match(str(proj.get("summary") or "").strip()) else 0
         sort_key = (
             0 if is_category else 1,
+            has_url,
             1 if has_stars else 0,
             stars if has_stars else 0,
             has_img,
@@ -493,16 +542,22 @@ def format_top_picks_block(
     active_candidates.sort(key=lambda item: item[0], reverse=True)
     chosen: list[tuple[_SectionInfo, dict[str, Any]]] = []
     seen_repos: set[str] = set()
+    seen_hf_repos: set[str] = set()
     seen_names: set[str] = set()
     for _, sec, proj in active_candidates:
         gh_repo = str(proj.get("github_repo") or "").strip().lower()
+        hf_repo = str(proj.get("hf_repo") or "").strip().lower()
         name_key = _short_project_name(str(proj.get("title") or sec.title)).lower()
         if gh_repo and gh_repo in seen_repos:
+            continue
+        if hf_repo and hf_repo in seen_hf_repos:
             continue
         if name_key and name_key in seen_names:
             continue
         if gh_repo:
             seen_repos.add(gh_repo)
+        if hf_repo:
+            seen_hf_repos.add(hf_repo)
         if name_key:
             seen_names.add(name_key)
         chosen.append((sec, proj))
@@ -545,72 +600,18 @@ def _compact_title_key(text: str) -> str:
     return re.sub(r"\s+", "", _normalize_title_key(text))
 
 
-def github_heading_slug(title: str, seen_counts: dict[str, int] | None = None) -> str:
-    """Compute a github-slugger compatible heading anchor (with -1/-2 dedup)."""
-    text = re.sub(r"<[^>]+>", "", title)
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    text = text.strip().lower()
-    text = re.sub(r"[^\w\s-]", "", text, flags=re.UNICODE)
-    slug = text.replace(" ", "-")
-    if not slug:
-        slug = "section"
-    if seen_counts is None:
-        return slug
-    prev = seen_counts.get(slug, 0)
-    seen_counts[slug] = prev + 1
-    return slug if prev == 0 else f"{slug}-{prev}"
-
-
 def _scan_headings(lines: list[str]) -> tuple[list[tuple[int, str]], set[str]]:
-    """Return H2 headings (line_idx, title) and H3 github slugs outside code fences."""
-    h2s: list[tuple[int, str]] = []
-    h3_slugs: set[str] = set()
-    h3_counts: dict[str, int] = {}
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for idx, line in enumerate(lines):
-        fm = _aph.FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
-        hm = _aph.H2_RE.match(line)
-        if hm:
-            h2s.append((idx, hm.group(1).strip()))
-            continue
-        h3m = H3_RE.match(line)
-        if h3m:
-            h3_slugs.add(github_heading_slug(h3m.group(1).strip(), h3_counts))
+    """Return H2 headings (line_idx, title) and H3 github slugs using one shared H1-H6 counter."""
+    doc_headings = _mc.scan_document_heading_slugs(lines)
+    h2s = [(idx, title) for idx, lvl, title, _ in doc_headings if lvl == 2]
+    h3_slugs = {slug for _, lvl, _, slug in doc_headings if lvl == 3}
     return h2s, h3_slugs
 
 
 def _has_unmanaged_top_picks(lines: list[str]) -> bool:
     """Return True if a hand-curated ``### ⚡ 核心选型速查矩阵`` exists outside managed markers."""
     in_managed = False
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for line in lines:
-        fm = _aph.FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
+    for _, line in _mc.iter_non_fenced_lines(lines):
         stripped = line.strip()
         if stripped == TOP_PICKS_START_MARKER:
             in_managed = True
@@ -626,36 +627,32 @@ def _has_unmanaged_top_picks(lines: list[str]) -> bool:
 def _strip_managed_top_block(lines: list[str], start_marker: str, end_marker: str) -> tuple[list[str], str | None]:
     """Remove a managed top-level block and collapse adjacent excess blank lines.
 
+    Fails closed by raising ``ValueError`` when a ``start_marker`` lacks a matching
+    ``end_marker`` (or an orphan ``end_marker`` appears before ``start_marker``) so
+    broken markers never trigger duplicate block appending.
+
     Returns ``(new_lines, old_block_text_or_None)``.
     """
     start_idx: int | None = None
     end_idx: int | None = None
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for idx, line in enumerate(lines):
-        fm = _aph.FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
+    for idx, line in _mc.iter_non_fenced_lines(lines):
         stripped = line.strip()
-        if stripped == start_marker and start_idx is None:
+        if stripped == start_marker:
+            if start_idx is not None:
+                raise ValueError(f"Duplicate or unclosed managed block start marker: {start_marker} at line {idx + 1}")
             start_idx = idx
-        elif stripped == end_marker and start_idx is not None:
+        elif stripped == end_marker:
+            if start_idx is None:
+                raise ValueError(f"Orphan managed block end marker without start: {end_marker} at line {idx + 1}")
             end_idx = idx
             break
 
-    if start_idx is None or end_idx is None:
+    if start_idx is not None and end_idx is None:
+        raise ValueError(f"Unclosed managed block missing end marker: {start_marker} (line {start_idx + 1})")
+    if start_idx is None:
         return lines, None
 
+    assert end_idx is not None
     old_block = "\n".join(lines[start_idx : end_idx + 1])
     cut_start = start_idx
     cut_end = end_idx + 1
@@ -673,26 +670,11 @@ def _strip_managed_top_block(lines: list[str], start_marker: str, end_marker: st
 
 def _find_top_block_insert_index(lines: list[str]) -> int:
     """Locate insertion line for topic-stats / top-picks above matrix or ``## 目录``."""
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
     matrix_idx: int | None = None
     toc_idx: int | None = None
     first_h2_idx: int | None = None
 
-    for idx, line in enumerate(lines):
-        fm = _aph.FENCE_RE.match(line)
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
+    for idx, line in _mc.iter_non_fenced_lines(lines):
         stripped = line.strip()
         if stripped == TOP_PICKS_HEADING and matrix_idx is None:
             matrix_idx = idx
@@ -712,7 +694,6 @@ def _find_top_block_insert_index(lines: list[str]) -> int:
 
     insert_idx = anchor_idx
     if anchor_idx == toc_idx or anchor_idx == first_h2_idx:
-        # Keep any pre-heading anchors/comments/rules attached below the inserted block.
         while insert_idx > 0:
             s = lines[insert_idx - 1].strip()
             if (
@@ -768,6 +749,9 @@ def _rewrite_section_header(
 ) -> tuple[list[str], int, int, int, int]:
     """Update meta comment, optional badge block, and status note inside one H2 section.
 
+    Preserves managed block order ``meta -> badge -> status-note -> cover`` and freezes
+    ``checked_at`` when semantic fields have not changed.
+
     Returns ``(new_lines, meta_updated, badges_updated, note_added_or_updated, note_removed)``.
     """
     insert_offset = _aph.find_header_insert_offset(section_lines, 1, len(section_lines))
@@ -783,7 +767,7 @@ def _rewrite_section_header(
     if old_meta_match:
         tail_text = tail_text[old_meta_match.end() :]
 
-    # Parse any leading managed badge and status-note blocks regardless of order.
+    # Parse leading managed badge and status-note blocks regardless of order.
     old_badge_block: str | None = None
     old_note_block: str | None = None
     while True:
@@ -809,9 +793,9 @@ def _rewrite_section_header(
 
     tail_text = tail_text.lstrip("\n")
 
-    new_meta_line = format_meta_comment(project)
+    new_meta_line = format_meta_comment(project, preserve_checked_from=old_meta_line)
     new_badge_block = format_badge_block(project) if include_badges else old_badge_block
-    new_note_block = format_status_note(project)
+    new_note_block = format_status_note(project, preserve_checked_from=old_note_block)
 
     meta_updated = 1 if new_meta_line != old_meta_line else 0
     badges_updated = 1 if (include_badges and new_badge_block != old_badge_block) else 0
@@ -846,41 +830,44 @@ def _resolve_sections(
     allow_insert_anchor: bool,
     global_unsafe_anchors: set[str],
 ) -> list[_SectionInfo]:
-    headings, _ = _scan_headings(lines)
+    doc_headings = _mc.scan_document_heading_slugs(lines)
+    boundary_lines = [(idx, lvl, title, slug) for idx, lvl, title, slug in doc_headings if lvl in (1, 2)]
+    footer_line: int | None = None
+    for idx, line in _mc.iter_non_fenced_lines(lines):
+        if _aph.FOOTER_START_RE.match(line):
+            footer_line = idx
+            break
+
     existing_explicit_in_file = {
         m.group(1).strip()
-        for line in lines
+        for _, line in _mc.iter_non_fenced_lines(lines)
         for m in _aph.ANCHOR_TAG_RE.finditer(line)
     }
 
-    used_audit_anchors: dict[str, int] = {}
-    gh_slug_counts: dict[str, int] = {}
+    seen_final_anchors: set[str] = set()
     claimed_new_anchors: set[str] = set()
     sections: list[_SectionInfo] = []
 
-    for pos, (h_idx, title) in enumerate(headings):
+    for pos, (h_idx, level, title, gh_slug) in enumerate(boundary_lines):
+        if level != 2:
+            continue
         if title in _aph.PAGE_CHROME_H2:
             continue
-        end_idx = headings[pos + 1][0] if pos + 1 < len(headings) else len(lines)
-        sec_end = end_idx
-        if pos + 1 < len(headings):
-            trim = end_idx - 1
-            while trim > h_idx:
-                s = lines[trim].strip()
-                if (
-                    not s
-                    or _aph.HRULE_RE.match(s)
-                    or _aph.ANCHOR_TAG_RE.fullmatch(s)
-                    or (
-                        s.startswith("<!--")
-                        and s.endswith("-->")
-                        and ("github-issue-resource" in s or "ai-compass-weekly-highlight-sync" in s)
-                    )
-                ):
-                    trim -= 1
-                    continue
-                break
-            sec_end = trim + 1
+        if footer_line is not None and h_idx >= footer_line:
+            break
+
+        next_boundary = boundary_lines[pos + 1][0] if pos + 1 < len(boundary_lines) else len(lines)
+        if footer_line is not None and footer_line < next_boundary:
+            raw_end = footer_line
+            has_next_heading = False
+        else:
+            raw_end = next_boundary
+            has_next_heading = pos + 1 < len(boundary_lines)
+
+        if has_next_heading:
+            sec_end = _aph._trim_section_end(lines, h_idx + 1, raw_end)
+        else:
+            sec_end = raw_end
 
         _, pre_anchor = _aph._collect_pre_context(lines, h_idx)
         explicit_anchor = pre_anchor
@@ -890,13 +877,19 @@ def _resolve_sections(
             if am:
                 explicit_anchor = am.group(1).strip()
 
-        base_anchor = explicit_anchor or _aph.slugify_title(title)
-        cnt = used_audit_anchors.get(base_anchor, 0) + 1
-        used_audit_anchors[base_anchor] = cnt
-        audit_anchor = base_anchor if cnt == 1 else f"{base_anchor}-{cnt}"
+        base_anchor = explicit_anchor or gh_slug
+        audit_anchor = base_anchor
+        suffix = 2
+        while audit_anchor in seen_final_anchors:
+            audit_anchor = f"{base_anchor}-{suffix}"
+            suffix += 1
+        seen_final_anchors.add(audit_anchor)
 
-        gh_slug = github_heading_slug(title, gh_slug_counts)
-        project = projects_by_anchor.get(audit_anchor)
+        project = (
+            projects_by_anchor.get(audit_anchor)
+            or projects_by_anchor.get(gh_slug)
+            or projects_by_anchor.get(_aph.slugify_title(title))
+        )
         if project is None:
             project = projects_by_title.get(_normalize_title_key(title))
 
@@ -951,9 +944,12 @@ def _update_or_create_toc(
         "toc_duplicates_removed": 0,
         "toc_generated": 0,
     }
-    headings, h3_slugs = _scan_headings(lines)
+    doc_headings = _mc.scan_document_heading_slugs(lines)
+    h2s = [(idx, title) for idx, lvl, title, _ in doc_headings if lvl == 2]
+    h3_slugs = {slug for _, lvl, _, slug in doc_headings if lvl == 3}
+
     toc_heading_idx: int | None = None
-    for idx, title in headings:
+    for idx, title in h2s:
         if title == "目录":
             toc_heading_idx = idx
             break
@@ -981,23 +977,10 @@ def _update_or_create_toc(
 
     toc_start = toc_heading_idx + 1
     toc_end = len(lines)
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for idx in range(toc_start, len(lines)):
-        fm = _aph.FENCE_RE.match(lines[idx])
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
+    for idx, line in _mc.iter_non_fenced_lines(lines):
+        if idx < toc_start:
             continue
-        if in_fence:
-            continue
-        if ANY_TOC_BOUNDARY_RE.match(lines[idx]):
+        if ANY_TOC_BOUNDARY_RE.match(line):
             toc_end = idx
             break
 
@@ -1015,40 +998,19 @@ def _update_or_create_toc(
         if ck:
             secs_by_compact[ck].append(sec)
 
-    # Also index legacy body H1 headings (after toc_end) so existing plain-text TOC entries link cleanly.
-    # Track counts across the full document to match github-slugger deduplication.
+    # Index legacy body H1 headings (after toc_end) using the SAME document-wide slug counter.
     h1_slug_by_norm: dict[str, str] = {}
     h1_slug_by_compact: dict[str, str] = {}
     h1_slugs: set[str] = set()
-    h1_counts: dict[str, int] = {}
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-    for idx in range(len(lines)):
-        fm = _aph.FENCE_RE.match(lines[idx])
-        if fm:
-            marker = fm.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            continue
-        if in_fence:
-            continue
-        h1m = _aph.H1_RE.match(lines[idx])
-        if h1m:
-            h1_title = h1m.group(1).strip()
-            slug = github_heading_slug(h1_title, h1_counts)
-            if idx >= toc_end:
-                h1_slugs.add(slug)
-                nk = _normalize_title_key(h1_title)
-                ck = _compact_title_key(h1_title)
-                if nk and nk not in h1_slug_by_norm:
-                    h1_slug_by_norm[nk] = slug
-                if ck and ck not in h1_slug_by_compact:
-                    h1_slug_by_compact[ck] = slug
+    for idx, lvl, h1_title, slug in doc_headings:
+        if lvl == 1 and idx >= toc_end:
+            h1_slugs.add(slug)
+            nk = _normalize_title_key(h1_title)
+            ck = _compact_title_key(h1_title)
+            if nk and nk not in h1_slug_by_norm:
+                h1_slug_by_norm[nk] = slug
+            if ck and ck not in h1_slug_by_compact:
+                h1_slug_by_compact[ck] = slug
 
     # First pass: parse TOC lines inside [toc_start, toc_end) and match sections.
     seen_sec_indices: set[int] = set()
@@ -1082,17 +1044,16 @@ def _update_or_create_toc(
         prefix = m.group("prefix")
         body = m.group("body")
         comment = m.group("comment") or ""
-        lm = TOC_LINK_RE.match(body)
+        parsed_link = _mc.parse_markdown_link_prefix(body)
 
         matched_sec: _SectionInfo | None = None
         is_dup_ref = False
         new_line = raw_line
         upgraded = False
 
-        if lm:
-            label = lm.group("label")
-            target = lm.group("target").strip()
-            suffix = lm.group("suffix")
+        if parsed_link is not None:
+            label, target, suffix = parsed_link
+            target = target.strip()
             if not target.startswith("#"):
                 # Always preserve cross-file related links and external links untouched.
                 continue
@@ -1135,7 +1096,6 @@ def _update_or_create_toc(
             keep_frag = frag
             display_label = label
             if include_toc_links:
-                # Keep existing valid explicit anchor or valid github slug; otherwise align to link_anchor.
                 if frag_decoded != matched_sec.explicit_anchor and frag_decoded != matched_sec.gh_slug:
                     keep_frag = matched_sec.link_anchor
                 if label.startswith("新") and not matched_sec.title.startswith("新"):
@@ -1188,16 +1148,13 @@ def _update_or_create_toc(
             if upgraded:
                 toc_stats["toc_links_upgraded"] += 1
 
-    # Rebuild TOC slice without removed duplicate lines.
     rebuilt_toc: list[str] = [
         line for idx, line in enumerate(new_toc_slice) if idx not in drop_rel_indices
     ]
-    # Recompute insertion point after last list line in rebuilt slice.
     adjusted_insert_at: int | None = None
     if last_list_rel_idx is not None:
         adjusted_insert_at = sum(1 for i in range(last_list_rel_idx + 1) if i not in drop_rel_indices)
 
-    # Backfill missing non-footer project H2 headings.
     if include_toc_links:
         missing_sections = [
             sec for sec in sections if not sec.is_footer and sec.sec_idx not in seen_sec_indices
@@ -1272,7 +1229,7 @@ def apply_annotations_to_text(
     if has_manual_matrix:
         stats["top_picks_preserved_manual"] = 1
 
-    # Strip existing managed top blocks before resolving section indices so edits are idempotent.
+    # Strip existing managed top blocks before resolving section indices (fail-closed on unclosed markers).
     old_stats_block: str | None = None
     if include_topic_stats:
         lines, old_stats_block = _strip_managed_top_block(
@@ -1310,17 +1267,19 @@ def apply_annotations_to_text(
             new_lines.insert(sec.h_idx, f'<a id="{sec.insert_anchor_tag}"></a>')
             stats["anchors_inserted"] += 1
 
-    # Update or create TOC using the resolved section anchors.
     new_lines, toc_stats = _update_or_create_toc(
         new_lines, sections, include_toc_links=include_toc_links
     )
     for k, v in toc_stats.items():
         stats[k] += v
 
-    # Re-insert topic-stats and managed top-picks above matrix or ## 目录.
     top_blocks: list[str] = []
     if include_topic_stats:
-        new_stats_block = format_topic_stats_block(topic_projects, fallback_checked_date)
+        new_stats_block = format_topic_stats_block(
+            topic_projects,
+            fallback_checked_date,
+            preserve_checked_from=old_stats_block,
+        )
         if new_stats_block:
             top_blocks.append(new_stats_block)
         if new_stats_block != old_stats_block:
@@ -1347,7 +1306,11 @@ def _collect_global_unsafe_anchors(
     repo_root: Path,
     all_projects: list[dict[str, Any]],
 ) -> set[str]:
-    """Identify anchors that would collide if inserted as explicit ``<a id>`` tags."""
+    """Identify anchors that would collide if inserted as explicit ``<a id>`` tags.
+
+    Scans only core topic directories (excluding blogs/interviews/games/etc.) and skips
+    fenced code blocks so code examples never trigger false anchor collisions.
+    """
     idx_anchor_paths: dict[str, set[str]] = defaultdict(set)
     idx_anchor_counts: Counter[str] = Counter()
     for proj in all_projects:
@@ -1361,21 +1324,24 @@ def _collect_global_unsafe_anchors(
         anc for anc, paths in idx_anchor_paths.items() if len(paths) > 1 or idx_anchor_counts[anc] > 1
     }
 
-    # Scan all numbered topic directories (matching check_batch.py --lint-anchors scope).
     real_anchor_paths: dict[str, set[str]] = defaultdict(set)
-    for folder in sorted(repo_root.iterdir()):
+    resolved_root = repo_root.resolve()
+    for folder in sorted(resolved_root.iterdir()):
         if not folder.is_dir() or folder.is_symlink() or not re.match(r"^\d+\.", folder.name):
             continue
         for md_file in sorted(folder.rglob("*.md")):
-            if md_file.is_symlink() or not md_file.resolve().is_relative_to(repo_root):
+            if md_file.is_symlink() or not md_file.resolve().is_relative_to(resolved_root):
                 continue
-            rel = md_file.relative_to(repo_root).as_posix()
+            rel = md_file.relative_to(resolved_root).as_posix()
+            if _aph.is_excluded_repo_path(rel):
+                continue
             try:
                 content = md_file.read_text(encoding="utf-8", errors="ignore")
             except OSError:
                 continue
-            for m in _aph.ANCHOR_TAG_RE.finditer(content):
-                real_anchor_paths[m.group(1).strip()].add(rel)
+            for _, line in _mc.iter_non_fenced_lines(content.splitlines()):
+                for m in _aph.ANCHOR_TAG_RE.finditer(line):
+                    real_anchor_paths[m.group(1).strip()].add(rel)
 
     for anc, paths in real_anchor_paths.items():
         if len(paths) > 1:
@@ -1451,7 +1417,7 @@ def apply_annotations(
                 title_en=str(sample.get("topic_title_en", "")),
                 repo_path=repo_path,
             )
-        original = md_path.read_text(encoding="utf-8")
+        original = md_path.read_bytes().decode("utf-8")
         updated, stats = apply_annotations_to_text(
             original,
             topic,
@@ -1484,7 +1450,7 @@ def apply_annotations(
             changed_files.append(repo_path)
             totals["updated_files"] += 1
             if not dry_run:
-                md_path.write_text(updated, encoding="utf-8", newline="")
+                md_path.write_bytes(updated.encode("utf-8"))
 
     return {
         "repo_root": str(resolved_root),
@@ -1503,6 +1469,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--index", type=Path, default=None, help="Path to projects_index.json.")
     parser.add_argument("--topic", type=str, default=None, help="Comma-separated topic_id filter.")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files.")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Dry-run verification mode: exit with code 1 when any topic file needs annotation updates.",
+    )
     parser.add_argument("--no-badges", action="store_true", help="Skip visible ai-compass:badge bars.")
     parser.add_argument("--no-toc-links", action="store_true", help="Skip TOC link upgrade, backfill, dedup, and generation.")
     parser.add_argument("--no-topic-stats", action="store_true", help="Skip top-of-topic health stats bars.")
@@ -1515,12 +1486,13 @@ def main(argv: list[str] | None = None) -> int:
     topic_filter = (
         {tok.strip() for tok in args.topic.split(",") if tok.strip()} if args.topic else None
     )
+    effective_dry_run = bool(args.dry_run or args.check)
     try:
         report = apply_annotations(
             repo_root=args.repo_root,
             index_path=args.index,
             topic_filter=topic_filter,
-            dry_run=args.dry_run,
+            dry_run=effective_dry_run,
             include_badges=not args.no_badges,
             include_toc_links=not args.no_toc_links,
             include_topic_stats=not args.no_topic_stats,
@@ -1529,7 +1501,12 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
+    if args.check:
+        report["check"] = True
+        report["passed"] = report["updated_files"] == 0
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.check and report["updated_files"] > 0:
+        return 1
     return 0
 
 

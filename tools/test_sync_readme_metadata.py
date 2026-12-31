@@ -271,34 +271,253 @@ def test_missing_latest_md_raises(tmp_path: Path) -> None:
 
 
 def test_real_repo_calibration_and_hygiene_pass() -> None:
-    """Verify deterministic counts and all hygiene gates against the live AI-Compass repo."""
+    """Verify deterministic counts, D3-A dual metrics, and all hygiene gates against the live AI-Compass repo."""
     repo_root = TOOLS_DIR.parent
     metadata = mod.collect_repo_metadata(repo_root)
 
     assert metadata.latest_issue >= 70
     assert metadata.prev_issue == metadata.latest_issue - 1
-    assert metadata.total_entries_raw >= 3800
+    assert metadata.repo_markdown_sections_total >= 4500
+    assert metadata.total_entries_raw == metadata.repo_markdown_sections_total
     assert metadata.total_entries_label.endswith("+")
+    assert metadata.indexed_projects_total >= 2000
+    assert metadata.non_empty_topics >= 50
+    assert metadata.scope_files >= metadata.non_empty_topics
     for required_key in (
-        "1.4",
+        "1.1",
+        "1.2",
         "1.3",
+        "1.4",
+        "2.0",
         "2.1",
         "2.2",
         "2.3",
+        "2.4",
         "3.0",
         "3.1",
         "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
         "3.7",
         "4.apps",
         "5.products",
         "7.projects",
+        "10.datawhale",
+        "10.huawei",
+        "10.tencent",
+        "10.ali",
+        "10.paddle",
         "11.skills",
+        "12.gamedev",
     ):
         assert required_key in metadata.topic_counts
         assert metadata.topic_counts[required_key] > 0
 
     hygiene = mod.validate_repo_hygiene(repo_root)
     assert hygiene["passed"] is True, hygiene["issues"]
+
+
+def test_count_markdown_h2_skips_code_fences_and_page_chrome(tmp_path: Path) -> None:
+    doc = tmp_path / "sample.md"
+    doc.write_text(
+        "# Top\n\n"
+        "## 目录\n\n"
+        "## Real Item 1\n\n"
+        "```markdown\n"
+        "## Fake Heading Inside Backtick Fence\n"
+        "```\n\n"
+        "~~~\n"
+        "## Fake Heading Inside Tilde Fence\n"
+        "~~~\n\n"
+        "## Real Item 2\n\n"
+        "## 💬技术博客\n\n"
+        "## 📍社交媒体\n",
+        encoding="utf-8",
+    )
+    assert mod.count_markdown_h2(doc) == 2
+
+
+def test_multi_file_topics_and_dual_metric_markers(tmp_path: Path) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=72)
+    (repo / "10.paddle").mkdir(parents=True, exist_ok=True)
+    (repo / "10.paddle" / "paddle1.md").write_text(_make_h2_doc(3) + "\n## 目录\n", encoding="utf-8")
+    (repo / "10.paddle" / "paddle2.md").write_text(_make_h2_doc(5) + "\n## 💬技术博客\n", encoding="utf-8")
+    (repo / "12.AI游戏开发").mkdir(parents=True, exist_ok=True)
+    (repo / "12.AI游戏开发" / "AI游戏开发.md").write_text(_make_h2_doc(2) + "\n## 目录\n", encoding="utf-8")
+    (repo / "12.AI游戏开发" / "12.1 主流游戏引擎与3D基建.md").write_text(_make_h2_doc(4) + "\n## 目录\n", encoding="utf-8")
+    (repo / "weeklyHighlights" / "72.md").write_text("# Issue 72\n\n## 主线\n\nText\n\n## 概览\n", encoding="utf-8")
+
+    (repo / "content-meta" / "projects_index.json").write_text(
+        json.dumps(
+            {
+                "scope_files": 57,
+                "topics": [
+                    {"topic_id": "1.1", "total": 10},
+                    {"topic_id": "empty", "total": 0},
+                ],
+                "projects": [{"id": f"p-{i}"} for i in range(123)],
+            }
+        ),
+        encoding="utf-8",
+    )
+    readme = repo / "README.md"
+    readme.write_text(
+        readme.read_text(encoding="utf-8")
+        + "\n<!-- AUTO:INDEXED_PROJECTS -->0<!-- /AUTO:INDEXED_PROJECTS -->"
+        + "\n<!-- AUTO:NON_EMPTY_TOPICS -->0<!-- /AUTO:NON_EMPTY_TOPICS -->"
+        + "\n<!-- AUTO:SCOPE_FILES -->0<!-- /AUTO:SCOPE_FILES -->"
+        + "\n<!-- AUTO:REPO_SECTIONS -->0<!-- /AUTO:REPO_SECTIONS -->"
+        + "\n<!-- AUTO:COUNT_ZH:10.paddle -->0 条<!-- /AUTO:COUNT_ZH:10.paddle -->"
+        + "\n<!-- AUTO:COUNT_ZH:12.gamedev -->0 条<!-- /AUTO:COUNT_ZH:12.gamedev -->\n",
+        encoding="utf-8",
+    )
+
+    report = mod.sync_readme_metadata(repo)
+    assert report["topic_counts"]["10.paddle"] == 8
+    assert report["topic_counts"]["12.gamedev"] == 6
+    assert report["indexed_projects_total"] == 123
+    assert report["non_empty_topics"] == 1
+    assert report["scope_files"] == 57
+    assert report["weekly_sections_total"] == 2
+    assert report["repo_markdown_sections_total"] == report["numbered_sections_total"] + 2
+
+    updated = readme.read_text(encoding="utf-8")
+    assert "<!-- AUTO:INDEXED_PROJECTS -->123<!-- /AUTO:INDEXED_PROJECTS -->" in updated
+    assert "<!-- AUTO:NON_EMPTY_TOPICS -->1<!-- /AUTO:NON_EMPTY_TOPICS -->" in updated
+    assert "<!-- AUTO:SCOPE_FILES -->57<!-- /AUTO:SCOPE_FILES -->" in updated
+    assert "<!-- AUTO:COUNT_ZH:10.paddle -->8 条<!-- /AUTO:COUNT_ZH:10.paddle -->" in updated
+    assert "<!-- AUTO:COUNT_ZH:12.gamedev -->6 条<!-- /AUTO:COUNT_ZH:12.gamedev -->" in updated
+    assert "Verified%20Projects-100%2B" in updated
+
+
+def test_hygiene_extended_checks_and_yaml_warning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=71)
+    assert mod.main(["--repo-root", str(repo)]) == 0
+    zh_path = repo / "README.md"
+    zh_orig = zh_path.read_text(encoding="utf-8")
+
+    # Single-quoted href with query string pointing to nonexistent local file
+    zh_path.write_text(zh_orig + "\n<a href='./missing-page.md?tab=readme#top'>x</a>\n", encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["core_links_and_agent_routes"]["passed"] is False
+
+    # Missing local <img> src
+    zh_path.write_text(zh_orig + "\n<img src='./picture/missing-banner.png?v=1' alt='x' />\n", encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["local_img_assets"]["passed"] is False
+    assert res["checks"]["local_img_assets"]["broken_img_count"] == 1
+
+    # Unclosed AUTO marker
+    zh_path.write_text(zh_orig + "\n<!-- AUTO:ISSUE_NUM -->71\n", encoding="utf-8")
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["auto_markers_closed"]["passed"] is False
+
+    # Missing PyYAML emits explicit warning
+    zh_path.write_text(zh_orig, encoding="utf-8")
+    monkeypatch.setattr(mod, "yaml", None)
+    res = mod.validate_repo_hygiene(repo)
+    assert res["checks"]["required_governance_files"]["yaml_available"] is False
+    assert res["warning_count"] >= 1
+
+
+def test_sync_handles_missing_chrome_gracefully(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _create_fixture_repo(tmp_path, issue=72)
+    (repo / "weeklyHighlights" / "72.md").write_text("# Issue 72\n", encoding="utf-8")
+    (repo / "README.md").write_text(
+        (repo / "README.md").read_text(encoding="utf-8")
+        + "\n<!-- AUTO:WEEKLY_HERO_ZH -->stale<!-- /AUTO:WEEKLY_HERO_ZH -->\n",
+        encoding="utf-8",
+    )
+
+    def _raise_no_chrome(*args, **kwargs):
+        raise FileNotFoundError("Chrome not installed")
+
+    monkeypatch.setattr(hero_mod, "render_weekly_hero", _raise_no_chrome)
+    report = mod.sync_readme_metadata(repo, render_hero=True)
+    assert "weekly_hero_warning" in report
+    assert "Chrome not installed" in report["weekly_hero_warning"]
+
+
+def test_frontmatter_crlf_quotes_and_generic_hero_extraction(tmp_path: Path) -> None:
+    fm = mod.parse_frontmatter('---\r\nlatest_issue: "73"\r\npublished_at: \'2026-12-31\'\r\n---\r\nBody')
+    assert fm["latest_issue"] == "73"
+    assert fm["published_at"] == "2026-12-31"
+
+    weekly_dir = tmp_path / "weeklyHighlights"
+    weekly_dir.mkdir(parents=True)
+    (weekly_dir / "latest.md").write_text(
+        '---\r\nlatest_issue: "73"\r\n---\r\n',
+        encoding="utf-8",
+    )
+    (weekly_dir / "73.md").write_text(
+        "# AI Compass前沿速览：AlphaTool 与 BetaEngine\n\n"
+        "## 本期主线\n\n"
+        "全新开源框架提升推理吞吐，降低显存占用。\n\n"
+        "## 本期概览\n\n"
+        "- **20** 条独立内容 · **8** 条精选 · **4** 个主题 · 约 **6 分钟**精读\n\n"
+        "## 本期看点\n\n"
+        "01. [AlphaTool – 开源推理加速框架](#a) · `每周项目推荐 / Infra`\n"
+        "02. [BetaEngine – 轻量化代理运行时](#b) · `每周项目推荐 / Agent`\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "README.md").write_text(
+        "### 🔭 本期\n\n"
+        "> 第 73 期 · 2026-12-31 · AI Compass Weekly\n"
+        "> **20** 条收录 · **8** 条精选 · **4** 个主题 · 约 **6** 分钟精读\n\n"
+        "#### 本期主线\n\n"
+        "**AlphaTool 与 BetaEngine 领衔开源基础设施更新**\n\n"
+        "本周两个开源项目在延迟与内存效率上取得进展。\n\n"
+        "#### 本期看点\n\n"
+        "01. **推理加速持续演进**\n"
+        "02. **端侧运行时日趋轻量**\n"
+        "03. **工具调用边界更加清晰**\n"
+        "04. **基准评测覆盖真实工作流**\n\n"
+        "##### 01 推理加速\n- **[AlphaTool – 开源推理加速框架](./weeklyHighlights/73.md#a)**\n"
+        "##### 02 端侧运行时\n- **[BetaEngine – 轻量化代理运行时](./weeklyHighlights/73.md#b)**\n"
+        "##### 03 安全边界\n- **[GammaSDK – 安全策略框架](./weeklyHighlights/73.md#c)**\n"
+        "##### 04 基准评测\n- **[DeltaBench – 端到端评测基准](./weeklyHighlights/73.md#d)**\n\n"
+        "-----------------------\n",
+        encoding="utf-8",
+    )
+    data = hero_mod.extract_weekly_hero_data(tmp_path)
+    assert data.issue == 73
+    assert data.published_at == "2026-12-31"
+    assert data.published_at != "2026-12-25"
+    assert "AlphaTool" in data.tracks[0].subtitle
+    assert "8 精选" in data.stats_label
+    assert "GLM-5.4" not in " ".join(data.light_tags + data.dark_tags)
+    assert "OSWorld" not in " ".join(data.light_tags + data.dark_tags)
+
+
+def test_render_weekly_hero_html_omits_empty_date_and_generic_kicker(tmp_path: Path) -> None:
+    art = tmp_path / "art.webp"
+    art.write_bytes(b"RIFF1234WEBP")
+    data = hero_mod.WeeklyHeroData(
+        issue=80,
+        published_at="",
+        stats_label="20 收录 · 8 精选 · 约 6 分钟",
+        headline="测试主题，验证无硬编码渲染",
+        lead="正文摘要。",
+        tracks=[
+            hero_mod.WeeklyTrack("01", "Track 1", "ProjA"),
+            hero_mod.WeeklyTrack("02", "Track 2", "ProjB"),
+            hero_mod.WeeklyTrack("03", "Track 3", "ProjC"),
+            hero_mod.WeeklyTrack("04", "Track 4", "ProjD"),
+        ],
+        light_tags=["ProjA", "ProjB", "ProjC", "ProjD"],
+        dark_tags=["ProjA", "ProjB", "ProjC", "ProjD"],
+        source_sha256="deadbeef",
+    )
+    dark_html = hero_mod.build_hero_html(data, mode="dark", art_path=art)
+    assert "AGENT SECURITY &amp; FRONTIER LOOP" not in dark_html
+    assert "FRONTIER ENGINEERING DIGEST · #80" in dark_html
+    assert "2026-12-25" not in dark_html
 
 
 def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
@@ -315,8 +534,8 @@ def test_split_topics_aggregate_sub_topic_files(tmp_path: Path) -> None:
 
     metadata = mod.collect_repo_metadata(repo)
 
-    assert metadata.topic_counts["1.4"] == 3 + 5 + 7
-    assert metadata.topic_counts["3.2"] == 3 + 4
+    assert metadata.topic_counts["1.4"] == 5 + 7
+    assert metadata.topic_counts["3.2"] == 4
     assert metadata.topic_counts["1.3"] == 150
 
 

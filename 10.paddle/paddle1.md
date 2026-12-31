@@ -18,7 +18,7 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 - [教程原理：产业级实践深度学习](https://www.paddlepaddle.org.cn/tutorials/projectdetail/3949104)
 
 <!-- ai-compass:topic-stats start -->
-> 📊 **专题健康度**：收录 **17** 项 · 🟢 活跃 **9** 项（53%） · 🔓 开源 **15** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-30** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
+> 📊 **专题健康度**：收录 **17** 项 · 🟢 活跃 **6** 项（35%） · 🔓 开源 **14** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-31** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
 <!-- ai-compass:topic-stats end -->
 
 <!-- ai-compass:top-picks start -->
@@ -29,11 +29,10 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
 | [Unlimited-OCR](#curated-2026-paddle1-unlimited-ocr) | 开源 ⭐33.9k | 百度开源的超长文档一次性解析多模态模型 | 2026-12-24 |
-| [1 ERNIE-Tiny](#1-ernie-tiny) | 开源 ⭐13.0k | PaddleNLP是一款基于飞桨深度学习框架的自然语言处理（NLP）… | 2026-05-23 |
+| [Label Studio](#label-studio) | 开源 ⭐29.0k | 开源的通用数据标注平台，由HumanSignal开发 | 2026-12-31 |
 | [PaddleFormers](#curated-2026-paddle1-paddleformers) | 开源 ⭐13.0k | 百度飞桨推出的大模型与视觉语言模型训练库 | 2026-12-30 |
-| [ERNIE模型](#ernie模型) | 开源 ⭐7.7k | ERNIE/Research新模型合集 多粒度语言知识模型ERNIE-Gram… | 2026-11-26 |
 | [Unlimited-SVG](#curated-2026-paddle1-unlimited-svg) | 开源 ⭐6.3k | 百度开源的图像转可编辑 SVG 矢量图端到端多模态模型 | 2026-12-16 |
-| [PaddleHelix（螺旋桨生物计算）](#curated-2026-paddle1-paddlehelix) | 开源 ⭐1.1k | PaddleHelix（百度飞桨“螺旋桨”生物计算平台）是基于… | 2026-03-31 |
+| [PaddleHelix（螺旋桨生物计算）](#curated-2026-paddle1-paddlehelix) | 开源 ⭐1.1k | PaddleHelix是基于 PaddlePaddle 构建的开源生物计算… | 2026-03-31 |
 | [ERNIE-Image](#curated-2026-paddle1-ernie-image) | 开源 ⭐526 | 百度文心团队开源的高性能文生图大模型 | 2026-04-17 |
 <!-- ai-compass:top-picks end -->
 
@@ -43,27 +42,27 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 2. [NLP课程：范例库](#nlp课程范例库) [停更]
 3. [0.paddle各领域面试宝典](#0paddle各领域面试宝典)
 4. [1.1 paddleNLP模型库](#11-paddlenlp模型库)
-5. [ERNIE模型](#ernie模型)
+5. [ERNIE模型](#ernie模型) [停更]
 6. [1.2 paddle API(蒸馏，数据增强等)](#12-paddle-api蒸馏数据增强等)
 7. [2. ERNIE](#2-ernie)
-8. [2.1 ERNIE-Tiny](#1-ernie-tiny)
-9. [2.2 ERNIE-Doc](#2-ernie-doc)
+8. [2.1 ERNIE-Tiny](#1-ernie-tiny) [已失效]
+9. [2.2 ERNIE-Doc](#2-ernie-doc) [停更]
 10. [2.0 ERNIEKIT-文心模型](#20-erniekit-文心模型)
 11. [2.3 Ernie工具提效(网格搜索、数据增强)](#23-ernie工具提效网格搜索数据增强)
 12. [3. UIE](#3-uie)
 13. [3.1 text to knowledge解语](#31-text-to-knowledge解语)
-14. [分词](#item-db9c91ee) [停更]
+14. [分词](#item-db9c91ee) [已归档]
 15. [4.Paddlehub](#4paddlehub)
 16. [5.数据集（千言、百度）](#5数据集千言百度)
 17. [5.1 基准数据集【clue、glue】](#1-clue-glue) [已归档]
 18. [6.智能标注](#6智能标注)
-19. [Label Studio](#label-studio) [已归档]
+19. [Label Studio](#label-studio)
 20. [飞桨标注文档（分类、信息抽取）](#item-ffe71159) [停更]
 21. [PaddleLabel飞桨智能标注(图像)](#paddlelabel) [已归档]
-22. [doccona标注](#doccona)
+22. [doccona标注](#doccona) [已失效]
 23. [7.百度智能云-AI开发平台 BML](#7百度智能云-ai开发平台-bml)
 24. [BML-IDE](#bml-ide) [停更]
-25. [云上飞桨（PaddleCloud）](#paddlecloud) [停更]
+25. [云上飞桨（PaddleCloud）](#paddlecloud) [已归档]
 26. [8.VisualDL](#8visualdl)
 27. [Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型](#curated-2026-paddle1-unlimited-ocr)
 28. [PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库](#curated-2026-paddle1-paddleformers)
@@ -102,12 +101,12 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 -----------------------------------------------------------
 
 ## NLP课程：范例库
-<!-- ai-compass:meta status=stale pushed=2025-01-15 stars=6925 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> ⏳ **停更** · 🔓 开源 · ⭐ 6.9k · 🕒 2025-01-15 · 🔗 [GitHub](https://github.com/paddlepaddle/models)
+> ⏳ **停更** · 🔗 [官网/文档](https://aistudio.baidu.com/aistudio/education/group/info/24902)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -212,10 +211,13 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 ------------------------------------------------------------
 
 ## ERNIE模型
-<!-- ai-compass:meta status=active pushed=2026-11-26 stars=7740 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 7.7k · 🕒 2026-11-26 · 🔗 [GitHub](https://github.com/PaddlePaddle/ERNIE)
+> ⏳ **停更** · 🔓 开源 · 🔗 [GitHub](https://github.com/PaddlePaddle/ERNIE/tree/ernie-kit-open-v1.0/Research)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -322,10 +324,13 @@ ERNIE系列模型基于Transformer架构，并引入了知识增强的预训练�
 
 <a id="1-ernie-tiny"></a>
 ## 2.1 ERNIE-Tiny
-<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 13.0k · 🕒 2026-05-23 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/model_zoo/ernie-tiny)
+> ⚠️ **已失效** · 🔓 开源 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleNLP/tree/develop/model_zoo/ernie-tiny)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-31），已登记至维护清理清单。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -366,10 +371,13 @@ PaddleNLP是一款基于飞桨深度学习框架的自然语言处理（NLP）�
 
 <a id="2-ernie-doc"></a>
 ## 2.2 ERNIE-Doc
-<!-- ai-compass:meta status=active pushed=2026-11-26 stars=7740 checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 7.7k · 🕒 2026-11-26 · 🔗 [GitHub](https://github.com/PaddlePaddle/ERNIE/blob/repro/ernie-gen/README.zh.md)
+> ⏳ **停更** · 🔓 开源 · 🔗 [GitHub](https://github.com/PaddlePaddle/ERNIE/blob/repro/ernie-gen/README.zh.md)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -541,12 +549,12 @@ PaddleNLP主要基于**深度学习框架PaddlePaddle**。其核心技术原理�
 
 <a id="item-db9c91ee"></a>
 ## 分词
-<!-- ai-compass:meta status=stale pushed=2025-06-26 stars=84 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2021-05-25 stars=3988 checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> ⏳ **停更** · 🔓 开源 · ⭐ 84 · 🕒 2025-06-26 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleHub/tree/release/v2.0.0-beta/demo/sequence_labeling)
+> 📦 **已归档** · 🔓 开源 · ⭐ 4.0k · 🕒 2021-05-25 · 🔗 [GitHub](https://github.com/baidu/lac)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-06），技术选型时建议优先参考本专题活跃项目。
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2021-05），仅供历史参考。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -759,13 +767,16 @@ GLUE (General Language Understanding Evaluation) 是一个旨在评估和分析�
 
 <a id="label-studio"></a>
 ## Label Studio
-<!-- ai-compass:meta status=archived pushed=2024-06-07 stars=25002 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=28953 checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 25.0k · 🕒 2024-06-07 · 🔗 [官网/文档](https://labelstud.io/)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 29.0k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/heartexlabs/label-studio)
 <!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
-<!-- ai-compass:status-note end -->
+
+<!-- ai-compass:cover start -->
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/12534576/192582340-4c9e4401-1fe6-4dbb-95bb-fdbba5493f61.png" alt="Label Studio 预览" width="760" loading="lazy" />
+</p>
+<!-- ai-compass:cover end -->
 
 ### 简介
 Label Studio是一个开源的通用数据标注平台，由HumanSignal开发，用于机器学习和数据科学项目中的数据准备、模型训练和验证。它提供了一个灵活且高度可配置的用户界面，支持对多种数据类型进行标注，旨在帮助用户高效地创建高质量的训练数据集，并能与机器学习模型直接集成以优化标注流程。LabelImg是一个历史悠久的图像标注工具，现已并入Label Studio社区，Label Studio继承并扩展了其图像标注能力。
@@ -890,10 +901,13 @@ PaddleLabel是一个基于飞桨（PaddlePaddle）的智能标注工具，旨在
 
 <a id="doccona"></a>
 ## doccona标注
-<!-- ai-compass:meta status=active pushed=2026-05-23 stars=13020 checked=2026-12-30 -->
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 13.0k · 🕒 2026-05-23 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/model_zoo/uie/doccano.md)
+> ⚠️ **已失效** · 🔓 开源 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleNLP/blob/develop/model_zoo/uie/doccano.md)
 <!-- ai-compass:badge end -->
+<!-- ai-compass:status-note start -->
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-31），已登记至维护清理清单。
+<!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
 <p align="center">
@@ -997,12 +1011,12 @@ Doccano通常基于Python开发，并采用Web技术栈构建，提供前后端�
 
 <a id="paddlecloud"></a>
 ## 云上飞桨（PaddleCloud）
-<!-- ai-compass:meta status=stale pushed=2025-01-22 stars=4869 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2022-07-26 stars=306 checked=2026-12-31 -->
 <!-- ai-compass:badge start -->
-> ⏳ **停更** · 🔓 开源 · ⭐ 4.9k · 🕒 2025-01-22 · 🔗 [GitHub](https://github.com/PaddlePaddle/VisualDL/blob/develop/docs/components/README_CN.md#graph--%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84%E7%BB%84%E4%BB%B6)
+> 📦 **已归档** · 🔓 开源 · ⭐ 306 · 🕒 2022-07-26 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleCloud)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：超过 1 年未更新（最近提交：2025-01），技术选型时建议优先参考本专题活跃项目。
+> 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2022-07），仅供历史参考。
 <!-- ai-compass:status-note end -->
 
 - [飞桨PaddlePaddle-源于产业实践的开源深度学习平台](https://www.paddlepaddle.org.cn/paddle/paddlecloud)
@@ -1261,7 +1275,6 @@ PaddleHelix（百度飞桨“螺旋桨”生物计算平台）是基于 PaddlePa
 * GitHub 仓库：https://github.com/PaddlePaddle/PaddleHelix
 * 螺旋桨在线预测平台：https://paddlehelix.baidu.com/app/all/helixfold3/forecast
 ------------------------------------------------------------
-
 **[⬆ 返回README目录](../README.md#目录)**
 **[⬆ Back to Contents](../README-EN.md#contents)**
 
