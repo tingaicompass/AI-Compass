@@ -22,12 +22,12 @@
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
 | [TimesFM](#curated-2026-timesfm) | 开源 ⭐36.8k | Google Research 研发的纯解码器时间序列预训练基础模型 | 2026-12-17 |
-| [XGBoost](#curated-2026-xgboost) | 开源 ⭐29.3k | 源于华盛顿大学研究并由 DMLC 社区维护的开源分布式梯度提升决策树框架 | 2026-12-28 |
-| [haystack开源的NLP框架](#haystack-nlp) | 开源 ⭐27.4k | https://github.com/deepset-ai/haystack… | 2026-12-30 |
-| [LightGBM](#curated-2026-lightgbm) | 开源 ⭐19.1k | 由原核心作者及维护团队持续演进的高性能梯度提升决策树框架 | 2026-12-30 |
+| [XGBoost](#curated-2026-xgboost) | 开源 ⭐29.3k | 源于华盛顿大学研究并由 DMLC 社区维护的开源分布式梯度提升决策树框架 | 2026-12-31 |
+| [haystack开源的NLP框架](#haystack-nlp) | 开源 ⭐27.4k | https://github.com/deepset-ai/haystack… | 2026-12-31 |
+| [LightGBM](#curated-2026-lightgbm) | 开源 ⭐19.2k | 由原核心作者及维护团队持续演进的高性能梯度提升决策树框架 | 2027-01-01 |
 | [模型参数自动调优](#item-95ba6298) | 开源 ⭐15.3k | optuna/optuna: A hyperparameter… | 2026-12-11 |
-| [PyMuPDF解析](#pymupdf) | 开源 ⭐11.4k | 内容围绕PyMuPDF展开，包括其在GitHub上的项目结构、安装使用方法… | 2026-12-30 |
-| [AutoGluon](#curated-2026-autogluon) | 开源 ⭐10.9k | 开源自动化机器学习旗舰框架，仅用三行 Python 代码即可在表格… | 2026-12-30 |
+| [PyMuPDF解析](#pymupdf) | 开源 ⭐11.4k | 内容围绕PyMuPDF展开，包括其在GitHub上的项目结构、安装使用方法… | 2026-12-31 |
+| [AutoGluon](#curated-2026-autogluon) | 开源 ⭐10.9k | 开源自动化机器学习旗舰框架，仅用三行 Python 代码即可在表格… | 2026-12-31 |
 <!-- ai-compass:top-picks end -->
 
 ## 目录
@@ -64,7 +64,7 @@
 30. [4.深度学习](#4深度学习)
 31. [飞桨lstm例子](#lstm) [停更]
 32. [4.数学建模](#item-9c35488c) [停更]
-33. [建模分析](#item-84c025d0) [已失效]
+33. [建模分析](#item-84c025d0) [停更]
 35. [特征筛选方法](#item-df739061) [停更]
 36. [水豚桌面 – 免费 AI 桌面工作台，智能分类桌面应用与文件](#weekly-item-53-item-35339bdfc6) <!-- ai-compass-weekly-highlight-sync:route weekly_report_20260824_1112.md::item-35339bdfc6 -->
 37. [中文文本去重实验（nlp-text-dedup-lab） – 面向教学的中文文本特征表示与去重对照实验](#github-issue-104) <!-- github-issue-resource: #104 -->
@@ -183,7 +183,7 @@
 
 <a id="item-95ba6298"></a>
 ## 模型参数自动调优
-<!-- ai-compass:meta status=active pushed=2026-12-11 stars=15319 checked=2026-12-31 -->
+<!-- ai-compass:meta status=active pushed=2026-12-11 stars=15322 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 15.3k · 🕒 2026-12-11 · 🔗 [官网/文档](https://mp.weixin.qq.com/s/Gzl288KbqL785FwCZJWIew)
 <!-- ai-compass:badge end -->
@@ -267,7 +267,7 @@
 
 <a id="rocketqa"></a>
 ## 0.RocketQA，用于信息检索和问题回答的密集检索，包括中文和英文的最先进模型。
-<!-- ai-compass:meta status=archived pushed=2025-09-30 stars=32196 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2025-09-30 stars=32195 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 📦 **已归档** · 🔓 开源 · ⭐ 32.2k · 🕒 2025-09-30 · 🔗 [GitHub](https://github.com/facebookresearch/fairseq)
 <!-- ai-compass:badge end -->
@@ -292,9 +292,9 @@
 
 <a id="haystack-nlp"></a>
 ## 0.haystack开源的NLP框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=27350 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=27359 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 27.4k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/deepset-ai/haystack)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 27.4k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/deepset-ai/haystack)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -649,9 +649,9 @@ Parrots是一个语音识别和语音合成工具包，支持中文、英文、�
 
 <a id="pymupdf"></a>
 ## 0.PyMuPDF解析
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=11413 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=11420 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 11.4k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/pymupdf/PyMuPDF)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 11.4k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/pymupdf/PyMuPDF)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -725,7 +725,7 @@ HarvestText 的核心技术理念在于其对**无监督 (Unsupervised)** 和 **
 
 <a id="funnlp"></a>
 ## 1.funNLP清华
-<!-- ai-compass:meta status=archived pushed=2024-05-10 stars=85336 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2024-05-10 stars=85343 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 📦 **已归档** · 🔓 开源 · ⭐ 85.3k · 🕒 2024-05-10 · 🔗 [GitHub](https://github.com/fighting41love/funNLP)
 <!-- ai-compass:badge end -->
@@ -820,7 +820,7 @@ HarvestText 的核心技术理念在于其对**无监督 (Unsupervised)** 和 **
 > ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/sinat_36226553/article/details/116230574)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
 <!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
@@ -853,7 +853,7 @@ HanLP基于先进的自然语言处理算法和模型，如预训练模型技术
 > ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/justlpf/article/details/121707391)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
 <!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
@@ -949,7 +949,7 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 ------------------------------------------------------------
 
 ## 哈工大LTP
-<!-- ai-compass:meta status=active pushed=2026-03-11 stars=5273 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-03-11 stars=5272 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 5.3k · 🕒 2026-03-11 · 🔗 [GitHub](https://github.com/HIT-SCIR/ltp)
 <!-- ai-compass:badge end -->
@@ -983,7 +983,7 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 > ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/sinat_36226553/article/details/115370888)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
 <!-- ai-compass:status-note end -->
 
 ### 简介
@@ -1092,12 +1092,12 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 
 <a id="item-84c025d0"></a>
 ## 建模分析
-<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> ⚠️ **已失效** · 🔗 [官网/文档](https://blog.csdn.net/weixin_42813521/article/details/119054445)
+> ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/weixin_42813521/article/details/119054445)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2026-12-30），已登记至维护清理清单。
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
 <!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
@@ -1126,7 +1126,7 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 > ⏳ **停更** · 🔗 [官网/文档](https://blog.csdn.net/luyi_weilin/article/details/90452437?utm_medium=distribute.pc_relevant.none-task-blog-title-7&spm=1001.2101.3001.4242)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+> ⏳ **维护状态**：超过 1 年未更新（最近提交：未知），技术选型时建议优先参考本专题活跃项目。
 <!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
@@ -1298,7 +1298,7 @@ NLTK是用于自然语言处理的Python库，提供了分词、词性标注、�
 
 <a id="curated-2026-timesfm"></a>
 ## TimesFM – Google Research 开源的解码器架构时间序列基础预测模型
-<!-- ai-compass:meta status=active pushed=2026-12-17 stars=36762 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-17 stars=36784 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 36.8k · 🕒 2026-12-17 · 🔗 [GitHub](https://github.com/google-research/timesfm)
 <!-- ai-compass:badge end -->
@@ -1341,7 +1341,7 @@ TimesFM 是 Google Research 研发的纯解码器时间序列预训练基础模�
 
 <a id="curated-2026-chronos-forecasting"></a>
 ## Chronos – Amazon Science 开源的文本可引导多变量时间序列基础模型家族
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=6653 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=6660 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 6.7k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/amazon-science/chronos-forecasting)
 <!-- ai-compass:badge end -->
@@ -1384,9 +1384,9 @@ Chronos 是 Amazon Science 开源的预训练时间序列基础模型家族，�
 
 <a id="curated-2026-autogluon"></a>
 ## AutoGluon – 三行代码实现表格、时序与多模态高精度建模的开源 AutoML 框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=10906 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=10914 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 10.9k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/autogluon/autogluon)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 10.9k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/autogluon/autogluon)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1427,9 +1427,9 @@ AutoGluon 是开源自动化机器学习（AutoML）旗舰框架，仅用三行 
 
 <a id="curated-2026-flaml"></a>
 ## FLAML – 微软开源的低算力预算高效 AutoML 与通用超参数优化库
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=4446 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=4447 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 4.4k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/microsoft/flaml)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 4.4k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/microsoft/flaml)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1470,9 +1470,9 @@ FLAML 是微软研究院开源的轻量级 AutoML 与超参数优化库，专注
 
 <a id="curated-2026-sktime"></a>
 ## sktime – 兼容 scikit-learn 的统一多任务时间序列机器学习框架
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=10177 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=10181 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 10.2k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/sktime/sktime)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 10.2k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/sktime/sktime)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1556,9 +1556,9 @@ Darts 是 Unit8 开源的 Python 时间序列预测与异常检测库，以统�
 
 <a id="curated-2026-xgboost"></a>
 ## XGBoost – 高效、灵活且可移植的分布式梯度提升决策树框架
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=29258 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=29264 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 29.3k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/dmlc/xgboost)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 29.3k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/dmlc/xgboost)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1599,9 +1599,9 @@ XGBoost 是源于华盛顿大学研究并由 DMLC 社区维护的开源分布式
 
 <a id="curated-2026-lightgbm"></a>
 ## LightGBM – 高效低内存的开源分布式梯度提升决策树框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=19146 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=19151 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 19.1k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/lightgbm-org/lightgbm)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 19.2k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/lightgbm-org/lightgbm)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1642,9 +1642,9 @@ LightGBM 是由原核心作者及维护团队持续演进的高性能梯度提�
 
 <a id="curated-2026-catboost"></a>
 ## CatBoost – 原生擅长类别特征处理、排序学习与高速 GPU 推理的开源梯度提升决策树库
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=9284 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=9285 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 9.3k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/catboost/catboost)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 9.3k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/catboost/catboost)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1685,7 +1685,7 @@ CatBoost 是由 Yandex 开源并持续维护的高性能梯度提升决策树（
 
 <a id="curated-2026-tsai"></a>
 ## tsai – 基于 PyTorch 与 fastai 构建的前沿时间序列与序列深度学习开源库
-<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6166 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6167 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 6.2k · 🕒 2026-12-16 · 🔗 [GitHub](https://github.com/timeseriesAI/tsai)
 <!-- ai-compass:badge end -->
@@ -1728,7 +1728,7 @@ tsai 是由 timeseriesAI 积极维护的开源时间序列与序列深度学习 
 
 <a id="curated-2026-statsforecast"></a>
 ## StatsForecast – Nixtla 开源、比传统库快数十倍且支持百万序列分布式预测的高性能统计预测库
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=5063 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=5065 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 5.1k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/Nixtla/statsforecast)
 <!-- ai-compass:badge end -->
@@ -1771,7 +1771,7 @@ StatsForecast 是 Nixtla 开源的高性能统计与计量经济时间序列预�
 
 <a id="curated-2026-econml"></a>
 ## EconML – 微软研究院发起、融合机器学习与计量经济学的因果推断与异质性处理效应估计库
-<!-- ai-compass:meta status=active pushed=2026-12-21 stars=4907 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-21 stars=4908 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 4.9k · 🕒 2026-12-21 · 🔗 [GitHub](https://github.com/py-why/EconML)
 <!-- ai-compass:badge end -->
@@ -1814,9 +1814,9 @@ EconML 是最初源自微软研究院 ALICE（Automated Learning and Intelligenc
 
 <a id="curated-2026-pypots"></a>
 ## PyPOTS – 面向含缺失值不完整多变量时间序列的 50+ 模型统一深度学习与数据挖掘工具箱
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=2110 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=2110 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 2.1k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/WenjieDu/PyPOTS)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 2.1k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/WenjieDu/PyPOTS)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1858,9 +1858,9 @@ PyPOTS（Python Toolbox for Partially-Observed Time Series）是专为真实世�
 
 <a id="curated-2026-skforecast"></a>
 ## skforecast – 兼容 scikit-learn 生态并融合统计与基础模型的端到端时间序列预测与回测库
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1561 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=1562 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.6k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/skforecast/skforecast)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.6k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/skforecast/skforecast)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1901,9 +1901,9 @@ skforecast 是一款面向从原型验证到生产部署的开源 Python 时间�
 
 <a id="curated-2026-mlforecast"></a>
 ## MLForecast – 基于高速特征工程与分布式集群扩展的百万级机器学习时间序列预测框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1332 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=1333 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.3k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/Nixtla/mlforecast)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.3k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/Nixtla/mlforecast)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->

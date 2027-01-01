@@ -160,7 +160,7 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 
 <a id="item-63e89b0c"></a>
 ## 游戏叙事、精灵与程序化关卡配套开源工具
-<!-- ai-compass:meta status=active pushed=2026-12-25 stars=9129 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-25 stars=9135 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 9.1k · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/LibreSprite/LibreSprite)
 <!-- ai-compass:badge end -->

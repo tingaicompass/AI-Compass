@@ -34,9 +34,9 @@ Datawhale模块汇聚了国内领先的开源学习社区的优质教育资源�
 | [Easy-Vibe](#curated-2026-dw-easy-vibe) | 开源 ⭐20.8k | Datawhale 社区推出的一套面向零基础… | 2026-12-17 |
 | [All-in-RAG](#curated-2026-dw-all-in-rag) | 开源 ⭐13.9k | Datawhale 开源的检索增强生成（RAG）技术全栈教程 | 2026-11-16 |
 | [Vibe-Vibe](#curated-2026-dw-vibe-vibe) | 开源 ⭐6.4k | Datawhale 社区发起的系统化 AI 辅助编程开源教程 | 2026-04-30 |
-| [DIY-LLM](#curated-2026-dw-diy-llm) | 开源 ⭐3.3k | Datawhale 社区对标斯坦福 CS336深度本土化重构的开源大模型全栈教程 | 2026-12-29 |
+| [DIY-LLM](#curated-2026-dw-diy-llm) | 开源 ⭐3.3k | Datawhale 社区对标斯坦福 CS336深度本土化重构的开源大模型全栈教程 | 2027-01-01 |
 | [Deep Agents 实战](#curated-2026-dw-deepagents-in-action) | 开源 ⭐3.1k | 《Deep Agents 实战》是由 LangChain 官方认证大使在… | 2026-12-30 |
-| [How-Agentic（从零开始设计智能体）](#curated-2026-dw-how-agentic) | 开源 ⭐2.6k | How-Agentic《从零开始设计智能体》是 Datawhale 社区在… | 2026-12-28 |
+| [How-Agentic（从零开始设计智能体）](#curated-2026-dw-how-agentic) | 开源 ⭐2.7k | How-Agentic《从零开始设计智能体》是 Datawhale 社区在… | 2026-12-28 |
 <!-- ai-compass:top-picks end -->
 
 ## 目录
@@ -418,7 +418,7 @@ Datawhale 的 Daily Interview 项目是一个由 Datawhale 成员整理、旨在
 
 <a id="curated-2026-dw-hello-agents"></a>
 ## Hello-Agents（从零开始构建智能体） – Datawhale 系统化 AI 原生智能体原理与从零自研框架实战教程
-<!-- ai-compass:meta status=active pushed=2026-12-16 stars=91467 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=91545 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 91.5k · 🕒 2026-12-16 · 🔗 [GitHub](https://github.com/datawhalechina/hello-agents)
 <!-- ai-compass:badge end -->
@@ -461,9 +461,9 @@ Hello-Agents《从零开始构建智能体》是 Datawhale 社区发起的系统
 
 <a id="curated-2026-dw-how-agentic"></a>
 ## How-Agentic（从零开始设计智能体） – 衔接 Hello-Agents 的进阶智能体系统设计与六大前沿专题实战手册
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=2650 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=2682 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 2.6k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/datawhalechina/how-agentic)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 2.7k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/datawhalechina/how-agentic)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -504,7 +504,7 @@ How-Agentic《从零开始设计智能体》是 Datawhale 社区在 Hello-Agents
 
 <a id="curated-2026-dw-all-in-rag"></a>
 ## All-in-RAG – 面向大模型应用开发者的检索增强生成（RAG）全栈技术与实战指南
-<!-- ai-compass:meta status=active pushed=2026-11-16 stars=13893 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-11-16 stars=13900 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 13.9k · 🕒 2026-11-16 · 🔗 [GitHub](https://github.com/datawhalechina/all-in-rag)
 <!-- ai-compass:badge end -->
@@ -547,7 +547,7 @@ All-in-RAG 是 Datawhale 开源的检索增强生成（RAG）技术全栈教程�
 
 <a id="curated-2026-dw-easy-vibe"></a>
 ## Easy-Vibe – 支持十国语言的交互式零基础 Vibe Coding AI 产品构建实战教程
-<!-- ai-compass:meta status=active pushed=2026-12-17 stars=20762 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-17 stars=20773 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 20.8k · 🕒 2026-12-17 · 🔗 [GitHub](https://github.com/datawhalechina/easy-vibe)
 <!-- ai-compass:badge end -->
@@ -590,7 +590,7 @@ Easy-Vibe 是 Datawhale 社区推出的一套面向零基础与产品创造者�
 
 <a id="curated-2026-dw-deepagents-in-action"></a>
 ## Deep Agents 实战 – 基于 LangChain 与 LangGraph 的生产级 Deep Agents 中文开源实战课程
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=3129 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=3135 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 3.1k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/datawhalechina/deepagents-in-action)
 <!-- ai-compass:badge end -->
@@ -633,7 +633,7 @@ Easy-Vibe 是 Datawhale 社区推出的一套面向零基础与产品创造者�
 
 <a id="curated-2026-dw-zero-to-sglang"></a>
 ## Zero to SGLang – Datawhale 与 RadixArk 联合出品的从零手写 SGLang 推理引擎双语教程
-<!-- ai-compass:meta status=active pushed=2026-12-16 stars=2639 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=2644 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 2.6k · 🕒 2026-12-16 · 🔗 [GitHub](https://github.com/datawhalechina/zero-to-sglang)
 <!-- ai-compass:badge end -->
@@ -676,7 +676,7 @@ Zero to SGLang 是由 Datawhale 与 SGLang 创始团队公司 RadixArk 联合发
 
 <a id="curated-2026-dw-agentic-rl-lab"></a>
 ## Agentic-RL-Lab – 低算力门槛复现 GRPO、DAPO 与 Search-R1 等前沿 Agentic RL 实验手册
-<!-- ai-compass:meta status=active pushed=2026-12-29 stars=1925 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-29 stars=1928 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 1.9k · 🕒 2026-12-29 · 🔗 [GitHub](https://github.com/datawhalechina/agentic-rl-lab)
 <!-- ai-compass:badge end -->
@@ -719,9 +719,9 @@ Agentic-RL-Lab 是 Datawhale 开源的 LLM 与智能体强化学习（Agentic RL
 
 <a id="curated-2026-dw-dive-into-embodied-ai"></a>
 ## Dive into Embodied AI（深入具身智能） – 贯穿感知、决策、控制与在线仿真的具身智能开源入门与实战教程
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1153 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=1161 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.2k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/datawhalechina/dive-into-embodied-ai)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.2k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/datawhalechina/dive-into-embodied-ai)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -762,7 +762,7 @@ Dive into Embodied AI《深入具身智能》是 Datawhale 联合社区打造的
 
 <a id="curated-2026-dw-vibe-vibe"></a>
 ## Vibe-Vibe – Datawhale 开源的面向零基础到全栈实战的系统化 Vibe Coding 教程
-<!-- ai-compass:meta status=active pushed=2026-04-30 stars=6353 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-04-30 stars=6352 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 6.4k · 🕒 2026-04-30 · 🔗 [GitHub](https://github.com/datawhalechina/vibe-vibe)
 <!-- ai-compass:badge end -->
@@ -805,9 +805,9 @@ Vibe-Vibe 是 Datawhale 社区发起的系统化 AI 辅助编程（Vibe Coding�
 
 <a id="curated-2026-dw-diy-llm"></a>
 ## DIY-LLM – 对标斯坦福 CS336 深度本土化的 16 章从零炼成大语言模型中文开源实战教程
-<!-- ai-compass:meta status=active pushed=2026-12-29 stars=3329 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=3335 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 3.3k · 🕒 2026-12-29 · 🔗 [GitHub](https://github.com/datawhalechina/diy-llm)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 3.3k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/datawhalechina/diy-llm)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -848,9 +848,9 @@ DIY-LLM（《大模型是怎样炼成的》）是 Datawhale 社区对标斯坦�
 
 <a id="curated-2026-dw-torch-rechub"></a>
 ## Torch-RecHub – Datawhale 开源的轻量易扩展 PyTorch 推荐系统算法库与实战教学框架
-<!-- ai-compass:meta status=active pushed=2026-12-29 stars=1251 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=1251 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.3k · 🕒 2026-12-29 · 🔗 [GitHub](https://github.com/datawhalechina/torch-rechub)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.3k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/datawhalechina/torch-rechub)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -891,9 +891,9 @@ Torch-RecHub 是 Datawhale 开源维护的轻量级 PyTorch 推荐模型框架�
 
 <a id="curated-2026-dw-hugging-infra"></a>
 ## Hugging-Infra – Datawhale 开源的涵盖 PyTorch、Triton 与 CUDA 的大模型底层算法与系统实战教程
-<!-- ai-compass:meta status=active pushed=2026-12-25 stars=908 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-25 stars=913 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 908 · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/datawhalechina/hugging-infra)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 913 · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/datawhalechina/hugging-infra)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->

@@ -1,20 +1,20 @@
 # AI-Compass 项目生命周期与死链巡检报告
 
-> 生成时间：`2026-12-31T01:33:11Z` · 扫描专题：`57` 份
+> 生成时间：`2027-01-01T09:29:57Z` · 扫描专题：`57` 份
 
 ## 概览统计
 
 | 指标 | 数量 |
 | --- | ---: |
 | 总条目数 | 2859 |
-| 活跃 (`active`, ≤365 天) | 2407 |
+| 活跃 (`active`, ≤365 天) | 2406 |
 | ├ 其中：近期收录待补外链 (`recent_record_no_external_url`) | 318 |
-| 停更 (`stale`, 365–730 天或无近期更新) | 362 |
+| 停更 (`stale`, 365–730 天或无近期更新) | 357 |
 | 已归档 (`archived`, 归档或 >730 天) | 58 |
-| 已失效 (`dead`, 404/410/DNS 失败) | 32 |
-| 含预览图 | 2283 |
+| 已失效 (`dead`, 404/410/DNS 失败) | 38 |
+| 含预览图 | 2284 |
 | 开源条目 | 1864 |
-| 限流/网络瞬断保守回退 | 12 |
+| 限流/网络瞬断保守回退 | 17 |
 
 ## 确认失效链接（`dead`）
 
@@ -22,20 +22,26 @@
 | --- | --- | --- | --- | --- |
 | 1.3 | DSpark – DeepSeek 联合北京大学开源的推测解码加速框架 | https://github.com/deepseek-ai/DeepSpec/blob/main/DSpark_paper.pdf | `site_http_404` | `1.3 LLM合集-语言/1.LLM合集-语言.md#dspark-deepseek` |
 | 1.4.1 | MAI-Image-2.5 – 微软推出的旗舰级文生图模型 | https://microsoft.ai/news/mai-image-2-5-launches-at-no-3-on-arena-ai/ | `site_http_404` | `1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md#mai-image-2-5` |
+| 1.4.5 | SenseAudio – 商汤科技推出的 AI 语音开放平台 | https://senseaudio.cn/ | `site_dns_failed` | `1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md#senseaudio-ai` |
 | 1.4.5 | Qwen-Audio-3.0-TTS – 阿里通义千问推出的语音合成模型 | https://funaudiollm.github.io/qwen-audio-3.0-tts/ | `site_http_404` | `1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md#qwen-audio-3-0-tts` |
 | 3.2.4 | AutoGen Studio可视化低代码 | https://github.com/microsoft/autogen/tree/main/samples/apps/autogen-studio | `site_http_404` | `3.2 Agent/3.2.4 Agent开发框架与平台.md#autogen-studio` |
 | 3.2.4 | AgentScope Tuner – 阿里通义推出的一站式自动优化引擎 | https://github.com/agentscope-ai/agentscope/tree/main/src/agentscope/tuner | `site_http_404` | `3.2 Agent/3.2.4 Agent开发框架与平台.md#新agentscope-tuner--阿里通义推出的一站式自动优化引擎` |
 | 3.2.8 | Langmanus | https://github.com/Darwin-lfl/langmanus?tab=readme-ov-file | `github_http_404` | `3.2 Agent/3.2.8 通用自主与个人助理Agent.md#langmanus` |
 | 11.skills | 独立平台 | https://github.com/tancoai/tangke-skillhub | `github_http_404` | `11.Skills/11.skills.md#item-f1a8302b` |
+| 4.apps | ModuMath – 分步数学解析与同类题练习 | https://math.hjinlabs.com/?lang=zh | `site_dns_failed` | `4.AI 应用/4.AI应用.md#github-issue-45` |
+| 5.products | 2.文心智能体平台 | https://agents.baidu.com/?from=5 | `site_http_404` | `5.AI产品/5.AI产品.md#item-7bf78b60` |
+| 5.products | 看往-跨境出海ai一站式赋能工具智能平台 | https://www.kangwang.ai/ | `site_dns_failed` | `5.AI产品/5.AI产品.md#ai-7f4d5d5f` |
 | 5.products | 2.Open Avatar Chat数字人 | https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/main/readme_cn.md | `site_http_404` | `5.AI产品/5.AI产品.md#open-avatar-chat` |
 | 0.nav | GPT-Rankings – GPT API 中转服务选型资料榜 | https://github.com/lmdk321321/GPT-Rankings | `github_http_404` | `0.AI导航工具集/0.AI导航工具集.md#github-issue-62` |
 | 8.3 | 4.文本纠错 | https://github.com/shibing624/pycorrector/blob/master/README.en.md | `site_http_404` | `8.3 ML/ML.md#item-c22246b8` |
-| 8.3 | 建模分析 | https://blog.csdn.net/weixin_42813521/article/details/119054445 | `site_http_404` | `8.3 ML/ML.md#item-84c025d0` |
 | 8.6 | MARL库推荐 | https://github.com/PKU-MARL/Model-Based-MARL | `github_http_404` | `8.6 RL/RL.md#marl` |
-| 8.7 | 2.自动化图谱平台 | http://www.openkg.cn/tool/gbuilder | `site_http_404` | `8.7 KnowledgeGraph/图谱.md#item-94f613cb` |
-| 8.7 | 通用谱图 | http://openkg.cn/group/coronavirus | `site_http_404` | `8.7 KnowledgeGraph/图谱.md#item-71afb264` |
+| 8.7 | 2.自动化图谱平台 | http://www.openkg.cn/tool/gbuilder | `site_dns_failed` | `8.7 KnowledgeGraph/图谱.md#item-94f613cb` |
+| 8.7 | 通用谱图 | http://openkg.cn/group/coronavirus | `site_dns_failed` | `8.7 KnowledgeGraph/图谱.md#item-71afb264` |
+| 8.7.2 | OpenKG.CN – 开放的中文知识图谱 | http://openkg.cn/home | `site_dns_failed` | `8.7 KnowledgeGraph/图谱2.md#openkg-cn` |
+| 8.7.3 | 业务落地产品toG | http://ccbdata.cn/?solution/21.html | `site_dns_failed` | `8.7 KnowledgeGraph/图谱3.md#tog` |
 | 10.paddle | 2.1 ERNIE-Tiny | https://github.com/PaddlePaddle/PaddleNLP/tree/develop/model_zoo/ernie-tiny | `site_http_404` | `10.paddle/paddle1.md#1-ernie-tiny` |
 | 10.paddle | doccona标注 | https://github.com/PaddlePaddle/PaddleNLP/blob/develop/model_zoo/uie/doccano.md | `site_http_404` | `10.paddle/paddle1.md#doccona` |
+| 10.paddle | BML-IDE | https://cloud.baidu.com/product/bml | `site_http_404` | `10.paddle/paddle1.md#bml-ide` |
 | 10.paddle.2 | 2.案例实现 | https://github.com/PaddlePaddle/PaddleNLP/blob/develop/examples/model_compression/distill_lstm/README.md | `site_http_404` | `10.paddle/paddle2.md#item-b0d6f4be` |
 | 10.paddle.2 | GLM | https://github.com/PaddlePaddle/PaddleNLP/tree/develop/examples/language_model/glm | `site_http_404` | `10.paddle/paddle2.md#glm` |
 | 10.paddle.2 | LLaMA | https://github.com/PaddlePaddle/PaddleNLP/tree/develop/examples/language_model/llama | `site_http_404` | `10.paddle/paddle2.md#llama` |
@@ -145,7 +151,6 @@
 | 1.4.1 | USO – 字节内容与风格解耦与重组统一框架 | 2025-09-12 | `github_stale_365_to_730d` |
 | 1.4.1 | 混元图像2.1 – 腾讯开源的文生图模型 | 2025-10-14 | `github_stale_365_to_730d` |
 | 1.4.1 | UNO – 字节跳动开源的多图条件上下文主体驱动图像生成模型 | 2025-09-12 | `github_stale_365_to_730d` |
-| 1.4.1 | ICEdit – 基于少量 LoRA 参数与上下文生成机制的轻量化指令图像编辑框架 | 2025-12-19 | `github_stale_365_to_730d` |
 | 1.4.1 | HiDream-I1 – 开源 17B 稀疏扩散 Transformer 文生图基础模型 | 2025-07-16 | `github_stale_365_to_730d` |
 | 1.4.1 | FLUX – Black Forest Labs 官方开源的 FLUX.1 全系列文生图、局部重绘、结构控制与 Kontext 编辑推理仓库 | 2025-07-31 | `github_stale_365_to_730d` |
 | 1.4.1 | DreamO – 字节跳动开源的 SIGGRAPH Asia 2025 统一主体、身份、试穿与风格定制图像生成框架 | 2025-08-14 | `github_stale_365_to_730d` |
@@ -220,9 +225,10 @@
 | 2.3 | LLM Council – Karpathy 开源的多模型协作框架 | 2025-11-22 | `github_stale_365_to_730d` |
 | 2.3 | Sapien1 – Terminal-Bench 任务资源配置筛选 | unknown | `site_alive_no_update_record` |
 | 2.3 | WebArena – 可自托管的真实全功能网页自主智能体评测环境与基准 | 2025-11-26 | `github_stale_365_to_730d` |
+| 2.4 | RL-Factory – 解耦工具环境与强化学习训练、支持异步工具调用与 MCP 的轻量 Agent 后训练框架 | 2025-12-05 | `github_stale_365_to_730d` |
 
-> 另有 262 项停更条目，详见 `content-meta/projects_index.json`。
+> 另有 257 项停更条目，详见 `content-meta/projects_index.json`。
 
 ## 探测受限 / 离线未缓存（未误判为死链）
 
-共 12 项在本次巡检中因限流、超时或离线缓存未命中走保守回退，建议下次携带 `GITHUB_TOKEN` 在线复跑。
+共 17 项在本次巡检中因限流、超时或离线缓存未命中走保守回退，建议下次携带 `GITHUB_TOKEN` 在线复跑。

@@ -11,13 +11,13 @@
 
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
-| [PPOCR](#ppocr) | 开源 ⭐95.2k | PaddleOCR 文档 PaddlePaddle/PaddleOCR | 2026-12-03 |
+| [PPOCR](#ppocr) | 开源 ⭐95.3k | PaddleOCR 文档 PaddlePaddle/PaddleOCR | 2026-12-03 |
 | [PDFPlumber](#pdfplumber) | 开源 ⭐11.0k | pdfplumber：探测 PDF 以获取有关每个字符、矩形… | 2026-11-21 |
 | [Paddle Lite端侧推理引擎](#paddle-lite) | 开源 ⭐7.3k | Profiler 工具 — Paddle-Lite 文档 Python API… | 2026-04-27 |
 | [文本纠错](#item-93677da3) | 开源 ⭐6.6k | 中文文本纠错工具pycorrector | 2026-07-25 |
 | [FastDeploy](#fastdeploy) | 开源 ⭐3.7k | 百度飞桨团队推出的一款高性能深度学习模型部署工具套件 | 2026-09-24 |
-| [LoongSage](#curated-2026-paddle2-loongsage) | 开源 ⭐2.1k | 百度智能云百舸团队开源的生产级 Agentic RL 大模型后训练框架 | 2026-12-25 |
-| [LoongForge](#curated-2026-paddle2-loongforge) | 开源 ⭐1.2k | 百度智能云百舸团队由 AIAK-Training-LLM… | 2026-12-30 |
+| [LoongSage](#curated-2026-paddle2-loongsage) | 开源 ⭐2.2k | 百度智能云百舸团队开源的生产级 Agentic RL 大模型后训练框架 | 2026-12-25 |
+| [LoongForge](#curated-2026-paddle2-loongforge) | 开源 ⭐1.2k | 百度智能云百舸团队由 AIAK-Training-LLM… | 2027-01-01 |
 <!-- ai-compass:top-picks end -->
 
 ## 目录
@@ -258,7 +258,7 @@ PaddleFlow是一个开源的AI资源管理与调度平台，旨在为AI开发和
 
 <a id="fastdeploy"></a>
 ## FastDeploy
-<!-- ai-compass:meta status=active pushed=2026-09-24 stars=3725 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-09-24 stars=3726 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 3.7k · 🕒 2026-09-24 · 🔗 [GitHub](https://github.com/PaddlePaddle/FastDeploy)
 <!-- ai-compass:badge end -->
@@ -301,7 +301,7 @@ FastDeploy的核心技术原理在于其对深度学习推理过程的全面优�
 
 <a id="paddle-lite"></a>
 ## Paddle Lite端侧推理引擎
-<!-- ai-compass:meta status=active pushed=2026-04-27 stars=7296 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-04-27 stars=7295 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 7.3k · 🕒 2026-04-27 · 🔗 [GitHub](https://github.com/PaddlePaddle/Paddle-Lite)
 <!-- ai-compass:badge end -->
@@ -841,7 +841,7 @@ SpeechT5的核心架构是一个共享的编码器-解码器网络。在该网�
 
 <a id="minigpt4"></a>
 ## 2.miniGPT4
-<!-- ai-compass:meta status=archived pushed=2024-09-02 stars=25524 checked=2026-12-31 -->
+<!-- ai-compass:meta status=archived pushed=2024-09-02 stars=25523 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 📦 **已归档** · 🔓 开源 · ⭐ 25.5k · 🕒 2024-09-02 · 🔗 [GitHub](https://github.com/Vision-CAIR/MiniGPT-4)
 <!-- ai-compass:badge end -->
@@ -1089,9 +1089,9 @@ PaddleNLP对ChatGLM等LLM的支持，主要基于以下技术原理：
 
 <a id="chatglm2"></a>
 ## chatglm2
-<!-- ai-compass:meta status=archived pushed=2024-06-27 stars=15453 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2024-06-27 stars=15449 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 📦 **已归档** · 🔓 开源 · ⭐ 15.5k · 🕒 2024-06-27 · 🔗 [GitHub](https://github.com/THUDM/ChatGLM2-6B)
+> 📦 **已归档** · 🔓 开源 · ⭐ 15.4k · 🕒 2024-06-27 · 🔗 [GitHub](https://github.com/THUDM/ChatGLM2-6B)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
 > 📦 **维护状态**：项目已归档或超过 2 年未更新（最近提交：2024-06），仅供历史参考。
@@ -1974,7 +1974,7 @@ ElasticCTR的核心技术原理主要包括：
 
 <a id="item-93677da3"></a>
 ## 文本纠错
-<!-- ai-compass:meta status=active pushed=2026-07-25 stars=6553 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-07-25 stars=6552 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 6.6k · 🕒 2026-07-25 · 🔗 [GitHub](https://github.com/shibing624/pycorrector)
 <!-- ai-compass:badge end -->
@@ -2016,7 +2016,7 @@ ElasticCTR的核心技术原理主要包括：
 
 <a id="pdfplumber"></a>
 ## PDFPlumber
-<!-- ai-compass:meta status=active pushed=2026-11-21 stars=11002 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-11-21 stars=11004 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 11.0k · 🕒 2026-11-21 · 🔗 [GitHub](https://github.com/jsvine/pdfplumber)
 <!-- ai-compass:badge end -->
@@ -2315,9 +2315,9 @@ ElasticCTR的核心技术原理主要包括：
 
 <a id="ppocr"></a>
 ## PPOCR
-<!-- ai-compass:meta status=active pushed=2026-12-03 stars=95201 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-03 stars=95263 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 95.2k · 🕒 2026-12-03 · 🔗 [官网/文档](https://mp.weixin.qq.com/s/8CHj2xIdZH85-Xoe05Ha0Q)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 95.3k · 🕒 2026-12-03 · 🔗 [官网/文档](https://mp.weixin.qq.com/s/8CHj2xIdZH85-Xoe05Ha0Q)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -2553,9 +2553,9 @@ ElasticCTR的核心技术原理主要包括：
 
 <a id="curated-2026-paddle2-loongsage"></a>
 ## LoongSage – 百度百舸开源的生产级高吞吐 Agentic RL 大模型后训练框架
-<!-- ai-compass:meta status=active pushed=2026-12-25 stars=2131 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-25 stars=2156 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 2.1k · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/baidu-baige/LoongSage)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 2.2k · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/baidu-baige/LoongSage)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -2596,9 +2596,9 @@ LoongSage 是百度智能云百舸团队开源的生产级 Agentic RL 大模型�
 
 <a id="curated-2026-paddle2-loongforge"></a>
 ## LoongForge – 覆盖大语言、多模态、扩散与具身智能模型的百度百舸大规模训练框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1166 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=1166 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.2k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/baidu-baige/LoongForge)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.2k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/baidu-baige/LoongForge)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -2640,9 +2640,9 @@ LoongForge 是百度智能云百舸团队由 AIAK-Training-LLM 演进开源的�
 
 <a id="curated-2026-paddle2-vllm-kunlun"></a>
 ## vLLM-Kunlun – 让 vLLM 原生高效运行于百度昆仑芯 XPU 的硬件解耦推理插件
-<!-- ai-compass:meta status=active pushed=2026-12-24 stars=498 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-24 stars=497 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 498 · 🕒 2026-12-24 · 🔗 [GitHub](https://github.com/baidu/vLLM-Kunlun)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 497 · 🕒 2026-12-24 · 🔗 [GitHub](https://github.com/baidu/vLLM-Kunlun)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -2684,9 +2684,9 @@ vLLM-Kunlun 是百度面向昆仑芯 XPU 开源并由社区维护的 vLLM 硬件
 
 <a id="curated-2026-paddle2-loongflow"></a>
 ## LoongFlow – 基于 PES 循环工程与多结构融合记忆的专家级自进化 Agent 框架
-<!-- ai-compass:meta status=active pushed=2026-04-09 stars=491 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-04-09 stars=492 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 491 · 🕒 2026-04-09 · 🔗 [GitHub](https://github.com/baidu-baige/LoongFlow)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 492 · 🕒 2026-04-09 · 🔗 [GitHub](https://github.com/baidu-baige/LoongFlow)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->

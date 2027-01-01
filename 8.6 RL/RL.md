@@ -18,10 +18,10 @@
 
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
-| [RAY](#ray) | 开源 ⭐44.7k | 开源的统一框架，旨在简化大规模人工智能（AI）和 Python 应用的开发与部署 | 2026-12-30 |
-| [量化交易](#item-1d031314) | 开源 ⭐21.9k | AI4Finance Foundation… | 2026-12-30 |
+| [RAY](#ray) | 开源 ⭐44.7k | 开源的统一框架，旨在简化大规模人工智能（AI）和 Python 应用的开发与部署 | 2026-12-31 |
+| [量化交易](#item-1d031314) | 开源 ⭐21.9k | AI4Finance Foundation… | 2026-12-31 |
 | [强化学习环境](#item-37ec63d3) | 开源 ⭐20.0k | 本总结综合了Unity ML-Agents工具包与强化学习Discord社区维基 | 2026-12-14 |
-| [MuJoCo](#curated-2026-mujoco) | 开源 ⭐19.5k | 由 Google DeepMind 维护的开源通用物理仿真引擎 | 2026-12-30 |
+| [MuJoCo](#curated-2026-mujoco) | 开源 ⭐19.5k | 由 Google DeepMind 维护的开源通用物理仿真引擎 | 2026-12-31 |
 | [Stable Baselines3](#stable-baselines3) | 开源 ⭐14.2k | 基于 PyTorch 的强化学习 算法的可靠实现集合 | 2026-12-11 |
 | [天授tianshou](#tianshou) | 开源 ⭐11.1k | Tianshou（天授）是一个基于纯 PyTorch… | 2026-12-23 |
 | [CleanRL](#curated-2026-cleanrl) | 开源 ⭐10.8k | 发表于 JMLR 的开源深度强化学习算法库，以“单文件独立实现”理念著称 | 2026-04-20 |
@@ -124,9 +124,9 @@ Pearl的核心技术原理在于构建能通过与环境持续交互来自主学
 
 <a id="ray"></a>
 ## 0.RAY
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=44659 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=44670 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 44.7k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/ray-project/ray/)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 44.7k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/ray-project/ray/)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -218,9 +218,9 @@ DI-engine可广泛应用于多种决策智能和强化学习相关的场景，�
 
 <a id="elegantrl"></a>
 ## ElegantRL “小雅”
-<!-- ai-compass:meta status=active pushed=2026-02-20 stars=4393 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=4393 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 4.4k · 🕒 2026-02-20 · 🔗 [GitHub](https://github.com/AI4Finance-Foundation/ElegantRL/)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 4.4k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/AI4Finance-Foundation/ElegantRL/)
 <!-- ai-compass:badge end -->
 
 ### 简介
@@ -390,7 +390,7 @@ Spinning Up的核心技术原理围绕深度强化学习展开。它涵盖了多
 
 <a id="stable-baselines3"></a>
 ## Stable Baselines3
-<!-- ai-compass:meta status=active pushed=2026-12-11 stars=14175 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-11 stars=14181 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 14.2k · 🕒 2026-12-11 · 🔗 [GitHub](https://github.com/DLR-RM/stable-baselines3/)
 <!-- ai-compass:badge end -->
@@ -437,7 +437,7 @@ Stable Baselines3 的核心技术原理在于其对强化学习算法的深度�
 
 <a id="tianshou"></a>
 ## 天授tianshou
-<!-- ai-compass:meta status=active pushed=2026-12-23 stars=11128 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-23 stars=11143 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 11.1k · 🕒 2026-12-23 · 🔗 [GitHub](https://github.com/thu-ml/tianshou/)
 <!-- ai-compass:badge end -->
@@ -539,7 +539,7 @@ Tianshou的核心技术原理在于其**模块化设计**和对**PyTorch张量�
 
 <a id="item-37ec63d3"></a>
 ## 强化学习环境
-<!-- ai-compass:meta status=active pushed=2026-12-14 stars=19988 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-14 stars=19991 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 20.0k · 🕒 2026-12-14 · 🔗 [GitHub](https://github.com/Unity-Technologies/ml-agents)
 <!-- ai-compass:badge end -->
@@ -776,9 +776,9 @@ Gymnasium是一个开源Python库，作为强化学习（RL）环境的标准API
 
 <a id="ai-037c4095"></a>
 ## AI玩王者荣耀
-<!-- ai-compass:meta status=active pushed=2026-05-18 stars=941 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-05-18 stars=942 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 941 · 🕒 2026-05-18 · 🔗 [GitHub](https://github.com/tencent-ailab/hok_env)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 942 · 🕒 2026-05-18 · 🔗 [GitHub](https://github.com/tencent-ailab/hok_env)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -948,9 +948,9 @@ RLCard则是一个通用工具包，其原理基于强化学习，提供标准�
 
 <a id="item-1d031314"></a>
 ## 量化交易
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=21881 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=21893 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 21.9k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/AI4Finance-Foundation/FinGPT)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 21.9k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/AI4Finance-Foundation/FinGPT)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -974,9 +974,9 @@ RLCard则是一个通用工具包，其原理基于强化学习，提供标准�
 
 <a id="curated-2026-mujoco"></a>
 ## MuJoCo – Google DeepMind 开源的高精度多关节接触动力学通用物理仿真引擎
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=19457 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=19494 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 19.5k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/google-deepmind/mujoco)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 19.5k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/google-deepmind/mujoco)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1017,7 +1017,7 @@ MuJoCo 通过内置 MJCF/XML 编译器在加载期一次性完成低层连续内
 
 <a id="curated-2026-cleanrl"></a>
 ## CleanRL – 单文件高可读、基准完备的科研级深度强化学习算法参考实现库
-<!-- ai-compass:meta status=active pushed=2026-04-20 stars=10832 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-04-20 stars=10837 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 10.8k · 🕒 2026-04-20 · 🔗 [GitHub](https://github.com/vwxyzjn/cleanrl)
 <!-- ai-compass:badge end -->
@@ -1060,9 +1060,9 @@ CleanRL 刻意放弃传统模块化框架的抽象基类与回调机制，采用
 
 <a id="curated-2026-torchrl"></a>
 ## TorchRL – PyTorch 官方开源的 TensorDict 原生模块化强化学习与决策框架
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=3670 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=3671 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 3.7k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/pytorch/rl)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 3.7k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/pytorch/rl)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1103,7 +1103,7 @@ TorchRL 以 `TensorDict` 与 `TensorDictModule` 为契约，让普通 `nn.Module
 
 <a id="curated-2026-pettingzoo"></a>
 ## PettingZoo – Farama 基金会维护的多智能体强化学习（MARL）标准环境接口库
-<!-- ai-compass:meta status=active pushed=2026-12-29 stars=3579 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-29 stars=3580 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 3.6k · 🕒 2026-12-29 · 🔗 [GitHub](https://github.com/Farama-Foundation/PettingZoo)
 <!-- ai-compass:badge end -->
@@ -1146,9 +1146,9 @@ PettingZoo 基于论文提出的智能体-环境循环（AEC）博弈数学模�
 
 <a id="curated-2026-mujoco-playground"></a>
 ## MuJoCo Playground – MuJoCo 官方打造的 GPU 加速并行强化学习与 Sim-to-Real 机器人套件
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=2460 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=2469 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 2.5k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/google-deepmind/mujoco_playground)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 2.5k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/google-deepmind/mujoco_playground)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1229,7 +1229,7 @@ d3rlpy 基于 PyTorch 2.5+ 构建，针对离线 RL 特有的分布偏移（Out-
 
 <a id="curated-2026-envpool"></a>
 ## EnvPool – 基于 C++ 线程池的高吞吐通用强化学习并行环境执行引擎
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1595 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1610 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 1.6k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/sail-sg/envpool)
 <!-- ai-compass:badge end -->
@@ -1272,9 +1272,9 @@ EnvPool 使用 C++ 模板与无锁/低开销任务队列线程池在原生层直
 
 <a id="curated-2026-rl-games"></a>
 ## RL-Games – 面向 GPU 向量化仿真与 Sim-to-Real 的高性能 PyTorch 强化学习库
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=1417 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=1418 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.4k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/Denys88/rl_games)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.4k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/Denys88/rl_games)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1356,7 +1356,7 @@ PufferLib 通过高效率环境向量化封装与底层采样通信优化，最�
 
 <a id="curated-2026-rsl-rl"></a>
 ## RSL-RL – ETH Zurich 开源面向机器人的轻量级 GPU 加速强化学习库
-<!-- ai-compass:meta status=active pushed=2026-12-14 stars=3223 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-14 stars=3224 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 3.2k · 🕒 2026-12-14 · 🔗 [GitHub](https://github.com/leggedrobotics/rsl_rl)
 <!-- ai-compass:badge end -->
@@ -1400,7 +1400,7 @@ RSL-RL 面向千级至万级并行 GPU 物理仿真环境设计，将环境观�
 
 <a id="curated-2026-gymnasium-robotics"></a>
 ## Gymnasium Robotics – Farama 基金会维护的 MuJoCo 标准机器人强化学习仿真环境集
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=1929 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-28 stars=1930 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 1.9k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/Farama-Foundation/Gymnasium-Robotics)
 <!-- ai-compass:badge end -->
@@ -1443,9 +1443,9 @@ Gymnasium Robotics 以 DeepMind 维护的现代 `mujoco` Python 绑定替代已�
 
 <a id="curated-2026-skrl"></a>
 ## skrl – 支持 PyTorch、JAX 与 NVIDIA Warp 的模块化多框架强化学习库
-<!-- ai-compass:meta status=active pushed=2026-12-28 stars=1110 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-31 stars=1111 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 1.1k · 🕒 2026-12-28 · 🔗 [GitHub](https://github.com/Toni-SM/skrl)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 1.1k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/Toni-SM/skrl)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1529,9 +1529,9 @@ JaxMARL 利用 JAX 的 `vmap` 自动向量化与 `jit` XLA 即时编译能力，
 
 <a id="curated-2026-unitree-rl-mjlab"></a>
 ## Unitree RL MJLab – 宇树科技官方基于 MuJoCo 与 mjlab 的全系机器人强化学习训练与真机部署库
-<!-- ai-compass:meta status=active pushed=2026-12-10 stars=776 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-10 stars=778 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 776 · 🕒 2026-12-10 · 🔗 [GitHub](https://github.com/unitreerobotics/unitree_rl_mjlab)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 778 · 🕒 2026-12-10 · 🔗 [GitHub](https://github.com/unitreerobotics/unitree_rl_mjlab)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->

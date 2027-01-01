@@ -28,10 +28,10 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 
 | 项目 | 形态 | 核心定位 | 最近更新 |
 | --- | --- | --- | --- |
-| [Unlimited-OCR](#curated-2026-paddle1-unlimited-ocr) | 开源 ⭐33.9k | 百度开源的超长文档一次性解析多模态模型 | 2026-12-24 |
-| [Label Studio](#label-studio) | 开源 ⭐29.0k | 开源的通用数据标注平台，由HumanSignal开发 | 2026-12-31 |
+| [Unlimited-OCR](#curated-2026-paddle1-unlimited-ocr) | 开源 ⭐34.0k | 百度开源的超长文档一次性解析多模态模型 | 2026-12-24 |
+| [Label Studio](#label-studio) | 开源 ⭐29.0k | 开源的通用数据标注平台，由HumanSignal开发 | 2027-01-01 |
 | [PaddleFormers](#curated-2026-paddle1-paddleformers) | 开源 ⭐13.0k | 百度飞桨推出的大模型与视觉语言模型训练库 | 2026-12-30 |
-| [Unlimited-SVG](#curated-2026-paddle1-unlimited-svg) | 开源 ⭐6.3k | 百度开源的图像转可编辑 SVG 矢量图端到端多模态模型 | 2026-12-16 |
+| [Unlimited-SVG](#curated-2026-paddle1-unlimited-svg) | 开源 ⭐6.4k | 百度开源的图像转可编辑 SVG 矢量图端到端多模态模型 | 2026-12-16 |
 | [PaddleHelix（螺旋桨生物计算）](#curated-2026-paddle1-paddlehelix) | 开源 ⭐1.1k | PaddleHelix是基于 PaddlePaddle 构建的开源生物计算… | 2026-03-31 |
 | [ERNIE-Image](#curated-2026-paddle1-ernie-image) | 开源 ⭐526 | 百度文心团队开源的高性能文生图大模型 | 2026-04-17 |
 <!-- ai-compass:top-picks end -->
@@ -61,7 +61,7 @@ Paddle模块深入介绍了百度飞桨（PaddlePaddle）深度学习平台的�
 21. [PaddleLabel飞桨智能标注(图像)](#paddlelabel) [已归档]
 22. [doccona标注](#doccona) [已失效]
 23. [7.百度智能云-AI开发平台 BML](#7百度智能云-ai开发平台-bml)
-24. [BML-IDE](#bml-ide) [停更]
+24. [BML-IDE](#bml-ide) [已失效]
 25. [云上飞桨（PaddleCloud）](#paddlecloud) [已归档]
 26. [8.VisualDL](#8visualdl)
 27. [Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型](#curated-2026-paddle1-unlimited-ocr)
@@ -680,7 +680,7 @@ PaddleHub基于飞桨深度学习框架构建，其核心技术原理包括：
 
 <a id="1-clue-glue"></a>
 ## 5.1 基准数据集【clue、glue】
-<!-- ai-compass:meta status=archived pushed=2023-02-18 stars=1784 checked=2026-12-30 -->
+<!-- ai-compass:meta status=archived pushed=2023-02-18 stars=1785 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 📦 **已归档** · 🔓 开源 · ⭐ 1.8k · 🕒 2023-02-18 · 🔗 [GitHub](https://github.com/chineseGLUE/chineseGLUE)
 <!-- ai-compass:badge end -->
@@ -767,9 +767,9 @@ GLUE (General Language Understanding Evaluation) 是一个旨在评估和分析�
 
 <a id="label-studio"></a>
 ## Label Studio
-<!-- ai-compass:meta status=active pushed=2026-12-31 stars=28953 checked=2026-12-31 -->
+<!-- ai-compass:meta status=active pushed=2027-01-01 stars=28956 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 29.0k · 🕒 2026-12-31 · 🔗 [GitHub](https://github.com/heartexlabs/label-studio)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 29.0k · 🕒 2027-01-01 · 🔗 [GitHub](https://github.com/heartexlabs/label-studio)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -961,12 +961,12 @@ Doccano通常基于Python开发，并采用Web技术栈构建，提供前后端�
 
 <a id="bml-ide"></a>
 ## BML-IDE
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
+<!-- ai-compass:meta status=dead pushed=unknown stars=na checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> ⏳ **停更** · 🔗 [官网/文档](https://cloud.baidu.com/product/bml)
+> ⚠️ **已失效** · 🔗 [官网/文档](https://cloud.baidu.com/product/bml)
 <!-- ai-compass:badge end -->
 <!-- ai-compass:status-note start -->
-> ⏳ **维护状态**：官网可访问但暂未识别到近 1 年公开更新日期，技术选型时建议结合最新动态复核。
+> ⚠️ **维护状态**：原始链接当前无法访问（404/失效，巡检日期：2027-01-01），已登记至维护清理清单。
 <!-- ai-compass:status-note end -->
 
 <!-- ai-compass:cover start -->
@@ -1069,9 +1069,9 @@ VisualDL 的核心技术原理是数据日志记录与前端可视化渲染。
 
 <a id="curated-2026-paddle1-unlimited-ocr"></a>
 ## Unlimited-OCR – 以稀疏参考滑窗注意力突破百页级超长文档解析的多模态大模型
-<!-- ai-compass:meta status=active pushed=2026-12-24 stars=33936 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-24 stars=33956 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 33.9k · 🕒 2026-12-24 · 🔗 [GitHub](https://github.com/baidu/Unlimited-OCR)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 34.0k · 🕒 2026-12-24 · 🔗 [GitHub](https://github.com/baidu/Unlimited-OCR)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->
@@ -1110,7 +1110,7 @@ Unlimited-OCR（已演进至 Unlimited OCR 2）是百度开源的超长文档一
 
 <a id="curated-2026-paddle1-paddleformers"></a>
 ## PaddleFormers – 兼容 Hugging Face 接口体验的高性能大模型与视觉语言模型训练库
-<!-- ai-compass:meta status=active pushed=2026-12-30 stars=12957 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-30 stars=12958 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
 > 🟢 **活跃** · 🔓 开源 · ⭐ 13.0k · 🕒 2026-12-30 · 🔗 [GitHub](https://github.com/PaddlePaddle/PaddleFormers)
 <!-- ai-compass:badge end -->
@@ -1152,9 +1152,9 @@ PaddleFormers 是百度飞桨推出的大模型与视觉语言模型训练库，
 
 <a id="curated-2026-paddle1-unlimited-svg"></a>
 ## Unlimited-SVG – 仅 0.5B 激活参数即可将任意图像精准重绘为可编辑 SVG 的多模态模型
-<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6333 checked=2026-12-30 -->
+<!-- ai-compass:meta status=active pushed=2026-12-16 stars=6373 checked=2027-01-01 -->
 <!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 6.3k · 🕒 2026-12-16 · 🔗 [GitHub](https://github.com/baidu/Unlimited-SVG)
+> 🟢 **活跃** · 🔓 开源 · ⭐ 6.4k · 🕒 2026-12-16 · 🔗 [GitHub](https://github.com/baidu/Unlimited-SVG)
 <!-- ai-compass:badge end -->
 
 <!-- ai-compass:cover start -->

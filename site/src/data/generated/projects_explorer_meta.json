@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:33:11Z",
+  "generated_at": "2027-01-01T09:29:57Z",
   "scope_files": 57,
   "data_path": "/AI-Compass/data/projects_explorer.json",
   "media_copied_count": 257,
   "summary": {
     "total": 2859,
-    "active": 2407,
-    "stale": 362,
+    "active": 2406,
+    "stale": 357,
     "archived": 58,
-    "dead": 32,
-    "with_image": 2283,
+    "dead": 38,
+    "with_image": 2284,
     "open_source": 1864
   },
   "topics": [
@@ -67,7 +67,7 @@
       "title_en": "Image Generation & Editing",
       "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
       "total": 107,
-      "active": 95
+      "active": 96
     },
     {
       "topic_id": "1.4.2",
@@ -111,7 +111,7 @@
       "title_en": "TTS & Voice Cloning",
       "repo_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md",
       "total": 47,
-      "active": 40
+      "active": 39
     },
     {
       "topic_id": "1.4.6",
@@ -309,7 +309,7 @@
       "title_en": "Research & Data Analysis Agents",
       "repo_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
       "total": 57,
-      "active": 55
+      "active": 54
     },
     {
       "topic_id": "3.2.7",
