@@ -1,5 +1,5 @@
 schema_version: '1.0'
-updated_at: '2026-12-30'
+updated_at: '2027-01-01'
 videos:
 - slug: agent-skill-supply-chain-defense
   featured_on_root: true
@@ -938,3 +938,90 @@ companions:
     - platform: 微博
       label: 在微博观看
       url: https://weibo.com/6225151558/RybO9z4tb
+- slug: ny2027-compass
+  source_kind: studio
+  pin_on_root: false
+  published_at: '2026-12-31'
+  duration_sec: 72
+  aspect_ratio: '16:9'
+  tags:
+  - 2027新年祝福
+  - 23:59:60
+  - 跨年短片
+  - 星轨罗盘
+  - AI Compass
+  - 汀丶人工智能
+  thumbnail_url: https://tingaicompass.github.io/AI-Compass/video-covers/ny2027-compass.webp
+  zh:
+    title: 23:59:60，借你第 61 秒：清掉 2026 的内耗，握紧 2027 的罗盘
+    summary: 把跨年停在23:59:60先喘口气；一键清空2026内耗缓存化作金雪；把熬过的夜与笑声锁进永久只读区；顺手拉满安眠灵感与所爱皆在参数；收下四张2027时间使用券随时暂停；转动星轨罗盘亲手校准新年航向词；愿2027有快进底气也有暂停自由；林汐陈屿与星针陪你零点轻装启程；把旧年遗憾清零只带热爱奔赴新岁。
+    embed:
+      platform: bilibili
+      bvid: BV1QU2xztE4f
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 18
+      title: 暂停：借你第 61 秒
+    - timestamp: 00:18
+      start_sec: 18
+      end_sec: 36
+      title: 卸负：清空 2026 内耗缓存
+    - timestamp: 00:36
+      start_sec: 36
+      end_sec: 54
+      title: 充能：拉满 2027 隐藏参数
+    - timestamp: 00:54
+      start_sec: 54
+      end_sec: 72
+      title: 启程：星轨罗盘由你校准
+    links:
+    - platform: Bilibili
+      label: 在 B 站观看
+      url: https://www.bilibili.com/video/BV1QU2xztE4f/
+    - platform: 微博
+      label: 在微博观看
+      url: https://weibo.com/6225151558/RyxO1mYhU
+    - platform: 搜狐
+      label: 在搜狐观看
+      url: https://www.sohu.com/a/1122673211_121297362
+  en:
+    title: 23:59:60 — Calibrate Your 2027 Compass | A New Year 3D Short Film by AI
+      Compass
+    summary: 'Before midnight drops into 2027, Linxi, Chenyu, and Navi borrow a 61st
+      second—23:59:60—to hit pause: shatter 2026 anxiety cache into golden snow, lock
+      warm memories into read-only storage, max out four hidden 2027 buffs, and unfold
+      the obsidian-crimson-gold celestial compass.'
+    embed:
+      platform: youtube
+      youtube_id: -pZN63rsQ3w
+    chapters:
+    - timestamp: 00:00
+      start_sec: 0
+      end_sec: 15
+      title: Act I - Pause at 23:59:60
+    - timestamp: 00:15
+      start_sec: 15
+      end_sec: 31
+      title: Act II - Clear 2026 Cache
+    - timestamp: 00:31
+      start_sec: 31
+      end_sec: 44
+      title: Act III - Max Out 2027 Buffs
+    - timestamp: 00:44
+      start_sec: 44
+      end_sec: 72
+      title: Act IV - Calibrate 2027 Compass
+    links:
+    - platform: YouTube
+      label: Watch on YouTube
+      url: https://youtu.be/-pZN63rsQ3w
+    - platform: YouTube Shorts
+      label: Watch on YouTube Shorts
+      url: https://youtube.com/shorts/On7Ad7l0trM
+    - platform: TikTok
+      label: Watch on TikTok
+      url: https://www.tiktok.com/@ai_compass_ai/video/7725488732886945038
+    - platform: X
+      label: Watch on X
+      url: https://x.com/tingtin78355811/status/2138631467890868697

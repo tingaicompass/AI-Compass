@@ -1,6 +1,97 @@
 {
   "zh_videos": [
     {
+      "slug": "ny2027-compass",
+      "locale": "zh-CN",
+      "source_kind": "studio",
+      "pin_on_root": false,
+      "featured_on_root": false,
+      "local_cover_path": "/video-covers/ny2027-compass.webp",
+      "published_at": "2026-12-31",
+      "deep_dive_slug": null,
+      "related_projects": [],
+      "title": "23:59:60，借你第 61 秒：清掉 2026 的内耗，握紧 2027 的罗盘",
+      "description": "把跨年停在23:59:60先喘口气；一键清空2026内耗缓存化作金雪；把熬过的夜与笑声锁进永久只读区；顺手拉满安眠灵感与所爱皆在参数；收下四张2027时间使用券随时暂停；转动星轨罗盘亲手校准新年航向词；愿2027有快进底气也有暂停自由；林汐陈屿与星针陪你零点轻装启程；把旧年遗憾清零只带热爱奔赴新岁。",
+      "duration_sec": 72,
+      "duration_ms": 72000,
+      "duration_iso": "PT1M12S",
+      "duration_label": "01:12",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "2027新年祝福",
+        "23:59:60",
+        "跨年短片",
+        "星轨罗盘",
+        "AI Compass",
+        "汀丶人工智能"
+      ],
+      "embed_platform": "bilibili",
+      "embed_url": "https://player.bilibili.com/player.html?bvid=BV1QU2xztE4f&page=1&high_quality=1&autoplay=0",
+      "watch_url": "https://www.bilibili.com/video/BV1QU2xztE4f/",
+      "thumbnail_url": "https://tingaicompass.github.io/AI-Compass/video-covers/ny2027-compass.webp",
+      "platform_links": [
+        {
+          "platform": "Bilibili",
+          "label": "在 B 站观看",
+          "url": "https://www.bilibili.com/video/BV1QU2xztE4f/"
+        },
+        {
+          "platform": "微博",
+          "label": "在微博观看",
+          "url": "https://weibo.com/6225151558/RyxO1mYhU"
+        },
+        {
+          "platform": "搜狐",
+          "label": "在搜狐观看",
+          "url": "https://www.sohu.com/a/1122673211_121297362"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "暂停：借你第 61 秒",
+          "summary": "",
+          "start_sec": 0,
+          "end_sec": 18,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1QU2xztE4f/?t=0"
+        },
+        {
+          "title": "卸负：清空 2026 内耗缓存",
+          "summary": "",
+          "start_sec": 18,
+          "end_sec": 36,
+          "timestamp": "00:18",
+          "anchor_href": "#chapter-18",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1QU2xztE4f/?t=18"
+        },
+        {
+          "title": "充能：拉满 2027 隐藏参数",
+          "summary": "",
+          "start_sec": 36,
+          "end_sec": 54,
+          "timestamp": "00:36",
+          "anchor_href": "#chapter-36",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1QU2xztE4f/?t=36"
+        },
+        {
+          "title": "启程：星轨罗盘由你校准",
+          "summary": "",
+          "start_sec": 54,
+          "end_sec": 72,
+          "timestamp": "00:54",
+          "anchor_href": "#chapter-54",
+          "watch_jump_url": "https://www.bilibili.com/video/BV1QU2xztE4f/?t=54"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-31",
+      "lastmod": "2026-12-31",
+      "has_bilingual_twin": true
+    },
+    {
       "slug": "ling-harness",
       "locale": "zh-CN",
       "source_kind": "studio",
@@ -1177,6 +1268,98 @@
   ],
   "en_videos": [
     {
+      "slug": "ny2027-compass",
+      "locale": "en",
+      "source_kind": "studio",
+      "pin_on_root": false,
+      "featured_on_root": false,
+      "local_cover_path": "/video-covers/ny2027-compass.webp",
+      "published_at": "2026-12-31",
+      "deep_dive_slug": null,
+      "related_projects": [],
+      "title": "23:59:60 — Calibrate Your 2027 Compass | A New Year 3D Short Film by AI Compass",
+      "description": "Before midnight drops into 2027, Linxi, Chenyu, and Navi borrow a 61st second—23:59:60—to hit pause: shatter 2026 anxiety cache into golden snow, lock warm memories into read-only storage, max out four hidden 2027 buffs, and unfold the obsidian-crimson-gold celestial compass.",
+      "duration_sec": 72,
+      "duration_ms": 72000,
+      "duration_iso": "PT1M12S",
+      "duration_label": "01:12",
+      "aspect_ratio": "16:9",
+      "tags": [
+        "23:59:60",
+        "AI Compass"
+      ],
+      "embed_platform": "youtube",
+      "embed_url": "https://www.youtube-nocookie.com/embed/-pZN63rsQ3w",
+      "watch_url": "https://youtu.be/-pZN63rsQ3w",
+      "thumbnail_url": "https://tingaicompass.github.io/AI-Compass/video-covers/ny2027-compass.webp",
+      "platform_links": [
+        {
+          "platform": "YouTube",
+          "label": "Watch on YouTube",
+          "url": "https://youtu.be/-pZN63rsQ3w"
+        },
+        {
+          "platform": "YouTube Shorts",
+          "label": "Watch on YouTube Shorts",
+          "url": "https://youtube.com/shorts/On7Ad7l0trM"
+        },
+        {
+          "platform": "TikTok",
+          "label": "Watch on TikTok",
+          "url": "https://www.tiktok.com/@ai_compass_ai/video/7725488732886945038"
+        },
+        {
+          "platform": "X",
+          "label": "Watch on X",
+          "url": "https://x.com/tingtin78355811/status/2138631467890868697"
+        }
+      ],
+      "chapters": [
+        {
+          "title": "Act I - Pause at 23:59:60",
+          "summary": "",
+          "start_sec": 0,
+          "end_sec": 15,
+          "timestamp": "00:00",
+          "anchor_href": "#chapter-0",
+          "watch_jump_url": "https://www.youtube.com/watch?v=-pZN63rsQ3w&t=0s"
+        },
+        {
+          "title": "Act II - Clear 2026 Cache",
+          "summary": "",
+          "start_sec": 15,
+          "end_sec": 31,
+          "timestamp": "00:15",
+          "anchor_href": "#chapter-15",
+          "watch_jump_url": "https://www.youtube.com/watch?v=-pZN63rsQ3w&t=15s"
+        },
+        {
+          "title": "Act III - Max Out 2027 Buffs",
+          "summary": "",
+          "start_sec": 31,
+          "end_sec": 44,
+          "timestamp": "00:31",
+          "anchor_href": "#chapter-31",
+          "watch_jump_url": "https://www.youtube.com/watch?v=-pZN63rsQ3w&t=31s"
+        },
+        {
+          "title": "Act IV - Calibrate 2027 Compass",
+          "summary": "",
+          "start_sec": 44,
+          "end_sec": 72,
+          "timestamp": "00:44",
+          "anchor_href": "#chapter-44",
+          "watch_jump_url": "https://www.youtube.com/watch?v=-pZN63rsQ3w&t=44s"
+        }
+      ],
+      "has_real_embeddable_player": true,
+      "schema_type": "VideoObject",
+      "include_in_video_sitemap": true,
+      "upload_date": "2026-12-31",
+      "lastmod": "2026-12-31",
+      "has_bilingual_twin": true
+    },
+    {
       "slug": "ling-harness",
       "locale": "en",
       "source_kind": "studio",
@@ -1879,13 +2062,13 @@
     }
   ],
   "stats": {
-    "total_works": 12,
+    "total_works": 13,
     "pin_on_root_count": 0,
     "featured_on_root_count": 2,
-    "zh_embeddable_count": 12,
-    "en_embeddable_count": 7,
-    "companions_count": 8,
-    "zh_total": 12,
-    "en_total": 8
+    "zh_embeddable_count": 13,
+    "en_embeddable_count": 8,
+    "companions_count": 9,
+    "zh_total": 13,
+    "en_total": 9
   }
 }
