@@ -4,7 +4,7 @@
 >
 > 汇总表链接到投稿原文和收录专题。历史投稿原文及摘要保留在下文。本次根据公开网页、文档和代码仓库归档，产品实测情况以各专题说明为准。
 >
-> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），2026-12-31 核对 21 条（新增收录 19 条、已有条目复用 1 条 #116、婉拒关闭 1 条 #80），2027-01-02 核对 11 条（新增收录 10 条 #131、#133–#141，拟礼貌婉拒 1 条 #132），累计已收录/复用 125 条（台账另记录 2 条婉拒/拟婉拒申请）。状态记录各批次核对时的结果。2026-12-31 批次 21 条均已完成公开回执并关闭；2027-01-02 批次 11 条目前已完成本地专题归档与台账更新，待远端发布与授权后再执行公开回执或关闭，状态暂记为 open。创建日期使用 UTC。
+> 首批收录 20 条，2026-11-16 补录 3 条，2026-11-27 补录 13 条，2026-12-04 收录 12 条，2026-12-09 收录 8 条，2026-12-14 收录 11 条（新增 10 条、复用 1 条），2026-12-19 收录 13 条（均为新增），2026-12-21 收录 4 条（新增 3 条、复用 1 条），2026-12-26 核对 12 条（新增收录 11 条、婉拒 1 条 #80），2026-12-31 核对 21 条（新增收录 19 条、已有条目复用 1 条 #116、婉拒关闭 1 条 #80），2027-01-02 核对 11 条（新增收录 10 条 #131、#133–#141，婉拒关闭 1 条 #132），累计已收录/复用 125 条（台账另记录 2 条婉拒关闭申请）。状态记录各批次核对时的结果。2026-12-31 批次 21 条与 2027-01-02 批次 11 条均已完成公开回执并关闭。创建日期使用 UTC。
 
 ## 汇总
 
@@ -126,17 +126,17 @@
 | [127](https://github.com/tingaicompass/AI-Compass/issues/127) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/127#issuecomment-8237644536) | `arberx` | 2026-12-30T05:20:45Z | [Canonry · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-127) |
 | [128](https://github.com/tingaicompass/AI-Compass/issues/128) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/128#issuecomment-8237654476) | `gnawbit` | 2026-12-30T14:00:22Z | [TabRetake · 编程 Agent](../3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md#github-issue-128) |
 | [129](https://github.com/tingaicompass/AI-Compass/issues/129) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/129#issuecomment-8237661439) | `xujinlong76-star` | 2026-12-30T19:09:28Z | [58q8 山羊胡导航 · AI 导航工具集](../0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86/0.AI%E5%AF%BC%E8%88%AA%E5%B7%A5%E5%85%B7%E9%9B%86.md#github-issue-129) |
-| [131](https://github.com/tingaicompass/AI-Compass/issues/131) | open | `AdamAIliu` | 2026-12-31T13:01:59Z | [开源商学院 Open Business School · AI 课程](../6.AI%E8%AF%BE%E7%A8%8B/6.AI%E8%AF%BE%E7%A8%8B.md#github-issue-131) |
-| [132](https://github.com/tingaicompass/AI-Compass/issues/132) | open | `lunhui6688-dotcom` | 2026-12-31T16:14:36Z | 暂不收录（拟礼貌婉拒：主体为第三方成品号与虚拟账号低价比价导购站，不符合 AI 技术/工具知识库定位） |
-| [133](https://github.com/tingaicompass/AI-Compass/issues/133) | open | `builditomi-founder` | 2026-12-31T21:26:57Z | [Arka API（BuildItOmi） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-133) |
-| [134](https://github.com/tingaicompass/AI-Compass/issues/134) | open | `liu-cn` | 2027-01-01T01:56:12Z | [FormPine 官方 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-134) |
-| [135](https://github.com/tingaicompass/AI-Compass/issues/135) | open | `liu-cn` | 2027-01-01T01:56:15Z | [ChatPine 官方 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-135) |
-| [136](https://github.com/tingaicompass/AI-Compass/issues/136) | open | `whm8016` | 2027-01-01T06:29:07Z | [TallyDiff Lite · Shopify 收款核对 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-136) |
-| [137](https://github.com/tingaicompass/AI-Compass/issues/137) | open | `whatmryang` | 2027-01-01T07:22:02Z | [AibotOps Community · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-137) |
-| [138](https://github.com/tingaicompass/AI-Compass/issues/138) | open | `tonhowtf` | 2027-01-01T08:45:22Z | [OmniGet · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-138) |
-| [139](https://github.com/tingaicompass/AI-Compass/issues/139) | open | `00-ld` | 2027-01-01T11:54:23Z | [Wopally Studio / Wopally API · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-139) |
-| [140](https://github.com/tingaicompass/AI-Compass/issues/140) | open | `YANW-RGB` | 2027-01-01T22:54:43Z | [NuboTrip · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-140) |
-| [141](https://github.com/tingaicompass/AI-Compass/issues/141) | open | `swswordholy-tech` | 2027-01-02T02:32:13Z | [AgentsChat · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-141) |
+| [131](https://github.com/tingaicompass/AI-Compass/issues/131) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/131#issuecomment-8300652706) | `AdamAIliu` | 2026-12-31T13:01:59Z | [开源商学院 Open Business School · AI 课程](../6.AI%E8%AF%BE%E7%A8%8B/6.AI%E8%AF%BE%E7%A8%8B.md#github-issue-131) |
+| [132](https://github.com/tingaicompass/AI-Compass/issues/132) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/132#issuecomment-8300687588) | `lunhui6688-dotcom` | 2026-12-31T16:14:36Z | 已婉拒关闭（第三方账号与成品号低价比价导购，非 AI 技术/工具知识资源） |
+| [133](https://github.com/tingaicompass/AI-Compass/issues/133) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/133#issuecomment-8300656282) | `builditomi-founder` | 2026-12-31T21:26:57Z | [Arka API（BuildItOmi） · AI 产品](../5.AI%E4%BA%A7%E5%93%81/5.AI%E4%BA%A7%E5%93%81.md#github-issue-133) |
+| [134](https://github.com/tingaicompass/AI-Compass/issues/134) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/134#issuecomment-8300659663) | `liu-cn` | 2027-01-01T01:56:12Z | [FormPine 官方 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-134) |
+| [135](https://github.com/tingaicompass/AI-Compass/issues/135) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/135#issuecomment-8300663298) | `liu-cn` | 2027-01-01T01:56:15Z | [ChatPine 官方 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-135) |
+| [136](https://github.com/tingaicompass/AI-Compass/issues/136) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/136#issuecomment-8300666549) | `whm8016` | 2027-01-01T06:29:07Z | [TallyDiff Lite · Shopify 收款核对 Agent Skill · Agent Skills](../11.Skills/11.skills.md#github-issue-136) |
+| [137](https://github.com/tingaicompass/AI-Compass/issues/137) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/137#issuecomment-8300669921) | `whatmryang` | 2027-01-01T07:22:02Z | [AibotOps Community · AI 项目推荐](../7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90/7.AI%E9%A1%B9%E7%9B%AE%E6%8E%A8%E8%8D%90.md#github-issue-137) |
+| [138](https://github.com/tingaicompass/AI-Compass/issues/138) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/138#issuecomment-8300673277) | `tonhowtf` | 2027-01-01T08:45:22Z | [OmniGet · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-138) |
+| [139](https://github.com/tingaicompass/AI-Compass/issues/139) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/139#issuecomment-8300676593) | `00-ld` | 2027-01-01T11:54:23Z | [Wopally Studio / Wopally API · AI 应用](../4.AI%20%E5%BA%94%E7%94%A8/4.AI%E5%BA%94%E7%94%A8.md#github-issue-139) |
+| [140](https://github.com/tingaicompass/AI-Compass/issues/140) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/140#issuecomment-8300680002) | `YANW-RGB` | 2027-01-01T22:54:43Z | [NuboTrip · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-140) |
+| [141](https://github.com/tingaicompass/AI-Compass/issues/141) | closed · [已回复](https://github.com/tingaicompass/AI-Compass/issues/141#issuecomment-8300683318) | `swswordholy-tech` | 2027-01-02T02:32:13Z | [AgentsChat · MCP+A2A](../3.0%20MCP%2BA2A/3.MCP%2BA2A.md#github-issue-141) |
 
 ## 增量收录（2026-12-31）
 
