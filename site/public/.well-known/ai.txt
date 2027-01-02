@@ -5,7 +5,7 @@ Site-Name: AI Compass (AI-Compass · 汀丶人工智能)
 Canonical-URL: https://tingaicompass.github.io/AI-Compass/
 Host-Root-URL: https://tingaicompass.github.io/
 Maintainer: 汀丶人工智能 (AI Compass / tingaicompass)
-Verified-Projects: 2899
+Verified-Projects: 2900
 Active-Core-Topics: 55
 Scope-Topic-Files: 58
 Repo-Markdown-Sections: 5,500+

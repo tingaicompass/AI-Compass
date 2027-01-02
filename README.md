@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
   <!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2073-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 73" /></a><!-- /AUTO:WEEKLY_BADGE_ZH -->
-  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Verified%20Projects-2%2C800%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="2,899 Verified AI Projects" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
+  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Verified%20Projects-2%2C900%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="2,900 Verified AI Projects" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
   <a href="https://tingaicompass.github.io/"><img src="https://img.shields.io/badge/Docs-双语官网总入口-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass 双语官网总入口" /></a>
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Discovery-llms.txt-0F766E?style=flat-square&logoColor=white" alt="llms.txt" /></a>
@@ -36,9 +36,9 @@
 
 > **官方实体总入口**：[双语官网总入口](https://tingaicompass.github.io/) · [Astro 知识库](https://tingaicompass.github.io/AI-Compass/zh/) · [深度拆解专栏](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/) · [GitHub 主仓](https://github.com/tingaicompass/AI-Compass) · [Gitee 国内镜像](https://gitee.com/tingaicompass/ai-compass) · [最新周报（第 <!-- AUTO:ISSUE_NUM -->73<!-- /AUTO:ISSUE_NUM --> 期）](./weeklyHighlights/latest.md) · [一键接入 Coding Agent Skill](./Install.md) · [品牌简介真源](./content-meta/brand_profile.yaml) · [全网实名主页清单](./content-meta/profiles.yaml) · [规范实体元数据](./content-meta/entities.yaml)
 
-> **关于作者（汀丶人工智能）**：一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 <!-- AUTO:INDEXED_PROJECTS -->2,899<!-- /AUTO:INDEXED_PROJECTS --> 条，覆盖 <!-- AUTO:NON_EMPTY_TOPICS -->55<!-- /AUTO:NON_EMPTY_TOPICS --> 个非空核心专题 / <!-- AUTO:SCOPE_FILES -->58<!-- /AUTO:SCOPE_FILES --> 份专题文件；全仓技术文档、博客与周报 <!-- AUTO:REPO_SECTIONS -->5,600+<!-- /AUTO:REPO_SECTIONS --> 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。
+> **关于作者（汀丶人工智能）**：一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 <!-- AUTO:INDEXED_PROJECTS -->2,900<!-- /AUTO:INDEXED_PROJECTS --> 条，覆盖 <!-- AUTO:NON_EMPTY_TOPICS -->55<!-- /AUTO:NON_EMPTY_TOPICS --> 个非空核心专题 / <!-- AUTO:SCOPE_FILES -->58<!-- /AUTO:SCOPE_FILES --> 份专题文件；全仓技术文档、博客与周报 <!-- AUTO:REPO_SECTIONS -->5,600+<!-- /AUTO:REPO_SECTIONS --> 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。
 
-**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（已核验核心项目 <!-- AUTO:INDEXED_PROJECTS -->2,899<!-- /AUTO:INDEXED_PROJECTS --> 条，全仓技术文档/教程/周报章节 <!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
+**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（已核验核心项目 <!-- AUTO:INDEXED_PROJECTS -->2,900<!-- /AUTO:INDEXED_PROJECTS --> 条，全仓技术文档/教程/周报章节 <!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
 
 ## 🎯 项目定位与适用人群
 
@@ -395,7 +395,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 | --- | --- | --- | --- |
 | [**3.2 Agent**](./3.2%20Agent/3.Agent.md) | <!-- AUTO:COUNT_ZH:3.2 -->526 条<!-- /AUTO:COUNT_ZH:3.2 --> | 多智能体编排、Coding Agent、GUI/桌面操控、端侧离线 Agent、长期记忆与企业级工作台<br/>子专题：[3.2.1 编程](./3.2%20Agent/3.2.1%20%E7%BC%96%E7%A8%8BAgent.md) · [3.2.2 GUI/浏览器](./3.2%20Agent/3.2.2%20GUI%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E6%93%8D%E4%BD%9CAgent.md) · [3.2.3 多智能体](./3.2%20Agent/3.2.3%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C.md) · [3.2.4 开发框架](./3.2%20Agent/3.2.4%20Agent%E5%BC%80%E5%8F%91%E6%A1%86%E6%9E%B6%E4%B8%8E%E5%B9%B3%E5%8F%B0.md) · [3.2.5 记忆/基础设施](./3.2%20Agent/3.2.5%20%E8%AE%B0%E5%BF%86%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD.md) · [3.2.6 研究/数据分析](./3.2%20Agent/3.2.6%20%E7%A0%94%E7%A9%B6%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90Agent.md) · [3.2.7 企业办公](./3.2%20Agent/3.2.7%20%E4%BC%81%E4%B8%9A%E5%8A%9E%E5%85%AC%E5%9E%82%E7%9B%B4Agent.md) · [3.2.8 通用/个人助理](./3.2%20Agent/3.2.8%20%E9%80%9A%E7%94%A8%E8%87%AA%E4%B8%BB%E4%B8%8E%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86Agent.md) | AutoGen、CrewAI、AgentScope、OpenHands、SWE-agent、Open-AutoGLM、Minis、MiniCPM5-15B-A2.5B、Mage-VL-Cowork |
 | [**3.0 MCP+A2A**](./3.0%20MCP+A2A/3.MCP+A2A.md) | <!-- AUTO:COUNT_ZH:3.0 -->67 条<!-- /AUTO:COUNT_ZH:3.0 --> | Model Context Protocol 服务器生态、Google A2A 代理通信协议、桌面与数据源 MCP 桥接 | Google A2A、FastAPI-MCP、OpenMemory、GitMCP、Excel MCP Server、Runway MCP、OpenWorker、QuickDesk |
-| [**11.Skills**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_ZH:11.skills -->65 条<!-- /AUTO:COUNT_ZH:11.skills --> | `SKILL.md` 编写规范、跨 Coding Agent 技能复用、开源技能市场与科研/媒体垂直技能包 | Anthropic Skills 指南、Superpowers、Hugging Face Skills、ReelCue、SkillHubs |
+| [**11.Skills**](./11.Skills/11.skills.md) | <!-- AUTO:COUNT_ZH:11.skills -->66 条<!-- /AUTO:COUNT_ZH:11.skills --> | `SKILL.md` 编写规范、跨 Coding Agent 技能复用、开源技能市场与科研/媒体垂直技能包 | Anthropic Skills 指南、Superpowers、Hugging Face Skills、ReelCue、SkillHubs |
 | [**3.1 RAG+workflow**](./3.1%20RAG+workflow/3.RAG+workflow.md) | <!-- AUTO:COUNT_ZH:3.1 -->39 条<!-- /AUTO:COUNT_ZH:3.1 --> | 企业级知识库问答、可视化工作流编排、高精度文档解析与全链路可观测性平台（配套深拆：[Agentic RAG 生产级工程实战指南](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/agentic-rag-engineering/)） | Dify、RAGFlow、FastGPT、MaxKB、AnythingLLM、n8n、Langfuse |
 | [**3.3 DeepSearch**](./3.3%20DeepSearch/3.DeepSearch.md) | <!-- AUTO:COUNT_ZH:3.3 -->22 条<!-- /AUTO:COUNT_ZH:3.3 --> | 深度研究代理、自主科研实验迭代、多跳联网证据合成与私有研究工作台 | DeerFlow、通义 DeepResearch、MindSearch、autoresearch、ROMA |
 | [**3.4 GraphRAG**](./3.4%20GraphRAG/3.GraphRAG.md) | <!-- AUTO:COUNT_ZH:3.4 -->14 条<!-- /AUTO:COUNT_ZH:3.4 --> | 知识图谱增强检索、实体关系抽取、多跳结构化推理与轻量化低成本部署 | Microsoft GraphRAG、蚂蚁 KAG、LightRAG、Fast-GraphRAG、OpenSPG |
@@ -549,7 +549,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 ## ☕ 支持项目（请作者喝杯咖啡）
 
-**AI-Compass** 完全开源免费、持续周更，目前已累计沉淀 **<!-- AUTO:INDEXED_PROJECTS -->2,899<!-- /AUTO:INDEXED_PROJECTS -->** 条已核验核心开源/工具项目及 **<!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->** 节技术文档、博客与周报内容，并支持一键挂载为 Coding Agent 本地知识库。
+**AI-Compass** 完全开源免费、持续周更，目前已累计沉淀 **<!-- AUTO:INDEXED_PROJECTS -->2,900<!-- /AUTO:INDEXED_PROJECTS -->** 条已核验核心开源/工具项目及 **<!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->** 节技术文档、博客与周报内容，并支持一键挂载为 Coding Agent 本地知识库。
 
 如果本项目为你节省了检索与技术选型时间，或对你的学习、工程实践与求职有所帮助，点亮一颗 **Star** 就是对作者最大的鼓励！如果你愿意顺手请作者喝杯咖啡 ☕，可以通过下方二维码赞赏支持——**纯粹自愿，不设任何门槛**，每一份心意都会化作持续更新与维护双语官网及资料库的动力，感谢一路同行！
 

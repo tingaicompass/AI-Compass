@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T12:02:58Z",
+  "generated_at": "2027-01-02T12:26:40Z",
   "scope_files": 58,
   "data_path": "/AI-Compass/data/projects_explorer.json",
   "media_copied_count": 257,
   "summary": {
-    "total": 2899,
-    "active": 2457,
+    "total": 2900,
+    "active": 2458,
     "stale": 351,
     "archived": 59,
     "dead": 32,
-    "with_image": 2320,
-    "open_source": 1894
+    "with_image": 2321,
+    "open_source": 1895
   },
   "topics": [
     {
@@ -396,8 +396,8 @@
       "title_zh": "Coding Agent Skills",
       "title_en": "Coding Agent Skills",
       "repo_path": "11.Skills/11.skills.md",
-      "total": 60,
-      "active": 56
+      "total": 61,
+      "active": 57
     },
     {
       "topic_id": "4.apps",

@@ -60,6 +60,7 @@ Playable Game（可版本回溯、可在线试玩、可持续迭代的完整游�
 | 环节 | 代表项目 | 归口专题与直达锚点 | 核心角色 |
 | --- | --- | --- | --- |
 | **游戏 Agent Skills** | **awesome-gamedev-agent-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-awesome-gamedev-agent-skills) | 82 项跨 12 大游戏引擎的 Agent Skills、自动 Router 与 Playtest 闭环 |
+| **Web 3D 游戏 Skills** | **Three.js Game Skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-threejs-game-skills) | 10 项 Three.js 浏览器 3D 游戏全链路技能（玩法/AAA 画面与 VFX/UI/资产生成/Playwright 自动试玩 QA） |
 | **3D 创作 Skills** | **blender-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-blender-skills) | 面向 Claude Code / Codex / Cursor 的专业 Blender 建模、材质与动画技能集 |
 | **视频与动效 Skills** | **Remotion Skills** / **GSAP Skills** / **ffmpeg-skill** | [`Remotion`](../11.Skills/11.skills.md#curated-2026-remotion-skills) · [`GSAP`](../11.Skills/11.skills.md#curated-2026-gsap-skills) · [`FFmpeg`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md#weekly-item-56-item-277242ee31) | 覆盖 React 程序化视频编排、Web 时间轴动效与本地 FFmpeg 剪辑转码的 Agent 技能 |
 | **全栈工程 Skills** | **Jeffallan/claude-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-jeffallan-claude-skills) | 71 项全栈技能 + Spec 驱动 / Test-first / Common Ground 工程闭环（适合前后端/联机服务与工具链） |
