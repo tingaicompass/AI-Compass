@@ -189,6 +189,32 @@ FOOTER_CHROME_RE = re.compile(
     r"(?:技术博客|社交媒体|交流群|赞赏|打赏|支持作者|参考(?:链接|资料|文献)?)\s*$"
 )
 
+# Editorial hub/overview files whose H2 headings are guide chapters, not single projects.
+EDITORIAL_GUIDE_FILES = frozenset(
+    {
+        "12.AI游戏开发/AI游戏开发.md",
+    }
+)
+
+# Known non-project editorial/tutorial H2 headings embedded inside project topic files.
+EDITORIAL_GUIDE_EXACT = frozenset(
+    {
+        "子专题与扩展入口",
+        "AI Agent 游戏开发闭环架构",
+        "跨专题核心生态速查（Skills / MCP / 资产 / 叙事）",
+        "AI 3D 创作与角色动画进引擎全链路实战",
+        "游戏叙事、精灵与程序化关卡配套开源工具",
+        "商用授权与模型权重许可证核查红线",
+        "什么是 Claude Skills？",
+        "Skills 的独特优势",
+        "如何创建一个 Skill",
+        "快速入门推荐",
+    }
+)
+
+# Numbered section dividers (e.g. "1.2 产品发布与行业动向") that carry no project body of their own.
+CATEGORY_DIVIDER_H2_RE = re.compile(r"^\d+(?:\.\d+)+\s+\S")
+
 
 def is_footer_or_chrome_h2(title: str) -> bool:
     """Return True for non-project chrome or footer headings."""
@@ -197,6 +223,33 @@ def is_footer_or_chrome_h2(title: str) -> bool:
         return True
     if FOOTER_CHROME_RE.match(stripped):
         return True
+    return False
+
+
+def is_editorial_or_non_project_h2(
+    title: str,
+    repo_path: str = "",
+    body_text: str = "",
+) -> bool:
+    """Return True for editorial overview chapters or empty category divider headings.
+
+    Prevents pure guide/overview sections (such as ``12.AI游戏开发/AI游戏开发.md`` chapters,
+    intro tutorials in ``11.Skills``, or empty numbered dividers) from being indexed as
+    stale projects with ``no_url_found``.
+    """
+    norm_path = repo_path.replace("\\", "/").strip()
+    if norm_path in EDITORIAL_GUIDE_FILES:
+        return True
+    stripped = title.strip()
+    if stripped in EDITORIAL_GUIDE_EXACT:
+        return True
+    if CATEGORY_DIVIDER_H2_RE.match(stripped):
+        cleaned = strip_managed_blocks(body_text)
+        cleaned = re.sub(r"<!--.*?-->", "", cleaned, flags=re.DOTALL)
+        cleaned = ANCHOR_TAG_RE.sub("", cleaned)
+        cleaned = re.sub(r"^\s*[-*_]{3,}\s*$", "", cleaned, flags=re.MULTILINE)
+        if not cleaned.strip():
+            return True
     return False
 
 

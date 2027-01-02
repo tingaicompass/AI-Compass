@@ -3,6 +3,7 @@ import weeklyPagesRaw from '../data/generated/weekly_pages.json';
 import interviewPagesRaw from '../data/generated/interview_pages.json';
 import videoPagesRaw from '../data/generated/video_pages.json';
 import demosPagesRaw from '../data/generated/demos_pages.json';
+import gamesPagesRaw from '../data/generated/games_pages.json';
 import deepDivePagesRaw from '../data/generated/deep_dive_pages.json';
 import projectsExplorerMetaRaw from '../data/generated/projects_explorer_meta.json';
 import { TOP_TOPIC_SLUGS, TOPICS_LASTMOD } from './topics';
@@ -235,6 +236,7 @@ export interface InteractiveDemoEntry {
   topic_id: string;
   tags: string[];
   scenarios: InteractiveDemoScenario[];
+  scenarios_en?: InteractiveDemoScenario[];
   gzip_kb: number;
   lastmod: string;
   article_slug: string;
@@ -257,6 +259,32 @@ export interface DemosPagesBundle {
 }
 
 export const demosPages = demosPagesRaw as DemosPagesBundle;
+
+export interface GameShowcaseEntry {
+  slug: string;
+  title_zh: string;
+  title_en: string;
+  summary_zh: string;
+  summary_en: string;
+  live_url: string;
+  repo_url?: string | null;
+  genre: string;
+  track?: string;
+  tech_stack: string[];
+  cover_url: string | null;
+  doc_path: string;
+  github_url: string;
+  verified_at?: string;
+  lastmod: string;
+}
+
+export interface GamesPagesBundle {
+  total_games: number;
+  updated_at: string;
+  games: GameShowcaseEntry[];
+}
+
+export const gamesPages = gamesPagesRaw as GamesPagesBundle;
 
 export interface DeepDiveArticle {
   interactive_demo?: InteractiveDemoEntry;
@@ -352,12 +380,25 @@ export function getAllSitemapEntries(): { relPath: string; lastmod: string }[] {
   const rawExploreDate = String(projectsExplorerMeta.generated_at || '').slice(0, 10);
   const exploreMod = /^\d{4}-\d{2}-\d{2}$/.test(rawExploreDate) ? rawExploreDate : latestMod;
   // Preparation has already verified the static assets and deduplicated local URLs.
-  const labsMod = demosPages.demos.reduce((latest, demo) => demo.lastmod > latest ? demo.lastmod : latest, '');
+  const pickLaterIso = (a: string, b: string): string => {
+    if (!a) return b;
+    if (!b) return a;
+    const ta = Date.parse(a);
+    const tb = Date.parse(b);
+    if (!Number.isNaN(ta) && !Number.isNaN(tb)) {
+      return ta >= tb ? a : b;
+    }
+    return a >= b ? a : b;
+  };
+  const demoMod = demosPages.demos.reduce((latest, demo) => pickLaterIso(latest, demo.lastmod), '');
+  const gamesMod = gamesPages.total_games > 0 ? gamesPages.updated_at : '';
+  const labsMod = pickLaterIso(gamesMod, demoMod);
   const entries: { relPath: string; lastmod: string }[] = [
     { relPath: '/', lastmod: latestMod },
     { relPath: '/zh/', lastmod: latestMod },
     { relPath: '/en/', lastmod: latestMod },
     { relPath: '/demos/', lastmod: labsMod || latestMod },
+    { relPath: '/en/demos/', lastmod: labsMod || latestMod },
     ...demosPages.demos.map(demo => ({ relPath: demo.url, lastmod: demo.lastmod })),
     { relPath: '/zh/explore/', lastmod: exploreMod },
     { relPath: '/en/explore/', lastmod: exploreMod },

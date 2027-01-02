@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:33:11Z",
+  "generated_at": "2027-01-02T06:27:25Z",
   "scope_files": 57,
   "data_path": "/AI-Compass/data/projects_explorer.json",
   "media_copied_count": 257,
   "summary": {
-    "total": 2859,
-    "active": 2407,
-    "stale": 362,
+    "total": 2883,
+    "active": 2443,
+    "stale": 350,
     "archived": 58,
     "dead": 32,
-    "with_image": 2283,
-    "open_source": 1864
+    "with_image": 2310,
+    "open_source": 1885
   },
   "topics": [
     {
@@ -22,8 +22,8 @@
       "title_zh": "Prompt 工程",
       "title_en": "Prompt Engineering",
       "repo_path": "1.1 Prompt工程/2.Prompt工程.md",
-      "total": 24,
-      "active": 21
+      "total": 25,
+      "active": 22
     },
     {
       "topic_id": "1.2",
@@ -44,8 +44,8 @@
       "title_zh": "LLM 合集-语言",
       "title_en": "Language Models",
       "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
-      "total": 219,
-      "active": 199
+      "total": 224,
+      "active": 204
     },
     {
       "topic_id": "1.4",
@@ -66,8 +66,8 @@
       "title_zh": "图像生成与编辑",
       "title_en": "Image Generation & Editing",
       "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
-      "total": 107,
-      "active": 95
+      "total": 108,
+      "active": 96
     },
     {
       "topic_id": "1.4.2",
@@ -77,8 +77,8 @@
       "title_zh": "视频生成",
       "title_en": "Video Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
-      "total": 137,
-      "active": 124
+      "total": 139,
+      "active": 126
     },
     {
       "topic_id": "1.4.3",
@@ -99,8 +99,8 @@
       "title_zh": "3D与世界模型",
       "title_en": "3D & World Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
-      "total": 85,
-      "active": 77
+      "total": 87,
+      "active": 79
     },
     {
       "topic_id": "1.4.5",
@@ -121,8 +121,8 @@
       "title_zh": "语音识别与实时语音对话",
       "title_en": "ASR & Realtime Voice",
       "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
-      "total": 87,
-      "active": 84
+      "total": 90,
+      "active": 87
     },
     {
       "topic_id": "1.4.7",
@@ -132,8 +132,8 @@
       "title_zh": "音乐与音效生成",
       "title_en": "Music & Audio Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
-      "total": 37,
-      "active": 31
+      "total": 38,
+      "active": 32
     },
     {
       "topic_id": "1.4.8",
@@ -143,8 +143,8 @@
       "title_zh": "视觉理解与OCR",
       "title_en": "Vision Understanding & OCR",
       "repo_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
-      "total": 60,
-      "active": 53
+      "total": 62,
+      "active": 55
     },
     {
       "topic_id": "1.4.9",
@@ -154,8 +154,8 @@
       "title_zh": "全模态基座",
       "title_en": "Omni Foundation Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
-      "total": 75,
-      "active": 65
+      "total": 76,
+      "active": 66
     },
     {
       "topic_id": "2.0",
@@ -187,7 +187,7 @@
       "title_zh": "LLM 推理框架与部署",
       "title_en": "LLM Inference & Deployment",
       "repo_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
-      "total": 102,
+      "total": 101,
       "active": 99
     },
     {
@@ -198,8 +198,8 @@
       "title_zh": "LLM 评估框架",
       "title_en": "LLM Evaluation Frameworks",
       "repo_path": "2.3 LLM评估框架/2.LLM模型评估.md",
-      "total": 74,
-      "active": 70
+      "total": 75,
+      "active": 71
     },
     {
       "topic_id": "2.4",
@@ -220,8 +220,8 @@
       "title_zh": "MCP + A2A 协议生态",
       "title_en": "MCP + A2A Protocols",
       "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
-      "total": 64,
-      "active": 60
+      "total": 67,
+      "active": 63
     },
     {
       "topic_id": "3.1",
@@ -253,8 +253,8 @@
       "title_zh": "编程Agent",
       "title_en": "Coding Agents",
       "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
-      "total": 87,
-      "active": 82
+      "total": 88,
+      "active": 83
     },
     {
       "topic_id": "3.2.2",
@@ -264,8 +264,8 @@
       "title_zh": "GUI与浏览器操作Agent",
       "title_en": "GUI & Browser Agents",
       "repo_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
-      "total": 63,
-      "active": 62
+      "total": 64,
+      "active": 63
     },
     {
       "topic_id": "3.2.3",
@@ -275,8 +275,8 @@
       "title_zh": "多智能体协作",
       "title_en": "Multi-Agent Collaboration",
       "repo_path": "3.2 Agent/3.2.3 多智能体协作.md",
-      "total": 43,
-      "active": 43
+      "total": 44,
+      "active": 44
     },
     {
       "topic_id": "3.2.4",
@@ -286,8 +286,8 @@
       "title_zh": "Agent开发框架与平台",
       "title_en": "Agent Frameworks & Platforms",
       "repo_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
-      "total": 66,
-      "active": 59
+      "total": 67,
+      "active": 60
     },
     {
       "topic_id": "3.2.5",
@@ -309,7 +309,7 @@
       "title_en": "Research & Data Analysis Agents",
       "repo_path": "3.2 Agent/3.2.6 研究与数据分析Agent.md",
       "total": 57,
-      "active": 55
+      "active": 54
     },
     {
       "topic_id": "3.2.7",
@@ -385,8 +385,8 @@
       "title_zh": "具身智能与 AI 机器人",
       "title_en": "AI Robot & Embodied AI",
       "repo_path": "3.7 AI Robot/3.AIRobot.md",
-      "total": 63,
-      "active": 59
+      "total": 67,
+      "active": 63
     },
     {
       "topic_id": "11.skills",
@@ -396,8 +396,8 @@
       "title_zh": "Coding Agent Skills",
       "title_en": "Coding Agent Skills",
       "repo_path": "11.Skills/11.skills.md",
-      "total": 62,
-      "active": 53
+      "total": 60,
+      "active": 56
     },
     {
       "topic_id": "4.apps",
@@ -407,8 +407,8 @@
       "title_zh": "AI 应用合集",
       "title_en": "AI Applications",
       "repo_path": "4.AI 应用/4.AI应用.md",
-      "total": 190,
-      "active": 136
+      "total": 191,
+      "active": 138
     },
     {
       "topic_id": "5.products",
@@ -418,8 +418,8 @@
       "title_zh": "AI 产品与平台",
       "title_en": "AI Products",
       "repo_path": "5.AI产品/5.AI产品.md",
-      "total": 190,
-      "active": 138
+      "total": 191,
+      "active": 140
     },
     {
       "topic_id": "7.projects",
@@ -429,8 +429,8 @@
       "title_zh": "AI 开源项目推荐",
       "title_en": "AI Open-Source Projects",
       "repo_path": "7.AI项目推荐/7.AI项目推荐.md",
-      "total": 38,
-      "active": 38
+      "total": 39,
+      "active": 39
     },
     {
       "topic_id": "0.nav",
@@ -561,8 +561,8 @@
       "title_zh": "AI 游戏开发生态",
       "title_en": "AI Game Development",
       "repo_path": "12.AI游戏开发/AI游戏开发.md",
-      "total": 6,
-      "active": 1
+      "total": 0,
+      "active": 0
     },
     {
       "topic_id": "12.1",

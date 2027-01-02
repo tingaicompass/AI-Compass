@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { deepDivePages, demosPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
+import { deepDivePages, demosPages, gamesPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
 import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
 import { getAllTopics } from '../lib/topics';
 
@@ -47,6 +47,7 @@ export const GET: APIRoute = async () => {
     `- Structured FAQ JSON: ${canonicalUrl('/ai/faq.json')}`,
     `- Projects Index JSON: ${canonicalUrl('/data/projects_explorer.json')}`,
     `- Projects Health Summary: total=${projectsExplorerMeta.summary.total}, active=${projectsExplorerMeta.summary.active}, stale=${projectsExplorerMeta.summary.stale}, archived=${projectsExplorerMeta.summary.archived}, dead=${projectsExplorerMeta.summary.dead}, open_source=${projectsExplorerMeta.summary.open_source}, with_image=${projectsExplorerMeta.summary.with_image} (default recommendation filter: status=active)`,
+    `- Interactive Labs & Game Lab Summary: interactive_demos=${demosPages.stats.total_demos}, playable_games=${gamesPages.total_games} (ZH: ${canonicalUrl('/demos/')} · EN: ${canonicalUrl('/en/demos/')})`,
     `- Sitemap: ${canonicalUrl('/sitemap.xml')}`,
     `- Video Sitemap: ${canonicalUrl('/video-sitemap.xml')}`,
     `- RSS Feed: ${canonicalUrl('/rss.xml')}`,
@@ -57,7 +58,8 @@ export const GET: APIRoute = async () => {
     `- [English Home](${canonicalUrl('/en/')})`,
     `- [Top 6 Topic Hubs (ZH)](${canonicalUrl('/zh/topics/')})`,
     `- [Top 6 Topic Hubs (EN)](${canonicalUrl('/en/topics/')})`,
-    `- [AI 原理 3D 互动实验室 · Interactive 3D Labs](${canonicalUrl('/demos/')}) · ${demosPages.stats.total_demos} labs`,
+    `- [AI 原理 3D 互动实验室 · Interactive 3D Labs (ZH)](${canonicalUrl('/demos/')}) · ${demosPages.stats.total_demos} labs, ${gamesPages.total_games} playable games`,
+    `- [AI Interactive 3D Labs & Game Lab Showcase (EN)](${canonicalUrl('/en/demos/')})`,
     `- [Interactive Projects Explorer (ZH)](${canonicalUrl('/zh/explore/')})`,
     `- [Interactive Projects Explorer (EN)](${canonicalUrl('/en/explore/')})`,
     `- [Official Profiles (ZH)](${canonicalUrl('/zh/about/')})`,
@@ -70,6 +72,22 @@ export const GET: APIRoute = async () => {
     `- [LLM & Agent Interview Guides (EN)](${canonicalUrl('/en/interview/')})`,
     `- [Technical Videos (ZH)](${canonicalUrl('/zh/videos/')})`,
     `- [Video Breakdowns (EN)](${canonicalUrl('/en/videos/')})`,
+    '',
+    '## Interactive 3D Labs & Game Lab Showcase',
+    '',
+    `- Interactive Labs Count: ${demosPages.stats.total_demos} | Playable Games Count (playable_games): ${gamesPages.total_games}`,
+    `- Hubs: [3D Labs & Game Lab (ZH)](${canonicalUrl('/demos/')}) · [3D Labs & Game Lab (EN)](${canonicalUrl('/en/demos/')})`,
+    ...(demosPages.demos.length > 0
+      ? demosPages.demos.map((d) => `- Lab: [${d.title}](${canonicalUrl(d.url)}) — ${d.summary}`)
+      : []),
+    ...(gamesPages.games.length > 0
+      ? gamesPages.games.map(
+          (g) =>
+            `- Game: [${g.title_zh} (${g.title_en})](${g.live_url}) [${g.genre}] · [Tech Card](${g.github_url})` +
+            (g.repo_url ? ` · [Source Repo](${g.repo_url})` : '') +
+            ` — ${g.summary_en}`,
+        )
+      : ['- Playable Games Status: 0 formally published so far (strict real-device WebGL & license release gate).']),
     '',
     '## Top 6 Bilingual Topic Hubs (ZH & EN)',
     '',

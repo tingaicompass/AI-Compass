@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency static site GEO & discoverability gate for built Astro output.
- * Uses Node.js built-ins only (`node:fs`, `node:path`).
+ * Uses Node.js built-ins only (`node:crypto`, `node:fs`, `node:path`).
  *
  * Usage:
  *   node scripts/check-geo-discoverability.mjs [distDir] [--origin https://tingaicompass.github.io] [--base /AI-Compass/]
  */
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -25,7 +26,8 @@ const SITEMAP_LINE_RE = /^\s*sitemap\s*:\s*(\S+)/gim;
 const MD_LINK_RE = /\[[^\]]+\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g;
 const ATTR_RE = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
-// Generic patterns constructed dynamically so this script itself stays free of sensitive literals.
+// Generic patterns & SHA-256[:16] token hashes aligned with tools/privacy_guard.py
+// so this script stays free of sensitive literals while allowing public 3D game titles.
 const PRIVATE_REF_RULES = [
   {
     id: 'local_home_path',
@@ -33,9 +35,34 @@ const PRIVATE_REF_RULES = [
   },
   {
     id: 'private_sibling_ref',
-    re: new RegExp('(?:\\bAI-Compass-[A-Za-z][A-Za-z0-9_-]*\\b|\\bai-compass-[a-z0-9-]+-kit\\b|(?<![@A-Za-z0-9_])ai_compass_(?!ai\\b)[a-z0-9_]+\\b)'),
+    re: new RegExp('(?:\\bAI-Compass-(?:' + 'Inter' + 'nal|Pri' + 'vate)[A-Za-z0-9_-]*\\b|(?<![@A-Za-z0-9_])ai_compass_(?!ai\\b)[a-z0-9_]+\\b)'),
+  },
+  {
+    id: 'private_sibling_ref',
+    re: new RegExp('\\bai-compass-[a-z0-9-]+-kit\\b', 'i'),
   },
 ];
+
+// SHA-256[:16] of lowercased blocked tokens (synced with tools/privacy_guard.py).
+const BLOCKED_ASCII_TOKEN_HASHES = new Map([
+  ['b5d229aa6293dd7d', 'blocked_internal_workspace_ref'],
+  ['0e33138b035c4d2d', 'blocked_internal_domain_ref'],
+  ['6b397be52ac0f735', 'blocked_placeholder_video_id'],
+  ['b360b39bb1b3a14d', 'blocked_placeholder_video_id'],
+  ['186db1f96846c186', 'private_sibling_ref'],
+  ['39f2197021d5334a', 'private_sibling_ref'],
+  ['8588db6f739a5b1a', 'private_sibling_ref'],
+  ['0917d5c7afdde038', 'private_sibling_ref'],
+  ['112ae81409516cb2', 'private_sibling_ref'],
+  ['349e804c80e3006b', 'private_sibling_ref'],
+  ['890e8004180f0c23', 'private_sibling_ref'],
+]);
+
+const ASCII_TOKEN_RE = /[A-Za-z0-9][A-Za-z0-9._-]{2,}/g;
+
+function sha16(token) {
+  return crypto.createHash('sha256').update(token, 'utf8').digest('hex').slice(0, 16);
+}
 
 function parseArgs(argv) {
   let distDir = './dist';
@@ -184,10 +211,43 @@ function normUrl(url) {
 }
 
 function checkPrivateLeaks(text, target, errors, rulePrefix = 'PRIVATE_LEAK') {
+  const seenRules = new Set();
   for (const rule of PRIVATE_REF_RULES) {
+    if (seenRules.has(rule.id)) continue;
     const m = rule.re.exec(text);
     if (m) {
+      seenRules.add(rule.id);
       errors.push({ rule: `${rulePrefix}_${rule.id}`, target, message: `Detected disallowed private reference: ${m[0].slice(0, 60)}` });
+    }
+  }
+  for (const match of String(text ?? '').matchAll(ASCII_TOKEN_RE)) {
+    const low = match[0].toLowerCase().replace(/^[._-]+|[._-]+$/g, '');
+    if (!low) continue;
+    const candidates = new Set([low]);
+    if (low.includes('.')) {
+      const parts = low.split('.');
+      if (parts.length >= 2) candidates.add(parts.slice(-2).join('.'));
+    }
+    if (low.includes('_') || low.includes('-')) {
+      for (const p of low.split(/[_-]+/)) {
+        if (p.length >= 3) candidates.add(p);
+      }
+      const dashParts = low.split('-').filter(Boolean);
+      if (dashParts.length >= 4 && dashParts[0] === 'ai' && dashParts[1] === 'compass') {
+        candidates.add(dashParts.slice(0, 3).join('-'));
+        candidates.add(dashParts.slice(0, 4).join('-'));
+      }
+    }
+    for (const cand of candidates) {
+      const ruleId = BLOCKED_ASCII_TOKEN_HASHES.get(sha16(cand));
+      if (ruleId && !seenRules.has(ruleId)) {
+        seenRules.add(ruleId);
+        errors.push({
+          rule: `${rulePrefix}_${ruleId}`,
+          target,
+          message: `Detected disallowed private reference (${ruleId})`,
+        });
+      }
     }
   }
 }
@@ -316,6 +376,88 @@ function checkLlmsTxt(distDir, origin, base, knownPages, errors, warnings) {
   }
 }
 
+function checkVideoSitemap(distDir, origin, base, htmlFiles, errors) {
+  const hasVideoPages = htmlFiles.some((f) => /^(?:zh|en)\/videos\/[^/]+\/index\.html$/i.test(f.rel));
+  const vsPath = path.join(distDir, 'video-sitemap.xml');
+  if (!fs.existsSync(vsPath)) {
+    if (hasVideoPages) {
+      errors.push({ rule: 'VIDEO_SITEMAP_MISSING', target: 'video-sitemap.xml', message: 'Video detail pages exist in dist/ but video-sitemap.xml is missing' });
+    }
+    return 0;
+  }
+  const xml = fs.readFileSync(vsPath, 'utf8');
+  if (!/<(?:[\w-]+:)?urlset\b/i.test(xml)) {
+    errors.push({ rule: 'VIDEO_SITEMAP_INVALID_XML', target: 'video-sitemap.xml', message: 'video-sitemap.xml is missing <urlset> root element' });
+    return 0;
+  }
+  const blocks = [...xml.matchAll(/<(?:[\w-]+:)?url\b[^>]*>([\s\S]*?)<\/(?:[\w-]+:)?url\s*>/gi)];
+  if (hasVideoPages && blocks.length === 0) {
+    errors.push({ rule: 'VIDEO_SITEMAP_EMPTY', target: 'video-sitemap.xml', message: 'video-sitemap.xml contains zero <url> entries' });
+    return 0;
+  }
+  const basePrefix = `${origin}${base}`;
+  const doubleBase = `${base}${base.slice(1)}`;
+  const doubleSlash = `${base}/`;
+  for (const b of blocks) {
+    const loc = parseXmlTag(b[1], 'loc');
+    const lastmod = parseXmlTag(b[1], 'lastmod');
+    if (!loc) {
+      errors.push({ rule: 'VIDEO_SITEMAP_MISSING_LOC', target: 'video-sitemap.xml', message: 'video-sitemap.xml entry missing <loc>' });
+      continue;
+    }
+    if (!loc.startsWith(basePrefix)) {
+      errors.push({ rule: 'BASE_PATH_001', target: 'video-sitemap.xml', message: `video-sitemap.xml <loc> missing base prefix ${basePrefix}: ${loc}` });
+    }
+    if (base !== '/' && (loc.includes(doubleBase) || loc.includes(`${origin}${doubleSlash}`))) {
+      errors.push({ rule: 'BASE_PATH_002', target: 'video-sitemap.xml', message: `video-sitemap.xml <loc> has duplicated base or double slash: ${loc}` });
+    }
+    if (lastmod && !W3C_DATETIME_RE.test(lastmod)) {
+      errors.push({ rule: 'VIDEO_SITEMAP_LASTMOD_INVALID', target: 'video-sitemap.xml', message: `Invalid W3C Datetime lastmod: ${lastmod}` });
+    }
+    if (!/<video:video\b/i.test(b[1])) {
+      errors.push({ rule: 'VIDEO_SITEMAP_MISSING_VIDEO_TAG', target: 'video-sitemap.xml', message: `video-sitemap.xml entry missing <video:video>: ${loc}` });
+    }
+  }
+  return blocks.length;
+}
+
+function checkExtraPrivateLeakFiles(distDir, errors) {
+  for (const rel of ['llms-full.txt', 'ai/summary.json']) {
+    const full = path.join(distDir, rel);
+    if (!fs.existsSync(full)) continue;
+    const text = fs.readFileSync(full, 'utf8');
+    if (rel.endsWith('.json')) {
+      try {
+        JSON.parse(text);
+      } catch (err) {
+        errors.push({ rule: 'SUMMARY_JSON_INVALID', target: rel, message: `Invalid JSON in ${rel}: ${err.message}` });
+      }
+    }
+    checkPrivateLeaks(text, rel, errors);
+  }
+}
+
+function resolveInternalDistTarget(val, distDir, base) {
+  const withoutFrag = val.split('#')[0].split('?')[0];
+  if (!withoutFrag || withoutFrag === base || withoutFrag === base.slice(0, -1)) {
+    return path.join(distDir, 'index.html');
+  }
+  if (!withoutFrag.startsWith(base)) return null;
+  let rel = withoutFrag.slice(base.length);
+  try {
+    rel = decodeURIComponent(rel);
+  } catch {
+    return null;
+  }
+  const cleanRel = rel.replace(/^\/+/, '');
+  const candidate = path.resolve(distDir, cleanRel);
+  if (!candidate.startsWith(distDir + path.sep) && candidate !== distDir) return null;
+  if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  if (fs.existsSync(path.join(candidate, 'index.html'))) return path.join(candidate, 'index.html');
+  if (!path.extname(candidate) && fs.existsSync(`${candidate}.html`)) return `${candidate}.html`;
+  return false;
+}
+
 function isAllowedRootHref(href) {
   return (
     href === '/' ||
@@ -362,6 +504,7 @@ function main() {
   const htmlFiles = walkHtmlFiles(distDir, distDir).sort((a, b) => a.rel.localeCompare(b.rel));
   const noindexUrls = new Set();
   const knownPages = new Set();
+  const checkedInternalTargets = new Map();
   let jsonLdCount = 0;
 
   for (const { full, rel } of htmlFiles) {
@@ -413,12 +556,25 @@ function main() {
       }
     }
 
-    // 2. Internal href/src BASE_PATH_001 & BASE_PATH_002 checks
+    // 2. Internal href/src BASE_PATH_001, BASE_PATH_002 & dist target existence spot-check
     const activeMarkup = stripInert(html);
     for (const m of activeMarkup.matchAll(/<(?:a|link|script|img|iframe|source)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
       const a = parseAttributes(m[0]);
-      if (a.href !== undefined) checkInternalAttrPath(a.href, 'href', rel, base, errors);
-      if (a.src !== undefined) checkInternalAttrPath(a.src, 'src', rel, base, errors);
+      for (const [attrName, rawVal] of [['href', a.href], ['src', a.src]]) {
+        if (rawVal === undefined) continue;
+        checkInternalAttrPath(rawVal, attrName, rel, base, errors);
+        const val = String(rawVal || '').trim();
+        if (base !== '/' && val.startsWith(base)) {
+          const key = val.split('#')[0].split('?')[0];
+          if (!checkedInternalTargets.has(key)) {
+            const resolved = resolveInternalDistTarget(val, distDir, base);
+            checkedInternalTargets.set(key, resolved !== false);
+            if (resolved === false) {
+              errors.push({ rule: 'INTERNAL_LINK_BROKEN', target: rel, message: `Internal ${attrName} target not found in dist/: ${val}` });
+            }
+          }
+        }
+      }
     }
 
     // 3. JSON-LD syntax & zero-private-leak checks
@@ -445,7 +601,9 @@ function main() {
 
   checkRobots(distDir, origin, base, errors);
   const sitemapLocs = checkSitemaps(distDir, origin, base, noindexUrls, errors, warnings);
+  const videoSitemapUrls = checkVideoSitemap(distDir, origin, base, htmlFiles, errors);
   checkLlmsTxt(distDir, origin, base, knownPages, errors, warnings);
+  checkExtraPrivateLeakFiles(distDir, errors);
 
   const report = {
     passed: errors.length === 0,
@@ -455,6 +613,8 @@ function main() {
     pagesChecked: htmlFiles.length,
     jsonLdBlocksChecked: jsonLdCount,
     sitemapUrlsCount: sitemapLocs.size,
+    videoSitemapUrlsCount: videoSitemapUrls,
+    internalTargetsChecked: checkedInternalTargets.size,
     errorCount: errors.length,
     warningCount: warnings.length,
     errors: errors.slice(0, 50),

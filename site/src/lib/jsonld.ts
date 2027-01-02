@@ -1,4 +1,4 @@
-import { siteMeta, demosPages, type InteractiveDemoEntry, type DemosPagesBundle, type DeepDiveArticle, type DeepDiveFaqItem, type VideoEntry } from './content';
+import { siteMeta, demosPages, gamesPages, type InteractiveDemoEntry, type DemosPagesBundle, type GameShowcaseEntry, type DeepDiveArticle, type DeepDiveFaqItem, type VideoEntry } from './content';
 import { SITE_ORIGIN, SITE_BASE, canonicalUrl } from './siteUrl';
 
 export const PERSON_ID = `${SITE_ORIGIN}/#person`;
@@ -149,21 +149,47 @@ export function buildInteractiveDemoJsonLd(demo: InteractiveDemoEntry): Record<s
   };
 }
 
-export function buildInteractiveDemosHubJsonLd(bundle: DemosPagesBundle = demosPages): Record<string, unknown> {
-  const url = canonicalUrl('/demos/');
+export function buildInteractiveDemosHubJsonLd(
+  bundle: DemosPagesBundle = demosPages,
+  locale: 'zh-CN' | 'en' = 'zh-CN',
+): Record<string, unknown> {
+  const isEn = locale === 'en';
+  const relPath = isEn ? '/en/demos/' : '/demos/';
+  const url = canonicalUrl(relPath);
+  const demoItems = (bundle.demos || []).map((demo) => buildInteractiveDemoJsonLd(demo));
+  const gameItems = (gamesPages.games || []).map((game: GameShowcaseEntry) => ({
+    '@type': 'VideoGame',
+    name: isEn ? game.title_en : `${game.title_zh} (${game.title_en})`,
+    description: isEn ? game.summary_en || game.summary_zh : game.summary_zh,
+    url: game.live_url,
+    applicationCategory: 'Game',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    genre: game.genre,
+    inLanguage: locale,
+    dateModified: game.lastmod,
+    ...(game.cover_url ? { image: canonicalUrl(game.cover_url) } : {}),
+    ...(game.repo_url ? { codeRepository: game.repo_url } : {}),
+    isPartOf: { '@id': url },
+  }));
+  const allItems = [...demoItems, ...gameItems];
+  const baseHub = bundle.json_ld && typeof bundle.json_ld === 'object' ? bundle.json_ld : {};
   return {
-    ...bundle.json_ld,
+    ...baseHub,
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
     '@id': url,
+    name: isEn ? 'AI Interactive 3D Labs & Game Lab Showcase' : 'AI 原理 3D 互动实验室与游戏展厅',
     url,
-    inLanguage: 'zh-CN',
+    inLanguage: locale,
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: bundle.demos.length,
-      itemListElement: bundle.demos.map((demo, index) => ({
+      numberOfItems: allItems.length,
+      itemListElement: allItems.map((item, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        item: buildInteractiveDemoJsonLd(demo),
+        item,
       })),
     },
   };

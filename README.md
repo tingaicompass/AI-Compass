@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/tingaicompass/AI-Compass/stargazers"><img src="https://img.shields.io/github/stars/tingaicompass/AI-Compass?style=flat-square&logo=github&label=Stars&color=2563EB" alt="GitHub Stars" /></a>
   <!-- AUTO:WEEKLY_BADGE_ZH --><a href="./weeklyHighlights/latest.md"><img src="https://img.shields.io/badge/Weekly-Issue%2073-0EA5E9?style=flat-square&logo=rss&logoColor=white" alt="Weekly Issue 73" /></a><!-- /AUTO:WEEKLY_BADGE_ZH -->
-  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Verified%20Projects-2%2C800%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="2,897 Verified AI Projects" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
+  <!-- AUTO:ENTRIES_BADGE_ZH --><a href="#-五大模块全景导航"><img src="https://img.shields.io/badge/Verified%20Projects-2%2C800%2B-4F46E5?style=flat-square&logo=bookstack&logoColor=white" alt="2,883 Verified AI Projects" /></a><!-- /AUTO:ENTRIES_BADGE_ZH -->
   <a href="https://tingaicompass.github.io/"><img src="https://img.shields.io/badge/Docs-双语官网总入口-7C3AED?style=flat-square&logo=astro&logoColor=white" alt="AI Compass 双语官网总入口" /></a>
   <a href="./Install.md"><img src="https://img.shields.io/badge/Coding%20Agent-Skill%20Ready-10B981?style=flat-square&logo=anthropic&logoColor=white" alt="Coding Agent Skill Ready" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Discovery-llms.txt-0F766E?style=flat-square&logoColor=white" alt="llms.txt" /></a>
@@ -36,9 +36,9 @@
 
 > **官方实体总入口**：[双语官网总入口](https://tingaicompass.github.io/) · [Astro 知识库](https://tingaicompass.github.io/AI-Compass/zh/) · [深度拆解专栏](https://tingaicompass.github.io/AI-Compass/zh/deep-dives/) · [GitHub 主仓](https://github.com/tingaicompass/AI-Compass) · [Gitee 国内镜像](https://gitee.com/tingaicompass/ai-compass) · [最新周报（第 <!-- AUTO:ISSUE_NUM -->73<!-- /AUTO:ISSUE_NUM --> 期）](./weeklyHighlights/latest.md) · [一键接入 Coding Agent Skill](./Install.md) · [品牌简介真源](./content-meta/brand_profile.yaml) · [全网实名主页清单](./content-meta/profiles.yaml) · [规范实体元数据](./content-meta/entities.yaml)
 
-> **关于作者（汀丶人工智能）**：一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 <!-- AUTO:INDEXED_PROJECTS -->2,897<!-- /AUTO:INDEXED_PROJECTS --> 条，覆盖 <!-- AUTO:NON_EMPTY_TOPICS -->55<!-- /AUTO:NON_EMPTY_TOPICS --> 个非空核心专题 / <!-- AUTO:SCOPE_FILES -->57<!-- /AUTO:SCOPE_FILES --> 份专题文件；全仓技术文档、博客与周报 <!-- AUTO:REPO_SECTIONS -->5,600+<!-- /AUTO:REPO_SECTIONS --> 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。
+> **关于作者（汀丶人工智能）**：一线 AI / Agent 工程实践者，开源项目 AI Compass 作者（核心已核验开源/工具项目 <!-- AUTO:INDEXED_PROJECTS -->2,883<!-- /AUTO:INDEXED_PROJECTS --> 条，覆盖 <!-- AUTO:NON_EMPTY_TOPICS -->54<!-- /AUTO:NON_EMPTY_TOPICS --> 个非空核心专题 / <!-- AUTO:SCOPE_FILES -->57<!-- /AUTO:SCOPE_FILES --> 份专题文件；全仓技术文档、博客与周报 <!-- AUTO:REPO_SECTIONS -->5,600+<!-- /AUTO:REPO_SECTIONS --> 章节，持续周更前沿速览）。专注大模型落地、Agent 架构源码拆解与大厂高频工程面经。
 
-**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（已核验核心项目 <!-- AUTO:INDEXED_PROJECTS -->2,897<!-- /AUTO:INDEXED_PROJECTS --> 条，全仓技术文档/教程/周报章节 <!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
+**AI-Compass** 不只是零散的链接合集，而是一个经过系统策划、持续周更的 AI 学习与工程实践生态。无论你是刚踏入 AI 世界的初学者，还是在生产一线做选型与架构落地的开发者，都能在这里找到从基础认知到商业落地的清晰路径。仓库以三层知识架构持续演进——**周度前沿增量**、**长期沉淀专题**（已核验核心项目 <!-- AUTO:INDEXED_PROJECTS -->2,883<!-- /AUTO:INDEXED_PROJECTS --> 条，全仓技术文档/教程/周报章节 <!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->）以及**原创技术专栏与可运行实战代码**，既支持人工按图索骥，也可直接挂载为 Coding Agent 的本地结构化知识库。
 
 ## 🎯 项目定位与适用人群
 
@@ -549,7 +549,7 @@ AI-Compass 致力于打造全面、实用且持续演进的中文 AI 知识导�
 
 ## ☕ 支持项目（请作者喝杯咖啡）
 
-**AI-Compass** 完全开源免费、持续周更，目前已累计沉淀 **<!-- AUTO:INDEXED_PROJECTS -->2,897<!-- /AUTO:INDEXED_PROJECTS -->** 条已核验核心开源/工具项目及 **<!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->** 节技术文档、博客与周报内容，并支持一键挂载为 Coding Agent 本地知识库。
+**AI-Compass** 完全开源免费、持续周更，目前已累计沉淀 **<!-- AUTO:INDEXED_PROJECTS -->2,883<!-- /AUTO:INDEXED_PROJECTS -->** 条已核验核心开源/工具项目及 **<!-- AUTO:TOTAL_ENTRIES -->5,600+<!-- /AUTO:TOTAL_ENTRIES -->** 节技术文档、博客与周报内容，并支持一键挂载为 Coding Agent 本地知识库。
 
 如果本项目为你节省了检索与技术选型时间，或对你的学习、工程实践与求职有所帮助，点亮一颗 **Star** 就是对作者最大的鼓励！如果你愿意顺手请作者喝杯咖啡 ☕，可以通过下方二维码赞赏支持——**纯粹自愿，不设任何门槛**，每一份心意都会化作持续更新与维护双语官网及资料库的动力，感谢一路同行！
 

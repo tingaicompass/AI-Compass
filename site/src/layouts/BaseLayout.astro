@@ -37,6 +37,7 @@ const navItems = isZh
       { label: '首页', path: '/zh/' },
       { label: '精选专题', path: '/zh/topics/' },
       { label: '项目浏览器', path: '/zh/explore/' },
+      { label: '互动实验', path: '/demos/' },
       { label: '前沿周报', path: '/zh/weekly/' },
       { label: '深度拆解', path: '/zh/deep-dives/' },
       { label: 'LLM/Agent 面经', path: '/zh/interview/' },
@@ -47,6 +48,7 @@ const navItems = isZh
       { label: 'Home', path: '/en/' },
       { label: 'Topic Hubs', path: '/en/topics/' },
       { label: 'Explorer', path: '/en/explore/' },
+      { label: 'Demos', path: '/en/demos/' },
       { label: 'Weekly', path: '/en/weekly/' },
       { label: 'Deep Dives', path: '/en/deep-dives/' },
       { label: 'Interview Guides', path: '/en/interview/' },
@@ -88,7 +90,7 @@ const searchConfig = {
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23e0f2fe' stroke-width='1.8'/%3E%3Cpolygon points='16,7.5 19.2,16 16,24.5 12.8,16' fill='%2338bdf8'/%3E%3Cpolygon points='16,7.5 19.2,16 16,16' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%230f172a'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='20' y1='20' x2='236' y2='236' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23E2F4FF'/%3E%3Cstop offset='.52' stop-color='%237DA3C6'/%3E%3Cstop offset='1' stop-color='%2338BDF8'/%3E%3C/linearGradient%3E%3ClinearGradient id='n' x1='128' y1='24' x2='128' y2='128' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2367F5FF'/%3E%3Cstop offset='1' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='256' height='256' rx='56' fill='%230B1220'/%3E%3Cpath d='M 46.769 84.809 A 92 92 0 0 1 217.99 147.128' stroke='url(%23r)' stroke-width='14'/%3E%3Cpath d='M 209.231 171.191 A 92 92 0 0 1 38.01 108.872' stroke='url(%23r)' stroke-width='14'/%3E%3Cpath d='M 150.249 59.524 A 72 72 0 0 1 150.249 196.476' stroke='%2338BDF8' stroke-width='6' opacity='.68'/%3E%3Cpath d='M 105.751 196.476 A 72 72 0 0 1 105.751 59.524' stroke='%2338BDF8' stroke-width='6' opacity='.68'/%3E%3Ccircle cx='214.452' cy='159.466' r='9' fill='%2338BDF8'/%3E%3Ccircle cx='41.548' cy='96.534' r='9' fill='%2338BDF8'/%3E%3Cg transform='rotate(38 128 128)'%3E%3Cpolygon points='128,128 56,128 112,113' fill='%23F1F5F9'/%3E%3Cpolygon points='128,128 56,128 112,143' fill='%2394A3B8'/%3E%3Cpolygon points='128,128 200,128 144,113' fill='%23F1F5F9'/%3E%3Cpolygon points='128,128 200,128 144,143' fill='%2394A3B8'/%3E%3Cpolygon points='128,228 106,128 128,128' fill='%23E2E8F0'/%3E%3Cpolygon points='128,228 150,128 128,128' fill='%2394A3B8'/%3E%3Cpolygon points='128,24 106,128 128,128' fill='url(%23n)'/%3E%3Cpolygon points='128,24 150,128 128,128' fill='%231D4ED8'/%3E%3Ccircle cx='128' cy='128' r='15' fill='%23F8FAFC' stroke='%230EA5E9' stroke-width='6'/%3E%3Ccircle cx='128' cy='128' r='5' fill='%230EA5E9'/%3E%3C/g%3E%3C/svg%3E"
     />
     {hreflangs.map((item) => (
       <link rel="alternate" hreflang={item.hreflang} href={item.href} />
@@ -123,10 +125,8 @@ const searchConfig = {
           </a>
           <a class="brand" href={sitePath(isZh ? '/zh/' : '/en/')}>
             <span class="brand-mark" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" fill="currentColor" stroke="none" />
-              </svg>
+              <img class="brand-emblem-light" src={sitePath('/assets/brand/compass-emblem-light.svg')} alt="" width="30" height="30" />
+              <img class="brand-emblem-dark" src={sitePath('/assets/brand/compass-emblem-dark.svg')} alt="" width="30" height="30" />
             </span>
             <span>AI Compass</span>
             <span class="brand-sub">{isZh ? '汀丶人工智能 · 知识库' : 'Knowledge Hub'}</span>
@@ -210,7 +210,7 @@ const searchConfig = {
           <a href={hostRootUrl}>{isZh ? '品牌主站 (/)' : 'Main Site (/)'}</a>
           <a href={sitePath('/')}>{isZh ? '双语入口' : 'Bilingual Entry'}</a>
           <a href={sitePath(isZh ? '/zh/topics/' : '/en/topics/')}>{isZh ? 'Top 6 专题' : 'Topic Hubs'}</a>
-          <a href={sitePath('/demos/')}>{isZh ? '3D 互动实验室' : '3D Labs'}</a>
+          <a href={sitePath(isZh ? '/demos/' : '/en/demos/')}>{isZh ? '3D 互动实验室' : '3D Labs & Games'}</a>
           <a href={sitePath('/llms.txt')}>/llms.txt</a>
           <a href={sitePath('/llms-full.txt')}>/llms-full.txt</a>
           <a href={sitePath('/.well-known/ai.txt')}>/.well-known/ai.txt</a>
@@ -224,16 +224,22 @@ const searchConfig = {
           </a>
         </nav>
         <div class="footer-meta">
-          <span>
-            {isZh ? (
-              <>
-                © 2026 <strong>AI Compass</strong>（开源项目 AI-Compass · 维护者 <strong>汀丶人工智能</strong>）
-              </>
-            ) : (
-              <>
-                © 2026 <strong>AI Compass</strong> (Open-source project <code>AI-Compass</code> · Maintained by <strong>tingaicompass</strong>)
-              </>
-            )}
+          <span class="footer-brand">
+            <span class="footer-brand-mark" aria-hidden="true">
+              <img class="brand-emblem-light" src={sitePath('/assets/brand/compass-emblem-light.svg')} alt="" width="16" height="16" />
+              <img class="brand-emblem-dark" src={sitePath('/assets/brand/compass-emblem-dark.svg')} alt="" width="16" height="16" />
+            </span>
+            <span>
+              {isZh ? (
+                <>
+                  © 2026 <strong>AI Compass</strong>（开源项目 AI-Compass · 维护者 <strong>汀丶人工智能</strong>）
+                </>
+              ) : (
+                <>
+                  © 2026 <strong>AI Compass</strong> (Open-source project <code>AI-Compass</code> · Maintained by <strong>tingaicompass</strong>)
+                </>
+              )}
+            </span>
           </span>
           <span>
             {isZh
@@ -486,10 +492,16 @@ const searchConfig = {
           });
         }
 
-        // Support deep-link auto-open (?search=1 or ?q=... or #search)
+        // Support deep-link auto-open (?search=1 or ?q=... or #search),
+        // skipping ?q= on Projects Explorer pages which own ?q= for in-page filtering.
         try {
           const params = new URLSearchParams(window.location.search);
-          if (params.get('search') === '1' || params.has('q') || window.location.hash === '#search') {
+          const isExplorePage = /\/(?:zh|en)\/explore\/?$/.test(window.location.pathname);
+          if (
+            params.get('search') === '1' ||
+            window.location.hash === '#search' ||
+            (!isExplorePage && params.has('q'))
+          ) {
             openSearch(params.get('q') || '');
           }
         } catch (err) {}

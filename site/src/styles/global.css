@@ -426,13 +426,34 @@ td code {
 .brand-mark {
   inline-size: 1.85rem;
   block-size: 1.85rem;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
-  color: #ffffff;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+  background: transparent;
   flex-shrink: 0;
+}
+
+.brand-mark img {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-brand-mark {
+  inline-size: 1rem;
+  block-size: 1rem;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.footer-brand-mark img {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 .brand-sub {
@@ -551,13 +572,21 @@ td code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-to-dark { display: none; }
 
 /* CSS-Only Dual Light/Dark Visual Switching (Zero JS dependency) */
+.brand-emblem-dark,
 .hero-art-dark { display: none; }
+.brand-emblem-light,
 .hero-art-light { display: block; }
 
 @media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .brand-emblem-dark,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-art-dark { display: block; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .brand-emblem-light,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .hero-art-light { display: none; }
 }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-emblem-dark,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-art-dark { display: block; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .brand-emblem-light,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-art-light { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-art-dark { display: block; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-art-light { display: none; }
 

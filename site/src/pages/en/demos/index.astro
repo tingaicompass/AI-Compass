@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InteractiveDemoCard from '../../../components/InteractiveDemoCard.astro';
+import { demosPages, gamesPages } from '../../../lib/content';
+import { buildInteractiveDemosHubJsonLd, buildBreadcrumbJsonLd } from '../../../lib/jsonld';
+import { bilingualHreflangs, sitePath } from '../../../lib/siteUrl';
+
+const { demos, categories } = demosPages;
+const { games, total_games } = gamesPages;
+const title = 'AI Interactive 3D Labs & Game Lab Showcase';
+const description =
+  'Explore interactive 3D AI architecture labs and playable open-source 3D browser games (Three.js, Godot 4, Phaser) — built with transparent assets, zero trackers, and primary-source deep-dives.';
+const relPath = '/en/demos/';
+const zhRelPath = '/demos/';
+const breadcrumbs = [
+  { name: 'Home', relPath: '/en/' },
+  { name: '3D Labs & Game Lab', relPath },
+];
+
+const categoryEnById = new Map(categories.map((cat) => [cat.topic_id, cat.name_en || cat.name]));
+const enDemos = demos.map((demo) => ({
+  ...demo,
+  locale: 'en' as const,
+  category: categoryEnById.get(demo.topic_id) || demo.category,
+  scenarios: demo.scenarios_en && demo.scenarios_en.length > 0 ? demo.scenarios_en : demo.scenarios,
+}));
+---
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  relPath={relPath}
+  hreflangs={bilingualHreflangs(zhRelPath, relPath, zhRelPath)}
+  switchLangPath={zhRelPath}
+  jsonLd={[buildInteractiveDemosHubJsonLd(demosPages, 'en'), buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={sitePath('/en/')}>Home</a> / <span>3D Labs &amp; Game Lab</span>
+  </nav>
+
+  <section class="lab-intro">
+    <div>
+      <div class="lab-id">AI COMPASS &nbsp; / &nbsp; 3D LAB &amp; GAME LAB</div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+    <svg viewBox="0 0 360 204" role="img" aria-label="Schematic of an AI router connecting compute nodes">
+      <defs>
+        <linearGradient id="die-en" x2="0.8" y2="1">
+          <stop stop-color="#5285b3"/><stop offset="1" stop-color="#0c2848"/>
+        </linearGradient>
+        <g id="unit-en" stroke-linejoin="round">
+          <path d="M-26 0 0 -13 26 0 26 17 0 30 -26 17Z" fill="#0a1e35"/>
+          <path d="M-26 9 0 22 26 9 M0 13V30" fill="none"/>
+          <path d="M-26 0 0 -13 26 0 0 13Z" fill="url(#die-en)"/>
+          <path d="M-12 0 0 -6 12 0 0 6Z" fill="currentColor"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="#457193" color="#5988a7">
+        <path d="M7 104 180 17 353 104 180 191Z M7 113 180 200 353 113 M38 88 211 175 M83 66 256 153 M122 46 295 134 M155 30 328 117" opacity=".6"/>
+        <path d="M80 102 180 52 280 102 180 152Z M80 102H280 M180 52V152"/>
+        <use href="#unit-en" x="80" y="86"/><use href="#unit-en" x="280" y="86"/>
+        <use href="#unit-en" x="180" y="36"/><use href="#unit-en" x="180" y="136"/>
+        <g stroke="#5af5d5" color="#64ffda" stroke-width="1.5">
+          <path d="M122 72 236 129 M122 129 236 72"/>
+          <use href="#unit-en" x="121" y="53"/><use href="#unit-en" x="239" y="111"/>
+          <ellipse cx="180" cy="92" rx="39" ry="19"/>
+          <ellipse cx="180" cy="83" rx="39" ry="19"/>
+          <path d="M180 49 198 80 180 100 162 80Z" fill="#0d736e"/>
+          <path d="M180 49V100L162 80Z" fill="#8dffed"/>
+        </g>
+        <use href="#unit-en" x="239" y="53"/><use href="#unit-en" x="121" y="111"/>
+      </g>
+    </svg>
+  </section>
+
+  {enDemos.length > 0 ? (
+    <section class="sec" aria-label="Interactive 3D Labs">
+      <div class="filters" role="group" aria-label="Filter labs by AI topic">
+        <button type="button" class="pill" data-filter="" aria-pressed="true">All · {enDemos.length}</button>
+        {categories.map((category) => (
+          <button type="button" class="pill" data-filter={category.topic_id} aria-pressed="false">
+            {category.name_en || category.name} · {category.count}
+          </button>
+        ))}
+      </div>
+      <div class="lab-grid">
+        {enDemos.map((demo) => (
+          <div data-topic={demo.topic_id}>
+            <InteractiveDemoCard demo={demo} showArticle />
+          </div>
+        ))}
+      </div>
+    </section>
+  ) : (
+    <section class="coming">
+      <div class="sec-kicker">UPCOMING LAB &nbsp; / &nbsp; LLM INFERENCE</div>
+      <h2>Why can memory bandwidth saturate even when only two MoE experts activate?</h2>
+      <p>
+        Our upcoming interactive 3D architecture lab contrasts dense transformers, sparse MoE routing, and 128K long-context KV cache movement so you can inspect token paths and bandwidth bottlenecks directly in the browser.
+      </p>
+      <a href={sitePath('/en/deep-dives/')}>Read Technical Deep-Dives First →</a>
+    </section>
+  )}
+
+  <section class="sec game-lab" aria-labelledby="game-lab-heading-en">
+    <div class="game-lab-head">
+      <div class="sec-kicker">GAME LAB &nbsp; / &nbsp; PLAYABLE 3D SHOWCASE</div>
+      <h2 id="game-lab-heading-en">AI-Compass Game Lab Showcase</h2>
+      <p class="game-lab-sub">
+        Only formally verified and deployed browser games built with open-source tooling (Three.js, Godot 4, Phaser) appear here. Every title passes automated tests, CC0/open-source asset license audits, and real-device WebGL playtests before release.
+      </p>
+    </div>
+
+    {total_games > 0 ? (
+      <div class="game-grid">
+        {games.map((game) => (
+          <article class="game-card">
+            {game.cover_url && (
+              <img
+                src={sitePath(game.cover_url)}
+                alt={`${game.title_en} playable 3D browser game cover`}
+                width="1280"
+                height="720"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+              />
+            )}
+            <header class="game-card-head">
+              <div class="game-meta-row">
+                <span class="sec-kicker">PLAYABLE 3D GAME</span>
+                {game.verified_at && <small>{game.verified_at}</small>}
+              </div>
+              <h3>{game.title_en}</h3>
+              <p class="game-slug">{game.slug}</p>
+            </header>
+            <div class="game-card-body">
+              <p class="game-summary">{game.summary_en}</p>
+              {game.tech_stack.length > 0 && (
+                <ul class="game-tags" aria-label="Technology stack">
+                  {game.tech_stack.map((tech) => (
+                    <li class="pill">{tech}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <footer class="game-card-foot">
+              <a
+                class="game-play-btn"
+                href={game.live_url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Play Online ↗<span class="visually-hidden"> {game.title_en}</span>
+              </a>
+              <a
+                class="game-doc-link"
+                href={game.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tech Card<span class="visually-hidden"> {game.title_en}</span> →
+              </a>
+              {game.repo_url && (
+                <a
+                  class="game-doc-link"
+                  href={game.repo_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Source Repo<span class="visually-hidden"> {game.title_en}</span> ↗
+                </a>
+              )}
+            </footer>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <article class="game-coming">
+        <header class="game-coming-head">
+          <span class="sec-kicker">COMING SOON · STRICT RELEASE GATE</span>
+          <h3>First batch of open-source 3D browser games is in real-device QA</h3>
+        </header>
+        <div class="game-coming-body">
+          <p>
+            Each showcase game ships from its own dedicated GitHub repository and GitHub Pages deployment. Titles appear here only after passing automated tests, verified CC0/open-source 3D asset licensing checks, and real-device WebGL playtests.
+          </p>
+          <ul class="game-tags" aria-label="Supported game engine tracks">
+            <li class="pill">Three.js · TypeScript</li>
+            <li class="pill">Godot 4 · GDScript</li>
+            <li class="pill">Phaser 3 · Web</li>
+            <li class="pill">glTF 2.0 · CC0 Assets</li>
+          </ul>
+        </div>
+        <footer class="game-coming-links">
+          <a href={sitePath('/en/topics/')}>Browse Top 6 Topic Hubs →</a>
+          <a href={sitePath('/en/explore/')}>Open Projects Explorer →</a>
+          <a href={sitePath('/en/deep-dives/')}>Read Technical Deep-Dives →</a>
+        </footer>
+      </article>
+    )}
+  </section>
+</BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters [data-filter]');
+  for (const filter of filters) {
+    filter.onclick = () => {
+      for (const item of filters) item.setAttribute('aria-pressed', String(item === filter));
+      for (const card of document.querySelectorAll<HTMLElement>('.lab-grid [data-topic]')) {
+        card.hidden = !!filter.dataset.filter && card.dataset.topic !== filter.dataset.filter;
+        if (card.hidden) card.querySelector('[data-demo-card]')?.dispatchEvent(new Event('lab-collapse'));
+      }
+    };
+  }
+</script>
+
+<style>
+  .lab-intro, .coming, .lab-grid { min-width: 0; overflow-wrap: anywhere }
+  .lab-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 36%); align-items: center; gap: 1rem; padding: clamp(1.4rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: radial-gradient(ellipse at 85% 50%, #113e51, transparent 53%), #091425; color: #f6faff; box-shadow: var(--shadow-md) }
+  .lab-id { color: #74f6d8; font: 650 .78rem var(--font-mono); letter-spacing: .15em }
+  h1 { font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.24; margin: .75rem 0; text-wrap: balance; color: inherit }
+  .lab-intro p { color: #c4d5e7; max-width: 38em; margin: 0 }
+  svg { width: 100%; max-height: 245px }
+  .coming { padding: clamp(1rem, 4vw, 2.2rem); margin-top: 1.8rem; background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--line-strong) }
+  h2 { font-size: clamp(1.2rem, 2vw, 1.7rem); margin: .55rem 0; text-wrap: balance }
+  .coming p { max-width: 48em; color: var(--muted) }
+  .coming a { font-weight: 650 }
+  .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem }
+  .filters button { max-width: 100%; white-space: normal; min-height: 44px; cursor: pointer; padding-inline: 1rem; font-size: .92rem; overflow-wrap: anywhere }
+  .filters button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink) }
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem }
+  .lab-grid > div { min-width: 0 }
+  .lab-grid > div[hidden] { display: none }
+  .lab-grid > div:has([data-playing]) { grid-column: 1 / -1 }
+  .game-lab { margin-top: 2.4rem }
+  .game-lab-head { margin-bottom: 1.25rem }
+  .game-lab-sub { max-width: 56em; color: var(--muted); margin: .45rem 0 0 }
+  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem }
+  .game-card { container-type: inline-size; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden }
+  .game-card:has(> img) { grid-template-rows: auto auto 1fr auto }
+  .game-card > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #070b14 }
+  .game-card-head, .game-card-body, .game-card-foot { padding-inline: clamp(1rem, 3vw, 1.45rem) }
+  .game-card-head { padding-top: 1.15rem }
+  .game-meta-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem }
+  .game-meta-row small { color: var(--muted); font: .78rem var(--font-mono) }
+  .game-card-head h3, .game-coming-head h3 { font-size: clamp(1.12rem, 1.8vw, 1.38rem); line-height: 1.32; margin: .4rem 0 .2rem }
+  .game-slug { margin: 0; font-size: .84rem; color: var(--muted); font-family: var(--font-mono) }
+  .game-card-body { padding-top: .75rem; padding-bottom: 1rem }
+  .game-summary { margin: 0 0 .75rem; color: var(--ink-2); font-size: .94rem; line-height: 1.6 }
+  .game-tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: .75rem 0 0 }
+  .game-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .85rem; padding-bottom: 1.15rem; border-top: 1px solid var(--line) }
+  .game-play-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .45rem 1rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .88rem; font-weight: 700; text-decoration: none }
+  .game-play-btn:hover { background: var(--accent-hover); color: var(--accent-ink) }
+  .game-doc-link { font-size: .88rem; font-weight: 650 }
+  .game-coming { padding: clamp(1.15rem, 4vw, 2rem); background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm) }
+  .game-coming-body p:first-child { margin: .65rem 0 .5rem; max-width: 56em; color: var(--ink-2); line-height: 1.65 }
+  .game-coming-links { display: flex; flex-wrap: wrap; gap: .85rem 1.4rem; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); font-weight: 650; font-size: .93rem }
+  @media (max-width: 680px) {
+    .lab-intro { grid-template-columns: minmax(0, 1fr); background-position: center bottom }
+    svg { max-height: 155px }
+  }
+</style>

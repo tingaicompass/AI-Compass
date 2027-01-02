@@ -129,3 +129,20 @@ def test_safe_xin_prefixes_and_strict_stripping() -> None:
         cleaned, changed = mc.strip_dirty_xin_prefix(dirty)
         assert cleaned == expected
         assert changed is True
+
+
+def test_is_editorial_or_non_project_h2() -> None:
+    assert mc.is_editorial_or_non_project_h2("子专题与扩展入口", "12.AI游戏开发/AI游戏开发.md") is True
+    assert mc.is_editorial_or_non_project_h2("任意导读标题", "12.AI游戏开发/AI游戏开发.md") is True
+    assert mc.is_editorial_or_non_project_h2("什么是 Claude Skills？", "11.Skills/11.skills.md") is True
+    assert mc.is_editorial_or_non_project_h2(
+        "1.2 产品发布与行业动向",
+        "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md",
+        "<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->\n",
+    ) is True
+    # Real project with body content must NOT be skipped
+    assert mc.is_editorial_or_non_project_h2(
+        "Godot Engine – 完全开源游戏引擎",
+        "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
+        "https://github.com/godotengine/godot",
+    ) is False

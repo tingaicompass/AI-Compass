@@ -27,6 +27,7 @@ import argparse
 import gzip
 import hashlib
 import html as html_lib
+import ipaddress
 import json
 import math
 import os
@@ -2557,6 +2558,241 @@ def prepare_interactive_demos_bundle(
     }
 
 
+# ---------------------------------------------------------------------------
+# Game Lab showcase cards (12.AI游戏开发/games/*/README.md -> games_pages.json)
+# ---------------------------------------------------------------------------
+
+GAME_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}$")
+GAME_COVER_MAX_BYTES = 300 * 1024
+GAME_BULLET_META_RE = re.compile(r"^\s*[-*]\s*\*\*([^*]+)\*\*\s*[：:]\s*(.+?)\s*$")
+GAME_MD_LINK_RE = re.compile(r"\[[^\]]+\]\((https://[^)\s]+)\)")
+GAME_HTTPS_RE = re.compile(r"https://[^\s<>)\"'`]+")
+# Fail-closed whitelist of statuses eligible for public showcase publication.
+GAME_PUBLISHED_STATUSES = frozenset({"live", "released", "published", "已上线"})
+GAME_UNPUBLISHED_STATUSES = frozenset({"planning", "draft", "wip", "unpublished", "beta", "prototype", "archived", "cancelled"})
+
+
+def _is_public_game_host(host: str) -> bool:
+    h = (host or "").strip().lower().rstrip(".")
+    if not h or h in {"localhost", "localhost.localdomain"} or h.endswith((".local", ".internal", ".lan", ".home")):
+        return False
+    try:
+        ip = ipaddress.ip_address(h)
+        return bool(ip.is_global)
+    except ValueError:
+        return "." in h
+
+
+def _extract_game_https_url(raw_value: str) -> str:
+    text = (raw_value or "").strip().strip("`")
+    if not text:
+        return ""
+    if any(ch in text for ch in "<>{}"):
+        return ""
+    m_link = GAME_MD_LINK_RE.search(text)
+    cand = m_link.group(1) if m_link else ""
+    if not cand:
+        m_url = GAME_HTTPS_RE.search(text)
+        cand = m_url.group(0) if m_url else ""
+    cleaned = clean_external_url(cand)
+    if not cleaned.startswith("https://"):
+        return ""
+    parsed = urlparse(cleaned)
+    host = (parsed.hostname or "").strip().lower()
+    if not _is_public_game_host(host):
+        return ""
+    path = (parsed.path or "").strip()
+    if not path or path == "/":
+        return ""
+    return cleaned
+
+
+def _game_slug_to_en_title(slug: str) -> str:
+    core = slug[len("ai-compass-") :] if slug.startswith("ai-compass-") else slug
+    words = [w.upper() if w.lower() in {"3d", "2d", "ai", "vr"} else w.capitalize() for w in core.split("-") if w]
+    return " ".join(words) or slug
+
+
+def _sync_single_game_cover(
+    game_dir: Path,
+    slug: str,
+    public_games_media_dir: Path | None,
+) -> str | None:
+    cover_src = game_dir / "cover.webp"
+    if cover_src.is_symlink() or not cover_src.is_file():
+        return None
+    raw = cover_src.read_bytes()
+    if not raw or len(raw) > GAME_COVER_MAX_BYTES:
+        return None
+    if len(raw) < 12 or raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+        return None
+    try:
+        import io
+        from PIL import Image
+
+        with Image.open(io.BytesIO(raw), formats=["WEBP"]) as img:
+            img.load()
+    except ImportError:
+        pass
+    except Exception:
+        return None
+    if public_games_media_dir is not None:
+        dest = public_games_media_dir / slug / "cover.webp"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists() or dest.stat().st_size != len(raw) or dest.read_bytes() != raw:
+            dest.write_bytes(raw)
+    return f"/games-media/{quote(slug)}/cover.webp"
+
+
+def prepare_games_pages(
+    repo_root: Path,
+    git_map: dict[str, str],
+    *,
+    public_games_media_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Parse formally published game cards under `12.AI游戏开发/games/*/README.md`."""
+    games_root = (repo_root / "12.AI游戏开发" / "games").resolve()
+    games: list[dict[str, Any]] = []
+    active_cover_slugs: set[str] = set()
+
+    if games_root.is_dir():
+        for entry in sorted(games_root.iterdir()):
+            if entry.is_symlink() or not entry.is_dir():
+                continue
+            slug = entry.name.strip()
+            if slug == "_template" or slug.startswith("_") or not GAME_SLUG_RE.fullmatch(slug):
+                continue
+            readme_path = entry / "README.md"
+            if readme_path.is_symlink() or not readme_path.is_file():
+                continue
+
+            rel_doc_path = f"12.AI游戏开发/games/{slug}/README.md"
+            raw_md = readme_path.read_text(encoding="utf-8")
+            _assert_privacy_clean(rel_doc_path, raw_md)
+            clean_md = _strip_html_comments_outside_fences(raw_md)
+
+            title_zh = ""
+            summary_zh = ""
+            summary_en = ""
+            meta: dict[str, str] = {}
+            in_fence = False
+
+            for line in clean_md.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("```"):
+                    in_fence = not in_fence
+                    continue
+                if in_fence:
+                    continue
+                if not title_zh and stripped.startswith("# "):
+                    raw_h1 = stripped[2:].strip()
+                    title_zh = re.sub(
+                        rf"[（(]\s*`?{re.escape(slug)}`?\s*[）)]\s*$",
+                        "",
+                        raw_h1,
+                    ).strip() or raw_h1
+                    continue
+                if stripped.startswith(">"):
+                    q = stripped.lstrip(">").strip()
+                    m_zh = re.match(r"^\*\*一句话定位\*\*\s*[：:]\s*(.+)$", q)
+                    if m_zh and not summary_zh:
+                        summary_zh = _strip_markdown_inline(m_zh.group(1))
+                        continue
+                    m_en = re.match(r"^\*\*English Tagline\*\*\s*[：:]\s*(.+)$", q, re.IGNORECASE)
+                    if m_en and not summary_en:
+                        summary_en = _strip_markdown_inline(m_en.group(1))
+                        continue
+                m_meta = GAME_BULLET_META_RE.match(line)
+                if m_meta:
+                    k = m_meta.group(1).strip()
+                    v = m_meta.group(2).strip()
+                    meta[k] = v
+
+            status_val = meta.get("当前状态", "").strip().strip("`").lower()
+            if status_val not in GAME_PUBLISHED_STATUSES:
+                continue
+
+            live_url = _extract_game_https_url(meta.get("在线试玩", ""))
+            if not live_url:
+                continue
+
+            repo_url = _extract_game_https_url(meta.get("独立源码仓库", "")) or None
+            raw_title_en = meta.get("英文名称", "").strip().strip("`")
+            title_en = (
+                raw_title_en
+                if (raw_title_en and not DEMO_CJK_RE.search(raw_title_en))
+                else _game_slug_to_en_title(slug)
+            )
+            clean_summary_en = (
+                summary_en
+                if (summary_en and not DEMO_CJK_RE.search(summary_en))
+                else f"Playable 3D web game ({title_en}) built with open-source tooling."
+            )
+            genre = meta.get("作品类型", "").strip().strip("`") or "3D 互动游戏"
+            track = meta.get("所属轨道", "").strip().strip("`") or ""
+            raw_stack = meta.get("技术栈", "").strip().strip("`")
+            if raw_stack:
+                tech_stack = [s.strip().strip("`") for s in re.split(r"[·,/、]+", raw_stack) if s.strip().strip("`")]
+            elif track:
+                # Extract inner engine stack from strings like "主力轨（Godot 4 · GDScript）"
+                m_inner = re.search(r"[（(]([^）)]+)[）)]", track)
+                track_src = m_inner.group(1) if m_inner else track
+                tech_stack = [
+                    s.strip()
+                    for s in re.split(r"[·,/、]+", track_src)
+                    if s.strip() and not s.strip().endswith("轨")
+                ][:4]
+            else:
+                tech_stack = ["Three.js", "TypeScript", "Vite"]
+
+            verified_at = meta.get("真机验收日期", "").strip().strip("`")
+            lastmod = resolve_file_lastmod(repo_root, rel_doc_path, git_map)
+            cover_url = _sync_single_game_cover(entry, slug, public_games_media_dir)
+            if cover_url:
+                active_cover_slugs.add(slug)
+
+            games.append(
+                {
+                    "slug": slug,
+                    "title_zh": title_zh or slug,
+                    "title_en": title_en,
+                    "summary_zh": summary_zh or f"AI-Compass 自研互动作品《{title_zh or slug}》，浏览器即开即玩。",
+                    "summary_en": clean_summary_en,
+                    "live_url": live_url,
+                    "repo_url": repo_url,
+                    "genre": genre,
+                    "track": track,
+                    "tech_stack": tech_stack,
+                    "cover_url": cover_url,
+                    "doc_path": rel_doc_path,
+                    "github_url": github_source_url(rel_doc_path),
+                    "verified_at": verified_at or lastmod[:10],
+                    "lastmod": lastmod,
+                }
+            )
+
+    if public_games_media_dir is not None and public_games_media_dir.is_dir():
+        for existing in list(public_games_media_dir.iterdir()):
+            if existing.name not in active_cover_slugs:
+                if existing.is_dir() and not existing.is_symlink():
+                    shutil.rmtree(existing)
+                else:
+                    existing.unlink(missing_ok=True)
+        if not active_cover_slugs and not any(public_games_media_dir.iterdir()):
+            public_games_media_dir.rmdir()
+
+    if games:
+        updated_at = max(g["lastmod"] for g in games)
+    else:
+        updated_at = resolve_file_lastmod(repo_root, "12.AI游戏开发/games/README.md", git_map)
+
+    return {
+        "total_games": len(games),
+        "updated_at": updated_at,
+        "games": games,
+    }
+
+
 def prepare_deep_dive_pages(
     *,
     repo_root: Path,
@@ -3353,6 +3589,17 @@ def prepare_site_content(
         deep_dive_bundle["zh_articles"], deep_dive_bundle["en_articles"],
     )
 
+    # 4.25 Game Lab showcase cards (12.AI游戏开发/games/*/README.md)
+    if out_dir is None:
+        games_public_media = resolved_root / "site" / "public" / "games-media"
+    else:
+        games_public_media = target_out / "public" / "games-media"
+    games_bundle = prepare_games_pages(
+        repo_root=resolved_root,
+        git_map=git_map,
+        public_games_media_dir=games_public_media,
+    )
+
     # 4.5 Interactive Projects Explorer slim data + SSR meta + local preview media sync
     if out_dir is None:
         explorer_public_data = resolved_root / "site" / "public" / "data"
@@ -3425,6 +3672,9 @@ def prepare_site_content(
     (target_out / "demos_pages.json").write_text(
         json.dumps(demos_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    (target_out / "games_pages.json").write_text(
+        json.dumps(games_bundle, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
     # Also refresh site/public/.well-known/ai.txt when running against the default site bundle
     if out_dir is None:
@@ -3496,6 +3746,7 @@ def prepare_site_content(
         "videos": video_bundle["stats"],
         "deep_dives": deep_dive_bundle["stats"],
         "demos": demos_bundle["stats"],
+        "games": {"total_games": games_bundle["total_games"]},
         "projects_explorer": projects_explorer_meta["summary"],
     }
 

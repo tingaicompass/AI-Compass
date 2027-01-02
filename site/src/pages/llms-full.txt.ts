@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { deepDivePages, demosPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
+import { deepDivePages, demosPages, gamesPages, interviewPages, projectsExplorerMeta, siteMeta, videoPages, weeklyPages } from '../lib/content';
 import { SITE_ORIGIN, canonicalUrl } from '../lib/siteUrl';
 import { getAllTopics } from '../lib/topics';
 
@@ -30,7 +30,7 @@ export const GET: APIRoute = async () => {
     `- Canonical Bilingual Docs Site: ${canonicalUrl('/')}`,
     `- Chinese Home: ${canonicalUrl('/zh/')}`,
     `- English Home: ${canonicalUrl('/en/')}`,
-    `- [AI 原理 3D 互动实验室 · Interactive 3D Labs](${canonicalUrl('/demos/')}) · ${demosPages.stats.total_demos} labs`,
+    `- [AI 原理 3D 互动实验室 · Interactive 3D Labs (ZH)](${canonicalUrl('/demos/')}) · [EN](${canonicalUrl('/en/demos/')}) (interactive_demos=${demosPages.stats.total_demos}, playable_games=${gamesPages.total_games})`,
     `- Top 6 Topic Hubs: ${canonicalUrl('/zh/topics/')} · ${canonicalUrl('/en/topics/')}`,
     `- GitHub Repository: ${siteMeta.github_repo_url}`,
     `- Gitee Mirror: ${siteMeta.gitee_repo_url}`,
@@ -216,6 +216,36 @@ export const GET: APIRoute = async () => {
   lines.push(`### Open-Source LLM & Agent Interview Tracks (${interviewPages.zh_articles.length} ZH / ${interviewPages.en_articles.length} EN)`);
   for (const art of interviewPages.en_articles) {
     lines.push(`- [EN · ${art.title}](${canonicalUrl(`/en/interview/${art.slug}/`)}) · [ZH](${canonicalUrl(`/zh/interview/${art.slug}/`)}) — ${art.summary}`);
+  }
+  lines.push('');
+
+  lines.push('---');
+  lines.push('');
+  lines.push(
+    `## Part 5.5: Interactive 3D Labs & Game Lab Showcase (interactive_demos=${demosPages.stats.total_demos}, playable_games=${gamesPages.total_games})`,
+  );
+  lines.push('');
+  lines.push(`- Chinese Hub: ${canonicalUrl('/demos/')}`);
+  lines.push(`- English Hub: ${canonicalUrl('/en/demos/')}`);
+  if (demosPages.demos.length > 0) {
+    lines.push('### Published 3D Principle Labs');
+    for (const demo of demosPages.demos) {
+      lines.push(`- [${demo.title}](${canonicalUrl(demo.url)}) (${demo.category}) — ${demo.summary}`);
+    }
+  }
+  if (gamesPages.games.length > 0) {
+    lines.push('### Published Game Lab Playable Titles');
+    for (const g of gamesPages.games) {
+      lines.push(
+        `- **${g.title_zh} (${g.title_en})** [${g.genre} · ${g.tech_stack.join(', ')}] — Play: ${g.live_url} | Tech Card: ${g.github_url}` +
+          (g.repo_url ? ` | Source: ${g.repo_url}` : '') +
+          ` — ${g.summary_en}`,
+      );
+    }
+  } else {
+    lines.push(
+      '- Playable Game Lab Titles: 0 formally released so far (games are listed here only after passing automated tests, CC0/open-source asset audits, and real-device WebGL playtests).',
+    );
   }
   lines.push('');
 

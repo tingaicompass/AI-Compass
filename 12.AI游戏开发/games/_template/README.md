@@ -1,12 +1,17 @@
 # <游戏名称>（`game-XX-<slug>`）
 
 > **一句话定位**：<用一句话概括核心玩法、美术风格与目标体验>
+> **English Tagline**: <One-sentence English tagline for the bilingual Game Lab showcase>
 
+- **英文名称**：`<English Title>`
+- **作品类型**：`<3D 物理建造 / 3D 解谜 / 动作肉鸽>`
 - **所属轨道**：`主力轨（Godot 4 · GDScript）` / `轻量网页轨（Phaser / Three.js · TS）`
+- **技术栈**：`<Three.js · TypeScript · Vite 或 Godot 4 · GDScript>`
 - **当前状态**：`planning` / `prototype` / `playable` / `released`
 - **在线试玩**：`https://tingaicompass.github.io/<game-slug>/`（待发布时填「待发布」）
 - **独立源码仓库**：`https://github.com/tingaicompass/<game-slug>`（闭源商业作品可标「闭源仓库 · 公开网页试玩」）
 - **当前版本**：`v0.1.0`
+- **真机验收日期**：`YYYY-MM-DD`
 - **开发复盘**：[DEVLOG.md](./DEVLOG.md)
 
 ## 1. 成品演示视频与画面预览（外链规范）
@@ -71,7 +76,7 @@
 
 - [ ] 独立游戏仓 GitHub Actions 自动构建通过，`https://tingaicompass.github.io/<game-slug>/` 可正常加载试玩
 - [ ] 已录制 30–90 秒实机成品视频并发布至目标视频平台 / GitHub Release（未提交大 MP4 至本仓）
-- [ ] 本页玩法介绍、AI 制作配方与成品视频外链已更新，并已登记到 [作品登记总表](../README.md#作品登记总表)
+- [ ] 本页玩法介绍、AI 制作配方与成品视频外链已更新，并已登记到 [已上线作品展厅](../README.md#已上线作品展厅)
 - [ ] 各视频平台简介/评论区已回链 `AI-Compass` 作品页与同域名试玩地址
 
 ## 7. 版本日志（Changelog）

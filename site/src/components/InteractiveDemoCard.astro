@@ -47,7 +47,7 @@ const src = sitePath(demo.url) + (en ? '?lang=en' : '');
         {en ? 'Read the deep dive →' : '配套深读 →'}
       </a>
     ) :
-      <a href={sitePath('/demos/')}>{en ? 'All 3D labs →' : '更多 3D 实验 →'}</a>}
+      <a href={sitePath(en ? '/en/demos/' : '/demos/')}>{en ? 'All 3D labs →' : '更多 3D 实验 →'}</a>}
   </div>
 </section>
 

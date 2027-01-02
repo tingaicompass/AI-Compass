@@ -822,6 +822,39 @@ def _rewrite_section_header(
     return out_lines, meta_updated, badges_updated, note_added, note_removed
 
 
+def _strip_managed_header_blocks(section_lines: list[str]) -> list[str]:
+    """Strip previously injected meta/badge/status-note/cover blocks from a non-project section."""
+    insert_offset = _aph.find_header_insert_offset(section_lines, 1, len(section_lines))
+    preserved_head = section_lines[:insert_offset]
+    tail_text = "\n".join(section_lines[insert_offset:])
+    changed = False
+    while True:
+        matched = False
+        for pat in (
+            r"^(?:\s*\n)*([ \t]*<!--\s*ai-compass:meta\b[^>]*-->)[ \t]*(?:\n|$)",
+            r"^(?:\s*\n)*(<!--\s*ai-compass:badge\s+start\s*-->.*?<!--\s*ai-compass:badge\s+end\s*-->)[ \t]*(?:\n|$)",
+            r"^(?:\s*\n)*(<!--\s*ai-compass:status-note\s+start\s*-->.*?<!--\s*ai-compass:status-note\s+end\s*-->)[ \t]*(?:\n|$)",
+            r"^(?:\s*\n)*(<!--\s*ai-compass:cover\s+start\s*-->.*?<!--\s*ai-compass:cover\s+end\s*-->)[ \t]*(?:\n|$)",
+        ):
+            m = re.match(pat, tail_text, re.DOTALL)
+            if m:
+                tail_text = tail_text[m.end() :]
+                changed = True
+                matched = True
+                break
+        if not matched:
+            break
+    if not changed:
+        return section_lines
+    clean_head = list(preserved_head)
+    while clean_head and not clean_head[-1].strip():
+        clean_head.pop()
+    tail_text = tail_text.lstrip("\n")
+    if tail_text:
+        return clean_head + [""] + tail_text.splitlines()
+    return clean_head
+
+
 def _resolve_sections(
     lines: list[str],
     projects_by_anchor: dict[str, dict[str, Any]],
@@ -1263,6 +1296,16 @@ def apply_annotations_to_text(
             stats["notes_removed"] += n_rem
             if rewritten != sec_slice:
                 new_lines[sec.h_idx : sec.sec_end] = rewritten
+        else:
+            sec_slice = new_lines[sec.h_idx : sec.sec_end]
+            sec_body = "\n".join(sec_slice[1:])
+            if _mc.is_footer_or_chrome_h2(sec.title) or _mc.is_editorial_or_non_project_h2(
+                sec.title, topic.repo_path, sec_body
+            ):
+                stripped = _strip_managed_header_blocks(sec_slice)
+                if stripped != sec_slice:
+                    new_lines[sec.h_idx : sec.sec_end] = stripped
+                    stats["notes_removed"] += 1
         if sec.insert_anchor_tag:
             new_lines.insert(sec.h_idx, f'<a id="{sec.insert_anchor_tag}"></a>')
             stats["anchors_inserted"] += 1
@@ -1383,6 +1426,17 @@ def apply_annotations(
             by_repo_path.setdefault(rp, []).append(proj)
 
     topics_by_path = {t.repo_path: t for t in _aph.discover_core_topics(resolved_root)}
+    # Also visit editorial/hub topic files with 0 indexed projects if they still carry stale managed markers.
+    for rp, t in topics_by_path.items():
+        if rp in by_repo_path:
+            continue
+        if topic_filter and t.topic_id not in topic_filter:
+            continue
+        md_candidate = resolved_root / rp
+        if md_candidate.is_file() and (
+            rp in _mc.EDITORIAL_GUIDE_FILES or "<!-- ai-compass:" in md_candidate.read_text(encoding="utf-8", errors="ignore")
+        ):
+            by_repo_path[rp] = []
     totals = {
         "updated_files": 0,
         "meta_updated": 0,

@@ -1,19 +1,19 @@
 # AI-Compass 项目生命周期与死链巡检报告
 
-> 生成时间：`2027-01-02T06:14:44Z` · 扫描专题：`57` 份
+> 生成时间：`2027-01-02T06:27:25Z` · 扫描专题：`57` 份
 
 ## 概览统计
 
 | 指标 | 数量 |
 | --- | ---: |
-| 总条目数 | 2897 |
-| 活跃 (`active`, ≤365 天) | 2445 |
+| 总条目数 | 2883 |
+| 活跃 (`active`, ≤365 天) | 2443 |
 | ├ 其中：近期收录待补外链 (`recent_record_no_external_url`) | 318 |
-| 停更 (`stale`, 365–730 天或无近期更新) | 362 |
+| 停更 (`stale`, 365–730 天或无近期更新) | 350 |
 | 已归档 (`archived`, 归档或 >730 天) | 58 |
 | 已失效 (`dead`, 404/410/DNS 失败) | 32 |
-| 含预览图 | 2311 |
-| 开源条目 | 1886 |
+| 含预览图 | 2310 |
+| 开源条目 | 1885 |
 | 限流/网络瞬断保守回退 | 12 |
 
 ## 确认失效链接（`dead`）
@@ -215,13 +215,13 @@
 | 2.0 | ColBERT – 斯坦福 FutureData 开源的上下文延迟交互多向量神经检索核心框架 | 2025-10-14 | `github_stale_365_to_730d` |
 | 2.2 | issue | unknown | `site_alive_no_update_record` |
 | 2.2 | GPUStack是一个开源的GPU集群管理器 | unknown | `no_url_found` |
-| 2.2 | 1.2 产品发布与行业动向 | unknown | `no_url_found` |
 | 2.3 | 更多rag评估 | unknown | `site_alive_no_update_record` |
 | 2.3 | LLM Council – Karpathy 开源的多模型协作框架 | 2025-11-22 | `github_stale_365_to_730d` |
 | 2.3 | Sapien1 – Terminal-Bench 任务资源配置筛选 | unknown | `site_alive_no_update_record` |
 | 2.3 | WebArena – 可自托管的真实全功能网页自主智能体评测环境与基准 | 2025-11-26 | `github_stale_365_to_730d` |
+| 2.4 | RL-Factory – 解耦工具环境与强化学习训练、支持异步工具调用与 MCP 的轻量 Agent 后训练框架 | 2025-12-05 | `github_stale_365_to_730d` |
 
-> 另有 262 项停更条目，详见 `content-meta/projects_index.json`。
+> 另有 250 项停更条目，详见 `content-meta/projects_index.json`。
 
 ## 探测受限 / 离线未缓存（未误判为死链）
 

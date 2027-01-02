@@ -3,6 +3,13 @@ set -euo pipefail
 
 SCRIPT_DIR="${0:A:h}"
 REPO_ROOT="${SCRIPT_DIR:h}"
+if [[ -n "${PYTHON_BIN:-}" ]]; then
+  PYTHON_CMD="$PYTHON_BIN"
+elif [[ -x "/opt/miniconda3/envs/py311/bin/python" ]]; then
+  PYTHON_CMD="/opt/miniconda3/envs/py311/bin/python"
+else
+  PYTHON_CMD="python3"
+fi
 ROUTER_HOST="${AI_COMPASS_ROUTER_HOST:-}"
 ROUTER_TIMEOUT="${AI_COMPASS_ROUTER_TIMEOUT:-10}"
 SYNC_SCRIPT="${AI_COMPASS_SYNC_SCRIPT:-${HOME}/.agents/skills/ai-compass-weekly-highlight-sync/scripts/sync_weekly_highlight.py}"
@@ -112,7 +119,7 @@ refresh_weekly_hero() {
     && [[ -f "$HERO_SCRIPT" ]] \
     && [[ -f "${REPO_ROOT}/weeklyHighlights/latest.md" ]]; then
     print -u2 "[ai-compass] refreshing dual-mode Plan W-A weekly hero cards"
-    python3 "$HERO_SCRIPT" --repo-root "$REPO_ROOT" >&2
+    "$PYTHON_CMD" "$HERO_SCRIPT" --repo-root "$REPO_ROOT" >&2
   fi
 }
 
@@ -127,7 +134,7 @@ run_local_site_post_hooks() {
       exit 1
     fi
     print -u2 "[ai-compass] regenerating site content bundles & building local Astro site (no push)"
-    python3 "$PREPARE_SITE_SCRIPT" --repo-root "$REPO_ROOT" >&2
+    "$PYTHON_CMD" "$PREPARE_SITE_SCRIPT" --repo-root "$REPO_ROOT" >&2
     (
       cd "${REPO_ROOT}/site"
       npm run build >&2
@@ -142,18 +149,18 @@ run_local_site_post_hooks() {
     fi
     if (( sync_root_site == 1 )); then
       print -u2 "[ai-compass] syncing local host-root site metadata (no commit/push)"
-      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" >&2
+      "$PYTHON_CMD" "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" >&2
     fi
     if (( check_root_site == 1 )); then
       print -u2 "[ai-compass] verifying host-root site sync via --check"
-      python3 "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" --check >&2
+      "$PYTHON_CMD" "$root_sync_script" --root "$ROOT_SITE_DIR" --compass-dir "$REPO_ROOT" --check >&2
     fi
   fi
 }
 
 if (( needs_external_router == 0 )); then
   print -u2 "[ai-compass] routing plan/context mode; skipping external router DNS preflight"
-  python3 "$SYNC_SCRIPT" --router-timeout "$ROUTER_TIMEOUT" "${forward_args[@]}"
+  "$PYTHON_CMD" "$SYNC_SCRIPT" --router-timeout "$ROUTER_TIMEOUT" "${forward_args[@]}"
   refresh_weekly_hero
   run_local_site_post_hooks
   exit 0
@@ -161,7 +168,7 @@ fi
 
 if [[ -z "$ROUTER_HOST" ]]; then
   router_mode="rules"
-elif python3 - "$ROUTER_HOST" 2>/dev/null <<'PY'
+elif "$PYTHON_CMD" - "$ROUTER_HOST" 2>/dev/null <<'PY'
 import socket
 import sys
 
@@ -174,7 +181,7 @@ else
   print -u2 "[ai-compass] DNS preflight failed for ${ROUTER_HOST}; using deterministic rules routing"
 fi
 
-python3 "$SYNC_SCRIPT" \
+"$PYTHON_CMD" "$SYNC_SCRIPT" \
   --router-mode "$router_mode" \
   --router-timeout "$ROUTER_TIMEOUT" \
   "${forward_args[@]}"

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="ringGrad" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E2F4FF" />
+      <stop offset="0.52" stop-color="#7DA3C6" />
+      <stop offset="1" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="needleNorth" x1="128" y1="26" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67F5FF" />
+      <stop offset="1" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="needleSouth" x1="128" y1="128" x2="128" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1F5F9" />
+      <stop offset="1" stop-color="#94A3B8" />
+    </linearGradient>
+    <linearGradient id="needleDarkHalf" x1="128" y1="26" x2="156" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB" />
+      <stop offset="1" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="106" stroke="#64748B" stroke-width="2.5" stroke-dasharray="10 12" opacity="0.45" />
+  <path d="M 46.769 84.809 A 92 92 0 0 1 217.99 147.128" stroke="url(#ringGrad)" stroke-width="11" />
+  <path d="M 209.231 171.191 A 92 92 0 0 1 38.01 108.872" stroke="url(#ringGrad)" stroke-width="11" />
+  <path d="M 150.249 59.524 A 72 72 0 0 1 150.249 196.476" stroke="#38BDF8" stroke-width="4" opacity="0.72" />
+  <path d="M 105.751 196.476 A 72 72 0 0 1 105.751 59.524" stroke="#38BDF8" stroke-width="4" opacity="0.72" />
+  <circle cx="214.452" cy="159.466" r="6.5" fill="#38BDF8" />
+  <circle cx="41.548" cy="96.534" r="6.5" fill="#38BDF8" />
+  <g transform="rotate(38 128 128)">
+    <polygon points="128,128 56,128 112,113" fill="#F1F5F9" />
+    <polygon points="128,128 56,128 112,143" fill="#94A3B8" />
+    <polygon points="128,128 200,128 144,113" fill="#F1F5F9" />
+    <polygon points="128,128 200,128 144,143" fill="#94A3B8" />
+    <polygon points="128,228 106,128 128,128" fill="url(#needleSouth)" />
+    <polygon points="128,228 150,128 128,128" fill="#94A3B8" />
+    <polygon points="128,24 106,128 128,128" fill="url(#needleNorth)" />
+    <polygon points="128,24 150,128 128,128" fill="url(#needleDarkHalf)" />
+    <circle cx="128" cy="128" r="14" fill="#F8FAFC" stroke="#0EA5E9" stroke-width="5" />
+    <circle cx="128" cy="128" r="4.5" fill="#0EA5E9" />
+  </g>
+</svg>

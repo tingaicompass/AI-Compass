@@ -3,8 +3,8 @@
 
 Reads ``tools/readme_banners_config.json`` and pure-white 3D studio backdrops
 under ``picture/banners/raw/``, composes crisp HTML/CSS typography via
-Playwright + local Google Chrome at 2x Retina (2560x1080), and writes
-palette-optimized PNG assets into ``picture/banners/``.
+local Chrome Headless (``--headless=new``, zero Playwright) at 2x Retina
+(2560x1080), and writes palette-optimized PNG assets into ``picture/banners/``.
 """
 
 from __future__ import annotations
@@ -14,12 +14,16 @@ import base64
 import html
 import io
 import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
-from playwright.sync_api import sync_playwright
 
 CHROME_EXECUTABLE = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -740,6 +744,87 @@ def optimize_png_bytes(png_bytes: bytes, output_path: Path) -> int:
     return output_path.stat().st_size
 
 
+def _discover_chrome_bin() -> str:
+    """Discover local Chrome/Chromium executable without external browser drivers."""
+    candidates = [
+        os.environ.get("CHROME_BIN", "").strip(),
+        CHROME_EXECUTABLE,
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        shutil.which("google-chrome") or "",
+        shutil.which("chromium") or "",
+        shutil.which("chromium-browser") or "",
+    ]
+    for cand in candidates:
+        if cand and Path(cand).is_file():
+            return cand
+    raise FileNotFoundError(
+        "Local Chrome/Chromium binary not found (set CHROME_BIN to override)."
+    )
+
+
+def _render_html_to_png_bytes(
+    html_doc: str,
+    width: int,
+    height: int,
+    scale: int,
+    chrome_bin: str,
+) -> bytes:
+    """Render an HTML banner via headless Chrome with isolated profile and 1 transient retry."""
+    target_w = int(width * scale)
+    target_h = int(height * scale)
+    with tempfile.TemporaryDirectory(prefix="readme_banner_") as tmpdir:
+        tmp = Path(tmpdir)
+        html_path = tmp / "banner.html"
+        png_path = tmp / "banner.png"
+        html_path.write_text(html_doc, encoding="utf-8")
+
+        last_err = ""
+        for attempt in range(2):
+            profile_dir = tmp / f"chrome-profile-{attempt}"
+            if png_path.exists():
+                png_path.unlink(missing_ok=True)
+            proc = subprocess.run(
+                [
+                    chrome_bin,
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--no-sandbox",
+                    "--no-first-run",
+                    "--no-default-browser-check",
+                    "--use-mock-keychain",
+                    "--password-store=basic",
+                    "--hide-scrollbars",
+                    f"--user-data-dir={profile_dir}",
+                    f"--window-size={width},{height}",
+                    f"--force-device-scale-factor={scale}",
+                    f"--screenshot={png_path}",
+                    html_path.resolve().as_uri(),
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+                text=True,
+                timeout=60,
+                check=False,
+            )
+            if proc.returncode == 0 and png_path.is_file() and png_path.stat().st_size > 0:
+                break
+            last_err = (proc.stderr or "").strip()[-400:]
+            if attempt == 0:
+                time.sleep(0.5)
+        else:
+            raise RuntimeError(
+                f"Headless Chrome failed to render banner after retry: {last_err or 'empty output'}"
+            )
+
+        with Image.open(png_path) as img:
+            if img.size != (target_w, target_h) and img.width >= target_w and img.height >= target_h:
+                cropped = img.crop((0, 0, target_w, target_h))
+                buf = io.BytesIO()
+                cropped.save(buf, format="PNG")
+                return buf.getvalue()
+        return png_path.read_bytes()
+
+
 def render_banners(config_path: Path, only_ids: set[str] | None = None) -> list[tuple[str, int]]:
     """Render all configured banners (or a filtered subset) into picture/banners/."""
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -770,45 +855,19 @@ def render_banners(config_path: Path, only_ids: set[str] | None = None) -> list[
         if not raw_path.is_file():
             raise FileNotFoundError(f"Missing raw backdrop: {raw_path}")
 
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(
-            executable_path=CHROME_EXECUTABLE,
-            headless=True,
-        )
-        context = None
-        try:
-            context = browser.new_context(
-                viewport={"width": width, "height": height},
-                device_scale_factor=scale,
-            )
-            page = context.new_page()
+    chrome_bin = _discover_chrome_bin()
+    for banner in selected:
+        raw_path = RAW_DIR / banner["raw_bg"]
+        bg_uri = encode_backdrop_data_uri(raw_path)
+        builder = builders[banner["layout"]]
 
-            for banner in selected:
-                raw_path = RAW_DIR / banner["raw_bg"]
-                bg_uri = encode_backdrop_data_uri(raw_path)
-                builder = builders[banner["layout"]]
-
-                for lang in ("zh", "en"):
-                    spec = banner[lang]
-                    html_doc = builder(canvas, banner, spec, lang, bg_uri)
-                    page.set_content(html_doc, wait_until="load")
-                    raw_png = page.screenshot(
-                        type="png",
-                        clip={"x": 0, "y": 0, "width": width, "height": height},
-                    )
-                    out_path = BANNERS_DIR / spec["output"]
-                    size = optimize_png_bytes(raw_png, out_path)
-                    rendered.append((spec["output"], size))
-        finally:
-            if context is not None:
-                try:
-                    context.close()
-                except Exception:
-                    pass
-            try:
-                browser.close()
-            except Exception:
-                pass
+        for lang in ("zh", "en"):
+            spec = banner[lang]
+            html_doc = builder(canvas, banner, spec, lang, bg_uri)
+            raw_png = _render_html_to_png_bytes(html_doc, width, height, scale, chrome_bin)
+            out_path = BANNERS_DIR / spec["output"]
+            size = optimize_png_bytes(raw_png, out_path)
+            rendered.append((spec["output"], size))
 
     return rendered
 

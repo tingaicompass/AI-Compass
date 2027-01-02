@@ -1,0 +1,50 @@
+{
+  "schema": "ai-compass-public-brand-assets-v1",
+  "brand_id": "ai_compass",
+  "brand_name": "AI Compass",
+  "license_spdx": "Original-AI-Compass",
+  "files": [
+    {
+      "filename": "compass-emblem-dark.svg",
+      "bytes": 2496,
+      "sha256": "541bbfa5d3992de330066404aa9ef6ab4d964965306c7e39191774f78ea652e4",
+      "spdx": "Original-AI-Compass",
+      "kind": "svg"
+    },
+    {
+      "filename": "compass-emblem-light.svg",
+      "bytes": 2496,
+      "sha256": "c556e8fc894570ac7a48818bd722c10aff66bda24f739f61770c65b5eda3e7b1",
+      "spdx": "Original-AI-Compass",
+      "kind": "svg"
+    },
+    {
+      "filename": "navi-mark-dark.svg",
+      "bytes": 2520,
+      "sha256": "85cee8d9dce841eb1833a2b3dbdb219fbc7c13713862f0722ec50320fa76a033",
+      "spdx": "Original-AI-Compass",
+      "kind": "svg"
+    },
+    {
+      "filename": "navi-mark-light.svg",
+      "bytes": 2520,
+      "sha256": "d83a224b9e28073748a4bd9a6dafcf24ff3b03476e2975bf400dc08a080f3690",
+      "spdx": "Original-AI-Compass",
+      "kind": "svg"
+    },
+    {
+      "filename": "navi-orb.glb",
+      "bytes": 56264,
+      "sha256": "62c73c1cf05d04a43e0eebaaea38f71b1db35dc8bf3c067bd72e2bfc71656b96",
+      "spdx": "Original-AI-Compass",
+      "kind": "glb"
+    },
+    {
+      "filename": "navi-hero.webp",
+      "bytes": 107450,
+      "sha256": "5dea8cbb4f6256e43f2fc714365c5d6d59d0b9a05498899cdfe6e1c8eaa0b078",
+      "spdx": "Original-AI-Compass",
+      "kind": "webp"
+    }
+  ]
+}

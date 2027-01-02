@@ -4,40 +4,19 @@
 
 > **归口与交叉引用说明**：为避免跨模块重复维护，本专题承担「游戏引擎选型、AI 游戏开发工作流编排、AI 3D 管线实战与自研作品区」职责；通用 Agent Skills 统一归口 [`11.Skills/11.skills.md`](../11.Skills/11.skills.md)，游戏引擎与 DCC MCP 统一归口 [`3.0 MCP+A2A/3.MCP+A2A.md`](../3.0%20MCP+A2A/3.MCP+A2A.md)，AI 3D 模型、世界模型、角色动画与音效生成分别归口 [`1.4.4 3D与世界模型.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.4%203D%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B.md)、[`1.4.3 数字人与角色动画.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.3%20%E6%95%B0%E5%AD%97%E4%BA%BA%E4%B8%8E%E8%A7%92%E8%89%B2%E5%8A%A8%E7%94%BB.md) 与 [`1.4.7 音乐与音效生成.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.7%20%E9%9F%B3%E4%B9%90%E4%B8%8E%E9%9F%B3%E6%95%88%E7%94%9F%E6%88%90.md)。
 
-<!-- ai-compass:topic-stats start -->
-> 📊 **专题健康度**：收录 **6** 项 · 🟢 活跃 **1** 项（17%） · 🔓 开源 **1** 项 · 🖼️ 活跃图文覆盖 **100%** · 🕒 巡检 **2026-12-30** · [🔍 交互式筛选全部项目](https://tingaicompass.github.io/AI-Compass/zh/explore/)
-<!-- ai-compass:topic-stats end -->
-
-<!-- ai-compass:top-picks start -->
-### ⚡ 核心选型速查矩阵
-
-> 基于 `content-meta/projects_index.json` 已核验活跃（`active`）项目精选，点击项目名直达本页详解：
-
-| 项目 | 形态 | 核心定位 | 最近更新 |
-| --- | --- | --- | --- |
-| [游戏叙事、精灵与程序化关卡配套开源工具](#item-63e89b0c) | 开源 ⭐9.1k | 在传统游戏工程工具上叠加 Coding Agent / LLM | 2026-12-25 |
-<!-- ai-compass:top-picks end -->
-
 ## 目录
 
-1. [子专题与扩展入口](#子专题与扩展入口) [停更]
-2. [AI Agent 游戏开发闭环架构](#ai-agent-游戏开发闭环架构) [停更]
-3. [跨专题核心生态速查（Skills / MCP / 资产 / 叙事）](#跨专题核心生态速查skills--mcp--资产--叙事) [停更]
-4. [AI 3D 创作与角色动画进引擎全链路实战](#ai-3d-创作与角色动画进引擎全链路实战) [停更]
+1. [子专题与扩展入口](#子专题与扩展入口)
+2. [AI Agent 游戏开发闭环架构](#ai-agent-游戏开发闭环架构)
+3. [跨专题核心生态速查（Skills / MCP / 资产 / 叙事）](#跨专题核心生态速查skills--mcp--资产--叙事)
+4. [AI 3D 创作与角色动画进引擎全链路实战](#ai-3d-创作与角色动画进引擎全链路实战)
 5. [游戏叙事、精灵与程序化关卡配套开源工具](#游戏叙事精灵与程序化关卡配套开源工具)
-6. [商用授权与模型权重许可证核查红线](#商用授权与模型权重许可证核查红线) [停更]
+6. [商用授权与模型权重许可证核查红线](#商用授权与模型权重许可证核查红线)
 
 ------------------------------------------------------------
 
 <a id="item-dfa50a59"></a>
 ## 子专题与扩展入口
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> ℹ️ **待核验**
-<!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。
-<!-- ai-compass:status-note end -->
 
 | 入口 | 内容定位 | 适用场景 |
 | --- | --- | --- |
@@ -47,13 +26,6 @@
 ------------------------------------------------------------
 
 ## AI Agent 游戏开发闭环架构
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> ℹ️ **待核验**
-<!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。
-<!-- ai-compass:status-note end -->
 
 AI 辅助游戏开发正从「零散生成代码片段」演进为「**路由技能 → 操控引擎/DCC → 资产流水线 → 自动化试玩验收**」的完整工程闭环：
 
@@ -80,13 +52,6 @@ Playable Game（可版本回溯、可在线试玩、可持续迭代的完整游�
 
 <a id="skills-mcp"></a>
 ## 跨专题核心生态速查（Skills / MCP / 资产 / 叙事）
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> ℹ️ **待核验**
-<!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。
-<!-- ai-compass:status-note end -->
 
 以下高价值项目已在对应专业专题完成标准收录，此处按游戏开发工作流串联直达：
 
@@ -111,13 +76,6 @@ Playable Game（可版本回溯、可在线试玩、可持续迭代的完整游�
 
 <a id="ai-3d"></a>
 ## AI 3D 创作与角色动画进引擎全链路实战
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> ℹ️ **待核验**
-<!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。
-<!-- ai-compass:status-note end -->
 
 > **工程提醒**：AI 生成静态 3D 网格 ≠ 可直接用于游戏的可动角色。静态几何、拓扑边流、UV/PBR 贴图、骨骼树、蒙皮权重与动作重定向分属不同工程阶段，建议采用**有明确中间产物与人工检查点**的分阶段流水线。
 
@@ -160,16 +118,6 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 
 <a id="item-63e89b0c"></a>
 ## 游戏叙事、精灵与程序化关卡配套开源工具
-<!-- ai-compass:meta status=active pushed=2026-12-25 stars=9129 checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> 🟢 **活跃** · 🔓 开源 · ⭐ 9.1k · 🕒 2026-12-25 · 🔗 [GitHub](https://github.com/LibreSprite/LibreSprite)
-<!-- ai-compass:badge end -->
-
-<!-- ai-compass:cover start -->
-<p align="center">
-  <img src="https://opengraph.githubassets.com/1/LibreSprite/LibreSprite" alt="游戏叙事、精灵与程序化关卡配套开源工具 预览" width="760" loading="lazy" />
-</p>
-<!-- ai-compass:cover end -->
 
 在传统游戏工程工具上叠加 Coding Agent / LLM，往往比“让大模型裸写所有内容”稳定得多：
 
@@ -187,13 +135,6 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 
 <a id="item-f1ce841e"></a>
 ## 商用授权与模型权重许可证核查红线
-<!-- ai-compass:meta status=stale pushed=unknown stars=na checked=2026-12-30 -->
-<!-- ai-compass:badge start -->
-> ℹ️ **待核验**
-<!-- ai-compass:badge end -->
-<!-- ai-compass:status-note start -->
-> ℹ️ **维护状态**：当前条目暂缺可直达官网/仓库链接，待补充核验。
-<!-- ai-compass:status-note end -->
 
 在游戏项目中引入 AI 模型或开源组件时，**必须分别核查「代码许可证」「模型权重许可证」与「预处理/依赖组件许可证」**：
 

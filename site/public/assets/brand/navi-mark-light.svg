@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="gyroBack" x1="20" y1="30" x2="236" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#334155" />
+      <stop offset="1" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="gyroFront" x1="20" y1="90" x2="236" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#64748B" />
+      <stop offset="0.55" stop-color="#334155" />
+      <stop offset="1" stop-color="#64748B" />
+    </linearGradient>
+    <radialGradient id="orbBody" cx="42%" cy="32%" r="68%">
+      <stop offset="0" stop-color="#22314A" />
+      <stop offset="0.65" stop-color="#070D1A" />
+      <stop offset="1" stop-color="#020610" />
+    </radialGradient>
+    <linearGradient id="crestGrad" x1="128" y1="42" x2="128" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" />
+      <stop offset="0.55" stop-color="#2563EB" />
+      <stop offset="1" stop-color="#1E3A8A" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="130" rx="100" ry="54" transform="rotate(-24 128 130)" stroke="#94A3B8" stroke-width="2.2" opacity="0.58" />
+  <circle cx="128" cy="130" r="80" stroke="url(#gyroBack)" stroke-width="10" />
+  <path d="M 38 110 A 92 36 -12 0 1 218 148" stroke="url(#gyroBack)" stroke-width="11" />
+  <circle cx="128" cy="130" r="58" fill="url(#orbBody)" stroke="#2563EB" stroke-width="3.2" />
+  <path d="M 92 98 A 44 44 0 0 1 160 94" stroke="#FFFFFF" stroke-width="3.2" opacity="0.24" />
+  <g transform="translate(128 82)">
+    <polygon points="0,-22 -6.5,-5.5 -22,0 -6.5,5.5 0,18 6.5,5.5 22,0 6.5,-5.5" fill="url(#crestGrad)" />
+    <polygon points="0,-22 0,18 6.5,5.5 22,0 6.5,-5.5" fill="#1E3A8A" opacity="0.45" />
+    <circle cx="0" cy="-1" r="3.8" fill="#FFFFFF" opacity="0.92" />
+  </g>
+  <path d="M 95 134 Q 108 118 121 134" stroke="#5BF3FF" stroke-width="8.8" />
+  <path d="M 135 134 Q 148 118 161 134" stroke="#5BF3FF" stroke-width="8.8" />
+  <path d="M 38 110 A 92 36 -12 0 0 218 148" stroke="url(#gyroFront)" stroke-width="11.5" />
+  <path d="M 50 122 A 84 31 -12 0 0 206 154" stroke="#38BDF8" stroke-width="1.8" opacity="0.45" />
+  <circle cx="56" cy="76" r="8" fill="#0284C7" stroke="#64748B" stroke-width="2" />
+  <circle cx="198" cy="180" r="9.5" fill="#0284C7" stroke="#64748B" stroke-width="2" />
+  <circle cx="212" cy="100" r="4.5" fill="#38BDF8" />
+</svg>

@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import argparse
 import copy
+import fcntl
 import json
+import os
 import re
 import sys
 import tempfile
@@ -105,6 +107,23 @@ def _parse_link_arg(raw_spec: str) -> dict[str, str]:
     if not url:
         raise ValueError(f"Empty URL in --link: {raw_spec!r}")
     return {"platform": platform or "Watch", "label": label or platform or "Watch", "url": url}
+
+
+def _parse_bool(raw_val: Any, *, field_name: str) -> bool:
+    """Parse strict boolean or string boolean values without treating 'false' as True."""
+    if isinstance(raw_val, bool):
+        return raw_val
+    if isinstance(raw_val, (int, float)):
+        if raw_val in (0, 1):
+            return bool(raw_val)
+        raise ValueError(f"Invalid boolean value for {field_name}: {raw_val!r}")
+    if isinstance(raw_val, str):
+        norm = raw_val.strip().lower()
+        if norm in {"true", "1", "yes", "on"}:
+            return True
+        if norm in {"false", "0", "no", "off", ""}:
+            return False
+    raise ValueError(f"Invalid boolean value for {field_name}: {raw_val!r}")
 
 
 def _parse_duration_sec(raw_val: Any) -> int | None:
@@ -433,9 +452,9 @@ def _normalize_payload(payload: dict[str, Any]) -> tuple[dict[str, Any], list[st
         normalized["source_kind"] = sk
 
     if "pin_on_root" in payload and payload["pin_on_root"] is not None:
-        normalized["pin_on_root"] = bool(payload["pin_on_root"])
+        normalized["pin_on_root"] = _parse_bool(payload["pin_on_root"], field_name="pin_on_root")
     if "featured_on_root" in payload and payload["featured_on_root"] is not None:
-        normalized["featured_on_root"] = bool(payload["featured_on_root"])
+        normalized["featured_on_root"] = _parse_bool(payload["featured_on_root"], field_name="featured_on_root")
 
     if "duration_sec" in payload and payload["duration_sec"] is not None:
         parsed_dur = _parse_duration_sec(payload["duration_sec"])
@@ -610,7 +629,30 @@ def register_video_companion(
 
     normalized, dropped_urls = _normalize_payload(payload)
     slug = normalized["slug"]
+    lock_path = resolved_catalog.with_name(f".{resolved_catalog.name}.lock")
+    with open(lock_path, "a+", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        return _register_video_companion_locked(
+            normalized=normalized,
+            dropped_urls=dropped_urls,
+            slug=slug,
+            resolved_catalog=resolved_catalog,
+            repo_root=repo_root,
+            dry_run=dry_run,
+            preserve_rich_fields=preserve_rich_fields,
+        )
 
+
+def _register_video_companion_locked(
+    *,
+    normalized: dict[str, Any],
+    dropped_urls: list[str],
+    slug: str,
+    resolved_catalog: Path,
+    repo_root: Path,
+    dry_run: bool,
+    preserve_rich_fields: bool,
+) -> dict[str, Any]:
     raw_text = resolved_catalog.read_text(encoding="utf-8")
     catalog_obj = yaml.safe_load(raw_text)
     if not isinstance(catalog_obj, dict) or not isinstance(catalog_obj.get("videos"), list):
@@ -639,6 +681,8 @@ def register_video_companion(
 
     # Enforce EN CJK & valid-watch-link hygiene before mutating target_entry
     dropped_en_reason: str | None = None
+    validation_errors: list[str] = []
+    warnings: list[str] = []
     if "en" in normalized:
         en_patch = normalized["en"]
         existing_en = target_entry.get("en") if isinstance(target_entry, dict) else None
@@ -656,18 +700,30 @@ def register_video_companion(
             if has_zh_side:
                 normalized.pop("en", None)
                 dropped_en_reason = "en_contains_cjk"
+                msg = f"{slug}.en: Chinese text leakage detected in English video metadata (dropped en side)"
+                validation_errors.append(msg)
+                warnings.append(msg)
+                print(f"[warn] {msg}", file=sys.stderr)
             else:
                 raise ValueError(f"{slug}.en: Chinese text leakage detected in English video metadata")
         elif not en_has_watch:
             if has_zh_side:
                 normalized.pop("en", None)
                 dropped_en_reason = "en_missing_watch_link"
+                msg = f"{slug}.en: missing public watch link or real embed id (dropped en side)"
+                validation_errors.append(msg)
+                warnings.append(msg)
+                print(f"[warn] {msg}", file=sys.stderr)
             else:
                 raise ValueError(f"{slug}.en: at least one public watch link or real embed id is required")
         elif not en_has_meta:
             if has_zh_side:
                 normalized.pop("en", None)
                 dropped_en_reason = "en_incomplete_metadata"
+                msg = f"{slug}.en: title and summary are required (dropped en side)"
+                validation_errors.append(msg)
+                warnings.append(msg)
+                print(f"[warn] {msg}", file=sys.stderr)
             else:
                 raise ValueError(f"{slug}.en: title and summary are required")
 
@@ -754,9 +810,24 @@ def register_video_companion(
     if changed and not dry_run:
         updated_obj["updated_at"] = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d")
         rendered = yaml.safe_dump(updated_obj, allow_unicode=True, sort_keys=False)
-        tmp_path = resolved_catalog.with_suffix(".yaml.tmp")
-        tmp_path.write_text(rendered, encoding="utf-8")
-        tmp_path.replace(resolved_catalog)
+        tmp_name: str | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=resolved_catalog.parent,
+                prefix=f".{resolved_catalog.name}.",
+                suffix=".tmp",
+                delete=False,
+            ) as tmp_file:
+                tmp_name = tmp_file.name
+                tmp_file.write(rendered)
+                tmp_file.flush()
+                os.fsync(tmp_file.fileno())
+            os.replace(tmp_name, resolved_catalog)
+        finally:
+            if tmp_name is not None:
+                Path(tmp_name).unlink(missing_ok=True)
 
     zh_match = next((v for v in prepared["zh_videos"] if v["slug"] == slug), None)
     en_match = next((v for v in prepared["en_videos"] if v["slug"] == slug), None)
@@ -786,6 +857,9 @@ def register_video_companion(
         "urls": urls,
         "dropped_urls": list(dict.fromkeys(dropped_urls)),
         "dropped_en_reason": dropped_en_reason,
+        "en_hygiene_failed": dropped_en_reason is not None,
+        "validation_errors": validation_errors,
+        "warnings": warnings,
         "catalog_path": str(resolved_catalog),
     }
 
@@ -841,6 +915,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--no-preserve-rich-fields",
         action="store_true",
         help="Allow empty/shorter incoming chapters or summary to overwrite existing curated fields",
+    )
+    parser.add_argument(
+        "--strict-en",
+        action="store_true",
+        help="Exit with code 1 if bilingual EN metadata was dropped due to hygiene failure.",
     )
     parser.add_argument("--dry-run", action="store_true", help="Validate and preview result without modifying catalog.yaml")
     return parser.parse_args(argv)
@@ -900,6 +979,8 @@ def main(argv: list[str] | None = None) -> int:
         preserve_rich_fields=not args.no_preserve_rich_fields,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.strict_en and result.get("en_hygiene_failed"):
+        return 1
     return 0
 
 

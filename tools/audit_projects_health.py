@@ -1230,6 +1230,11 @@ def parse_topic_sections(topic: TopicSpec, repo_root: Path) -> list[SectionRecor
         pre_context, pre_anchor = _collect_pre_context(lines, h_idx)
         body_text = "\n".join(lines[body_start:body_end_effective])
 
+        if _mc.is_footer_or_chrome_h2(title) or _mc.is_editorial_or_non_project_h2(
+            title, topic.repo_path, body_text
+        ):
+            continue
+
         anchor = pre_anchor
         if not anchor:
             post_check = "\n".join(lines[body_start : min(body_end_effective, body_start + 5)])
