@@ -1,6 +1,6 @@
 # 12. AI 游戏开发生态（AI Game Development）
 
-面向 AI 编程智能体时代的游戏开发全景专题：涵盖**主流游戏引擎与 3D 创作基建**、**AI 3D 资产与角色动画全链路实战**、**Agent Skills / MCP 自动化闭环索引**，以及预留给长期迭代与发布试玩的 **AI-Compass 自研游戏实验室（`games/`）**。
+面向 AI 编程智能体时代的游戏开发全景专题：涵盖**主流游戏引擎与 3D DCC 创作基建**、**程序化动画与视频创作引擎**、**AI 3D 资产与角色动画全链路实战**、**Agent Skills / MCP 自动化闭环索引**，以及预留给长期迭代与发布试玩的 **AI-Compass 自研游戏实验室（`games/`）**。
 
 > **归口与交叉引用说明**：为避免跨模块重复维护，本专题承担「游戏引擎选型、AI 游戏开发工作流编排、AI 3D 管线实战与自研作品区」职责；通用 Agent Skills 统一归口 [`11.Skills/11.skills.md`](../11.Skills/11.skills.md)，游戏引擎与 DCC MCP 统一归口 [`3.0 MCP+A2A/3.MCP+A2A.md`](../3.0%20MCP+A2A/3.MCP+A2A.md)，AI 3D 模型、世界模型、角色动画与音效生成分别归口 [`1.4.4 3D与世界模型.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.4%203D%E4%B8%8E%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B.md)、[`1.4.3 数字人与角色动画.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.3%20%E6%95%B0%E5%AD%97%E4%BA%BA%E4%B8%8E%E8%A7%92%E8%89%B2%E5%8A%A8%E7%94%BB.md) 与 [`1.4.7 音乐与音效生成.md`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.7%20%E9%9F%B3%E4%B9%90%E4%B8%8E%E9%9F%B3%E6%95%88%E7%94%9F%E6%88%90.md)。
 
@@ -10,8 +10,9 @@
 2. [AI Agent 游戏开发闭环架构](#ai-agent-游戏开发闭环架构)
 3. [跨专题核心生态速查（Skills / MCP / 资产 / 叙事）](#跨专题核心生态速查skills--mcp--资产--叙事)
 4. [AI 3D 创作与角色动画进引擎全链路实战](#ai-3d-创作与角色动画进引擎全链路实战)
-5. [游戏叙事、精灵与程序化关卡配套开源工具](#游戏叙事精灵与程序化关卡配套开源工具)
-6. [商用授权与模型权重许可证核查红线](#商用授权与模型权重许可证核查红线)
+5. [游戏宣传片、过场与程序化动画管线速览](#游戏宣传片过场与程序化动画管线速览)
+6. [游戏叙事、精灵与程序化关卡配套开源工具](#游戏叙事精灵与程序化关卡配套开源工具)
+7. [商用授权与模型权重许可证核查红线](#商用授权与模型权重许可证核查红线)
 
 ------------------------------------------------------------
 
@@ -20,7 +21,8 @@
 
 | 入口 | 内容定位 | 适用场景 |
 | --- | --- | --- |
-| [**12.1 主流游戏引擎与 3D 基建**](./12.1%20%E4%B8%BB%E6%B5%81%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E%E4%B8%8E3D%E5%9F%BA%E5%BB%BA.md) | 16 大主流游戏引擎 + Blender 完整标准收录与横向选型对比表（含语言、Web 导出、AI 编程友好度与商用协议） | 技术选型、对比引擎架构与配套 Skills/MCP |
+| [**12.1 主流游戏引擎与 3D 基建**](./12.1%20%E4%B8%BB%E6%B5%81%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E%E4%B8%8E3D%E5%9F%BA%E5%BB%BA.md) | 17 大主流游戏引擎 + 6 款 3D DCC 创作软件完整标准收录、横向选型对比表与 AI Agent 自动化接口/开源边界速查 | 技术选型、DCC 管线对接、对比引擎架构与配套 Skills/MCP |
+| [**12.2 程序化动画与视频引擎**](./12.2%20%E7%A8%8B%E5%BA%8F%E5%8C%96%E5%8A%A8%E7%94%BB%E4%B8%8E%E8%A7%86%E9%A2%91%E5%BC%95%E6%93%8E.md) | 11 款程序化视频、2D/3D 动画、实时交互角色与后期合成引擎收录 + AI Coding Agent 视频工作站（Engine Router / Adapter）路由指南 | 游戏宣传片、过场动画、Devlog、交互角色/UI 动效与技术科普视频 |
 | [**AI-Compass 自研游戏实验室 (`games/`)**](./games/README.md) | 单人 + AI 编程持续开发游戏的起步路线、作品登记表、轻重分仓与 GitHub Pages 演进指南、标准化 `_template/` 模板 | 启动个人练手游戏、沉淀 Devlog 与长期扩展发布 |
 
 ------------------------------------------------------------
@@ -59,6 +61,7 @@ Playable Game（可版本回溯、可在线试玩、可持续迭代的完整游�
 | --- | --- | --- | --- |
 | **游戏 Agent Skills** | **awesome-gamedev-agent-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-awesome-gamedev-agent-skills) | 82 项跨 12 大游戏引擎的 Agent Skills、自动 Router 与 Playtest 闭环 |
 | **3D 创作 Skills** | **blender-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-blender-skills) | 面向 Claude Code / Codex / Cursor 的专业 Blender 建模、材质与动画技能集 |
+| **视频与动效 Skills** | **Remotion Skills** / **GSAP Skills** / **ffmpeg-skill** | [`Remotion`](../11.Skills/11.skills.md#curated-2026-remotion-skills) · [`GSAP`](../11.Skills/11.skills.md#curated-2026-gsap-skills) · [`FFmpeg`](../1.4%20LLM%E5%90%88%E9%9B%86-%E5%A4%9A%E6%A8%A1%E6%80%81/1.4.2%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90.md#weekly-item-56-item-277242ee31) | 覆盖 React 程序化视频编排、Web 时间轴动效与本地 FFmpeg 剪辑转码的 Agent 技能 |
 | **全栈工程 Skills** | **Jeffallan/claude-skills** | [`11.Skills/11.skills.md`](../11.Skills/11.skills.md#curated-2026-jeffallan-claude-skills) | 71 项全栈技能 + Spec 驱动 / Test-first / Common Ground 工程闭环（适合前后端/联机服务与工具链） |
 | **3D DCC MCP** | **MCP for Blender** | [`3.0 MCP+A2A/3.MCP+A2A.md`](../3.0%20MCP+A2A/3.MCP+A2A.md#curated-2026-mcp-for-blender) | 自然语言驱动运行中的 Blender 实例执行场景建模与资产批量调整 |
 | **Unity MCP** | **Unity MCP (CoplayDev)** | [`3.0 MCP+A2A/3.MCP+A2A.md`](../3.0%20MCP+A2A/3.MCP+A2A.md#curated-2026-coplaydev-unity-mcp) | 桥接 AI 客户端与 Unity Editor，操作场景、资源、脚本与测试 |
@@ -116,6 +119,18 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 
 ------------------------------------------------------------
 
+<a id="programmatic-animation-video"></a>
+## 游戏宣传片、过场与程序化动画管线速览
+
+在游戏开发、Devlog 宣发、过场演出与实时 UI 动效中，推荐由 AI Coding Agent 充当**引擎路由器（Engine Router）**，按视觉需求串联 [12.1](./12.1%20%E4%B8%BB%E6%B5%81%E6%B8%B8%E6%88%8F%E5%BC%95%E6%93%8E%E4%B8%8E3D%E5%9F%BA%E5%BB%BA.md) 与 [12.2 程序化动画与视频引擎](./12.2%20%E7%A8%8B%E5%BA%8F%E5%8C%96%E5%8A%A8%E7%94%BB%E4%B8%8E%E8%A7%86%E9%A2%91%E5%BC%95%E6%93%8E.md) 的专业工具，而非依赖单一生成模型硬出全片：
+
+* **程序化视频与技术科普（主骨架）**：优先用 **Remotion** 编排多轨字幕、动态卡片、录屏与多画幅批量渲染，复杂算法/数学机制片段交给 **Motion Canvas** 或 **Manim**。
+* **3D 过场、产品镜头与实机演示**：由 **Blender**、**Unreal Engine（Sequencer / Movie Render Queue）**、**Godot（Movie Maker）** 或 **Three.js + Theatre.js** 渲染高质量三维与实机素材。
+* **游戏交互角色与 UI 动效**：需要随游戏状态或 AI Agent 指令实时切换动作/表情时选用 **Rive**（MIT 开源运行时 + 状态机）；纯展示型轻量图标动效选用 **Lottie** 或 **GSAP**；专业 2D 品牌动效包装选用 **Cavalry**。
+* **后期合成与多端交付**：多通道 VFX 合成与抠像跟踪选用 **Natron**，所有成品的拼接、混音、响度对齐与多比例压制统一交由 **FFmpeg** 收口。完整工作站架构、统一 `VideoEngine` 适配器范式与 11 款工具详解请见 [12.2 程序化动画与视频引擎](./12.2%20%E7%A8%8B%E5%BA%8F%E5%8C%96%E5%8A%A8%E7%94%BB%E4%B8%8E%E8%A7%86%E9%A2%91%E5%BC%95%E6%93%8E.md)。
+
+------------------------------------------------------------
+
 <a id="item-63e89b0c"></a>
 ## 游戏叙事、精灵与程序化关卡配套开源工具
 
@@ -147,6 +162,10 @@ Step 6 · 游戏引擎运行时集成  动画状态机、Root Motion 对齐、�
 | **NVIDIA Kimodo** | Apache-2.0 | **代码许可不等于权重许可**：模型 checkpoint 遵循各自 NVIDIA Open Model 条款；且 **SMPL-X** 人体模型本身为非商业科研许可，商用游戏不得直接采用 SMPL-X 资产 |
 | **AudioCraft / MusicGen** | MIT | 仓库注明部分模型权重采用 **CC-BY-NC 4.0（非商业）**，不可仅看代码 MIT 直接用于商业发行 |
 | **Blender** | GPL-2.0+ / GPL-3.0 | 软件本身为 GPL，但创作者用 Blender 制作的 3D 模型、贴图与动画资产不受 GPL 传染，可自由商用 |
+| **Remotion** | Remotion License | 源码公开但非 OSI 自由协议：个人、非营利及 **≤3 人团队**免费商用；≥4 人公司需购买商业许可 |
+| **Rive** | 运行时 MIT / 编辑器商业 | 客户端运行时全部 MIT 开源且无版税；编辑器生产级无限导出与团队协作按订阅档位计费 |
+| **FFmpeg** | LGPL-2.1+ / GPL-2.0+ | 命令行处理产出的音视频成品可自由商用；若将底层库静态链接至闭源商业客户端，须核查 `--enable-gpl` 编译项 |
+| **商业 DCC（Maya / 3ds Max / ZBrush / Painter / SketchUp）** | 闭源商业订阅 | 厂商 GitHub 组织下公开的 SDK/示例不代表软件本体开源；商业发行需遵守对应席位/Indie 授权门槛 |
 
 ------------------------------------------------------------
 **[⬆ 返回README目录](../README.md#目录)**

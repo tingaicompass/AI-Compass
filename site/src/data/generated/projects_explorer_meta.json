@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T06:27:25Z",
-  "scope_files": 57,
+  "generated_at": "2027-01-02T12:02:58Z",
+  "scope_files": 58,
   "data_path": "/AI-Compass/data/projects_explorer.json",
   "media_copied_count": 257,
   "summary": {
-    "total": 2883,
-    "active": 2443,
-    "stale": 350,
-    "archived": 58,
+    "total": 2899,
+    "active": 2457,
+    "stale": 351,
+    "archived": 59,
     "dead": 32,
-    "with_image": 2310,
-    "open_source": 1885
+    "with_image": 2320,
+    "open_source": 1894
   },
   "topics": [
     {
@@ -572,8 +572,19 @@
       "title_zh": "主流游戏引擎与 3D 创作基建",
       "title_en": "Game Engines & 3D Infrastructure",
       "repo_path": "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
-      "total": 18,
-      "active": 18
+      "total": 23,
+      "active": 23
+    },
+    {
+      "topic_id": "12.2",
+      "module_id": "12",
+      "module_title_zh": "AI 游戏开发",
+      "module_title_en": "AI Game Development",
+      "title_zh": "程序化动画与视频创作引擎",
+      "title_en": "Procedural Animation & Video Engines",
+      "repo_path": "12.AI游戏开发/12.2 程序化动画与视频引擎.md",
+      "total": 11,
+      "active": 9
     },
     {
       "topic_id": "10.datawhale",

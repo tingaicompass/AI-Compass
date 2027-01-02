@@ -98,6 +98,7 @@ MULTI_FILE_TOPICS: dict[str, tuple[str, ...]] = {
     "12.gamedev": (
         "12.AI游戏开发/AI游戏开发.md",
         "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md",
+        "12.AI游戏开发/12.2 程序化动画与视频引擎.md",
     ),
 }
 

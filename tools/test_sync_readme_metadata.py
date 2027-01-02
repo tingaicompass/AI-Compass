@@ -347,6 +347,7 @@ def test_multi_file_topics_and_dual_metric_markers(tmp_path: Path) -> None:
     (repo / "12.AI游戏开发").mkdir(parents=True, exist_ok=True)
     (repo / "12.AI游戏开发" / "AI游戏开发.md").write_text(_make_h2_doc(2) + "\n## 目录\n", encoding="utf-8")
     (repo / "12.AI游戏开发" / "12.1 主流游戏引擎与3D基建.md").write_text(_make_h2_doc(4) + "\n## 目录\n", encoding="utf-8")
+    (repo / "12.AI游戏开发" / "12.2 程序化动画与视频引擎.md").write_text(_make_h2_doc(3) + "\n## 目录\n", encoding="utf-8")
     (repo / "weeklyHighlights" / "72.md").write_text("# Issue 72\n\n## 主线\n\nText\n\n## 概览\n", encoding="utf-8")
 
     (repo / "content-meta" / "projects_index.json").write_text(
@@ -376,7 +377,7 @@ def test_multi_file_topics_and_dual_metric_markers(tmp_path: Path) -> None:
 
     report = mod.sync_readme_metadata(repo)
     assert report["topic_counts"]["10.paddle"] == 8
-    assert report["topic_counts"]["12.gamedev"] == 6
+    assert report["topic_counts"]["12.gamedev"] == 9
     assert report["indexed_projects_total"] == 123
     assert report["non_empty_topics"] == 1
     assert report["scope_files"] == 57
@@ -388,7 +389,7 @@ def test_multi_file_topics_and_dual_metric_markers(tmp_path: Path) -> None:
     assert "<!-- AUTO:NON_EMPTY_TOPICS -->1<!-- /AUTO:NON_EMPTY_TOPICS -->" in updated
     assert "<!-- AUTO:SCOPE_FILES -->57<!-- /AUTO:SCOPE_FILES -->" in updated
     assert "<!-- AUTO:COUNT_ZH:10.paddle -->8 条<!-- /AUTO:COUNT_ZH:10.paddle -->" in updated
-    assert "<!-- AUTO:COUNT_ZH:12.gamedev -->6 条<!-- /AUTO:COUNT_ZH:12.gamedev -->" in updated
+    assert "<!-- AUTO:COUNT_ZH:12.gamedev -->9 条<!-- /AUTO:COUNT_ZH:12.gamedev -->" in updated
     assert "Verified%20Projects-100%2B" in updated
 
 

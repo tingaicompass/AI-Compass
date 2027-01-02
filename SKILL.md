@@ -56,7 +56,7 @@ Search the most likely topic home before using a repository-wide search. These a
 | Machine learning, CV, recommender systems, reinforcement learning, and knowledge graphs | `8.3 ML/ML.md`, `8.4 CV/8.CV.md`, `8.5 RecommenderSystem/推荐系统.md`, `8.6 RL/RL.md`, `8.7 KnowledgeGraph/图谱.md` |
 | Courses, learning platforms, academic tools, and interview preparation | `6.AI课程/6.AI课程.md`, `9.学习平台/学习平台.md`, `9.学术工具/学术工具.md`, `9.面试/面试.md` |
 | Runnable examples and learning articles | `11.code/`, `11.blog/` |
-| AI game development, game engines, 3D-to-engine pipelines, and indie game lab | `12.AI游戏开发/AI游戏开发.md` → `12.AI游戏开发/12.1 主流游戏引擎与3D基建.md`, `12.AI游戏开发/games/README.md` |
+| AI game development, game engines, 3D DCCs, procedural animation & video engines, 3D-to-engine pipelines, and indie game lab | `12.AI游戏开发/AI游戏开发.md` → `12.AI游戏开发/12.1 主流游戏引擎与3D基建.md`, `12.AI游戏开发/12.2 程序化动画与视频引擎.md`, `12.AI游戏开发/games/README.md` |
 
 Use `rg -n` to locate an unfamiliar term after choosing the most likely subtree. Do not load all topic files or every weekly issue just because the repository is local.
 

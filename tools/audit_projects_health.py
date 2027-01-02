@@ -121,6 +121,7 @@ SUBTOPIC_TITLES_EN: dict[str, str] = {
     "8.7.3": "Knowledge Graph Platforms",
     "10.paddle.2": "Baidu PaddlePaddle (Part 2)",
     "12.1": "Game Engines & 3D Infrastructure",
+    "12.2": "Procedural Animation & Video Engines",
 }
 
 HF_RESERVED_ROOTS = frozenset(

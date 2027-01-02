@@ -312,60 +312,61 @@
     "updated_at": "2026-12-29",
     "profiles": {
       "github_repo": {
+        "category": "canonical_hub",
         "platform": "GitHub",
         "status": "verified",
-        "category": "canonical_hub",
-        "url": "https://github.com/tingaicompass/AI-Compass",
-        "display_name": "tingaicompass/AI-Compass"
+        "display_name": "tingaicompass/AI-Compass",
+        "url": "https://github.com/tingaicompass/AI-Compass"
       },
       "github_user": {
+        "category": "canonical_hub",
         "platform": "GitHub",
         "status": "verified",
-        "category": "canonical_hub",
-        "url": "https://github.com/tingaicompass",
-        "display_name": "tingaicompass"
+        "display_name": "tingaicompass",
+        "url": "https://github.com/tingaicompass"
       },
       "bilingual_site": {
-        "platform": "GitHub Pages (Astro)",
-        "status": "verified",
         "category": "canonical_hub",
+        "platform": "GitHub Pages (Astro)",
         "note": "Live Astro bilingual knowledge hub on GitHub Pages.",
-        "url": "https://tingaicompass.github.io/AI-Compass/",
-        "display_name": "AI Compass 双语官网"
+        "status": "verified",
+        "display_name": "AI Compass 双语官网",
+        "url": "https://tingaicompass.github.io/AI-Compass/"
       },
       "host_root_site": {
-        "platform": "GitHub Pages (Root)",
-        "status": "verified",
         "category": "canonical_hub",
+        "platform": "GitHub Pages (Root)",
         "note": "Host-root repository carrying /robots.txt, /llms.txt, and zero-JS entity hub.",
-        "url": "https://tingaicompass.github.io/",
-        "display_name": "tingaicompass.github.io"
+        "status": "verified",
+        "display_name": "tingaicompass.github.io",
+        "url": "https://tingaicompass.github.io/"
       },
       "gitee_mirror": {
+        "category": "canonical_hub",
         "platform": "Gitee",
         "status": "verified",
-        "category": "canonical_hub",
-        "url": "https://gitee.com/tingaicompass/ai-compass",
-        "display_name": "tingaicompass/ai-compass"
+        "display_name": "tingaicompass/ai-compass",
+        "url": "https://gitee.com/tingaicompass/ai-compass"
       },
       "wechat_official_account": {
-        "local_asset": "picture/main/wx.png",
-        "platform": "微信公众号",
-        "status": "verified",
         "category": "community",
+        "platform": "微信公众号",
+        "local_asset": "picture/main/wx.png",
         "note": "Scan local QR asset picture/main/wx.png or search 汀丶人工智能 in WeChat.",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "zsxq": {
-        "local_asset": "picture/minor/KnowledgePlanet.md",
-        "platform": "知识星球",
-        "status": "verified",
         "category": "community",
-        "url": "https://t.zsxq.com/xe6tt",
-        "display_name": "AI Compass 知识星球"
+        "platform": "知识星球",
+        "local_asset": "picture/minor/KnowledgePlanet.md",
+        "status": "verified",
+        "display_name": "AI Compass 知识星球",
+        "url": "https://t.zsxq.com/xe6tt"
       },
       "zhihu": {
+        "category": "blog_and_qa",
         "columns": {
           "coding": "https://www.zhihu.com/column/c_2020543492816925592",
           "ai_llm": "https://www.zhihu.com/column/c_1799759628948598785",
@@ -380,8 +381,7 @@
           "knowledge_graph": "https://www.zhihu.com/column/c_1565647237128175616"
         },
         "platform": "知乎",
-        "status": "verified",
-        "category": "blog_and_qa",
+        "note": "Columns split into 11 free_columns and 4 paid_columns. Legacy columns map keeps only the 11 free columns for backward compatibility.",
         "paid_columns": {
           "AI面经必知必会": {
             "url": "https://www.zhihu.com/column/c_1964419775628312859",
@@ -404,7 +404,6 @@
             "note": "大模型工业级落地实践付费专栏。"
           }
         },
-        "note": "Columns split into 11 free_columns and 4 paid_columns. Legacy columns map keeps only the 11 free columns for backward compatibility.",
         "free_columns": {
           "coding": "https://www.zhihu.com/column/c_2020543492816925592",
           "AI大模型": "https://www.zhihu.com/column/c_1799759628948598785",
@@ -418,264 +417,265 @@
           "图计算（图神经网络）": "https://www.zhihu.com/column/c_1573608107158183936",
           "知识图谱": "https://www.zhihu.com/column/c_1565647237128175616"
         },
-        "url": "https://www.zhihu.com/people/tingaicompass",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.zhihu.com/people/tingaicompass"
       },
       "juejin": {
+        "category": "blog",
         "platform": "稀土掘金",
         "status": "verified",
-        "category": "blog",
-        "url": "https://juejin.cn/user/4020284493662029",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://juejin.cn/user/4020284493662029"
       },
       "csdn": {
+        "category": "blog",
         "columns": {
           "llm_interview": "https://blog.csdn.net/sinat_39620217/category_12620122.html"
         },
         "platform": "CSDN",
         "status": "verified",
-        "category": "blog",
-        "url": "https://blog.csdn.net/sinat_39620217",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://blog.csdn.net/sinat_39620217"
       },
       "cnblogs": {
+        "category": "tech_blog",
         "platform": "博客园",
         "status": "verified",
-        "category": "tech_blog",
-        "url": "https://www.cnblogs.com/ting1",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://www.cnblogs.com/ting1"
       },
       "cto51": {
+        "category": "tech_blog",
         "platform": "51CTO",
         "status": "verified",
-        "category": "tech_blog",
-        "url": "https://blog.51cto.com/u_15485092",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://blog.51cto.com/u_15485092"
       },
       "segmentfault": {
+        "category": "tech_blog",
         "platform": "SegmentFault 思否",
         "status": "verified",
-        "category": "tech_blog",
-        "url": "https://segmentfault.com/u/ting_61d6d9790dee8",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://segmentfault.com/u/ting_61d6d9790dee8"
       },
       "tencentcloud": {
+        "category": "cloud_blog",
         "platform": "腾讯云开发者社区",
         "status": "verified",
-        "category": "cloud_blog",
-        "url": "https://cloud.tencent.com/developer/user/9360375",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://cloud.tencent.com/developer/user/9360375"
       },
       "volcengine": {
+        "category": "cloud_blog",
         "platform": "火山引擎开发者社区",
         "status": "verified",
-        "category": "cloud_blog",
-        "url": "https://developer.volcengine.com/user/4399591860738825",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://developer.volcengine.com/user/4399591860738825"
       },
       "cosmoplat": {
+        "category": "cloud_blog",
         "platform": "卡奥斯开源社区",
         "status": "verified",
-        "category": "cloud_blog",
-        "url": "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://openlab.cosmoplat.com/usercenter/7156/article/%E5%85%A8%E9%83%A8%E6%96%87%E7%AB%A0"
       },
       "huaweicloud": {
-        "platform": "华为云开发者社区（AtomGit）",
-        "status": "active",
         "category": "cloud_blog",
+        "platform": "华为云开发者社区（AtomGit）",
         "note": "Migrated from legacy bbs.huaweicloud.com to AtomGit developer community.",
-        "url": "https://huaweicloud.atomgit.com/u/sinat_39620217",
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": "https://huaweicloud.atomgit.com/u/sinat_39620217"
       },
       "oschina": {
-        "platform": "开源中国 OSCHINA",
-        "status": "active",
         "category": "tech_blog",
+        "platform": "开源中国 OSCHINA",
         "note": "Verified official OSCHINA technical blog homepage.",
-        "url": "https://my.oschina.net/u/5068352",
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": "https://my.oschina.net/u/5068352"
       },
       "xiaobot": {
-        "platform": "小报童",
-        "status": "active",
         "category": "community",
+        "platform": "小报童",
         "note": "Official curated newsletter & engineering column on Xiaobot.",
-        "url": "https://xiaobot.net/p/tingnlp01",
-        "display_name": "AI Compass 小报童专栏"
+        "status": "active",
+        "display_name": "AI Compass 小报童专栏",
+        "url": "https://xiaobot.net/p/tingnlp01"
       },
       "bilibili": {
-        "platform": "Bilibili",
-        "status": "verified",
-        "tid": 231,
-        "season_title": "人工智能",
         "category": "video",
-        "url": "https://space.bilibili.com/15273386",
-        "display_name": "汀丶人工智能",
+        "section_id": 1114790,
+        "platform": "Bilibili",
+        "season_title": "人工智能",
+        "tid": 231,
+        "status": "verified",
         "season_id": 964948,
-        "section_id": 1114790
+        "display_name": "汀丶人工智能",
+        "url": "https://space.bilibili.com/15273386"
       },
       "xiaohongshu": {
-        "platform": "小红书",
-        "status": "verified",
         "category": "social",
+        "platform": "小红书",
         "note": "Cleaned of xsec_token and app_share parameters.",
-        "url": "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.xiaohongshu.com/user/profile/605c395e000000000100108b"
       },
       "douyin": {
-        "platform": "抖音",
-        "status": "verified",
         "category": "social",
+        "platform": "抖音",
         "note": "Canonical sec_uid profile URL cleaned from v.douyin.com shortlink redirect.",
-        "url": "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.douyin.com/user/MS4wLjABAAAAueWcVIwx8wFDrY8bOM5i5Ex_habndHvNSksmgDotgKE"
       },
       "weibo": {
+        "category": "social",
         "platform": "微博",
         "status": "verified",
-        "category": "social",
-        "url": "https://weibo.com/u/6225151558",
-        "display_name": "汀丶人工智能"
+        "display_name": "汀丶人工智能",
+        "url": "https://weibo.com/u/6225151558"
       },
       "youtube": {
-        "platform": "YouTube",
-        "status": "verified",
-        "playlist_title": "AI Compass Deep Dives",
-        "category": "video_overseas",
-        "note": "Verified official YouTube channel.",
-        "url": "https://www.youtube.com/@tingting-b7p",
-        "display_name": "AI Compass",
         "playlist_id": "PLBrsmJ8UU9MI",
-        "channel_id": "UCEusUPDz39ztCDG5Cy31xXg"
+        "category": "video_overseas",
+        "platform": "YouTube",
+        "note": "Verified official YouTube channel.",
+        "playlist_title": "AI Compass Deep Dives",
+        "channel_id": "UCEusUPDz39ztCDG5Cy31xXg",
+        "status": "verified",
+        "display_name": "AI Compass",
+        "url": "https://www.youtube.com/@tingting-b7p"
       },
       "x_twitter": {
-        "platform": "X (Twitter)",
-        "status": "verified",
         "category": "social_overseas",
+        "platform": "X (Twitter)",
         "note": "Verified official X (Twitter) account.",
-        "url": "https://x.com/tingtin78355811",
-        "display_name": "AI Compass"
+        "status": "verified",
+        "display_name": "AI Compass",
+        "url": "https://x.com/tingtin78355811"
       },
       "tiktok": {
-        "platform": "TikTok",
-        "status": "verified",
         "category": "video_overseas",
-        "url": "https://www.tiktok.com/@ai_compass_ai",
+        "platform": "TikTok",
         "handle": "@ai_compass_ai",
-        "display_name": "AI Compass"
+        "status": "verified",
+        "display_name": "AI Compass",
+        "url": "https://www.tiktok.com/@ai_compass_ai"
       },
       "toutiao": {
-        "platform": "今日头条",
-        "status": "verified",
         "category": "social",
+        "platform": "今日头条",
         "note": "Cleaned desktop canonical URL.",
-        "url": "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://www.toutiao.com/c/user/token/CibMhQp-m54oOK09Qr2b5hQaP30wkHS5nRQOGBe-PwCC_p4ghUbm5hpJCjwAAAAAAAAAAAAAUUwQm6LbwA-37JcemsBc23fijN_PItOikm6q7g3_xBr860PDUFC3GT2sdcuu5AvqCbEQwpqlDhjDxYPqBCIBAxiuxzM=/"
       },
       "wechat_channels": {
-        "platform": "微信视频号",
-        "status": "verified_in_app_only",
         "category": "video",
+        "platform": "微信视频号",
         "note": "Verified WeChat Channels ID: sphgZrmlWZvQiuh (search in WeChat app; no public desktop homepage URL).",
-        "url": null,
         "handle": "sphgZrmlWZvQiuh",
-        "display_name": "汀丶人工智能"
+        "status": "verified_in_app_only",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "kuaishou": {
-        "platform": "快手",
-        "status": "pending_public_url",
         "category": "video",
+        "platform": "快手",
         "note": "Search 汀丶人工智能 in Kuaishou app.",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "pending_public_url",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "baijiahao": {
-        "platform": "百家号",
-        "status": "verified",
         "category": "blog",
+        "platform": "百家号",
         "note": "Cleaned canonical author homepage.",
-        "url": "https://author.baidu.com/home?app_id=1720830418670406",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://author.baidu.com/home?app_id=1720830418670406"
       },
       "aliyun": {
-        "platform": "阿里云开发者社区",
-        "status": "pending_public_url",
         "category": "cloud_blog",
+        "platform": "阿里云开发者社区",
         "note": "Official account pending public profile URL.",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "pending_public_url",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "qq_om": {
-        "platform": "企鹅号",
-        "status": "pending_public_url",
         "category": "social",
+        "platform": "企鹅号",
         "note": "Official account pending public profile URL.",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "pending_public_url",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "sohu": {
-        "platform": "搜狐号",
-        "status": "verified",
         "category": "social",
+        "platform": "搜狐号",
         "note": "Cleaned public profile URL.",
-        "url": "https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz",
-        "display_name": "汀丶人工智能"
+        "status": "verified",
+        "display_name": "汀丶人工智能",
+        "url": "https://mp.sohu.com/profile?xpt=NWYxOGU3NGQtMDkxNS00YzI3LWIzMzAtYmZiYjc3ZjgzOWIz"
       },
       "netease": {
-        "platform": "网易号",
-        "status": "pending_public_url",
         "category": "social",
+        "platform": "网易号",
         "note": "Official account pending public profile URL.",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "pending_public_url",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "dayu": {
-        "platform": "大鱼号",
-        "status": "pending_public_url",
         "category": "social",
+        "platform": "大鱼号",
         "note": "Official account pending public profile URL.",
-        "url": null,
-        "display_name": "汀人工智能技术"
+        "status": "pending_public_url",
+        "display_name": "汀人工智能技术",
+        "url": null
       },
       "infoq": {
-        "platform": "InfoQ 写作社区",
-        "status": "active",
         "category": "tech_blog",
+        "platform": "InfoQ 写作社区",
         "note": "Active technical writing community account (public profile URL pending verification).",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "jianshu": {
-        "platform": "简书",
-        "status": "active",
         "category": "blog",
+        "platform": "简书",
         "note": "Active official technical writing account (public profile URL pending verification).",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "woshipm": {
-        "platform": "人人都是产品经理",
-        "status": "active",
         "category": "blog",
+        "platform": "人人都是产品经理",
         "note": "Active official AI product & engineering column (public profile URL pending verification).",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "douban": {
-        "platform": "豆瓣",
-        "status": "active",
         "category": "social",
+        "platform": "豆瓣",
         "note": "Active official notes & curated sharing account (public profile URL pending verification).",
-        "url": null,
-        "display_name": "汀丶人工智能"
+        "status": "active",
+        "display_name": "汀丶人工智能",
+        "url": null
       },
       "podcasts": {
+        "category": "podcast",
         "platform": "AI Compass 双人技术播客（公众号 / 小红书 / 头条音频）",
         "status": "pending_verification",
-        "category": "podcast",
-        "url": null,
-        "display_name": "AI Compass 技术播客"
+        "display_name": "AI Compass 技术播客",
+        "url": null
       }
     }
   },
@@ -1177,6 +1177,11 @@
           "id": "12.1",
           "slug": "game-engines-and-3d-dcc",
           "repo_path": "12.AI游戏开发/12.1 主流游戏引擎与3D基建.md"
+        },
+        {
+          "id": "12.2",
+          "slug": "procedural-animation-and-video-engines",
+          "repo_path": "12.AI游戏开发/12.2 程序化动画与视频引擎.md"
         },
         {
           "id": "12.games",

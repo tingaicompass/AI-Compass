@@ -1,19 +1,19 @@
 # AI-Compass 项目生命周期与死链巡检报告
 
-> 生成时间：`2027-01-02T06:27:25Z` · 扫描专题：`57` 份
+> 生成时间：`2027-01-02T12:02:58Z` · 扫描专题：`58` 份
 
 ## 概览统计
 
 | 指标 | 数量 |
 | --- | ---: |
-| 总条目数 | 2883 |
-| 活跃 (`active`, ≤365 天) | 2443 |
+| 总条目数 | 2899 |
+| 活跃 (`active`, ≤365 天) | 2457 |
 | ├ 其中：近期收录待补外链 (`recent_record_no_external_url`) | 318 |
-| 停更 (`stale`, 365–730 天或无近期更新) | 350 |
-| 已归档 (`archived`, 归档或 >730 天) | 58 |
+| 停更 (`stale`, 365–730 天或无近期更新) | 351 |
+| 已归档 (`archived`, 归档或 >730 天) | 59 |
 | 已失效 (`dead`, 404/410/DNS 失败) | 32 |
-| 含预览图 | 2310 |
-| 开源条目 | 1885 |
+| 含预览图 | 2320 |
+| 开源条目 | 1894 |
 | 限流/网络瞬断保守回退 | 12 |
 
 ## 确认失效链接（`dead`）
@@ -115,6 +115,7 @@
 | 10.paddle.2 | MATAD3 | 2022-06-06 | `github_inactive_over_730d` |
 | 10.paddle.2 | PaddleSports | 2023-03-08 | `github_inactive_over_730d` |
 | 10.paddle.2 | paddleseg图像分割 | 2023-03-04 | `github_inactive_over_730d` |
+| 12.2 | Theatre.js – 面向 WebGL / Three.js 场景的可视化 3D 时间轴与镜头编排工具 | 2024-08-14 | `github_inactive_over_730d` |
 
 ## 停更观察（`stale`，前 100 项）
 
@@ -221,7 +222,7 @@
 | 2.3 | WebArena – 可自托管的真实全功能网页自主智能体评测环境与基准 | 2025-11-26 | `github_stale_365_to_730d` |
 | 2.4 | RL-Factory – 解耦工具环境与强化学习训练、支持异步工具调用与 MCP 的轻量 Agent 后训练框架 | 2025-12-05 | `github_stale_365_to_730d` |
 
-> 另有 250 项停更条目，详见 `content-meta/projects_index.json`。
+> 另有 251 项停更条目，详见 `content-meta/projects_index.json`。
 
 ## 探测受限 / 离线未缓存（未误判为死链）
 
