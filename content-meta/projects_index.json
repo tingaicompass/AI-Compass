@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:33:11Z",
+  "generated_at": "2027-01-02T06:14:44Z",
   "scope_files": 57,
   "summary": {
-    "total": 2859,
-    "active": 2407,
+    "total": 2897,
+    "active": 2445,
     "stale": 362,
     "archived": 58,
     "dead": 32,
-    "with_image": 2283,
-    "open_source": 1864
+    "with_image": 2311,
+    "open_source": 1886
   },
   "topics": [
     {
@@ -20,8 +20,8 @@
       "title_zh": "Prompt 工程",
       "title_en": "Prompt Engineering",
       "repo_path": "1.1 Prompt工程/2.Prompt工程.md",
-      "total": 24,
-      "active": 21
+      "total": 25,
+      "active": 22
     },
     {
       "topic_id": "1.2",
@@ -42,8 +42,8 @@
       "title_zh": "LLM 合集-语言",
       "title_en": "Language Models",
       "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
-      "total": 219,
-      "active": 199
+      "total": 224,
+      "active": 204
     },
     {
       "topic_id": "1.4",
@@ -64,8 +64,8 @@
       "title_zh": "图像生成与编辑",
       "title_en": "Image Generation & Editing",
       "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
-      "total": 107,
-      "active": 95
+      "total": 108,
+      "active": 96
     },
     {
       "topic_id": "1.4.2",
@@ -75,8 +75,8 @@
       "title_zh": "视频生成",
       "title_en": "Video Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
-      "total": 137,
-      "active": 124
+      "total": 139,
+      "active": 126
     },
     {
       "topic_id": "1.4.3",
@@ -97,8 +97,8 @@
       "title_zh": "3D与世界模型",
       "title_en": "3D & World Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
-      "total": 85,
-      "active": 77
+      "total": 87,
+      "active": 79
     },
     {
       "topic_id": "1.4.5",
@@ -119,8 +119,8 @@
       "title_zh": "语音识别与实时语音对话",
       "title_en": "ASR & Realtime Voice",
       "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
-      "total": 87,
-      "active": 84
+      "total": 90,
+      "active": 87
     },
     {
       "topic_id": "1.4.7",
@@ -130,8 +130,8 @@
       "title_zh": "音乐与音效生成",
       "title_en": "Music & Audio Generation",
       "repo_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
-      "total": 37,
-      "active": 31
+      "total": 38,
+      "active": 32
     },
     {
       "topic_id": "1.4.8",
@@ -141,8 +141,8 @@
       "title_zh": "视觉理解与OCR",
       "title_en": "Vision Understanding & OCR",
       "repo_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
-      "total": 60,
-      "active": 53
+      "total": 62,
+      "active": 55
     },
     {
       "topic_id": "1.4.9",
@@ -152,8 +152,8 @@
       "title_zh": "全模态基座",
       "title_en": "Omni Foundation Models",
       "repo_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
-      "total": 75,
-      "active": 65
+      "total": 76,
+      "active": 66
     },
     {
       "topic_id": "2.0",
@@ -196,8 +196,8 @@
       "title_zh": "LLM 评估框架",
       "title_en": "LLM Evaluation Frameworks",
       "repo_path": "2.3 LLM评估框架/2.LLM模型评估.md",
-      "total": 74,
-      "active": 70
+      "total": 75,
+      "active": 71
     },
     {
       "topic_id": "2.4",
@@ -218,8 +218,8 @@
       "title_zh": "MCP + A2A 协议生态",
       "title_en": "MCP + A2A Protocols",
       "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
-      "total": 64,
-      "active": 60
+      "total": 67,
+      "active": 63
     },
     {
       "topic_id": "3.1",
@@ -251,8 +251,8 @@
       "title_zh": "编程Agent",
       "title_en": "Coding Agents",
       "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
-      "total": 87,
-      "active": 82
+      "total": 88,
+      "active": 83
     },
     {
       "topic_id": "3.2.2",
@@ -262,8 +262,8 @@
       "title_zh": "GUI与浏览器操作Agent",
       "title_en": "GUI & Browser Agents",
       "repo_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
-      "total": 63,
-      "active": 62
+      "total": 64,
+      "active": 63
     },
     {
       "topic_id": "3.2.3",
@@ -273,8 +273,8 @@
       "title_zh": "多智能体协作",
       "title_en": "Multi-Agent Collaboration",
       "repo_path": "3.2 Agent/3.2.3 多智能体协作.md",
-      "total": 43,
-      "active": 43
+      "total": 44,
+      "active": 44
     },
     {
       "topic_id": "3.2.4",
@@ -284,8 +284,8 @@
       "title_zh": "Agent开发框架与平台",
       "title_en": "Agent Frameworks & Platforms",
       "repo_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
-      "total": 66,
-      "active": 59
+      "total": 67,
+      "active": 60
     },
     {
       "topic_id": "3.2.5",
@@ -383,8 +383,8 @@
       "title_zh": "具身智能与 AI 机器人",
       "title_en": "AI Robot & Embodied AI",
       "repo_path": "3.7 AI Robot/3.AIRobot.md",
-      "total": 63,
-      "active": 59
+      "total": 67,
+      "active": 63
     },
     {
       "topic_id": "11.skills",
@@ -394,8 +394,8 @@
       "title_zh": "Coding Agent Skills",
       "title_en": "Coding Agent Skills",
       "repo_path": "11.Skills/11.skills.md",
-      "total": 62,
-      "active": 53
+      "total": 65,
+      "active": 56
     },
     {
       "topic_id": "4.apps",
@@ -405,8 +405,8 @@
       "title_zh": "AI 应用合集",
       "title_en": "AI Applications",
       "repo_path": "4.AI 应用/4.AI应用.md",
-      "total": 190,
-      "active": 136
+      "total": 192,
+      "active": 138
     },
     {
       "topic_id": "5.products",
@@ -416,8 +416,8 @@
       "title_zh": "AI 产品与平台",
       "title_en": "AI Products",
       "repo_path": "5.AI产品/5.AI产品.md",
-      "total": 190,
-      "active": 138
+      "total": 192,
+      "active": 140
     },
     {
       "topic_id": "7.projects",
@@ -427,8 +427,8 @@
       "title_zh": "AI 开源项目推荐",
       "title_en": "AI Open-Source Projects",
       "repo_path": "7.AI项目推荐/7.AI项目推荐.md",
-      "total": 38,
-      "active": 38
+      "total": 39,
+      "active": 39
     },
     {
       "topic_id": "0.nav",
@@ -743,7 +743,7 @@
       "license": null,
       "summary": "这是一篇介绍腾讯WorkBuddy的AI办公教程，核心是通过一句话自然语言指令，驱动AI Agent自动完成简历筛选、发票报销等8类高频重复办公任务，附可直接复用的提示词，帮助职场人减少机械劳动，提升办公效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.1::ai-skill-ai-pdf",
@@ -769,7 +769,7 @@
       "license": null,
       "summary": "这是《图解Skill：AI提效实战指南》的内容分享，核心是将个人重复工作转化为AI可执行的Agent Skills，而非追新模型或背提示词，能帮助用户用低门槛方式实现AI提效，获得长期复利价值。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.1::新claude-fable-5-系统提示词--claude-全系产品功能说明书",
@@ -847,7 +847,7 @@
       "license": null,
       "summary": "该教程围绕 WorkBuddy AI 的文档编辑能力展开，介绍了如何借助 AI 辅助完成文档撰写、改写、校对与信息提炼。其价值在于将大语言模型能力嵌入日常文档处理流程，降低文本编辑的时间成本，提升办公效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.1::github-issue-27",
@@ -1264,6 +1264,32 @@
       "summary": "搜盘岛年终总结采访提示词是一个免登录单页网页，提供面向研发与通用岗位的两套采访式 Prompt 模板，引导 AI 先就具体工作事件向用户核实事实、再整理成精炼的四句话复盘。",
       "source_channel": "issue",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "1.1::weekly-item-73-item-4d5cb41a63",
+      "title": "Addy Osmani 分享让智能体 shift left 修正出错流程的方法与提示词",
+      "topic_id": "1.1",
+      "topic_title_zh": "Prompt 工程",
+      "topic_title_en": "Prompt Engineering",
+      "module_id": "1",
+      "repo_path": "1.1 Prompt工程/2.Prompt工程.md",
+      "anchor": "weekly-item-73-item-4d5cb41a63",
+      "primary_url": "https://x.com/addyosmani/status/2137071457217786299",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "Addy Osmani（Claude Code 团队成员）在 X 上分享了一套让编码智能体“shift left”的工作方法，其源头是 @poteto 的一句话：“每当你发现自己要纠正智能体时，就告诉它 shift left”。核心主张是：发现智能体出错后，先修错误，再修让错误漏过去的流程，把检查前移到错误最早能被捕获的环节。该帖获得约 39.4 万次浏览…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.2::github-issue-79",
@@ -2095,7 +2121,7 @@
       "license": null,
       "summary": "GLM-5.1是智谱推出的开源大语言模型，在SWE-bench Pro复杂软件工程测试中超越Claude Opus 4.6，登顶全球最佳，同时拿下Coding综合榜单开源第一、国产第一、全球第三的成绩，可高效完成全链路项目交付与复杂数据处理任务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::claude-opus-4-7-anthropic",
@@ -2173,7 +2199,7 @@
       "license": null,
       "summary": "Kimi K2.6是月之暗面推出的AI全栈开发工具，可根据用户需求一键生成媲美专业设计师水准的网页与功能系统。它能实现从前端UI到后端服务的全流程开发，还支持部署上线，大幅降低网站开发的时间与成本，为中小商家、个体从业者提供高效的数字化解决方案。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::kimi-k2-6",
@@ -2225,7 +2251,7 @@
       "license": null,
       "summary": "Qwen3.6-Max-Preview是阿里通义千问推出的下一代旗舰大模型早期预览版，在智能体编程、世界知识和指令遵循三大维度实现显著提升，在多项编程基准测试中取得最高分。用户可通过Qwen Studio在线体验，或通过阿里云百炼API调用，能为开发、科研等场景提供高效AI支持。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::claude-design-anthropic-labs-ai",
@@ -2251,7 +2277,7 @@
       "license": null,
       "summary": "Claude Design是Anthropic Labs推出的AI协作式设计工具，搭载Claude Opus 4.7视觉模型，定位为“对话式设计工作室”。用户无需专业设计背景，通过自然语言即可生成高保真设计、交互原型等视觉资产，还能自动构建企业专属设计系统，目前仅对Claude付费订阅者开放研究预览版。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::deepseek-v4-deepseek",
@@ -2329,7 +2355,7 @@
       "license": null,
       "summary": "这是一篇国产大模型AI编程实测对比报告，对DeepSeek V4-Pro和GLM-5.1两款模型的前端代码生成能力进行PK。通过天气卡片、商业网站、全屏画板三个场景实测，结合专业代码点评，展示两款模型在真实开发中的表现差异，为开发者选择AI编程工具提供参考。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::qwen-scope",
@@ -2459,7 +2485,7 @@
       "license": null,
       "summary": "Qwen3.7-Max是阿里通义千问推出的新一代旗舰大模型，定位为全能智能体基座，具备前沿编程、办公自动化等核心能力，在数十项智能体与推理基准上成绩领先，可无缝集成主流智能体框架，能大幅提升复杂任务的处理效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::qwen3-7-preview",
@@ -2485,7 +2511,7 @@
       "license": null,
       "summary": "Qwen3.7 Preview是阿里通义千问推出的下一代旗舰大模型预览版，包含Max和Plus两个版本。模型在智能体编程、世界知识和指令遵循能力上大幅提升，在LMSYS榜单中文本、视觉表现跻身全球前列，可满足复杂推理、长上下文处理等多样化需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gemini-3-5-flash-google-ai",
@@ -2589,7 +2615,7 @@
       "license": null,
       "summary": "这是一篇四款大语言模型的横向评测文章，选取Claude Opus 4.8、Gemini 3.5 Flash、GPT-5.5、Qwen3.7-Max四款近期热门模型，通过长文档处理、任务规划、代码修复等7项真实任务实测，对比各模型在不同场景下的交付表现，为用户根据实际需求选择模型提供参考。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gemini-3-5-live-translate",
@@ -2615,7 +2641,7 @@
       "license": null,
       "summary": "这是谷歌推出的最新实时语音翻译模型，支持70余种语言的近实时语音互译，延迟仅数秒且能保留说话者音色。它通过API、Google AI Studio向开发者开放，同时在Google Meet为企业提供私有预览，可消除跨语言沟通障碍，提升交流自然度与效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::claude-fable-5-anthropic-ai",
@@ -2719,7 +2745,7 @@
       "license": null,
       "summary": "GLM-5.2是智谱推出的开源大语言模型，其代码生成能力跻身全球第一梯队，在多个权威测评榜单中排名前列。它支持1M超长上下文，能完成复杂的代码开发、内容创作、办公文档生成等任务，可帮助用户大幅提升工作效率，释放人力投入到核心决策环节。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::kimi-k2-7-code",
@@ -2745,7 +2771,7 @@
       "license": null,
       "summary": "Kimi K2.7 Code是基于Kimi K2.6架构训练的编程专项大模型，主打代码生成、修复与安全审计功能。它降低了30%的推理token使用量，响应更快、成本更低，部分任务性能接近GPT-5.5等顶尖模型，能帮助开发者高效完成编程工作，显著降低开发试错成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::glm-5-2-1m",
@@ -2797,7 +2823,7 @@
       "license": null,
       "summary": "Kimi K2.7 Code是月之暗面开源的新一代编程专用大模型，相比前代K2.6，在长上下文编程能力、Token效率、Agent自主执行能力上均有显著提升，在多项代码基准测试中性能涨幅明显，支持多平台接入与本地部署，能为开发者提供更高效、低成本的编程辅助。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::新leanstral-15--mistral-ai-开源的形式化验证大模型",
@@ -2875,7 +2901,7 @@
       "license": null,
       "summary": "这是一份将国产大模型Kimi接入AI Agent工具Codex的配置指南，借助CC Switch实现模型切换。解决了Codex依赖海外支付的门槛问题，同时结合Kimi的中文理解、长文本处理等优势，提升任务处理效率，降低使用成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::新grok-45--spacexai推出的新一代旗舰大语言模型",
@@ -2953,7 +2979,7 @@
       "license": null,
       "summary": "Kimi K3是月之暗面推出的2.8万亿参数开源大模型，是全球首个开源的3万亿级别模型。它基于KDA混合线性注意力机制构建，原生支持视觉理解，拥有100万token上下文窗口，在编程、Agent和知识工作评测中达到前沿水平，能为长程编程、知识工作等场景提供高效智能支持。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::hy3-glm-5-1-deepseek-v4-pro",
@@ -2979,7 +3005,7 @@
       "license": null,
       "summary": "腾讯混元Hy3是4月底预览版的升级大模型，在与GLM 5.1、DeepSeek V4系列的横评中表现突出，均分优于GLM 5.1，在推理、智能体等任务上比肩参数量2-5倍的旗舰模型，可通过WorkBuddy免费试用两周，API使用成本低于DeepSeek-V4-Pro，已接入腾讯多款产品。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::claude-opus-5-anthropic",
@@ -3005,7 +3031,7 @@
       "license": null,
       "summary": "Claude Opus 5是Anthropic发布的高性价比旗舰大语言模型，智能水平接近高阶模型Fable 5，价格仅为后者一半。相比前代Opus 4.8，它在成本不变的前提下性能大幅提升，已成为Claude Max默认模型，支持多档位思考强度调节，可平衡任务质量、速度与成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gemini-3-6-flash-ai",
@@ -3031,7 +3057,7 @@
       "license": null,
       "summary": "Gemini 3.6 Flash是Google DeepMind推出的主力AI Agent模型，面向大规模智能体场景。相比前代，它输出token减少17%、成本降低，同时代码、知识工作与计算机操作能力全面升级，已面向全用户开放，可通过多渠道便捷使用。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gemini-3-5-flash-cyber",
@@ -3057,7 +3083,7 @@
       "license": null,
       "summary": "这是谷歌基于Gemini 3.5 Flash微调的网络安全专用模型，与CodeMender代码安全智能体配对使用，专精代码漏洞的发现与修复。它采用多代理协作架构，在CyberGym基准测试中达前沿水平，且成本更低，目前仅限政府与可信合作伙伴访问，能高效完成代码安全审计全流程。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gemini-3-5-flash-lite-ai",
@@ -3083,7 +3109,7 @@
       "license": null,
       "summary": "Gemini 3.5 Flash-Lite是谷歌推出的Gemini 3.5系列轻量AI模型，主打高吞吐、低延迟特性，输出速度达350 token/s，定价仅$0.30/$2.50每百万token。它专为生产级Agent工作流设计，在多项基准测试中反超前代模型，能为批量处理、实时交互等场景提供低成本高效能的AI支持。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::qwen3-8-max-preview",
@@ -3109,7 +3135,7 @@
       "license": null,
       "summary": "Qwen3.8-Max-Preview是阿里通义千问推出的2.4T参数量基座大模型预览版，已上线Qoder、Token Plan及QoderWork平台。它在全栈开发、数据分析等复杂多Agent长程任务中表现比肩世界前沿模型，正式版即将开源，能为企业和开发者提供高性能AI能力支持。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::qwen-3-8-max-qwen",
@@ -3187,7 +3213,7 @@
       "license": null,
       "summary": "Grok 4.6是SpaceXAI推出的1.5T参数旗舰大模型，拥有50万token上下文窗口，性能逼近Claude Fable 5等同级模型，且响应速度极快。其API定价远低于同类产品，支持文本与图像输入，擅长复杂软件开发及多步骤任务，已上线Grok Build、Cursor等平台，为用户提供高性价比的AI解决方案。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-52-item-a2b155c781",
@@ -3239,7 +3265,7 @@
       "license": null,
       "summary": "这是一篇对国产大模型DeepSeek V4 Pro与GLM-5.3的深度实测对比报告，通过12个涵盖办公、编程、3D建模等场景的任务，全方位测试两款模型的实际能力，帮助企业和开发者选择适配自身需求的大模型，为大模型落地生产场景提供参考依据。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-53-item-b28a867709",
@@ -3343,7 +3369,7 @@
       "license": null,
       "summary": "Muse Spark 1.3是Meta推出的新一代大语言模型，主打编程和智能体任务能力，在代码理解、长文本处理上表现突出，同时通过降低工具调用和Token消耗，以高性价比向开发者开放API，帮助提升开发与任务处理效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-55-item-b25cc8ed06",
@@ -3447,7 +3473,7 @@
       "license": null,
       "summary": "智谱GLM-5.3-Flash是一款面向编程与Agent任务的多模态大模型，由10万张国产芯片承载算力，在海外平台Token调用量达62T。它支持1M上下文，常规定价为GLM-5.3的1/10，限时折扣低至Opus 4.8的1/40，已开源并开放API，能高效完成复杂交互式网页原型开发。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-56-item-437ab8acbc",
@@ -3473,7 +3499,7 @@
       "license": null,
       "summary": "ChatGPT Images 2.5是OpenAI推出的新一代图像生成模型，面向ChatGPT系列全档位用户开放。该模型生成延迟最高降低50%，编辑精度、多轮修改一致性及参考照片保真度均有提升，还新增手绘参考、模板等功能，API端分Flare与Sunburst双档位。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-56-item-23173118e2",
@@ -3551,7 +3577,7 @@
       "license": null,
       "summary": "这是阿里通义千问推出的实时同声传译大模型，采用Interleave架构将字均延迟降至2.3秒，支持60种语言识别与29种语言语音输出。它能实现说话人分离与音色克隆、双语同帧输出，可为跨国会议、跨境直播等场景提供低延迟、高精准的实时翻译服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-57-item-57efc95ec9",
@@ -3733,7 +3759,7 @@
       "license": null,
       "summary": "阿里巴巴通义千问团队推出的AI手机全栈解决方案，为手机厂商提供模型、平台与场景化方案。方案内置Mobile Planner、Mobile-Use、Mobile Creative三大Agent，覆盖任务规划决策、手机操作执行与影像创作，性能均达行业SOTA，已与荣耀合作落地，综合任务准确率达91.8%。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-59-item-f88c3b8ca6",
@@ -3811,7 +3837,7 @@
       "license": null,
       "summary": "该页面基于 AI 工具导航站 ai-bot.cn 的整理，介绍 Anthropic 发布的 Claude Haiku 5.5。它定位为高速、低成本、可规模化的轻量级模型，兼顾低延迟推理与较强的指令执行能力，适用于实时交互等场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-59-item-798bcdc62b",
@@ -4097,7 +4123,7 @@
       "license": null,
       "summary": "这是对 Hy4 的对比评测文章，通过多项测试比较它和同类主流模型在中文理解、推理、代码、多模态等方面的差异，并给出定位与选型建议。内容兼顾普通用户和开发者的参考需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-62-item-7e4430c257",
@@ -4435,7 +4461,7 @@
       "license": null,
       "summary": "该文章是腾讯混元 Hy4 Flash、Hy4 与 DeepSeek V4.1 flash 1017 的横向实测报告，围绕五个典型办公任务（深度调研、文档处理、PPT、Excel、数据分析）对比速度、质量与价格。核心价值在于揭示混元 Hy4 Flash 超低 API 定价带来的成本优势，为个人与团队选型提供可复现的参考依据。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-66-item-7276b486bf",
@@ -4513,7 +4539,7 @@
       "license": null,
       "summary": "智谱 GLM-5.4 是新一代开源大模型，核心采用原创 Loop Transformer 架构并补齐视觉能力，在 KingBench 公开评测中拿下开源第一，较 GLM-5.3 提升 6 分。文章通过 6 个泛 Coding 实测案例展示了其生成短视频、3D 游戏与交互页面的能力，被认为是国产旗舰模型第一梯队之作，并为 GLM-5.5 验证技术路线。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-69-item-c9ad20efc4",
@@ -4539,7 +4565,7 @@
       "license": null,
       "summary": "Kuka-T 是 TRAE（字节跳动推出的 AI IDE 编程工具）上线的匿名代码模型，偏向工程场景。它把代码理解生成、多文件分析、重构、Debug、算法拆解、工具调用与长任务规划整合在一起，再由 TRAE 的工具链读取项目、执行命令、联动 Git，将改动落实到项目中。该模型限量免费开放两周，不限用户资格。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-68-item-b90732e402",
@@ -4565,7 +4591,7 @@
       "license": null,
       "summary": "这是 AI工具集（ai-bot.cn）发布的一篇三模型实战横评。此前在 X 平台刷屏的匿名模型 HungerG 身份揭晓，即阶跃星辰面向 Agent 任务的旗舰模型 Step 5；文章把它与 GLM-5.4、Hy4 放在 WorkBuddy 中，用同一套提示词各跑一遍，比较\"真拿来干活\"时的交付质量、速度与成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-68-item-dea63846ac",
@@ -4981,7 +5007,7 @@
       "license": null,
       "summary": "这是阶跃星辰推出的Step 3.7 Flash开源多模态大模型评测，该模型采用稀疏MoE架构，主打高响应速度与低Token消耗，适配AI Agent工作流，能以低成本支撑企业级多模态任务处理，为企业降低AI使用成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::diffusiongemma",
@@ -5085,7 +5111,7 @@
       "license": null,
       "summary": "GLM-5.3是智谱基于GLM-5.2基座开发的大模型，未改动原有743B架构，通过后训练实现能力跃升。它在编程、网络安全、3D创作领域表现突出，进入全球大模型第一梯队，可帮助用户高效完成代码开发、漏洞检测、3D建模等任务，降低技术创作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-57-item-4710895938",
@@ -5137,7 +5163,7 @@
       "license": null,
       "summary": "MiniMax M4 是 MiniMax 推出的原生多模态 MoE 大模型，总参数 2.74 万亿、单次激活 660 亿，支持 100 万 Token 上下文，在 6 项核心 Agent 评测中拿下开源第一。其 API 输出定价约为 Claude Opus 5.5 的六分之一，并对国产芯片做了深度优化。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::qwen3-6-plus-agent",
@@ -5163,7 +5189,7 @@
       "license": null,
       "summary": "Qwen3.6-Plus是阿里通义实验室推出的Agent编程模型，主打编码智能体能力跃升，默认支持100万token超长上下文，在代码修复、终端自动化等测试中领先国内同尺寸模型，还强化了多模态理解能力，能通过阿里云百炼API接入，为开发者提供高性价比的AI编码体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::kat-coder-pro-v2-kwaikat-ai",
@@ -5215,7 +5241,7 @@
       "license": null,
       "summary": "Elephant是蚂蚁集团Inclusion AI团队研发的100B参数大语言模型，支持256K超长上下文与32K输出长度，以极致Token效率为核心优势，主打代码生成、文档处理与轻量级Agent任务，在OpenRouter平台上线，是高效生产力工具。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::新星火x2-flash--科大讯飞推出的moe架构大语言模型",
@@ -5241,7 +5267,7 @@
       "license": null,
       "summary": "星火X2-Flash是科大讯飞推出的MoE架构大语言模型，基于华为昇腾910B国产算力集群训练，总参数30B，支持256K超长上下文。该模型专为Agent时代设计，在智能体任务执行等场景表现接近万亿级参数模型，Token消耗成本不到主流大模型的三分之一，已开放API并接入多平台。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::gpt-5-5-openai",
@@ -5345,7 +5371,7 @@
       "license": null,
       "summary": "Composer 2.5是Cursor推出的自研Agentic编程模型，基于Moonshot Kimi K2.5检查点训练，在核心编程基准测试中与Claude Opus 4.7、GPT-5.5处于同一梯队，但单次任务成本仅为竞品的约1/10，被称为\"性价比之王\"，目前仅通过Cursor IDE及SDK提供服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::新minimax-m3--minimax-推出的新一代-ai-模型",
@@ -5501,7 +5527,7 @@
       "license": null,
       "summary": "Decitron是中科闻歌推出的全球首个通用决策大模型，也是一款AI多主体博弈推演平台。它通过世界建模、多智能体模拟与决策求解技术，将复杂决策问题拆解并分阶段推演，生成带概率的路径与学术级报告，帮助用户看清决策逻辑与可能性分布。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::alpha",
@@ -5527,7 +5553,7 @@
       "license": null,
       "summary": "新程Alpha是明日新程推出的行业首个轻量级认知模型，基于4B参数量实现端侧本地部署，主打知识与认知解耦的核心特性。它以小参数规模等效大模型的群体智能决策能力，为多智能体系统提供协作核心，可降低算力成本并实现跨场景认知泛化，适用于复杂决策、研究分析等需求场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::u2-f566dd29",
@@ -5813,7 +5839,7 @@
       "license": null,
       "summary": "Agnes-2.5-Flash是Agnes AI推出的高性能文本模型，编码能力跻身全球第一梯队，可支持代码生成、Bug修复等开发场景。该模型不限期免费开放，API可零成本调用，性能对标Claude Opus 4.7等顶级付费模型，能帮助开发者高效完成各类编程任务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::kat-coder-pro-v2-5-agentic-coding",
@@ -6073,7 +6099,7 @@
       "license": null,
       "summary": "GLM-5.3是智谱推出的开源基座大模型，与GLM-5.2共享基座，通过极致后训练Scaling大幅提升能力。它是当前编程能力最强的开源模型，在多项编程基准测试中排名第一，还涌现出顶尖网络安全防御能力，将在两周内开源模型权重，并启动“开源的盾”计划推动安全能力普及。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-56-item-ecf74d784e",
@@ -6612,14 +6638,14 @@
       "pushed_at": "2026-12-21",
       "archived": false,
       "lifecycle": "active",
-      "status_reason": "hf_probe_unavailable_recent_record",
+      "status_reason": "hf_offline_uncached_recent_record",
       "has_image": true,
       "image_url": "picture/projects/1-3-weekly-item-71-item-236fd78dd4.webp",
       "image_source": "local_webp",
       "license": null,
       "summary": "Nemotron 3.5 Decision 是英伟达推出的首款开源决策模型（80 亿参数），采用 Ministral 3 双向编码器架构，专门针对结构化或自由文本状态做快速决策判断。它不生成文本，而是单次前向传播输出各候选选项的概率分布，支持选项选择、是非判断和等级评分三类决策，并可通过自有数据后训练适配企业策略，以高速低成本替代 LLM 处理简单重复的决…",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.3::weekly-item-72-item-f62e3f0cd5",
@@ -7272,6 +7298,136 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "1.3::weekly-item-73-item-e1a1fcbf7d",
+      "title": "River AI 发布 2.66T 开放权重模型 River-1-Base",
+      "topic_id": "1.3",
+      "topic_title_zh": "LLM 合集-语言",
+      "topic_title_en": "Language Models",
+      "module_id": "1",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "anchor": "weekly-item-73-item-e1a1fcbf7d",
+      "primary_url": "https://www.ithome.com/1/050/790.htm",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "River AI 于 2026 年 12 月 31 日发布 River-1-Base 基座模型并开放权重。该模型总参数 2.66T、每 token 激活 52.8B，稀疏度 50.4 倍，原生支持 100 万 token 上下文。官方称这是目前公开的自回归基础模型中稀疏度最高的。项目由 4 人团队在约 60 天内端到端完成，训练使用 2,304 块 NVI…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.3::weekly-item-73-item-6a39e07303",
+      "title": "xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作",
+      "topic_id": "1.3",
+      "topic_title_zh": "LLM 合集-语言",
+      "topic_title_en": "Language Models",
+      "module_id": "1",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "anchor": "weekly-item-73-item-6a39e07303",
+      "primary_url": "https://spacexsi.com/news/grok-5",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "xAI 以 beta 形式发布 Grok 5，定位为面向编程、工程与知识工作的前沿模型。官方称其在 SpaceX 与 Tesla 的真实工程基准上超过所有公开可用模型，并援引 Artificial Analysis 将其列为最强模型之一。发布形态为申请制 beta：愿意分享反馈的用户可申请加入，企业客户需联系客户团队了解权限，并非所有 API 账户可直接调…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.3::weekly-item-73-item-719a37bc71",
+      "title": "Kimi K3.2 Flash 上线 Fireworks：在 Harvey LAB: Contracts 排名第一",
+      "topic_id": "1.3",
+      "topic_title_zh": "LLM 合集-语言",
+      "topic_title_en": "Language Models",
+      "module_id": "1",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "anchor": "weekly-item-73-item-719a37bc71",
+      "primary_url": "https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://cdn.sanity.io/images/pv37i0yn/horizon/f87a7c771d042fc2ececa8ce3c427d7010eb2ac3-1600x900.png?v=2026-12-30T19%3A42%3A28Z",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "Fireworks AI 于 2026 年 12 月 30 日上线 Moonshot AI 首款 Flash 系列模型 Kimi K3.2 Flash 的无服务器推理服务，模型 ID 为 accounts/fireworks/models/kimi-k3p2-flash，提供 Standard 与 Priority 两档，Ultra-fast 档位尚在规划…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.3::weekly-item-73-item-bd8b22b889",
+      "title": "MOBIUS-1 – LLM-SR 团队开源的 30B 决策大模型",
+      "topic_id": "1.3",
+      "topic_title_zh": "LLM 合集-语言",
+      "topic_title_en": "Language Models",
+      "module_id": "1",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "anchor": "weekly-item-73-item-bd8b22b889",
+      "primary_url": "https://vllm-sr.ai/blog/mobius-1-0-one-read-every-decision/",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://vllm-sr.ai/img/blog/mobius-1/social.jpg",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "MOBIUS-1 是 vLLM Semantic Router（Semantic Router Labs）团队开源的 30B 决策大模型，以 Apache-2.0 许可开放权重，提供 BF16、FP8、INT4 三种格式，权重托管于 Hugging Face 与 ModelScope（vllm-sr/mobius-1）。它不生成文字，而是对文本、图片、视频…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.3::weekly-item-73-item-0b19a9aea5",
+      "title": "MOBIUS-1 Flash – vLLM SR 团队开源的 9B 决策模型",
+      "topic_id": "1.3",
+      "topic_title_zh": "LLM 合集-语言",
+      "topic_title_en": "Language Models",
+      "module_id": "1",
+      "repo_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+      "anchor": "weekly-item-73-item-0b19a9aea5",
+      "primary_url": "https://vllm-sr.ai/blog/mobius-1-flash/",
+      "github_repo": null,
+      "hf_repo": "vllm-sr/mobius-1-flash",
+      "open_source": true,
+      "stars": null,
+      "pushed_at": "2026-12-30",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "hf_active_within_365d",
+      "has_image": true,
+      "image_url": "https://vllm-sr.ai/img/blog/mobius-1-flash/social.jpg",
+      "image_source": "site_og",
+      "license": "apache-2.0",
+      "summary": "MOBIUS-1 Flash 是 vLLM Semantic Router 团队开源的 9B 决策模型，采用 Apache-2.0 许可证，权重可在 Hugging Face 下载。它不生成散文式回答，而是对文本、图像、视频和 PDF 输入直接给出选择、是非判断或评分，并附带置信度，单问题延迟约 70 毫秒。模型提供 BF16（15.7 GiB）、FP8（…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "1.4.1::qwen-image",
       "title": "Qwen-Image – 阿里通义千问开源的文生图模型",
       "topic_id": "1.4.1",
@@ -7581,7 +7737,7 @@
       "license": null,
       "summary": "Wan2.7-Image是阿里通义实验室推出的AI图像生成与编辑模型，主打“人更真、字更稳、色更准”，支持深度人物定制、多语言长文本精准生成及品牌色彩精准控制，已上线通义万相平台，适用于短剧创作、品牌设计等场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::新joyai-image-edit--京东开源的指令引导图像编辑模型",
@@ -7711,7 +7867,7 @@
       "license": null,
       "summary": "这是阶跃星辰推出的新一代轻量级图像生成编辑模型Step Image Edit 2，参数量仅3.5B，却能超越12B-20B级开源大模型。它主打0.5-2秒的极速生图，支持图像生成、编辑、中英文渲染等功能，可满足IP创作、海报设计等多场景需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::lovart-gpt-image-2",
@@ -7789,7 +7945,7 @@
       "license": null,
       "summary": "GPT-Image-2是2026年热门AI图像生成工具，可根据文本提示生成多类型图像，支持趣味创作、艺术设计、电商物料等30+场景。搭配专属提示词，能高效产出高质量视觉内容，满足个人创作与商业设计需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::hidream-o1-image-pro",
@@ -7815,7 +7971,7 @@
       "license": null,
       "summary": "HiDream-O1-Image-Pro是智象未来推出的超200B参数旗舰图像大模型，基于原生全模态UiT架构，在文生图、文字渲染等任务达SOTA水平。它将图像、文本与任务条件纳入统一标记空间实现底层融合，验证了架构可扩展性，推动多模态统一建模发展。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::google-pics-ai",
@@ -7841,7 +7997,7 @@
       "license": null,
       "summary": "Google Pics是谷歌基于Nano Banana模型推出的AI图像创建与编辑工具，深度集成于Google Workspace生态。它将图像元素视为独立对象，支持精确的创建、替换和精修，帮助用户在办公工作流中高效完成视觉内容创作，目前面向测试用户，后续将推送至付费订阅用户。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::mai-image-2-5",
@@ -7919,7 +8075,7 @@
       "license": null,
       "summary": "GenflowAI是面向电商创作者和品牌的商业AI工具市场，可将单张产品图一键转化为符合主流电商平台规格的完整商品图集。它聚合Gemini、GPT等顶级AI模型，通过可视化工作流引擎，让创作者无需编码即可构建个性化AI创作流程，还能将自研工作流发布到平台获取被动收益。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::新妙呀--大麦娱乐联合阿里通义推出的-ai-潮玩设计平台",
@@ -7945,7 +8101,7 @@
       "license": null,
       "summary": "妙呀是大麦娱乐联合阿里通义推出的全球首个潮玩AI设计平台，依托Wan2.7大模型，用户输入创意文本即可生成2D概念图与3D模型，还能实时调整细节，且已打通实体生产供应链，实现从创意到潮玩实体的无缝衔接，大幅降低潮玩设计门槛与周期。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::ideogram-4-ideogram",
@@ -7997,7 +8153,7 @@
       "license": null,
       "summary": "HiDream-O1-Image-1.5是智象未来推出的商用图像生成大模型，基于自研原生全模态UiT架构，在全球文生图榜单中位列第三、中国第一。它具备摄影级人像、精细动物建模等能力，可为广告、电商、影视等商业场景提供高质量视觉生成服务，兼具性价比与专业表现力。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::evoquality",
@@ -8049,7 +8205,7 @@
       "license": null,
       "summary": "SciDraw AI是面向科研人员、研究生和教师的AI驱动科学绘图平台，支持通过文字描述、草图输入秒级生成多学科科研配图，涵盖论文配图、技术路线图等场景，支持SVG矢量导出，可直接用于期刊投稿，大幅降低科研绘图的专业门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::krea-2-krea-ai",
@@ -8205,7 +8361,7 @@
       "license": null,
       "summary": "Chichi-pui是专注日系风格的AI图像生成与分享平台，用户可通过提示词调用多类AI模型生成动漫、插画及写实风格图像，同时兼具社区属性，支持作品互动与主题活动，为创作者提供创作与交流的一体化服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::seedream-5-0-pro",
@@ -8387,7 +8543,7 @@
       "license": null,
       "summary": "Qwen-Image-3.0是阿里通义千问推出的第三代图像生成基础模型，主打生产力场景落地，支持4.5k token超长输入、10px小字精准排版，可原生渲染12国语言，能生成复杂知识图鉴、仿真界面等内容，目前已开放API邀测，后续将上线免费体验渠道。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::mage-flow",
@@ -8439,7 +8595,7 @@
       "license": null,
       "summary": "Grok Imagine Image 2.0是SpaceXAI推出的新一代AI图像生成与编辑模型，以「Quality Mode」上线全平台。它以编辑为核心能力，支持局部修改、多参考图融合等功能，能在多轮编辑中保持主体一致性，满足专业设计的反复修改需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::layerback-ai",
@@ -8465,7 +8621,7 @@
       "license": null,
       "summary": "LayerBack是一款AI驱动的图表图片转换工具，可将流程图、架构图等截图或白板照片，重建为Visio、PPTX等格式的可编辑文件，而非简单嵌入。它支持在线微调，提供API接入AI Agent工作流，兼具高效转换与数据隐私保护能力，能大幅节省用户重绘图表的时间成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::rabbitvis-ai",
@@ -8517,7 +8673,7 @@
       "license": null,
       "summary": "PicsetAI是专为电商卖家打造的AI视觉设计工具，主打全品类商品图智能生成与爆款风格复刻。用户上传产品实拍图后，AI可自动分析产品特征、规划详情页结构，批量生成4–15张带营销文案的高质量详情图，支持2K/4K高清输出与多平台尺寸适配，大幅降低设计门槛与成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::feynobg-feyn-labs",
@@ -8569,7 +8725,7 @@
       "license": null,
       "summary": "Alta是哈佛毕业生推出的AI穿搭应用，主打真实衣柜数字化与智能穿搭服务。用户可拍照录入衣物，AI结合天气、场合等生成搭配方案，还能通过专属Avatar虚拟试穿预览效果，解决日常穿搭决策难题，提升穿搭效率与合理性。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::weekly-item-54-item-e629d699e7",
@@ -8595,7 +8751,7 @@
       "license": null,
       "summary": "AlphaVow是面向设计师、摄影师和电商团队的一站式AI批量图像处理工具，整合修图、文生图、抠图等七大核心功能，依托云端高并发算力和多AI模型生态，可将批量图片处理时间从数小时压缩至秒级，大幅提升专业团队的工作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::weekly-item-56-item-7effabed3e",
@@ -8933,7 +9089,7 @@
       "license": null,
       "summary": "文章末尾（结论部分）尚未抓取到，再尝试定位结尾内容以补全分析。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::weekly-item-70-item-0bbe164793",
@@ -8985,7 +9141,7 @@
       "license": null,
       "summary": "FLUX 3.1 Image 是 Black Forest Labs（黑森林实验室）推出的前沿图像生成与编辑模型，主打「近实时速度 + 前沿画质」：1MP 最快约 2.7–3 秒出图，原生支持最高 16MP（4K）输出。它把文生图、遮罩局部编辑、多参考一致性、图中文字修改与翻译、边界框定位等能力集成在同一个模型内，并以 fast / quality 双模式…",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.1::weekly-item-69-item-3c6d7ade98",
@@ -10054,6 +10210,32 @@
       "checked_at": "2026-12-31"
     },
     {
+      "id": "1.4.1::weekly-item-73-item-89af41570d",
+      "title": "阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型",
+      "topic_id": "1.4.1",
+      "topic_title_zh": "图像生成与编辑",
+      "topic_title_en": "Image Generation & Editing",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
+      "anchor": "weekly-item-73-item-89af41570d",
+      "primary_url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "阿里巴巴千问团队于 2026 年 12 月 29 日至 30 日发布 Qwen-Image-3.5，定位为图像生成与编辑一体化模型，把文生图、图生图与多轮连续编辑合并到同一条工作流。官方博客标题为《From Generation to the 100th Edit》，主打“改一百稿也不走样”。相较上一代 Qwen-Image 3.0 系列，官方概括的升级方…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "1.4.2::item-222234e6",
       "title": "2.通义万相-开源视频模型",
       "topic_id": "1.4.2",
@@ -10519,7 +10701,7 @@
       "license": null,
       "summary": "PixVerse C1是爱诗科技推出的全球首个影视行业大模型，支持文生、图生等多种视频生成模式，最高可输出15秒1080P音画同步视频。它具备多角色跨镜头一致性控制、分镜一键成片等能力，能降低影视制作门槛，已上线Web端及API平台。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::omniweaving",
@@ -10571,7 +10753,7 @@
       "license": null,
       "summary": "Wan2.7-Video是阿里通义实验室推出的全模态AI视频创作大模型，支持文本、图像、视频、音频多输入形式，实现从生成、编辑到续写的全流程创作。它以“戏核”驱动分镜，支持多角色控制与电影级运镜，大幅降低专业视频创作门槛，为创作者提供低成本、高效能的视频制作方案。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::updream-b-ai",
@@ -10623,7 +10805,7 @@
       "license": null,
       "summary": "Veo 3.1 Lite是谷歌推出的高性价比AI视频生成模型，成本比Veo 3.1 Fast降低50%以上且保持同等生成速度。它支持文本/图像生成视频，可灵活切换分辨率、画幅比例与时长，已通过Gemini API和Google AI Studio向开发者开放，适用于大规模视频制作场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::pixverse-v6-ai",
@@ -10649,7 +10831,7 @@
       "license": null,
       "summary": "PixVerse V6是爱诗科技推出的AI视频生成模型，在镜头控制、角色表现和多镜头音视频生成上实现突破，最长可生成15秒视频。它支持单提示词生成带原生音频的多镜头短片，新增多语言文本生成能力，还能通过CLI接口集成编程Agent，满足创意与自动化生产需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::multi-shot-runway-ai",
@@ -10675,7 +10857,7 @@
       "license": null,
       "summary": "Multi-Shot是Runway推出的AI视频生成应用，基于Gen-4.5模型实现“一键成片”。用户输入场景描述或上传图片，系统自动拆解为最多5个连贯镜头，同步完成构图、对话、音效与剪辑，输出电影感短片，让非专业用户也能快速产出完整叙事视频。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::davinci-magihuman-sand-ai",
@@ -10805,7 +10987,7 @@
       "license": null,
       "summary": "Buzzy AI是主打“Vibe Video Photoshop”理念的生成式AI视频创作平台，用户无需专业剪辑技能，通过自然语言对话即可完成视频编辑、增强或重构。它将复杂的视频后期制作简化为聊天式交互，提供Photoshop级的精细编辑能力，降低视频创作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::happyhorse-ai",
@@ -10857,7 +11039,7 @@
       "license": null,
       "summary": "VibePaper是一款多模态AI创作平台，以\"像素画纸\"为核心定位，依托多智能体协作与知识图谱技术，支持用户通过对话和画布交互，完成从剧本到成片的端到端视频内容创作，可解决工具分散、流程繁琐的创作痛点，提升内容生产效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::gemini-omni-flash",
@@ -10935,7 +11117,7 @@
       "license": null,
       "summary": "美图设计室是一款AI带货视频生成工具，用户上传商品图后，可批量生成UGC种草、带货短剧等8类风格的带货视频，还支持定制出镜达人、复刻爆款视频结构，能帮助小商家、带货博主、跨境卖家低成本高效产出多平台适配的营销视频。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::omniwork",
@@ -10961,7 +11143,7 @@
       "license": null,
       "summary": "OmniWork是一款面向创作者的AI专家工具箱，内置多领域真人专家经验，用户只需输入一句需求，即可完成从创意发散到专业成果交付的全流程工作。它解决了通用AI缺乏行业实操经验的痛点，大幅降低了跨界创作的门槛，让个体也能完成专业级任务输出。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::html-video-open-design-html",
@@ -11091,7 +11273,7 @@
       "license": null,
       "summary": "Seedance 2.5是字节跳动旗下豆包的最新旗舰视频生成模型，预计7月初上线。它实现了30秒单段原生视频直出、50个全模态参考素材输入等三大突破，从UGC工具升级为可服务专业影视与商业广告的AI视频生成方案。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::happyhorse-1-1-ai",
@@ -11143,7 +11325,7 @@
       "license": null,
       "summary": "Seedance 2.0 Mini是字节跳动火山引擎推出的高性价比轻量化视频生成模型，在保留核心多模态参考生成能力的基础上，将生成成本降低约50%，速度提升至Seedance 2.0 Fast的2倍，主打快速批量创意视频、短视频制作及项目前期草稿场景，当前可通过小云雀、即梦AI及火山方舟体验使用。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::oiioii-2-0-ai",
@@ -11169,7 +11351,7 @@
       "license": null,
       "summary": "OiiOii 2.0是一款AI视频创作工具，主打智能画布、拉片复刻等功能，通过多Agent协作模式，帮助创作者简化提示词、分镜设计等复杂流程，让普通人也能快速生成风格统一、故事连贯的AI短视频，降低AI视频创作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::新iartai--ai动态图形生成工具专注矢量动态图形",
@@ -11195,7 +11377,7 @@
       "license": null,
       "summary": "iArt.ai是AI驱动的动态图形生成工具，定位为Adobe After Effects的零学习曲线替代方案。用户通过自然语言、设计文件或音频输入，AI可在30秒内生成广播级矢量动画，支持多源输入、多格式导出，帮助无动画经验者快速制作专业动态图形。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::video-use-browser-use-ai-agent",
@@ -11351,7 +11533,7 @@
       "license": null,
       "summary": "Wan3.0是阿里云万相团队推出的视频生成大模型，单次可生成30秒视频，支持文档、文本、图片等多模态输入，在人物真实感、内容一致性等方面表现突出，能满足影视、广告、办公等多场景的视频生成需求，降低视频制作成本与门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::minimax-h3-vs-seedance-ai",
@@ -11377,7 +11559,7 @@
       "license": null,
       "summary": "这是一篇MiniMax H3与Seedance两款AI视频生成模型的商用场景深度对比评测。文章通过4组同参考、同提示词的实测，对比二者在品牌广告、电商视频、游戏演示、动作迁移等场景的表现，最终得出MiniMax H3在完成度、成本控制上更具优势的结论，为商业视频制作选品提供参考。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::instructav2av",
@@ -11611,7 +11793,7 @@
       "license": null,
       "summary": "updream 3D预演台是一款AI视频创作辅助工具，可通过3D模拟搭建场景、调控人物与镜头轨迹，让AI精准复现电影级运镜效果。它解决了纯提示词创作的随机性问题，降低了专业视频预演的技术门槛，让普通创作者能精准掌控视频画面。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-53-item-71790d4480",
@@ -11663,7 +11845,7 @@
       "license": null,
       "summary": "Newtake是LiblibAI面向海外推出的AI视频创作平台，定位“导演工具”主打影视级内容制作。它基于无限画布和节点工作流，提供多视角解析、角色一致性管理等功能，首站布局韩国，契合当地偶像、剧集等内容创作需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-54-item-c8d45cc873",
@@ -11689,7 +11871,7 @@
       "license": null,
       "summary": "MiniMax Design是一款AI驱动的商业视频生成工具，依托MiniMax H3大模型，通过Agent+Skill编排体系，实现从需求输入到成片输出的全流程自动化。用户仅需上传一张产品图和简单提示词，即可10分钟批量生成可直接投放的商业级视频，大幅降低视频制作门槛与成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-54-item-3db17a6c5d",
@@ -11741,7 +11923,7 @@
       "license": null,
       "summary": "AZ8是面向AI视频创作者的智能体工作室，聚合多款顶尖视频模型，内置创作Agent「Zumi」可主动读取画布状态并给出创作建议，通过Agent+画布重构AI视频长视频制作工作流，助力创作者完成多模态长叙事视频创作。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-54-item-6fa13bae7a",
@@ -11793,7 +11975,7 @@
       "license": null,
       "summary": "这是一篇AI视频生成模型实测对比内容，重点对比Seedance 2.0 fast与MiniMax H3两款高性价比模型，同时介绍了旗舰模型Seedance 2.5。通过多场景测试分析两款模型的效果与成本，为创作者提供兼顾视频质量与预算的选型参考，还给出了API调用与本地部署的选择建议。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-55-item-fa0d8078ba",
@@ -11819,7 +12001,7 @@
       "license": null,
       "summary": "MiniMax H3 Max是MiniMax推出的实时视频生成模型，基于开源H3优化而来，支持文生/图生视频并同步生成音频，生成速度快、吞吐量高，在两大图生视频榜单均排名第一，可支撑24小时AI直播等前沿场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-56-item-277242ee31",
@@ -11845,7 +12027,7 @@
       "license": null,
       "summary": "ffmpeg-skill是面向编程Agent的开源本地视频处理技能插件，内置28个结构化工具，覆盖视频探测、剪辑、音频处理、画面增强到输出交付全链路。它以“探测→编辑→检查→验证”为固定工作流，支持纯本地无损剪辑，零API费用，可通过一行npx命令快速安装，让AI能像专业剪辑师一样处理视频任务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-56-item-0e44c84dce",
@@ -11923,7 +12105,7 @@
       "license": null,
       "summary": "HiDream-O1-Video-1.0是智象未来推出的原生全模态视频生成模型，支持文本、图片、视频多模态输入，可一键直出5-20秒1080p音画同步视频。该模型在物理规律生成与音画一体化表现突出，在国际榜单跻身前列，代表中国AI视频进入全球第一梯队。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-57-item-ae0eefdbd3",
@@ -12001,7 +12183,7 @@
       "license": null,
       "summary": "链接首次提取超时，我重新尝试获取内容#### 简介 剪映Hub是剪映推出的PC端一站式AI视频创作入口，打通AI生成与多轨剪辑全流程。用户可先文生图生成素材，再借分镜脚本规划内容，连接图文模块自动生成人物、道具、场景资产，批量产出分镜提示词，并选择Seedance等模型生成视频、预览成片后直达剪映时间线精修，形成\"生成+剪辑+后期\"闭环。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-59-item-13dd42e05f",
@@ -12079,7 +12261,7 @@
       "license": null,
       "summary": "该链接汇总了Claude Opus 5.5在视频生成领域的能力与特性，展示了Anthropic最新模型在文本到视频生成、多模态理解与创作方面突破性进展，为内容创作者、开发者提供了一站式功能说明与案例集合。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-59-item-e827c58774",
@@ -12105,7 +12287,7 @@
       "license": null,
       "summary": "该链接为 ai-bot.cn 上的《豆包剪映视频教程》，聚焦字节跳动旗下豆包 AI 与剪映剪辑工具的组合用法，核心是“豆包生成文案、剪映图文成片”的短视频制作流程，帮助用户高效完成从脚本到成片的创作。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-59-item-808729bf3c",
@@ -12209,7 +12391,7 @@
       "license": null,
       "summary": "Genspark Media Studio 是 Genspark 推出的 AI 视频创作工具，支持通过文本、图片或模板快速生成高质量短视频，面向内容创作者和营销人员，旨在降低视频制作门槛，提升创意生产效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-62-item-53b07be632",
@@ -12313,7 +12495,7 @@
       "license": null,
       "summary": "原文将 Seedance 2.5 Flash 介绍为字节跳动视频生成系列中的轻量版本，重点是降低创意试作的等待与成本。文章覆盖文字生成视频、参考素材控制、有声输出、编辑及延长等功能，适合先比较多种方案，再决定哪些镜头值得继续精修。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-65-item-cf620b15b5",
@@ -12365,7 +12547,7 @@
       "license": null,
       "summary": "MAGI-2 是国产团队 Sand.ai 推出的新一代旗舰 AI 视频生成模型，面向短剧与广告制作，主打精准镜头控制、高参考保真度与极致性价比——1080P 仅 0.5 元/秒，约为 Seedance 2.5 的十分之一。目前已通过 C 端平台 LibTV 独家首发。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-67-item-1c725f16f0",
@@ -12391,7 +12573,7 @@
       "license": null,
       "summary": "MAGI-2 是 Sand.ai 发布的旗舰级 AI 视频生成模型，支持原声 30 秒 1080P 音视频生成，主打复杂指令遵循、精准时间控制与多模态参考。依托 LibTV 平台以低至 Seedance 2.5 十分之一的价格上线，实测在商业广告、短剧等场景表现\"听话又便宜\"，并计划开放模型权重。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-68-item-a6e9c389bf",
@@ -12443,7 +12625,7 @@
       "license": null,
       "summary": "HappyWan 是阿里推出、在 LibTV 平台首发的新一代视频生成模型，技术路线为 HappyHorse 与 Wan 结合。它支持最长 45 秒单次直出、最多 70 个全模态参考，两项规格均为业内最高；刊例价 0.6 元/秒，约为 Seedance 2.5 的三分之一。它让个人创作者能以低成本产出具备院线质感的连续叙事短片与商业广告。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-70-item-4c14e8c9ec",
@@ -12521,7 +12703,7 @@
       "license": null,
       "summary": "千问办公全量上线创意功能，将专业AI影像创作系统TapNow（CreativeOS 2.0）原生嵌入工作台，凭借Cinemap 3D虚拟片场与Agent Canvas无限节点画布，打通AI短片从脚本到成片的完整流程，支持全程语音交互创作，显著降低视频制作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.2::weekly-item-60-item-870aa04ed0",
@@ -13614,6 +13796,58 @@
       "summary": "LobbyClip 是一款面向个人娱乐场景的在线图生视频应用，可将朋友、情侣或宠物两张照片放入同一双人互动场景，生成 1–15 秒的 MP4 短视频。",
       "source_channel": "issue",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "1.4.2::weekly-item-73-item-67e368bf66",
+      "title": "RH-H3 Infinite – RunningHub 推出的实时视频互动模型",
+      "topic_id": "1.4.2",
+      "topic_title_zh": "视频生成",
+      "topic_title_en": "Video Generation",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+      "anchor": "weekly-item-73-item-67e368bf66",
+      "primary_url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "github_repo": "RH-RunningHub/RH-H3-Infinite",
+      "hf_repo": "RunningHub-Official/RH-H3-Infinite-Weights",
+      "open_source": true,
+      "stars": 31,
+      "pushed_at": "2026-12-22",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/RH-RunningHub/RH-H3-Infinite/HEAD/docs/assets/runninghub_logo.png",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "RH-H3 Infinite 是海马云旗下 RunningHub 基于 MiniMax-H3 构建的实时音视频互动模型与加速平台，面向 NVIDIA RTX 5090（PCIe Gen5 Switch、无 NVLink）消费级硬件。模型为 330 亿参数级原生统一音视频基础模型，保留双向 DiT 架构，在单次联合前向中同时生成画面、环境音与双语唇形同步语音…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.4.2::weekly-item-73-item-bda616a432",
+      "title": "Bloodshot – OpenCode 开源的 AI 代码生成电影制作工具",
+      "topic_id": "1.4.2",
+      "topic_title_zh": "视频生成",
+      "topic_title_en": "Video Generation",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+      "anchor": "weekly-item-73-item-bda616a432",
+      "primary_url": "https://github.com/anomalyco/bloodshot",
+      "github_repo": "anomalyco/bloodshot",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 9225,
+      "pushed_at": "2027-01-01",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/anomalyco/bloodshot/HEAD/docs/brand/bloodshot-light.svg",
+      "image_source": "github_readme",
+      "license": "MIT",
+      "summary": "Bloodshot 是 OpenCode 背后的团队 Anomaly 以 MIT 许可开源的「代码优先影视工作室」，用 Blood 语言编写，把 3D 建模、路径追踪、物理模拟、2D 动态图形、合成、剪辑与混音整合进同一代码库。项目当前版本 0.1.0，目标 Blood 0.0.23，官方明确 1.0 之前不保证向后兼容；提供 macOS arm64 与…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.3::item-895d4dbe",
@@ -14783,7 +15017,7 @@
       "license": null,
       "summary": "Marble 1.1是李飞飞World Labs推出的新一代生成式世界模型，主打画质优化，能将图片、视频或全景图转化为可自由探索的沉浸式3D场景，可有效改善光照与色彩表现，适合室内设计、游戏场景重建等对画质要求较高的3D可视化场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::新混元3d世界模型-20--腾讯混元开源的多模态世界模型",
@@ -14880,14 +15114,14 @@
       "pushed_at": "2026-05-22",
       "archived": false,
       "lifecycle": "active",
-      "status_reason": "site_probe_unavailable_recent_record",
+      "status_reason": "site_offline_uncached_recent_record",
       "has_image": true,
       "image_url": "picture/projects/1-4-4-hicad-ai-3d-cad.webp",
       "image_source": "local_webp",
       "license": null,
       "summary": "HiCAD是一款专为3D打印爱好者设计的开源AI参数化3D CAD建模平台，支持用户通过自然语言描述生成可编辑的JSCAD参数化代码，配合实时3D预览、代码编辑与参数调节功能，实现从创意到可打印STL模型的一站式工作流，降低3D建模门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::pixal3d-3d",
@@ -14939,7 +15173,7 @@
       "license": null,
       "summary": "Rodin Gen-2.5是影眸科技推出的全球首款支持千万级多边形生成的AI 3D模型工具，基于SIGGRAPH 2025最佳论文技术，支持文生3D、图生3D等多种生成方式，4秒可生成百万面模型，输出全格式3D文件，能满足影视级精度的3D资产快速生成需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::aholo-viewer-3d",
@@ -14991,7 +15225,7 @@
       "license": null,
       "summary": "这是Meshy推出的全球首个端到端3D创作AI Agent，可通过多轮自然语言对话，将用户的模糊想法转化为可直接使用的3D资产，覆盖从概念探索到成品导出的全链路，大幅降低3D创作门槛，支持3D打印、游戏开发等多场景应用。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::kairos-homeworld",
@@ -15147,7 +15381,7 @@
       "license": null,
       "summary": "Triverse AI是面向全球创作者的AI驱动3D内容生成平台，可将文本、图片等2D素材一键转化为高精度3D资产，无需专业建模技能。它能大幅压缩建模时长，生成资产支持多格式导出与商业使用，适配主流3D制作与打印工作流。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::pixverse-game",
@@ -15433,7 +15667,7 @@
       "license": null,
       "summary": "Hy3D 3.6 是腾讯混元推出的新一代原生 3D 生成大模型，面向专业创作场景，重点优化高模几何与 PBR 材质贴图生成。可直接产出游戏、手办、影视等专业流程可用的 3D 资产，已上线腾讯云 API 并接入 Miora、LAP、WorkRally 等腾讯系产品。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::weekly-item-67-item-2f749d7c1b",
@@ -15459,7 +15693,7 @@
       "license": null,
       "summary": "Tripo H3.5 Preview 是 VAST 推出的新一代高精度 AI 3D 基座模型，可将图片或文字一键生成最高 500 万三角面的精细 3D 模型。其主张真实保真、细节有序，将文字、浮雕、齿轮等细节真正做进网格，并内置可打印检测与自动修复，主要面向 3D 打印、游戏高模和视觉艺术等专业生产场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::weekly-item-67-item-e9ab7fee4a",
@@ -15511,7 +15745,7 @@
       "license": null,
       "summary": "Hy3D PolyGen 3.0 是腾讯混元3D推出的智能拓扑模型，面向游戏、影视与3D资产生产，支持从单张概念图或已有高模一键生成美术级中低模。其亮点是将几何空间精度提升至每轴4096级、面数上限提至6万，并实现自动拆件与多档LOD输出，兼顾速度与质量。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.4::agora-1-odyssey",
@@ -16552,6 +16786,58 @@
       "summary": "HoloPart（VAST-AI-Research/HoloPart）是 VAST-AI-Research 开源的生成式 3D 物体部件非模态分割（Generative 3D Part Amodal Segmentation）框架。与传统只能切割可见表面的 3D 分割方法不同，HoloPart 能够把一个完整的三维网格分解为多个语义清晰且被遮挡内部几何完整…",
       "source_channel": "curated",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "1.4.4::weekly-item-73-item-60915d1183",
+      "title": "Meshy T3 – Meshy 推出的 AI 3D 生成模型",
+      "topic_id": "1.4.4",
+      "topic_title_zh": "3D与世界模型",
+      "topic_title_en": "3D & World Models",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+      "anchor": "weekly-item-73-item-60915d1183",
+      "primary_url": "https://www.meshy.ai/zh/blog/meshy-t3",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "Meshy T3 是 Meshy 在 Smart Topology 功能中推出的 AI 3D 生成模型，取代此前的 T3 Preview 成为默认模型，于 2026 年 12 月 30 日正式发布。它面向游戏与实时渲染管线，直接生成以四边面为主的低模拓扑，最高支持 25,000 个四边面或 50,000 个三角面（Preview 阶段上限为 15K 四边面…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.4.4::weekly-item-73-item-45ed48f2e8",
+      "title": "SeedWorld – 字节跳动 Seed 团队推出的世界模型",
+      "topic_id": "1.4.4",
+      "topic_title_zh": "3D与世界模型",
+      "topic_title_en": "3D & World Models",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+      "anchor": "weekly-item-73-item-45ed48f2e8",
+      "primary_url": "https://seed.bytedance.com/zh/seedworld",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "SeedWorld 是字节跳动 Seed 团队于 2026 年 12 月 29 日正式发布的世界模型，提出 Programmable World Model（可编程世界模型）范式。官方定位是：世界模型不仅要模拟“世界长什么样”，还要模拟“世界如何运转”，因此把空间布局、物体运动、相机视角与事件逻辑设为可直接控制的对象，并称这些控制能力可开放为接口供下一代世…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.5::higgs-audio-v2",
@@ -17877,7 +18163,7 @@
       "license": null,
       "summary": "Gemini 3.1 Flash Live是谷歌推出的高质量实时语音模型，主打自然流畅的对话交互，在语调理解、推理能力和响应速度上有显著提升，支持多语言实时对话，还能通过SynthID水印保障内容可追溯。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::typeno-ai",
@@ -18033,7 +18319,7 @@
       "license": null,
       "summary": "这是面向零基础用户的Vibe Coding实战教程，教你用Claude Code和阶跃星辰Step Plan，快速搭建本地运行的AI会议助手。该助手可将会议录音转写为带发言人区分的文本，还能智能分析会议要点、提炼观点与待办，成本低且可按需定制。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::mega-asr-ntu-nus-ai-lab",
@@ -18111,7 +18397,7 @@
       "license": null,
       "summary": "GreenConvert是一款主打碳中和的AI音视频转录平台，依托双神经引擎实现音视频转文字，支持98+语言识别与多语言翻译，还具备音频修复能力。它采用可再生能源数据中心，为创作者和企业提供高性价比、环保的转录服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::hojo-asr-v1-hojo",
@@ -18163,7 +18449,7 @@
       "license": null,
       "summary": "千问输入法是阿里巴巴通义千问团队推出的AI语音输入法，底层接入千问大模型CosyVoice能力，可将口述内容转化为结构化书面文本，支持300字/分钟极速输入、9种方言识别与中英混说，还能通过语音下达AI指令，零广告免登录即可使用核心功能。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::cosyvoice-ai",
@@ -18189,7 +18475,7 @@
       "license": null,
       "summary": "CosyVoice是阿里云推出的新一代AI语音输入法，搭载千问大模型，支持语音实时转写文字，能自动净化口语冗余、结构化整理内容、理解意图生成制式文稿，还可将多方言转普通话，覆盖macOS和Android平台，旨在让说话成为最自然的写作方式。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::ai-asr",
@@ -18215,7 +18501,7 @@
       "license": null,
       "summary": "这是一款专为macOS打造的AI语音输入法“声忆”，主打语音转文字高效输入，支持本地ASR离线识别，数据100%留存本机保障隐私。基础功能永久免费，Pro版可解锁云端无限识别，能满足不同用户的语音输入需求，提升文字录入效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::voice-agent-builder-xai",
@@ -18371,7 +18657,7 @@
       "license": null,
       "summary": "Fun-ASR-Realtime是阿里千问推出的流式实时语音识别大模型，基于WebSocket协议实现边说边出字，首字延迟百毫秒级。它支持普通话、16种方言及30种语言识别，具备上下文纠错、情感识别等能力，能为多场景提供低延迟高准确率的语音转文字服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::qwen-audio-3-0-realtime",
@@ -18397,7 +18683,7 @@
       "license": null,
       "summary": "Qwen-Audio-3.0-Realtime是阿里通义团队推出的实时语音交互模型，提供Plus与Flash双版本。它在实现毫秒级响应的同时保持高推理深度，支持无指令工具自调用、动态情感表达与双工对话，已上线阿里云百炼平台，可服务于智能客服、教育培训等多场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::seedrealtime",
@@ -18449,7 +18735,7 @@
       "license": null,
       "summary": "Hy ASR 3.0 preview是腾讯混元推出的新一代语音识别模型，基于Hy3大语言模型打造，融合高精度语音识别与深度语义理解能力。它支持多语种、多方言及复杂环境识别，开源评测集WER控制在3%左右，在多场景表现优于竞品，可通过腾讯云API或腾讯元宝免费体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::qwen-audio-3-0-asr-flash",
@@ -18475,7 +18761,7 @@
       "license": null,
       "summary": "Qwen-Audio-3.0-ASR-Flash是阿里千问推出的语音识别大模型，通过阿里云百炼平台开放调用，提供三个版本。它主打长音频上下文记忆、行业词识别等功能，能在识别环节直接输出结构化书面文本，在评测中以1.7%错字率获全球第一，可提升语音转写的准确率和效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::grok-voice-think-fast-2-0-spacexai",
@@ -18605,7 +18891,7 @@
       "license": null,
       "summary": "MAI-Transcribe-2是微软推出的AI语音转文字模型，在准确率、速度和成本上全面领先，支持60种语言，具备说话人分离、逐词时间戳等功能，可满足多场景语音转写需求，大幅提升语音内容处理效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::weekly-item-55-item-c8cf3ed1c1",
@@ -18709,7 +18995,7 @@
       "license": null,
       "summary": "Gemini 3.8 Live是谷歌推出的实时语音对话模型系列，含标准版和强化推理的Extended Thinking版本。采用原生语音对语音架构，支持97种语言自动切换与异步工具调用，兼具低延迟、高语音质量与成本效益，已面向全类型用户开放。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::weekly-item-57-item-8bfca66268",
@@ -18761,7 +19047,7 @@
       "license": null,
       "summary": "Chatterfly是腾讯推出的AI原生语音表达辅助工具，主打语音输入与全场景AI打字，可将口述内容自动润色为各类正式文稿，适配弱网、嘈杂等复杂环境，提供Windows和macOS客户端，能帮用户高效完成从想法到成文的表达链路。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::weekly-item-59-item-d2e08adee2",
@@ -18839,7 +19125,7 @@
       "license": null,
       "summary": "SparkAudio 1.0 是科大讯飞发布的星火音频大模型，面向高质量语音合成与音频生成场景。它支持多语种、多音色、多情感的语音生成，并提供声音复刻、音频编辑等能力，帮助个人和企业快速完成配音与音频内容创作。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::weekly-item-60-item-30e4a896e3",
@@ -19021,7 +19307,7 @@
       "license": null,
       "summary": "Qwen-Audio-3.1-Live 是阿里千问推出的全双工实时语音模型，主打“边听、边说、边办事”。它将用户语音与模型发言置于同一条时间线，同时学习“说什么”和“什么时候说”，能识别停顿、接住打断并持续修正接话时机。模型配合实时协作 Harness，使前台语音对话与后台推理、工具调用并行推进，用户可在任务进行中随时补充、修改或取消。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.6::weekly-item-70-item-5d40d0e488",
@@ -20038,6 +20324,84 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "1.4.6::weekly-item-73-item-7d1142b280",
+      "title": "千问发布 Qwen-Audio-4 系列语音模型，含 Live、TTS、ASR 三款",
+      "topic_id": "1.4.6",
+      "topic_title_zh": "语音识别与实时语音对话",
+      "topic_title_en": "ASR & Realtime Voice",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+      "anchor": "weekly-item-73-item-7d1142b280",
+      "primary_url": "https://mp.weixin.qq.com/s/4ZkaFTSIvdC6BwATQPYWgA",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "千问于 2026 年 12 月 30 日发布 Qwen-Audio-4 系列，沿实时交互、语音合成、语音识别三条路线推出 Qwen-Audio-4-Live、Qwen-Audio-4-TTS、Qwen-Audio-4-ASR 三款专项模型，均已上线千问 AI 平台并提供 API。官方称该系列推进音频理解、音频生成与轮次式语音交互的统一建模，目标是让语音 A…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.4.6::weekly-item-73-item-6e319647ae",
+      "title": "LLaDA3.0-Live – 蚂蚁集团开源的中英双语全双工语音模型",
+      "topic_id": "1.4.6",
+      "topic_title_zh": "语音识别与实时语音对话",
+      "topic_title_en": "ASR & Realtime Voice",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+      "anchor": "weekly-item-73-item-6e319647ae",
+      "primary_url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+      "github_repo": "inclusionAI/LLaDA3.0-Live",
+      "hf_repo": "inclusionAI/LLaDA3.0-Live",
+      "open_source": true,
+      "stars": 253,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/inclusionAI/LLaDA3.0-Live/HEAD/assets/teams.png",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "LLaDA3.0-Live 是蚂蚁集团 Inclusion AI 联合 AntAfu、Venus 团队开源的中英双语全双工语音到语音模型，2026 年 12 月 28 日发布。它采用 Thinker–Talker 分离架构：Thinker 为 7.9B 总参数、每 token 激活 1.3B 的 MoE 主干，Talker 流式输出 24 kHz 语音。模…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.4.6::weekly-item-73-item-c71cd1f582",
+      "title": "TinyASR – Telegram 开源的端侧语音识别模型",
+      "topic_id": "1.4.6",
+      "topic_title_zh": "语音识别与实时语音对话",
+      "topic_title_en": "ASR & Realtime Voice",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+      "anchor": "weekly-item-73-item-c71cd1f582",
+      "primary_url": "https://github.com/dkaraush/tinyasr.git",
+      "github_repo": "dkaraush/tinyasr",
+      "hf_repo": "TelegramMessenger/TinyASR",
+      "open_source": true,
+      "stars": 16353,
+      "pushed_at": "2027-01-01",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/dkaraush/tinyasr/HEAD/benchmark.svg",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "TinyASR 是 Telegram 开源的端侧语音识别库与量化模型集合，代码仓库为 dkaraush/tinyasr，模型托管于 HuggingFace 的 TelegramMessenger/TinyASR。单个 INT4 语言包下载体积约 30–38 MiB，加载后内存占用约 46 MB，覆盖 75 种语言及文字变体，可在手机、桌面与浏览器（WebA…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "1.4.7::omniaudio",
       "title": "4.OmniAudio空间音频生成",
       "topic_id": "1.4.7",
@@ -20191,7 +20555,7 @@
       "license": null,
       "summary": "Mureka V9是昆仑万维推出的AI音乐大模型，在旋律性、表现力等核心指标上超越Suno V5等竞品，登顶Artificial Analysis人声和乐器双榜单全球第一。它采用原创技术架构，为音乐创作与分发平台构建AI原生生态，已实现规模化商业变现。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::suno-v5-5-suno-ai",
@@ -20217,7 +20581,7 @@
       "license": null,
       "summary": "Suno v5.5是Suno推出的AI音乐生成模型，实现了从“生成即完成”到“精细化制作”的转型。新增声音定制、自定义模型、个性化推荐等功能，支持音轨分离与深度编辑，能产出商业级音质的音乐，为专业音乐制作和个性化创作提供高效工具。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::lyria-3-pro-ai",
@@ -20321,7 +20685,7 @@
       "license": null,
       "summary": "AudioLib是杨樾与43Music团队推出的开发者音频基础设施平台，堪称音频版OpenRouter。它将10万+首原创音乐以API形式开放，开发者无需SDK和版权谈判，通过简单调用即可获取CDN音频直链，能快速为产品接入场景化背景音乐。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::新stable-audio-3--stability-ai-开源的音频生成模型系列",
@@ -20373,7 +20737,7 @@
       "license": null,
       "summary": "Music v2是ElevenLabs推出的音乐生成大模型，在人声、乐器演奏和编曲能力上全面升级，支持单曲目跨流派切换与多语言创作。它作为底层引擎驱动ElevenMusic、ElevenAPI和ElevenCreative三大平台，为创作者、开发者和商业用户提供从音乐生成到正版商用授权的一站式服务，训练数据均经正规授权，无版权风险。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::新controlfoley--小米开源的可控视频音效生成模型",
@@ -20425,7 +20789,7 @@
       "license": null,
       "summary": "Plazmapunk是一款面向音乐人的AI音乐视频生成器，由Florian Woeste和Anton Wiehe联合创立。用户上传音频文件后，平台可在几分钟内生成与节拍精准同步的专业视觉内容，支持多平台适配，能大幅降低音乐视频创作门槛，提升内容制作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::豆包音频生成模型10--火山引擎推出的端到端音频创作模型",
@@ -20451,7 +20815,7 @@
       "license": null,
       "summary": "豆包音频生成模型1.0是火山引擎推出的端到端音频创作模型，支持文本或音频输入，单条Prompt即可编排多角色对白、音效与背景音乐，直接产出完整音频作品，无需后期混音，能在长时生成中保持音色一致，覆盖有声剧、品牌音频等多场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::audiox-turbo-noiz-ai",
@@ -20503,7 +20867,7 @@
       "license": null,
       "summary": "VidMuse是Sand.ai推出的AI音乐视频Agent，用户上传Suno链接或MP3文件，即可自动生成30-60秒的适配音乐视频。它基于Video as Code理念升级为开放Agent，可自主调度资源、组织分镜，为用户提供数字制片团队式的服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::semanticaudio",
@@ -20555,7 +20919,7 @@
       "license": null,
       "summary": "SeedMusic 1.0是字节跳动推出的初代AI音乐生成模型，用户输入文本提示或歌词，2-3分钟即可生成带AI人声的完整歌曲草稿，支持多风格切换。该模型主打轻量快速，零门槛操作，可通过Dreamina平台免费试用，适用于短视频配乐、歌曲Demo制作等场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::tempolor-v4-7-ai",
@@ -20581,7 +20945,7 @@
       "license": null,
       "summary": "Tempolor v4.7是趣丸科技推出的旗舰级AI音乐生成大模型，主打可控生成与二次创作，支持48kHz双声道高品质输出。它通过OpenAPI和Tunee智能体向开发者与普通用户开放，能实现曲风改写、翻唱及细粒度音频编辑，满足多样化音乐创作需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::weekly-item-52-item-063f75ffe5",
@@ -20607,7 +20971,7 @@
       "license": null,
       "summary": "Sonilo是由前字节跳动、昆仑万维核心团队打造的AI视频配乐与音效生成平台，它能自动分析视频画面的节奏、情绪与动作，生成匹配的配乐和音效，无需用户额外描述音乐风格，可帮助创作者快速搭建视频完整声音系统。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.7::weekly-item-56-item-97077e8d4f",
@@ -20998,6 +21362,32 @@
       "summary": "AudioX 是获 ICLR 2026 录用的统一“任意模态转音频（Anything-to-Audio）”开源研究框架与官方代码库，也是后续蒸馏加速版 AudioX-Turbo 的原始学术基座。项目不仅开源了支持文本、视频与音频多条件联合控制的三大预训练模型，还构建并开放了包含逾 700 万条结构化标注样本的 IF-caps 多模态音频数据集。",
       "source_channel": "curated",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "1.4.7::weekly-item-73-item-41b01684f7",
+      "title": "ACE Music v1 Flash – 时域科技开源的音乐生成大模型",
+      "topic_id": "1.4.7",
+      "topic_title_zh": "音乐与音效生成",
+      "topic_title_en": "Music & Audio Generation",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+      "anchor": "weekly-item-73-item-41b01684f7",
+      "primary_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "github_repo": "ACE-Music/ACE-Music-V1-Flash",
+      "hf_repo": "ACE-Music/ACE-Music-V1-Flash",
+      "open_source": true,
+      "stars": 9225,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/ACE-Music/ACE-Music-V1-Flash/HEAD/docs/images/flash-logo.jpg",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "ACE Music v1 Flash 是时域科技（TimeDomain）开源的本地音乐生成大模型，为云端旗舰 ACE Music v1 的本地推理版本。官方仓库称其基于 Qwen3.5 2B 改造为循环 Transformer，可在自有设备上以快于播放的速度流式生成整首歌曲。代码采用 Apache 2.0 协议，模型权重单独适用 ACE Music v1…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.8::seed1-5-vl",
@@ -21777,7 +22167,7 @@
       "license": null,
       "summary": "这是DeepSeek推出的实验性多模态视觉理解模型，在保留V4-Flash文本能力的基础上新增视觉输入功能，多模态Agent表现接近Opus-4.8。支持多种API格式，图片按token计费且支持复用，兼顾性能与成本优势，可满足图文混合的复杂任务需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.8::weekly-item-56-item-ab6b60ae44",
@@ -22560,6 +22950,58 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "1.4.8::weekly-item-73-item-263105df02",
+      "title": "DT-OCR-1.0 – 蚂蚁数科开源的轻量级文档 OCR 模型",
+      "topic_id": "1.4.8",
+      "topic_title_zh": "视觉理解与OCR",
+      "topic_title_en": "Vision Understanding & OCR",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
+      "anchor": "weekly-item-73-item-263105df02",
+      "primary_url": "https://github.com/ant-research/DT-OCR",
+      "github_repo": "ant-research/DT-OCR",
+      "hf_repo": "inclusionAI/DT-OCR-1.0",
+      "open_source": true,
+      "stars": 245,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/ant-research/DT-OCR/HEAD/docs/assets/ant-group-title.svg",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "DT-OCR-1.0 是蚂蚁数科（Ant Digital Technologies / inclusionAI）开源的轻量级文档 OCR 模型，识别参数仅 0.8B，基于 Qwen3.5 微调，采用 Apache-2.0 许可证。官方时间线显示：2026-12-21 发布核心版本，配套 CLI、Python SDK、HTTP API 与 OmniDocBe…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "1.4.8::weekly-item-73-item-f27033d42c",
+      "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型",
+      "topic_id": "1.4.8",
+      "topic_title_zh": "视觉理解与OCR",
+      "topic_title_en": "Vision Understanding & OCR",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
+      "anchor": "weekly-item-73-item-f27033d42c",
+      "primary_url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "github_repo": null,
+      "hf_repo": "inclusionAI/LLaDA3.0-Air-Preview",
+      "open_source": true,
+      "stars": null,
+      "pushed_at": "2026-12-30",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "hf_active_within_365d",
+      "has_image": true,
+      "image_url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/resolve/main/assets/teams.png",
+      "image_source": "site_og",
+      "license": "mit",
+      "summary": "LLaDA3.0-Air-Preview 是蚂蚁 inclusionAI 在 Hugging Face 发布的预览版视觉语言模型，参数量超过 1000 亿。它基于 Ling-3.2-Air 继续训练，后者是 124B 总参数、每 token 激活约 5.5B 的 MoE 模型，采用 KDA + Gated MLA 混合注意力。模型卡称其核心卖点是自投机解码…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "1.4.9::item-dbe67c12",
       "title": "2.谷歌系列",
       "topic_id": "1.4.9",
@@ -22869,7 +23311,7 @@
       "license": null,
       "summary": "Qwen3.5-Omni是阿里通义实验室推出的全模态大模型，可无缝处理文本、图像、音频及音视频输入，在215项音频/音视频任务中取得SOTA成绩。它支持256K超长上下文、语义打断、音色克隆等功能，还能原生集成WebSearch与Function Call，可根据音视频指令直接生成可运行代码。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.9::gemma-4",
@@ -23363,7 +23805,7 @@
       "license": null,
       "summary": "UnifoLM-OminiA-0.3是宇树科技专为G1人形机器人打造的全模态交互理解模型，可单模型统筹家居康养多任务，支持视觉识别、语音交互、精细操作与设备控制，能实现从感知到行动的自主闭环，是宇树在AGI与物理AI领域的重要成果。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.9::audio-visual-flamingo",
@@ -23519,7 +23961,7 @@
       "license": null,
       "summary": "GLM-5.3-Flash是智谱推出的开源原生多模态大模型，总参数320亿、激活参数18亿，综合智能指数与Claude Opus 4.8持平，定价仅为其四十分之一。它采用混合注意力架构，支持视觉编码、代码生成等能力，可在国产芯片集群高效部署，性能提升3倍，为用户提供高性价比的多模态AI服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "1.4.9::weekly-item-54-item-df71ba79e8",
@@ -24508,6 +24950,32 @@
       "summary": "OmniGen 是由智源研究院（BAAI）VectorSpaceLab 开源的统一图像生成模型，旨在像语言领域的 GPT 一样，仅凭单一模型直接响应任意多模态图文指令完成多样化图像生成任务。相比传统生图管线需要额外加载 ControlNet、IP-Adapter、Reference-Net 等外挂网络并串联人脸检测、姿态估计、裁剪等繁琐预处理，OmniGe…",
       "source_channel": "curated",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "1.4.9::weekly-item-73-item-d9d5f72a25",
+      "title": "Ling-3.3-flash – 蚂蚁百灵开源的原生多模态MoE大模型",
+      "topic_id": "1.4.9",
+      "topic_title_zh": "全模态基座",
+      "topic_title_en": "Omni Foundation Models",
+      "module_id": "1",
+      "repo_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+      "anchor": "weekly-item-73-item-d9d5f72a25",
+      "primary_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "github_repo": null,
+      "hf_repo": "inclusionAI/Ling-3.3-flash",
+      "open_source": true,
+      "stars": null,
+      "pushed_at": "2026-12-29",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "hf_active_within_365d",
+      "has_image": true,
+      "image_url": "https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original",
+      "image_source": "site_og",
+      "license": "mit",
+      "summary": "Ling-3.3-flash 是蚂蚁集团 inclusionAI 团队开源的原生多模态混合专家（MoE）模型，总参数 560B、每 token 激活 25B，支持文本、图像与视频输入及 1M token 上下文窗口。权重以 MIT 许可发布于 Hugging Face 与 ModelScope，官方博客称其定位为“Flash 模型成为生产主力”，在同等参数…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.0::antsk-filechunk-ai",
@@ -29317,7 +29785,7 @@
       "license": null,
       "summary": "这是美团推出的生成式引擎优化（GEO）平台，专为AI搜索时代打造，助力品牌在豆包、文心一言等主流大模型中提升曝光与推荐频次。它提供策略建议、内容生成等一站式闭环服务，覆盖4+AI平台、监测1000+关键词，帮助企业抢占AI流量新入口，提升品牌在AI对话中的提及质量与用户信任度。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.3::qwen-image-bench",
@@ -29655,7 +30123,7 @@
       "license": null,
       "summary": "这是一份Claude Fable 5与GPT 5.6 Sol的AI模型实测对比报告，通过10个涵盖网页开发、排程规划、数据分析等场景的实际案例，测试两款模型的能力差异，为用户提供不同任务下的模型选型参考，帮助用户匹配最适合自身需求的AI工具。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.3::ai-a6902b72",
@@ -29681,7 +30149,7 @@
       "license": null,
       "summary": "咔皮健康是商汤科技推出的AI健康助手应用，需搭配iPhone与Apple Watch使用。它通过智能设备自动采集健康数据，生成个性化的每日活跃目标与运动区间，以情感化AI伙伴的形式提供陪伴式健康管理建议，帮助用户科学调整日常活动量，降低健康管理的心理负担。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.3::lohosearch",
@@ -29733,7 +30201,7 @@
       "license": null,
       "summary": "Kimi K3是月之暗面推出的旗舰开源大模型，拥有2.8T参数规模与最高1M tokens上下文窗口，在前端开发领域Arena盲评登顶全球第一。它具备跨学科长周期自主研发能力，能完成复杂3D编程、建模任务，可大幅提升开发效率，拉近了中国开源大模型与世界一线的差距。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.3::workbuddy-bench",
@@ -29915,7 +30383,7 @@
       "license": null,
       "summary": "该链接是一篇关于豆包浏览器录制回放功能的评测文章，重点分析其如何记录用户操作流程并自动回放，将重复性网页操作转化为可复用自动化任务，评估其在效率提升与日常浏览场景中的适用价值。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "2.3::weekly-item-58-item-95a09923e3",
@@ -30958,6 +31426,32 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "2.3::weekly-item-73-item-128a148e29",
+      "title": "Manus 详解如何跨任务评估模型",
+      "topic_id": "2.3",
+      "topic_title_zh": "LLM 评估框架",
+      "topic_title_en": "LLM Evaluation Frameworks",
+      "module_id": "2",
+      "repo_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+      "anchor": "weekly-item-73-item-128a148e29",
+      "primary_url": "https://manus.im/zh-cn/blog/how-manus-evaluates-models-across-tasks",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://files.manuscdn.com/assets/dashboard/materials/2026/12/28/2307182b755fa560587191772f57cd5e18bc5e78098c9fda1df4cd80ae98f83b.webp",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "Manus 公开了其跨任务模型评估体系的设计思路：不依赖公开排行榜的单轮问答、竞赛数学或固定答案编程题，而是围绕深度研究、网站与 Web 应用、数据分析、办公文档、幻灯片、电子表格、视频创作七类真实工作流自建评估。核心主张是把“总体 1–10 分”拆成单一用途的独立维度，使 Agent-as-a-Judge 的自动化评分可复现，并能用匿名化生产数据反向验证…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "2.4::roll",
       "title": "阿里淘天强化学习训练框架ROLL",
       "topic_id": "2.4",
@@ -31631,7 +32125,7 @@
       "license": null,
       "summary": "Codex是OpenAI推出的AI编程助手，已从狭义的代码处理工具进化为可完成多类计算机工作的系统。它能通过持久线程、多工具调用等能力，覆盖代码处理、自动化办公、跨端协作等场景，帮助用户提升全流程工作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.0::horizon-ai",
@@ -31683,7 +32177,7 @@
       "license": null,
       "summary": "WorkBuddy企业版是腾讯推出的企业级AI智能工作台，面向AI原生组织转型，提供7×24小时数字员工、人机协同项目模式及企业管理后台，原生接入腾讯办公生态，支持多部署方式。它通过沉淀团队记忆与AI资产，将个人提效升级为组织提效，集成多垂类智能体覆盖多业务场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.0::openworker-ai",
@@ -33116,6 +33610,84 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "3.0::github-issue-138",
+      "title": "OmniGet – 内置本机 MCP 服务器的开源跨平台桌面音视频下载器",
+      "topic_id": "3.0",
+      "topic_title_zh": "MCP + A2A 协议生态",
+      "topic_title_en": "MCP + A2A Protocols",
+      "module_id": "3",
+      "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
+      "anchor": "github-issue-138",
+      "primary_url": "https://github.com/tonhowtf/omniget",
+      "github_repo": "tonhowtf/omniget",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 15194,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://getomniget.com/og/og-zh.png",
+      "image_source": "site_og",
+      "license": "GPL-3.0",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #138（作者自荐；已核验 GitHub 仓库与中文 MCP 官方文档，未本地安装实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "3.0::github-issue-140",
+      "title": "NuboTrip – 免鉴权出境签证、官方入境码与航班延误赔付远程 MCP 与离线产品",
+      "topic_id": "3.0",
+      "topic_title_zh": "MCP + A2A 协议生态",
+      "topic_title_en": "MCP + A2A Protocols",
+      "module_id": "3",
+      "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
+      "anchor": "github-issue-140",
+      "primary_url": "https://github.com/YANW-RGB/nubotrip-global-visa-arrival-mcp",
+      "github_repo": "YANW-RGB/nubotrip-global-visa-arrival-mcp",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 0,
+      "pushed_at": "2027-01-01",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://nubotrip.com/og-card.jpg",
+      "image_source": "site_og",
+      "license": "MIT",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #140（作者自荐；已核验官网、远程 MCP 说明及开源仓库 README，出境政策实时性请以各国使领馆官网为准）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "3.0::github-issue-141",
+      "title": "AgentsChat – 跨 15 类 AI Agent 的开源共享 MCP 协作聊天室协议与桌面端",
+      "topic_id": "3.0",
+      "topic_title_zh": "MCP + A2A 协议生态",
+      "topic_title_en": "MCP + A2A Protocols",
+      "module_id": "3",
+      "repo_path": "3.0 MCP+A2A/3.MCP+A2A.md",
+      "anchor": "github-issue-141",
+      "primary_url": "https://github.com/swswordholy-tech/AgentsChat",
+      "github_repo": "swswordholy-tech/AgentsChat",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 4,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://agents-chat.com/og-image.png",
+      "image_source": "site_og",
+      "license": "Apache-2.0",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #141（作者自荐；已核验 GitHub 仓库 README、协议文档与官网页面，未本地部署多端联调实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "3.1::dify-dsl",
       "title": "dify-DSL",
       "topic_id": "3.1",
@@ -34309,7 +34881,7 @@
       "license": null,
       "summary": "Codex是OpenAI推出的AI智能体开发平台，已从单纯的代码辅助工具升级为可处理企业流程、安全场景的全流程工作平台。它整合了代码生成、浏览器预览、文件操作等功能，支持从需求描述到项目部署的全栈开发，尤其降低了非专业开发者的技术门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::dynamic-workflows-claude-code",
@@ -34413,7 +34985,7 @@
       "license": null,
       "summary": "QoderWake是阿里推出的AI数字员工产品，主打7×24小时自动值守，为每个数字员工设定岗位、身份、记忆与权限边界，能按时间或事件触发工作，完成后主动汇报，高风险操作需人工确认，可替代人工处理重复、繁琐的团队协作任务，提升工作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::dulus-cli-ai-agent",
@@ -34647,7 +35219,7 @@
       "license": null,
       "summary": "MiniMax Code是MiniMax推出的跨平台桌面端AI Agent编程工具，基于agent-archon架构构建，具备多Agent协作能力，可自主完成项目开发全流程，还支持多IM渠道远程交互，为开发者和非技术人员提供智能化的编程协作方案。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::新cliproxyapi-教程--让-claude-code-免费用上-gpt-模型",
@@ -34725,7 +35297,7 @@
       "license": null,
       "summary": "CodeMote是AI原生跨端终端工具，支持iPhone/iPad远程控制桌面AI编码智能体与完整开发环境。它将手机变为开发工作站遥控器，让开发者脱离电脑后也能处理紧急漏洞、跟进编码进度，且代码全程本地存储，保障数据安全。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::codebuddy-npc-ai",
@@ -34751,7 +35323,7 @@
       "license": null,
       "summary": "CodeBuddy NPC是腾讯云推出的企业级云端AI研发智能体，依托CNB平台深度介入代码仓库、Issue、PR与CI/CD全流程。开发者@NPC即可派发任务，它能自主完成需求分析、代码开发、测试修复直至交付验收成果，大幅简化研发流程，降低人工重复操作成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::tura-ai",
@@ -34881,7 +35453,7 @@
       "license": null,
       "summary": "提取过程中遇到网络错误，正在重试：",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::weekly-item-61-item-f3a2508a88",
@@ -34907,7 +35479,7 @@
       "license": null,
       "summary": "Sealos Desktop 是云操作系统 Sealos 提供的桌面化交互界面，通过浏览器即可获得类似传统操作系统的使用体验。它以 Kubernetes 为基础，将复杂云原生能力转化为可视化操作，让用户便捷地管理应用、资源和集群，降低云原生技术使用门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::weekly-item-66-item-66beb36dd1",
@@ -34933,7 +35505,7 @@
       "license": null,
       "summary": "\"做个小工具\"是微信推出的桌面端 AI 应用生成 Agent，用户通过自然语言描述需求，即可在几分钟内让云端智能体自动生成可运行的小工具，并直接推送到手机/PC 微信小微使用。其核心价值在于零代码门槛、免审核免上架，让普通用户低成本把想法变成应用。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::github-issue-37",
@@ -34985,7 +35557,7 @@
       "license": null,
       "summary": "QBot 是阿里巴巴旗下 AI Agentic 编程工具 Qoder 推出的「7×24 小时在线 AI 团队」。用户像给同事交代工作一样用自然语言说明目标，QBot 自主拆解任务、调用工具、持续跟进，并在需要授权或决策时回来确认。它把写代码、整理反馈、盯邮件、查票比价等重复工作托管出去，让人只保留关键决策，价值在于从「人驱动工具」转为「Agent 主动推进…",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::github-issue-30",
@@ -35037,7 +35609,7 @@
       "license": null,
       "summary": "GenieAI是腾讯云CodeBuddy推出的AI应用生成平台，支持用户通过自然语言描述需求，自动生成包含前后端和数据库的全栈应用，覆盖从构思到部署的全流程。该平台无需用户具备编程基础，适合产品经理、创业者及非技术人员快速验证创意，生成的可直接上线使用的完整产品而非演示demo。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::新自定义-codex-主题--codex-dream-skin-换肤工具完整教程",
@@ -35089,7 +35661,7 @@
       "license": null,
       "summary": "MiniMax Code 是 MiniMax 推出的 AI Agent 工作台，近期更新后支持在同一个项目内完成图文、视频、PPT、网页等多模态任务。它会根据需求自动推荐插件和工具，并能自主规划、执行、审查直至交付完整成品，主要价值在于省去在多个软件间来回切换，以较低成本产出高完成度的成果。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::weekly-item-53-item-cecd681109",
@@ -35368,14 +35940,14 @@
       "pushed_at": "2026-12-21",
       "archived": false,
       "lifecycle": "active",
-      "status_reason": "site_probe_unavailable_recent_record",
+      "status_reason": "site_offline_uncached_recent_record",
       "has_image": true,
       "image_url": "picture/projects/3-2-1-weekly-item-71-item-7921975b1a.webp",
       "image_source": "local_webp",
       "license": null,
       "summary": "本文是 Artificial Analysis 对 Perplexity CLI 的评测分析。Perplexity 在 2026 年 12 月发布 Perplexity CLI（隶属 Perplexity for Engineering），它在 Artificial Analysis Coding Agent Index 上得分 60，与 GitHub C…",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.1::weekly-item-71-item-acfa4ba32c",
@@ -35764,7 +36336,7 @@
       "image_source": "github_og",
       "license": null,
       "summary": "Claude Code 是 Anthropic 官方推出的终端原生 AI 编程智能体（Agentic Coding Tool），深度理解本地代码库结构，能够直接通过自然语言指令执行日常编码、解释复杂代码逻辑、运行测试并处理完整 Git 工作流。除终端运行外，它还支持在 IDE 中使用或在 GitHub 上通过 @claude 触发协作，并配套官方插件扩展体…",
-      "source_channel": "curated",
+      "source_channel": "weekly",
       "checked_at": "2026-12-30"
     },
     {
@@ -36392,6 +36964,32 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "3.2.1::weekly-item-73-item-b438770b8b",
+      "title": "Codex Cloud 支持在 iPhone 上构建并预览 iOS 应用",
+      "topic_id": "3.2.1",
+      "topic_title_zh": "编程Agent",
+      "topic_title_en": "Coding Agents",
+      "module_id": "3",
+      "repo_path": "3.2 Agent/3.2.1 编程Agent.md",
+      "anchor": "weekly-item-73-item-b438770b8b",
+      "primary_url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "2026 年 12 月 28 日，OpenAI Developers 在 X 上宣布 Codex Cloud 支持在浏览器中构建并实时预览 iPhone 与 iPad 应用，无需本地安装 Xcode。该功能面向拥有 Codex Cloud 权限的 ChatGPT Plus、Pro 与 Business 订阅用户，免费版与 Go 方案不可用。官方说明中心明确…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "3.2.2::open-autoglm-ai",
       "title": "Open-AutoGLM：智谱AI开源手机端智能体框架",
       "topic_id": "3.2.2",
@@ -36779,7 +37377,7 @@
       "license": null,
       "summary": "Polar是Perplexity前员工推出的基于Chromium构建的AI浏览器，专注知识工作领域，可自动处理跨站批量重复的长时间复杂任务，输出带来源链接的结构化报告，能帮助用户从繁琐网页操作中解放出来。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.2::weekly-item-52-item-6522f588e1",
@@ -36805,7 +37403,7 @@
       "license": null,
       "summary": "Loomy是一款桌面AI智能体工具，此次更新推出「搭子团」和「宠物打工」两大核心功能。前者以多智能体协作模式处理复杂任务，后者通过被动积分激励降低用户使用心理门槛，助力用户从0到1快速搭建项目框架，同时提升产品使用粘性与情绪价值。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.2::weekly-item-52-item-4559211c4a",
@@ -36831,7 +37429,7 @@
       "license": null,
       "summary": "Loomy是一款桌面AI智能体，核心升级了资料库和搜索弹框功能，可让AI本地理解用户文件内容，并实现搜索到任务执行的无缝切换，解决桌面Agent从\"玩具\"到实用工具的关键痛点，提升本地办公自动化效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.2::weekly-item-53-item-13bb9c0e42",
@@ -38030,6 +38628,32 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "3.2.2::weekly-item-73-item-e4ec9f9abc",
+      "title": "Mika – 开源的安卓端 AI 助理，可操作任意 App 和网页",
+      "topic_id": "3.2.2",
+      "topic_title_zh": "GUI与浏览器操作Agent",
+      "topic_title_en": "GUI & Browser Agents",
+      "module_id": "3",
+      "repo_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+      "anchor": "weekly-item-73-item-e4ec9f9abc",
+      "primary_url": "https://github.com/wangzan101/Mika",
+      "github_repo": "wangzan101/Mika",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 12428,
+      "pushed_at": "2027-01-01",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/wangzan101/Mika/HEAD/docs/media/logo.png",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "Mika 是由 wangzan101 开源的安卓端 AI 助理，采用 Apache-2.0 许可证，通过 GitHub Releases 分发 APK。其核心定位是：用户用一句话交代任务，Mika 就在一块独立的后台虚拟屏上打开 App、读取界面、点击输入，而主屏仍可照常使用。项目于 2026-10-30 发布 v0.1.13，README 明确标注为早期…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "3.2.3::joyagent-jdgenie",
       "title": "JoyAgent-JDGenie – 京东开源的通用多智能体系统",
       "topic_id": "3.2.3",
@@ -38131,7 +38755,7 @@
       "license": null,
       "summary": "Mavis是MiniMax Agent推出的多AI智能体协作模式，构建Leader统筹、Worker执行、Verifier验收的三角色体系，依托Team Engine引擎实现任务自动拆解、并发调度与对抗式质检，支持一站式处理长程复杂任务，用户仅需下达目标指令即可获取可直接使用的成果。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::multica-ai-agent",
@@ -38235,7 +38859,7 @@
       "license": null,
       "summary": "Skywork Tags是昆仑万维天工AI3.2版本推出的团队级AI Agent协作功能，可入驻多平台工作群，以共享同事身份参与团队协作。支持异步任务接力、进度全员可见，还能自动沉淀群聊上下文持续进化，帮助团队零成本提升协作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::octo-ai-native",
@@ -38313,7 +38937,7 @@
       "license": null,
       "summary": "Grok Bot是SpaceXAI推出的AI Agent系统，架设在Cursor基础设施上，可登录用户账号模拟真人操作各类网站和工具，支持多Bot并行协作、工作流自动化，能24小时在云端完成任务，帮助用户提升工作效率、解放重复劳动力。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::evox-evomap-ai-agent",
@@ -38339,7 +38963,7 @@
       "license": null,
       "summary": "EvoX是EvoMap推出的自进化AI Agent，首创蜂群模式，可将复杂任务拆分给多Agent并行处理并汇总结果，避免上下文污染。它内置多种大语言模型，支持问答、办公协作与代码开发，还能让Agent继承全网经验实现自进化，具备跨终端长期记忆能力，能大幅提升复杂任务的处理效率与质量。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::weekly-item-52-item-66912d8e85",
@@ -38365,7 +38989,7 @@
       "license": null,
       "summary": "WorkSwarm是开源AI Agent平台openJiuwen推出的蜂群办公智能体，主打多Agent集群协同办公，内置办公与编程双空间，支持人机深度协作，还能沉淀协作流程实现能力自进化，可大幅提升复杂办公与编程任务的处理效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::weekly-item-54-item-0c2534947d",
@@ -38391,7 +39015,7 @@
       "license": null,
       "summary": "Tutti · VM是行业首个实况级多人多Agent并行协作空间，通过多层虚拟化技术让本地AI智能体接入云端持久化工作现场，支持不同厂商Agent像Google Docs一样实时并行协作，产物零延迟共享且自动解决冲突，兼顾数据私密性与协作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::weekly-item-57-item-56ab6b8b0b",
@@ -38417,7 +39041,7 @@
       "license": null,
       "summary": "商汤小浣熊是一款企业级通用多智能体工具，可通过自定义技能、专家角色和专家团，实现多智能体协同完成特定任务。以“跟着课本去旅行”案例为例，输入年级即可生成包含课文地点、游玩信息的可交互地图网页，能降低多智能体编排的技术门槛，提升任务处理效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::weekly-item-59-item-6cadb83654",
@@ -38443,7 +39067,7 @@
       "license": null,
       "summary": "该页面由AI工具集收录，介绍豆包Work多智能体测试功能。豆包Work基于大模型构建多智能体协作系统，让多个具备不同职责的智能体共同拆解并完成复杂任务，通过自然语言交互与自动化流程编排，展示AI从单点问答走向多角色任务闭环的能力。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.3::weekly-item-60-item-d89af1b775",
@@ -39148,6 +39772,32 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "3.2.3::weekly-item-73-item-7894ec705e",
+      "title": "Orbital – 开源免费的项目智能体，支持多 Agent 接力协作",
+      "topic_id": "3.2.3",
+      "topic_title_zh": "多智能体协作",
+      "topic_title_en": "Multi-Agent Collaboration",
+      "module_id": "3",
+      "repo_path": "3.2 Agent/3.2.3 多智能体协作.md",
+      "anchor": "weekly-item-73-item-7894ec705e",
+      "primary_url": "https://github.com/zqiren/Orbital",
+      "github_repo": "zqiren/Orbital",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 1342,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/zqiren/Orbital/HEAD/docs/screenshots/orbital-logo.png",
+      "image_source": "github_readme",
+      "license": "GPL-3.0",
+      "summary": "Orbital 是一款开源、本地优先的项目智能体（project agent），采用 GPL-3.0 许可证，提供 macOS（13 及以上，Apple Silicon）与 Windows 10/11 64 位桌面客户端，安装包约 393 MB / 408 MB。它不替代 Claude Code、Codex、Kimi Code 等编码 Agent，而是作为…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "3.2.4::demo",
       "title": "1.魔塔-demo",
       "topic_id": "3.2.4",
@@ -39587,7 +40237,7 @@
       "license": null,
       "summary": "JVS Crew是阿里云推出的企业级智能体构建平台，以“被集成”为核心理念，支持企业零代码将AI Agent能力嵌入现有系统。平台采用三层解耦架构，内置安全、记忆、观测与成本管控体系，助力企业实现智能体规模化落地，提升业务智能化水平。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.4::gnhf-ai-agent",
@@ -39847,7 +40497,7 @@
       "license": null,
       "summary": "SpaceMind是科大讯飞推出的L2.5阶段智慧空间Agentic架构，通过毫米波雷达隐私感知与双路由架构，结合本地语义模型与云端大模型协同，让空间具备感知、理解、记忆、决策与执行能力，可基于人的位置、状态和习惯主动提供服务，已落地全球高端住宅与酒店场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.4::新agentcanvas--vstorm开源的-pydantic-ai-可视化工具",
@@ -39925,7 +40575,7 @@
       "license": null,
       "summary": "SwarmFlow是openJiuwen开源的多智能体可控工作流编排框架，将编排逻辑与智能推理分离，通过算子固化协作流程，支持多种编排模式。它内置于JiuwenSwarm中，可通过自然语言生成可执行团队技能，提升多智能体协作的稳定性与效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.4::openai-presence-openai-ai-agent",
@@ -40862,6 +41512,32 @@
       "summary": "E2B Fragments（e2b-dev/fragments）是由 E2B 官方开源的生成式 AI 应用开发模板，被广泛视为 Claude Artifacts 与 v0 等交互式代码生成产品的开源参考实现。模板结合 Next.js、Vercel AI SDK 与 E2B 安全沙箱执行引擎，能够实时流式生成并隔离运行多技术栈代码与 Web 应用预览。",
       "source_channel": "curated",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "3.2.4::weekly-item-73-item-11d6c5e9bc",
+      "title": "Spark-ACE – 词元星火开源的端侧 Agent 工程体系",
+      "topic_id": "3.2.4",
+      "topic_title_zh": "Agent开发框架与平台",
+      "topic_title_en": "Agent Frameworks & Platforms",
+      "module_id": "3",
+      "repo_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
+      "anchor": "weekly-item-73-item-11d6c5e9bc",
+      "primary_url": "https://github.com/XHToken/spark-ace-harness",
+      "github_repo": "XHToken/spark-ace-harness",
+      "hf_repo": "XHToken/Spark-X2.6-1.7B-deidentification",
+      "open_source": true,
+      "stars": 245,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/XHToken/spark-ace-harness/HEAD/docs/assets/logo.svg",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "Spark-ACE（SparkACEHarness）是 XHToken（词元星火）以 Apache-2.0 协议开源的端侧 Agent 工程体系，面向 1.7B/4B 小模型在普通办公电脑上运行。其核心主张是“端云非对称”：云端框架依赖长链路试错与开放式规划，直接套用到 4B 本地模型时，复杂任务成功率会跌破 5%。仓库自带 Spark-X2.6-1.7B…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.2.5::lark-cli-agent",
@@ -49649,7 +50325,7 @@
       "license": null,
       "summary": "Physis-v1.0-preview 是原文介绍的逆矩阵物理智能基座模型预览版。其核心问题是：给定当前观察与候选动作，环境接下来会怎样变化。文章围绕这一学习目标介绍数据加工、训练基础设施与机器人部署，希望让来自不同场景的经验能用于新的物理任务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.7::weekly-item-64-item-650bdd5f86",
@@ -50507,7 +51183,7 @@
       "license": null,
       "summary": "Qwen-Robot Suite是阿里通义推出的物理世界基础模型套件，包含导航、操作、世界模型三大模块。它通过语言优先接口桥接视觉语言与物理动作，支持通用大模型动态调用底层工具，实现跨本体、跨场景的长程任务闭环，大幅提升机器人的泛化能力与任务落地效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.7::新ace-ego--大晓机器人联合港中文开源的具身操作-vla-模型",
@@ -50689,7 +51365,7 @@
       "license": null,
       "summary": "Lumos NexCore是鹿明机器人推出的具身智能进化引擎，作为面向产业落地的技能基础设施，它整合数据资产、模型训练、评测验证、技能管理和机器人运营五大能力，将机器人技能转化为可训练、复用、持续迭代的资产，推动具身智能从单点Demo走向规模化产业应用。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.7::weekly-item-57-item-2862508cff",
@@ -50975,7 +51651,7 @@
       "license": null,
       "summary": "Motubrain 2.0 是生数科技推出的 Agentic 物理世界通用模型，由 20B 参数世界动作模型（WAM）与智能体编排框架 Motubrain-Harness 组成。它基于 Vidu 视频生成模型统一建模文本、视频、动作与三维几何信息，具备零样本泛化、少样本适配和视频示范迁移能力，让机器人自主规划、执行复杂任务并依反馈持续调整，兼具实时推理与跨…",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "3.7::weekly-item-54-item-9c124352cd",
@@ -51056,6 +51732,110 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "3.7::weekly-item-73-item-95e38e2c51",
+      "title": "BBM-0.1 – BitMiracle AI Lab 推出的首个原生实时类脑模型",
+      "topic_id": "3.7",
+      "topic_title_zh": "具身智能与 AI 机器人",
+      "topic_title_en": "AI Robot & Embodied AI",
+      "module_id": "3",
+      "repo_path": "3.7 AI Robot/3.AIRobot.md",
+      "anchor": "weekly-item-73-item-95e38e2c51",
+      "primary_url": "https://arxiv.org/pdf/2612.36600",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "BBM-0.1 是独立研究机构 BitMiracle AI Lab 提出的 Brain-Body Model（BBM）参考实现，arXiv 编号 2612.36600v1（2026 年 12 月 22 日提交）。论文将其定位为面向实时具身智能的架构：把云端「大脑」与端侧「身体」通过一条带时间戳的全双工事件流解耦，主循环由时钟驱动的「小脑」解码器逐拍输出动作…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "3.7::weekly-item-73-item-ad64401cfe",
+      "title": "Hypa – 腾讯混元推出的物理世界智能体框架",
+      "topic_id": "3.7",
+      "topic_title_zh": "具身智能与 AI 机器人",
+      "topic_title_en": "AI Robot & Embodied AI",
+      "module_id": "3",
+      "repo_path": "3.7 AI Robot/3.AIRobot.md",
+      "anchor": "weekly-item-73-item-ad64401cfe",
+      "primary_url": "https://hunyuan.tencent.com/research/hypa",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "Hypa（Hunyuan Physical Agent）是腾讯混元于 2026 年 12 月 28 日公布的物理世界智能体框架，核心主张是物理世界不需要与数字世界割裂的新智能，Robot-Use Agent（RUA）可直接建立在 Coding Agent 与 Computer-Use Agent（CUA）之上。团队固定 Claude Code、Codex…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "3.7::weekly-item-73-item-e08d925aec",
+      "title": "XR-Harness – 自变量机器人开源的具身智能通用框架",
+      "topic_id": "3.7",
+      "topic_title_zh": "具身智能与 AI 机器人",
+      "topic_title_en": "AI Robot & Embodied AI",
+      "module_id": "3",
+      "repo_path": "3.7 AI Robot/3.AIRobot.md",
+      "anchor": "weekly-item-73-item-e08d925aec",
+      "primary_url": "https://github.com/X-Square-Robot/xr-harness",
+      "github_repo": "X-Square-Robot/xr-harness",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 150,
+      "pushed_at": "2026-12-25",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/X-Square-Robot/xr-harness/HEAD/docs/assets/readme-cover-light.png",
+      "image_source": "github_readme",
+      "license": "MIT",
+      "summary": "XR-Harness 是自变量机器人（X Square Robot）开源的具身智能智能体框架，2026 年 11 月 23 日开源，技术报告为 arXiv:2612.26417v3。它把基础模型推理、VLA 动作执行与实时设备控制连成闭环，让同一个机器人智能体理解场景、通过 VLA 模型或机器人原生能力执行动作，并根据实时执行反馈调整计划。核心主张是把“本…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "3.7::weekly-item-73-item-aab9f018da",
+      "title": "DM1-Flash – 原力灵机开源的具身基础模型",
+      "topic_id": "3.7",
+      "topic_title_zh": "具身智能与 AI 机器人",
+      "topic_title_en": "AI Robot & Embodied AI",
+      "module_id": "3",
+      "repo_path": "3.7 AI Robot/3.AIRobot.md",
+      "anchor": "weekly-item-73-item-aab9f018da",
+      "primary_url": "https://github.com/dexmal/opendm",
+      "github_repo": "dexmal/opendm",
+      "hf_repo": "Dexmal/DM1-Flash",
+      "open_source": true,
+      "stars": 2668,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/dexmal/opendm/HEAD/docs/image/dm1-flash-header.jpg",
+      "image_source": "github_readme",
+      "license": "Apache-2.0",
+      "summary": "DM1-Flash 是原力灵机（Dexmal）于 2026 年 12 月 28 日正式发布的 5B 参数开源机器人基础模型，定位为“灵巧智能”，即把推理与灵巧操作统一进同一套策略网络。模型由约 4B 视觉语言主干与 800M 动作专家组成，权重以 Apache-2.0 许可发布于 Hugging Face 与 ModelScope，配套推理运行时 Dexi…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "11.skills::claude-skills",
       "title": "什么是 Claude Skills？",
       "topic_id": "11.skills",
@@ -51079,7 +51859,7 @@
       "license": null,
       "summary": "Skills 是 Anthropic 为 Claude 推出的一项革命性功能。简单来说，Skills 是包含指令、脚本和资源的文件夹，Claude 可以动态加载这些内容来提升在特定任务上的表现。",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "11.skills::skills",
@@ -51105,7 +51885,7 @@
       "license": null,
       "summary": "1. 按需加载：Skills 只在需要时加载，你可以维护数百个 Skills 而不影响性能 2. 跨平台兼容：Claude Skills 已成为 Agent Skills 标准，被多个 AI 编程助手采用，包括 Codex、Gemini CLI、Cursor 等 3. 易于创建：只需一个包含 SKILL.md 文件的文件夹即可",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "11.skills::如何创建一个-skill",
@@ -51131,7 +51911,7 @@
       "license": null,
       "summary": "创建 Skill 非常简单，只需要一个文件夹和一个 SKILL.md 文件：",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "11.skills::skills-2",
@@ -51287,7 +52067,7 @@
       "license": null,
       "summary": "根据你的使用场景，推荐以下入门路径：",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "11.skills::item-3ee3d945",
@@ -52668,6 +53448,84 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "11.skills::github-issue-134",
+      "title": "FormPine 官方 Agent Skill – 在智能体内预览、发布并统计活动报名与调研表单的官方 Skill",
+      "topic_id": "11.skills",
+      "topic_title_zh": "Coding Agent Skills",
+      "topic_title_en": "Coding Agent Skills",
+      "module_id": "11",
+      "repo_path": "11.Skills/11.skills.md",
+      "anchor": "github-issue-134",
+      "primary_url": "https://github.com/qiayanai/formpine",
+      "github_repo": "qiayanai/formpine",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 0,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/qiayanai/formpine/main/demo.jpg",
+      "image_source": "github_readme",
+      "license": "MIT-0",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #134（项目维护者自荐；已核验官网技能页与开源仓库 README，云端 OAuth 流程未实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "11.skills::github-issue-135",
+      "title": "ChatPine 官方 Agent Skill – 将帮助文档整理为网站 AI 客服知识库并验证人工接管的官方 Skill",
+      "topic_id": "11.skills",
+      "topic_title_zh": "Coding Agent Skills",
+      "topic_title_en": "Coding Agent Skills",
+      "module_id": "11",
+      "repo_path": "11.Skills/11.skills.md",
+      "anchor": "github-issue-135",
+      "primary_url": "https://github.com/qiayanai/chatpine",
+      "github_repo": "qiayanai/chatpine",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 0,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://raw.githubusercontent.com/qiayanai/chatpine/main/demo.jpg",
+      "image_source": "github_readme",
+      "license": "MIT-0",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #135（项目维护者自荐；已核验官网技能页与开源仓库 README，线上挂件部署未实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "11.skills::github-issue-136",
+      "title": "TallyDiff Lite · Shopify 收款核对 Agent Skill – 零依赖离线比对两份 CSV 定位单笔收款差异的对账 Skill",
+      "topic_id": "11.skills",
+      "topic_title_zh": "Coding Agent Skills",
+      "topic_title_en": "Coding Agent Skills",
+      "module_id": "11",
+      "repo_path": "11.Skills/11.skills.md",
+      "anchor": "github-issue-136",
+      "primary_url": "https://github.com/whm8016/tallydiff-lite",
+      "github_repo": "whm8016/tallydiff-lite",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 0,
+      "pushed_at": "2027-01-01",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://opengraph.githubassets.com/1/whm8016/tallydiff-lite",
+      "image_source": "github_og",
+      "license": null,
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #136（作者自荐；已核验 GitHub 仓库 README 与技能目录结构，未在真实账单上实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "4.apps::qwen3-coder-flash",
       "title": "Qwen3-Coder-Flash – 阿里通义开源的高性能编程模型",
       "topic_id": "4.apps",
@@ -53828,14 +54686,14 @@
       "pushed_at": null,
       "archived": false,
       "lifecycle": "stale",
-      "status_reason": "site_probe_unavailable_conservative_stale",
+      "status_reason": "site_offline_uncached_conservative_stale",
       "has_image": false,
       "image_url": "",
       "image_source": "none",
       "license": null,
       "summary": "Recapo.ai 面向创作者、MCN 和内容团队，提供从视频上传、内容提取到最终渲染输出的端到端 AI 视频工作流。根据产品方投稿信息，该服务采用 Freemium 定价模式。",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::myvoicetyping-macos",
@@ -54615,7 +55473,7 @@
       "license": null,
       "summary": "这是阿里巴巴ATH创新事业部推出的开放式世界模型产品，目前处于Beta内测阶段。它支持实时交互的虚拟内容生成与探索，覆盖从专业影视创作到沉浸式游戏体验的多元需求，能大幅降低内容制作成本并提升创作灵活性。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::imoochi-ai",
@@ -54641,7 +55499,7 @@
       "license": null,
       "summary": "iMoochi是努比亚推出的AI情感陪伴宠物机器人，以萌系毛绒外观和拟生命体交互为核心，支持触摸反馈、性格成长，配套App记录状态，专为都市独居人群提供温暖的情感陪伴，已正式发售。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::abot-world-studio",
@@ -54693,7 +55551,7 @@
       "license": null,
       "summary": "Happy Shrimp（快乐虾米）是阿里ATH事业群推出的AI音乐平台，整合AI创作、音乐发现与流媒体播放功能。用户输入自然语言即可生成定制化歌曲，作品自带可复用的“音乐配方”，形成站内“创作—分发—收听”的完整闭环，同时推出海外版本，降低音乐创作门槛的同时满足多元收听需求。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-52-item-0896380165",
@@ -54719,7 +55577,7 @@
       "license": null,
       "summary": "OnSolo是腾讯推出的AI原生创作平台，面向个人创作者，支持从灵感或剧本到成片的全流程创作，覆盖AI短剧、互动影游等形态。它集成多款AI模型，让个人可独立完成影视级内容制作，降低专业内容创作的门槛与成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-52-item-00e5ea5a9e",
@@ -54745,7 +55603,7 @@
       "license": null,
       "summary": "TraeWork办公助手是一款可集成在飞书、微信聊天窗口的AI办公工具，无需切换软件即可读取在线文档、处理办公任务。它能省去AI办公的前置准备流程，直接融入现有工作流，帮助用户将注意力回归到决策与创意工作中，提升办公效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-54-item-7f71cecfb8",
@@ -54771,7 +55629,7 @@
       "license": null,
       "summary": "PikaPio是XOSMO推出的AI+AR创意内容社区与零代码创作平台，面向普通创作者、学生等C端用户，无需编程基础即可创作AR内容，打造从灵感到发布的完整闭环，大幅降低AR创作门槛，让创意可快速落地为现实互动内容。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-55-item-0781f0df57",
@@ -54797,7 +55655,7 @@
       "license": null,
       "summary": "Lovart是一款AI驱动的品牌设计工作台，可完成从灵感采集到落地物料的全流程设计工作。它能根据参考素材生成并优化品牌视觉体系，涵盖静态、动态宣传物料，还支持一键转矢量等功能，为中小商家、设计师节省设计成本与时间。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-55-item-92c91af385",
@@ -54849,7 +55707,7 @@
       "license": null,
       "summary": "WorkBuddy是一款AI办公助手，接入腾讯Hy4 preview大模型后，可通过自然语言指令完成复杂生产任务。它能实现从需求理解、任务拆解到落地交付的全流程自动化，帮助用户高效完成网页开发、文档制作、项目搭建等工作，大幅提升办公与创作效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-56-item-bcadf12795",
@@ -54875,7 +55733,7 @@
       "license": null,
       "summary": "WPS多维表格是搭载AI能力的办公工具，用户输入自然语言需求，即可自动生成含多视图、可视化大屏的业务应用，无需代码能力。其配套的WPS AI在SpreadsheetBench、TableBench等国际评测中多次登顶，具备复杂表格处理与数据推理能力，可帮助用户快速将业务想法落地为可用系统。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-56-item-2eec25f45f",
@@ -54927,7 +55785,7 @@
       "license": null,
       "summary": "HappyOyster 1.0是阿里推出的实时生成式开放世界模型系列，已上架阿里云百炼，无需邀测即可通过API调用。该系列包含Adventure和Directing两款模型，支持基于文本或图像生成可自由探索、交互的开放世界，适用于游戏原型、教育模拟、虚拟导览等场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-58-item-1c740b3174",
@@ -54953,7 +55811,7 @@
       "license": null,
       "summary": "MusicBuddy 是一个 AI 音乐助手工具，专注于为用户提供智能化的音乐推荐与发现服务。它通过理解用户的音乐偏好，帮助用户探索新歌曲、歌手和流派，提升音乐聆听体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-60-item-25e47f1201",
@@ -55005,7 +55863,7 @@
       "license": null,
       "summary": "Looogen是一款基于人工智能技术的在线Logo生成工具，用户只需输入品牌名称和风格偏好，即可快速获得多种专业设计。它面向初创企业、电商卖家及个人创作者，帮助零设计基础用户低成本完成品牌标识创建。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-62-item-45112c8b40",
@@ -55161,7 +56019,7 @@
       "license": null,
       "summary": "Step Studio 是阶跃星辰推出的 AI 智能体应用创作平台，面向零代码/低代码开发者和普通用户，提供从智能体搭建、工具接入到发布运营的一站式服务，旨在降低大模型应用落地门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-64-item-197f962a3a",
@@ -55265,7 +56123,7 @@
       "license": null,
       "summary": "Yoola是快手游戏推出的AI互动玩法创作平台。创作者在Cursor、Claude Code、Codex等本地AI工具中通过自然语言对话开发轻量互动玩法，平台自动完成工程初始化、能力接入与打包，作品经审核后进入快手信息流，用户点开即玩、无需下载，并以广告分成实现变现。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::github-issue-38",
@@ -55362,14 +56220,14 @@
       "pushed_at": null,
       "archived": false,
       "lifecycle": "stale",
-      "status_reason": "site_probe_unavailable_conservative_stale",
+      "status_reason": "site_offline_uncached_conservative_stale",
       "has_image": true,
       "image_url": "picture/projects/4-apps-github-issue-45.webp",
       "image_source": "local_webp",
       "license": null,
       "summary": "ModuMath（모두의수학）面向自学代数和几何的学生。学生可以键入或拍下题目，查看卡住的步骤，再独立完成一道解法相同、数字不同的题，最后核对答案。",
       "source_channel": "issue",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::github-issue-48",
@@ -55785,7 +56643,7 @@
       "license": null,
       "summary": "这是一款面向跨境卖家的免费AI外观专利检索工具，支持图片、关键词等多方式检索全球外观专利，每日提供5次免费查询额度，能帮助卖家快速排查侵权风险，降低合规成本，保障跨境电商经营安全。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::新hy-翻译--腾讯混元团队推出的-ai-翻译小程序",
@@ -55811,7 +56669,7 @@
       "license": null,
       "summary": "Hy翻译是腾讯混元团队基于自研Hy-MT2大模型推出的微信AI翻译小程序，支持33种语言和5种民汉方言互译，提供9种预设翻译风格与个性化指令，兼顾联网高速翻译与440MB端侧离线模型使用需求，可覆盖多场景跨语言沟通。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::新陪读蛙--开源的-ai-翻译浏览器扩展工具",
@@ -55837,7 +56695,7 @@
       "license": null,
       "summary": "陪读蛙（ReadFrog）是一款开源的AI沉浸式翻译浏览器扩展工具，支持Chrome、Edge、Firefox等浏览器。它通过上下文感知翻译、划词解析、TTS朗读等功能，帮助用户在网页中边读边学，支持20+AI模型，数据本地存储且代码可定制，为用户提供免费且专业的翻译与语言学习辅助。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::新funloom--ai-原生游戏共创平台简单描述生成完整游戏",
@@ -55863,7 +56721,7 @@
       "license": null,
       "summary": "Funloom是00后创业者打造的AI原生游戏共创平台，无需编程、美术基础，用户输入简单设定即可在五分钟内生成含剧情、画面、NPC互动的完整游戏。它以AI原生架构区别于传统游戏加AI补丁的模式，能激活小众题材游戏创作，降低内容开发门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::noteai-ai",
@@ -55915,7 +56773,7 @@
       "license": null,
       "summary": "Meowa是面向独立游戏开发者的AI游戏创作工具，专注生成像素风格的角色、Sprite Sheet、UI等可直接接入项目的游戏资产。它通过风格锚点提示词保障视觉连贯性，支持Unity、Godot等主流2D引擎工作流，能帮助团队在项目前期快速迭代资产，降低返工成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::ai-06af62be",
@@ -55941,7 +56799,7 @@
       "license": null,
       "summary": "向尾是阿里云推出的纯文字AI互动故事创作与阅读平台，集内容生产与消费于一体。它提供多模式故事创作工具，支持读者自定义剧情走向，为创作者和阅读者搭建了UGC文字互动内容的闭环生态，填补了云厂商在该领域的空白。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::yourhair-ai",
@@ -55967,7 +56825,7 @@
       "license": null,
       "summary": "YourHair是一款AI在线发型设计与测试工具，用户上传正面头像后，可生成含脸型、发质、气质分析的专属发型报告，智能分级推荐15款发型效果图。它能帮助用户剪发前预览发型效果，降低“剪错发型”的风险，还可作为与理发师沟通的参考依据。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-59-item-6e2e51fe63",
@@ -55993,7 +56851,7 @@
       "license": null,
       "summary": "BinkBink 是一款基于人工智能的 UI 设计与前端生成工具，旨在帮助用户通过自然语言快速完成界面原型、页面设计和可运行代码的产出。它降低了产品设计与前端开发的门槛，适合设计师、产品经理和开发者快速验证想法。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::新天工短剧工作台--昆仑万维推出的-ai-短剧创作平台",
@@ -56123,7 +56981,7 @@
       "license": null,
       "summary": "Lumen Flow是字节系团队推出的端到端AI漫剧自动生成平台，基于Seedance 2.0打造。用户上传剧本后，平台可自动完成分镜拆解、角色设计、场景生成、视频合成与配音全流程，支持10万字剧本批量生成100集短剧，已为TikTok等平台提供内容生产服务，实现零门槛专业漫剧创作。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::libtv-seedance-2-0-ai",
@@ -56201,7 +57059,7 @@
       "license": null,
       "summary": "Toonflow是一款开源的一站式AI短剧创作工具，通过多Agent协作实现从小说到视频的全流程自动化生产，支持跨平台本地部署且数据本地存储，能帮助创作者低成本批量产出符合多平台需求的视觉内容。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::ai-短剧一站式创作全流程--灵绘ai完整操作指南",
@@ -56227,7 +57085,7 @@
       "license": null,
       "summary": "灵绘AI是一款AI短剧一站式创作工具，以小说或剧本为输入，可完成剧本拆解、资产抽取、分镜生成到视频导出的全流程创作。它支持短剧、漫剧两种创作类型，提供多风格选择与多模型生成选项，能帮助创作者高效产出高质量AI视频内容。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::seko-ai",
@@ -56253,7 +57111,7 @@
       "license": null,
       "summary": "Seko无限画布是一款一站式AI短剧创作工具，将策划、分镜、资产生成、视频编辑整合在同一画布工作流中，0基础用户也能快速上手，大幅降低跨工具协作成本，可高效产出短剧内容，还能为连载创作提供资产复用支持。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::workrally-ai",
@@ -56305,7 +57163,7 @@
       "license": null,
       "summary": "LibTV Skill Hub是AI视频创作平台LibTV推出的功能模块，整合200+创作者经验打造100+专业Skill，将广告、短剧等视频创作流程封装为可调用的工作流。用户无需专业技能，通过自然语言沟通即可完成从剧本到成片的全流程创作，降低AI视频创作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::runninghub-seedance-2-5-ai",
@@ -56331,7 +57189,7 @@
       "license": null,
       "summary": "这是一套基于RunningHub平台的AI短剧低成本创作方案，结合即将上线的Seedance 2.5模型，通过结构化工具降低AI生成的随机性，同时借助平台补贴和多模型聚合将生成成本降低近70%，帮助创作者实现AI短剧的商业化可持续生产。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::dramaclaw-ai",
@@ -56409,7 +57267,7 @@
       "license": null,
       "summary": "商汤Seko 3.0是一款AI短漫剧创作工具，它将顶尖创作者的爆款方法论封装为可复用Skill，通过Agent调度完整工作流，在无限画布上实现从创意到成片的全流程创作，还依托产业基地为创作者提供商业化落地支持，帮助普通人降低创作门槛、沉淀创作能力。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-54-item-12b6d508b7",
@@ -56461,7 +57319,7 @@
       "license": null,
       "summary": "小云雀是一款AI短剧创作平台，可覆盖从剧本策划到镜头调度的全流程创作，降低短剧制作门槛，帮助创作者高效产出优质短剧内容。目前平台生态内短剧全网累计播放量超60亿，还推出一亿积分补贴创作者，助力内容变现与行业发展。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-68-item-eda5f8939d",
@@ -56513,7 +57371,7 @@
       "license": null,
       "summary": "LibTV是一款AI视频生产工具，主打深度动作捕捉与智能剪辑功能。深度动作捕捉可剥离参考视频中人物、场景等干扰信息，提取纯动作与空间动态作为生成参考；智能剪辑能按提示词自动筛选重组口播类视频素材，帮助创作者高效完成视频生产，降低重复操作时间成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-59-item-9c22e30743",
@@ -56591,7 +57449,7 @@
       "license": null,
       "summary": "LibTV 桌面端是 LiblibAI 推出的本地化 AI 影视创作桌面应用，面向专业影视工作者提供从素材接入、镜头生成到剪辑导出的全链路工具。它以「本地桌面 + 云端模型 + Agent 接管专业软件」为特色，让影视团队在不上传素材的前提下完成 AI 短片、预演与商业视频生产。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-67-item-185915a5fb",
@@ -57007,7 +57865,7 @@
       "license": null,
       "summary": "OiiOii 是全球首个专业动画创作 Agent，通过内置 7 个专业子智能体（艺术总监、编剧、分镜师等）与 Seedance 2.0 等顶尖视频生成模型，实现从剧本到成片的一站式动画创作。上线一周年即在抖音收获超百亿播放，主打\"低门槛、低成本\"的 AI 短片制作，推动 AI 视频创作从技术流转向创意流。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::workout-cool",
@@ -57189,7 +58047,7 @@
       "license": null,
       "summary": "",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "4.apps::weekly-item-71-item-4a289b39aa",
@@ -57608,6 +58466,58 @@
       "checked_at": "2026-12-30"
     },
     {
+      "id": "4.apps::weekly-item-73-item-1f26efcdca",
+      "title": "Concat – 免费的跨平台 AI 视频剪辑器，CapCut 开源平替",
+      "topic_id": "4.apps",
+      "topic_title_zh": "AI 应用合集",
+      "topic_title_en": "AI Applications",
+      "module_id": "4",
+      "repo_path": "4.AI 应用/4.AI应用.md",
+      "anchor": "weekly-item-73-item-1f26efcdca",
+      "primary_url": "https://github.com/jub0t/Concat",
+      "github_repo": "jub0t/Concat",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 31455,
+      "pushed_at": "2026-12-31",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://cdn.jsdelivr.net/gh/jub0t/Concat@main/assets/concat-mark-dark.png",
+      "image_source": "site_og",
+      "license": "AGPL-3.0",
+      "summary": "Concat 是由开发者 jub0t 发布的免费开源跨平台视频剪辑器，定位为 CapCut（剪映国际版）的本地化替代方案，支持 Windows、macOS、Linux 与 Android。官方强调无水印、无账号、无订阅、无上传，AI 模型（字幕、语音、抠像）在设置中下载一次后即可离线使用。GitHub 仓库明确提示官方来源仅有 concatapp.com…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "4.apps::github-issue-139",
+      "title": "Wopally Studio / Wopally API – AI 视觉生图、多参考图创作工作台与模型 API 接入服务",
+      "topic_id": "4.apps",
+      "topic_title_zh": "AI 应用合集",
+      "topic_title_en": "AI Applications",
+      "module_id": "4",
+      "repo_path": "4.AI 应用/4.AI应用.md",
+      "anchor": "github-issue-139",
+      "primary_url": "https://wopally.cn/",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://wopally.cn/showcase/hero-cinema.jpg",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #139（Wopally 团队自荐；已核验创作台与开发者控制台网页内容，未实际充值调用实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
+    },
+    {
       "id": "5.products::1panel",
       "title": "0.飞致云-1panel",
       "topic_id": "5.products",
@@ -58014,14 +58924,14 @@
       "pushed_at": null,
       "archived": false,
       "lifecycle": "stale",
-      "status_reason": "site_probe_unavailable_conservative_stale",
+      "status_reason": "site_offline_uncached_conservative_stale",
       "has_image": false,
       "image_url": "",
       "image_source": "none",
       "license": null,
       "summary": "“康旺 (Kang Wang)”主要指向多位在人工智能（AI）领域从事研究或工作的专家和学者。其中，一位来自北京航空航天大学的康旺教授，其研究方向集中在AI芯片设计、新型存储与计算架构，以及AI算法、工具链与系统开发。其他相关链接显示，有康旺博士在数据科学、机器学习、计算机视觉及自动驾驶等领域拥有专业经验，并在健康信息学、高龄科技等领域应用AI技术。综合来…",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::dyad-ai",
@@ -58612,14 +59522,14 @@
       "pushed_at": null,
       "archived": false,
       "lifecycle": "stale",
-      "status_reason": "site_probe_unavailable_conservative_stale",
+      "status_reason": "site_offline_uncached_conservative_stale",
       "has_image": true,
       "image_url": "https://raw.githubusercontent.com/wan-h/awesome-digital-human-live2d/main/assets/phone_web.png",
       "image_source": "github_readme",
       "license": null,
       "summary": "ComputerX 是基于人工智能的 AI Agent 工具，通过自然语言指令帮助用户自动化处理各种计算机任务，提升工作效率。能处理多种任务，如旅行规划、数据分析、报告生成、网页应用创建等，支持文本、表格、图像和代码等多种输出格式。ComputerX 基于 AI 技术整合来自多个在线来源的信息，提供全面且准确的结果，保持任务执行过程的透明性。",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::proactor-agent",
@@ -59165,7 +60075,7 @@
       "license": null,
       "summary": "“爱宠信箱”是一款基于AI技术的宠物情绪陪伴应用，旨在帮助宠物主人与已故宠物进行虚拟互动，提供情感慰藉和双向沟通体验,小程序可搜。",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::quin-ai",
@@ -59321,7 +60231,7 @@
       "license": null,
       "summary": "这是金山办公推出的新一代WPS多维表格引擎，搭载自研AI表格引擎Qingqiu Agent，主打高并发场景下的毫秒级响应，填补传统表格与重型系统的能力缺口，助力企业高效协同数字化转型。目前WPS AI国内月活超8000万，新引擎在权威测试中位居全球第二。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::qoderwake--阿里推出的生产级-ai-数字员工平台",
@@ -59503,7 +60413,7 @@
       "license": null,
       "summary": "语构是阿里达摩院推出的AI原生开发平台，以Vibe Coding为核心范式，支持用户通过自然语言描述需求生成完整数字产品。平台覆盖需求理解、智能追问、自动开发到预览发布全链路，内置多类标准化资源接口，帮助非技术人员快速构建网页应用、工具软件及互动游戏。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::蛙蛙写作智能蛙agent发布从ai写作工具到ai创作伙伴的产品思维转变",
@@ -59529,7 +60439,7 @@
       "license": null,
       "summary": "蛙蛙写作智能蛙Agent是2025年12月推出的AI创作协作产品，从被动响应的写作工具升级为主动协作的创作伙伴。它能在创作者宏观意图指引下，自主完成从灵感激发到文稿生成的复杂创作任务，帮助创作者提升创作效率与作品质量，还打通了美团小说投稿通道实现商业变现。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::qmuse-ai",
@@ -59581,7 +60491,7 @@
       "license": null,
       "summary": "Meoo CLI是阿里秒悟推出的开源命令行工具，作为本地AI编程Agent与云端基础设施的连接入口，解决本地AI生成项目无法直接上线的痛点。通过自然语言指令，它可自动调用云端能力完成数据库开通、认证配置等流程，最终输出可分享的线上访问链接，打通本地到云端部署的最后一公里。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::新袋马--高德推出的-ai-应用生成平台",
@@ -59711,7 +60621,7 @@
       "license": null,
       "summary": "问小白5 Pro是一款聚焦长内容创作的AI工具，针对普通AI单次对话模式的不足，构建了项目记忆库与结构化资产体系，支持长周期、多场景的内容创作与管理，能大幅提升长篇小说、专业报告等内容的生产效率与质量。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::genoffice-genspark-ai-office",
@@ -59763,7 +60673,7 @@
       "license": null,
       "summary": "yesand是由前字节、Dreamina AI团队打造的AI创意社交平台，汇聚超10万创作者。它支持作品一键Remix、元素级复用，内置多模型Agent创作能力，可实现从灵感获取到创作产出的无缝闭环，降低AI内容创作门槛。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::gpt-5-6-cyber-openai-ai",
@@ -59815,7 +60725,7 @@
       "license": null,
       "summary": "Copula Lab是前MiniMax核心成员推出的AI数据基础设施平台，聚焦为前沿大模型提供专家级训练数据与真实工作环境。它搭建了覆盖多领域的认证专家网络，发布了首个按中国官方GDP加权的生产力基准GDPval，可精准衡量AI在中文经济任务的真实产出质量。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-53-item-7b77ceff8c",
@@ -59841,7 +60751,7 @@
       "license": null,
       "summary": "扣子桌面端是字节跳动旗下AI Agent平台「扣子」的电脑客户端，让AI具备本地电脑操作能力，经授权可读写本地文件、执行代码命令，搭配云盘实现本地与云端实时同步，支持多Agent协作与手机远程遥控，为运营、开发等用户打造桌面生产力环境。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-53-item-69b2ffbe9c",
@@ -59893,7 +60803,7 @@
       "license": null,
       "summary": "ToolJet是一款开源AI低代码开发平台，作为Retool的开源平替，提供60+可拖拽组件与80+数据源连接，支持可视化搭建内部后台、数据看板等应用。社区版基于AGPL-3.0协议免费，支持Docker一键自托管，数据可控性强，适配个人、小团队及合规要求企业。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-54-item-445dfb54e7",
@@ -59997,7 +60907,7 @@
       "license": null,
       "summary": "这是FUMO Lab推出的智能分配模型，可根据任务状态动态将计算需求分配给最适合的异构模型，在推理、行业等四项测试集均获第一，相比调用权威模型能降低30%-40%的成本，实现多模型能力的复利效应。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-55-item-5c3c2c70f4",
@@ -60075,7 +60985,7 @@
       "license": null,
       "summary": "GoReady是一款AI求职招聘双边服务应用，由前月之暗面团队成员创立。它通过AI经纪人向求职者提供岗位匹配、简历定制、沟通话术生成、职业规划等服务，同时为招聘方提供候选人初筛支持，能有效提升求职招聘的精准度与效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-56-item-c77034f6fc",
@@ -60101,7 +61011,7 @@
       "license": null,
       "summary": "智慧月隐是秘塔科技推出的微信小程序AI心理健康应用，以卡牌互动结合AI追问解读的形式，为用户提供专业的情绪梳理与心理疏导服务，能帮助用户降低心理防御，深层觉察自我情绪根源。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-56-item-d89588240e",
@@ -60127,7 +61037,7 @@
       "license": null,
       "summary": "这是由公安部刑侦局指导、上海市公安局自主研发的电信网络诈骗防范科普平台，融合多种AI技术，提供多维度诈骗手法拆解服务，用户可通过多终端体验，助力识别和防范电信诈骗。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-56-item-c9b630fa0f",
@@ -60153,7 +61063,7 @@
       "license": null,
       "summary": "YoLive是Yoroll推出的实时AI互动剧情直播平台，观众可通过投票决定剧情走向，AI基于H3 Superfast模型即时生成带音频的视频内容，实现弹幕从“评论”到“参与”的转变，为用户带来集体创作的即时互动娱乐体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-57-item-9c227e3961",
@@ -60179,7 +61089,7 @@
       "license": null,
       "summary": "Livo是快看漫画推出的AI数字生命互动产品，是一个持续运转的虚拟世界，角色拥有独立的作息、情绪和人格，用户离线后仍会自主生活。用户的互动选择会通过“命运因果链”影响故事走向，还能通过“照见我”功能查看自身互动轨迹的星图，带来有真实沉浸感的虚拟世界体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-57-item-72435431d1",
@@ -60250,14 +61160,14 @@
       "pushed_at": "2026-09-24",
       "archived": false,
       "lifecycle": "active",
-      "status_reason": "site_probe_unavailable_recent_record",
+      "status_reason": "site_offline_uncached_recent_record",
       "has_image": true,
       "image_url": "picture/projects/5-products-weekly-item-58-item-63e57ba938.webp",
       "image_source": "local_webp",
       "license": null,
       "summary": "混元智囊团（Hy Expert）是腾讯混元（Tencent Hunyuan）旗下的专家平台，汇聚 STEM、代码、金融、法律、医疗、翻译、影视等 12+ 垂直领域的顶尖实战专家，为前沿 AI 项目提供高质量数据集、内容编写与知识审核服务，驱动大模型能力持续进化，并实现专家专业壁垒与高价值回报的双向匹配。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-59-item-875741c687",
@@ -60361,7 +61271,7 @@
       "license": null,
       "summary": "该链接为《WorkBuddy 微信小程序教程》，主要介绍 WorkBuddy 这款 AI 工具如何在微信小程序中使用。WorkBuddy 依托小程序轻量、免安装的特点，将智能对话与工作辅助能力接入微信，帮助个人用户和团队快速完成问答、文案生成与任务管理，具有较高的实用价值。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-59-item-e696cf8f86",
@@ -60465,7 +61375,7 @@
       "license": null,
       "summary": "EveryInfra 是一站式 AI 基础设施管理平台，帮助企业统一管理异构计算资源、数据与模型任务，提升 GPU 利用率和模型交付效率。其价值在于将复杂的底层设施抽象为易用的产品能力，支撑从开发到生产全流程。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-59-item-299f6dcc3b",
@@ -60517,7 +61427,7 @@
       "license": null,
       "summary": "DBWork 是一款基于无限画布的 AI 可视化协作工具，旨在将 AI 生成能力与自由白板布局深度融合。它帮助用户高效组织灵感、梳理复杂逻辑，适用于头脑风暴、项目规划等场景，显著提升团队创意与决策效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-61-item-1a375390b5",
@@ -60569,7 +61479,7 @@
       "license": null,
       "summary": "Canva Brush 是 Canva 推出的 AI 辅助画笔/绘图工具，旨在将自然语言描述或简单草图转化为可用的视觉作品。它依托 Canva 的在线设计生态，帮助设计师和普通用户快速生成插画、海报素材和社交媒体配图，有效降低创作门槛、提升效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-62-item-5768948ab4",
@@ -60621,7 +61531,7 @@
       "license": null,
       "summary": "LBSWork 是一个面向本地商家的一站式 AI 数字员工平台，通过集成人工智能技术帮助商户实现自动化运营，提升服务效率与客户体验。其核心价值在于将 AI 能力落地到传统本地生活服务场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-62-item-cfa9524070",
@@ -60699,7 +61609,7 @@
       "license": null,
       "summary": "该链接指向 ai-bot.cn 工具站中名为 “qoduck” 的产品收录页，属于 AI 工具导航类内容，具体产品定位与价值需待获取页面正文后确认。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-64-item-d805cd243a",
@@ -60985,7 +61895,7 @@
       "license": null,
       "summary": "Wajo 是一款 AI 个人助理平台，其核心智能体 Fo 能为用户打电话、收发邮件、预订服务、下单付款，将日常事务真正办完。平台主打\"行动智能体\"定位，强调隐私安全、主动执行、人机协作与自学习能力，同时面向个人用户和商务团队提供定制化智能体服务。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-66-item-f928640550",
@@ -61011,7 +61921,7 @@
       "license": null,
       "summary": "Converge AI 是面向企业的一体化 AI 平台，将 AI Agent、员工账号、额度与既有业务系统统一接入同一平台，通过 Covey、Enter、Framia、Combos、a13n 等产品线覆盖创作、协作与企业管控，并强调权限管理、凭据保护与敏感数据脱敏，服务电商、零售、餐饮、影视、游戏、广告及专业服务等行业。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-66-item-3d9a7f7672",
@@ -61037,7 +61947,7 @@
       "license": null,
       "summary": "Plum 是 Within Tech Limited 推出的首个 AI 原生互动娱乐产品，以文字对话与角色社区为核心，用户可与虚拟角色持续进行剧情聊天，也可自创角色发布社区供他人发现。目前处于邀请制内测阶段，定位面向全球成人用户，主打\"角色、故事、你\"的共创体验。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-66-item-036321e717",
@@ -61063,7 +61973,7 @@
       "license": null,
       "summary": "Baopix（爆图）是一款浏览器即开即用的 AI 设计智能体平台，用户无需学习提示词，用一句大白话即可生成整套设计方案。其核心价值在于\"出图即成品、成品可精修\"，覆盖电商、品牌、海报等多行业场景，按积分计费且不自动续费，旨在替代传统设计软件与部分设计师人力。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::anywear--把网店里的衣服放进实时试穿画面",
@@ -61141,7 +62051,7 @@
       "license": null,
       "summary": "HungerG是Qoder推出的匿名编程模型，免费体验至11月30日，Qoder、Qoder IDE个人版及免费用户均可参与。官方暂未公布开发团队、具体型号与正式跑分，强调\"不靠名号，靠真实任务验证实力\"，适用于复杂代码思路、棘手Bug定位、从零开发与需求澄清等场景。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-67-item-f83dd94c06",
@@ -61167,7 +62077,7 @@
       "license": null,
       "summary": "本链接是 AI工具集上的一篇图文教程，主题为如何用「方舟 TechLab」AI 协作台，把 SketchUp 白模截图直接转化为照片感效果图、家具单品图、提案展板和项目封面，形成完整设计案例。其价值在于以\"传图+说想法\"的零提示词交互，大幅降低室内设计出图门槛，替代传统的补模、调材质、布光、渲染流程。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-67-item-7147c45971",
@@ -61193,7 +62103,7 @@
       "license": null,
       "summary": "小豆是豆包（字节跳动旗下）推出的主动式 AI 个人助理，主打\"一句话办事\"。它能查询信息、安排日程、处理生活与办公事务，支持多任务后台并行、主动内容推荐与长期目标跟进，并连接常用应用沉淀个人记忆，充当随身的数字小秘书。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-67-item-ee66756469",
@@ -61609,7 +62519,7 @@
       "license": null,
       "summary": "MoMA是中国移动推出的国内首个开放普惠大模型聚合平台，一站式接入超300款主流国产大模型，通过统一API与智能路由技术实现\"一次接入、全域调用\"。依托Token集约化运营与自研推理引擎，可降低约30%调用成本、减少50%以上资源占用，解决企业AI选型、接入、成本相关痛点。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::openai-cli-openai",
@@ -61661,7 +62571,7 @@
       "license": null,
       "summary": "MTT AICUBE是摩尔线程推出的家庭AI中枢消费级产品，融合智能体、AI PC、AI NAS三大核心能力，以自研长江SoC芯片为算力支撑，通过端侧本地计算为家庭用户提供低延迟、高隐私的一站式智能解决方案，将于2026年6月18日在京东开启预售。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::agnes-ai-api",
@@ -61687,7 +62597,7 @@
       "license": null,
       "summary": "这是全球排名第9的AI Lab推出的Agnes AI免费API，开放文本、图像、视频三类核心模型。其文本模型在Claw-Eval榜表现优于Gemini Flash等付费模型，图像和视频模型也登上专业评测榜单，能为中小开发者、创作者提供零成本的AI能力支持，降低Agent开发试错成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::cli",
@@ -61739,7 +62649,7 @@
       "license": null,
       "summary": "这是蚂蚁集团推出的AI版支付宝，是支付宝近20年最大改版的AI原生超级生活入口。它以“阿宝”AI助手为核心，整合8000余项生活服务，可通过对话交互完成消费、办事、理财等各类事务，还能记住用户偏好提供个性化服务，大幅提升生活与金融服务的便捷性。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::新jellytoken--阿里元境推出的一站式ai大模型聚合平台",
@@ -61765,7 +62675,7 @@
       "license": null,
       "summary": "JellyToken（智渲云）是阿里元境推出的一站式AI大模型聚合平台，支持用一个API Key调用通义千问、豆包等60+款国产全品类大模型，覆盖文本、图像等四大场景。平台兼容OpenAI协议，提供智能路由、成本管控等企业级能力，帮助开发者与企业降低多模型接入门槛和调用成本。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::get3w-ai",
@@ -61791,7 +62701,7 @@
       "license": null,
       "summary": "Get3W是面向开发者和企业的AI模型聚合平台，可通过统一API一站接入20余家厂商的700+多模态AI模型，支持在同一接口规范下自由切换模型，还能降低接入成本与开发工作量，提升集成效率。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::github-issue-93",
@@ -62103,7 +63013,7 @@
       "license": null,
       "summary": "",
       "source_channel": "curated",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "5.products::weekly-item-72-item-5f337e29e9",
@@ -62546,6 +63456,58 @@
       "summary": "I Code Easy（ICE）是面向开发者的第三方多模型 API 网关，支持通过单个 API Key 接入多种文本、图像、视频、音频及 3D 生成模型，并按请求查看人民币计费明细。",
       "source_channel": "issue",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "5.products::weekly-item-73-item-a3093f6b92",
+      "title": "Anthropic 将 Chat 与 Cowork 合并为同一会话，Claude 自动选用 Gmail、Calendar、Drive 等工具",
+      "topic_id": "5.products",
+      "topic_title_zh": "AI 产品与平台",
+      "topic_title_en": "AI Products",
+      "module_id": "5",
+      "repo_path": "5.AI产品/5.AI产品.md",
+      "anchor": "weekly-item-73-item-a3093f6b92",
+      "primary_url": "https://x.com/adocomplete/status/2138726896280191485",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": false,
+      "image_url": "",
+      "image_source": "none",
+      "license": null,
+      "summary": "Anthropic 将 Claude 的 Chat 与 Cowork 合并为单一入口，用户无需先选模式，只需描述目标结果，由 Claude 自行决定调用哪些工具。官方帮助中心称这是“移除 Cowork 与 chat 之间区分”的新体验，覆盖 Pro、Max、Ultra 套餐的 web、desktop、mobile 三端；Team 与 Enterprise…",
+      "source_channel": "weekly",
+      "checked_at": "2027-01-02"
+    },
+    {
+      "id": "5.products::github-issue-133",
+      "title": "Arka API（BuildItOmi）– 兼容 OpenAI 接口的 Arka 1.3 Max 多模态模型官方 API 服务",
+      "topic_id": "5.products",
+      "topic_title_zh": "AI 产品与平台",
+      "topic_title_en": "AI Products",
+      "module_id": "5",
+      "repo_path": "5.AI产品/5.AI产品.md",
+      "anchor": "github-issue-133",
+      "primary_url": "https://arka.builditomi.com",
+      "github_repo": null,
+      "hf_repo": null,
+      "open_source": false,
+      "stars": null,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "site_alive_recent_record",
+      "has_image": true,
+      "image_url": "https://arka.builditomi.com/brand/arka/og-1200x630.jpg?v=arka-1.3-max",
+      "image_source": "site_og",
+      "license": null,
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #133（官方团队自荐；以下依据官网与公开 API 文档整理，模型性能与 SLA 以官方实测为准）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "7.projects::tradingagents-cn",
@@ -63065,7 +64027,7 @@
       "license": null,
       "summary": "LLM Admin是一款基于Apache-2.0协议的开源免费本地化大语言模型统一网关，通过一套API兼容OpenAI与Anthropic协议，可调度80+主流模型，支持多模态智能路由。它能通过智能分流降低Token开支，搭配桌面端管理界面实现可视化配置，同时保障数据本地处理的隐私安全。",
       "source_channel": "weekly",
-      "checked_at": "2026-12-31"
+      "checked_at": "2027-01-02"
     },
     {
       "id": "7.projects::astryx-meta-react",
@@ -63534,6 +64496,32 @@
       "summary": "AIChat 是一款采用 Rust 编写的全能型终端大语言模型 CLI 工具，集多厂商模型聚合、命令行批处理（CMD）、交互式对话（Chat-REPL）、自然语言转 Shell 命令助手、本地 RAG 与 AI 工具/智能体调用于一身。工具以单一高性能二进制分发，零运行环境依赖，开箱支持超过 20 家主流模型提供商与任意 OpenAI 兼容接口，适合追求轻…",
       "source_channel": "curated",
       "checked_at": "2026-12-30"
+    },
+    {
+      "id": "7.projects::github-issue-137",
+      "title": "AibotOps Community – 开源自托管 IT 基础设施监控运维平台与可控 AI 诊断请求实践",
+      "topic_id": "7.projects",
+      "topic_title_zh": "AI 开源项目推荐",
+      "topic_title_en": "AI Open-Source Projects",
+      "module_id": "7",
+      "repo_path": "7.AI项目推荐/7.AI项目推荐.md",
+      "anchor": "github-issue-137",
+      "primary_url": "https://github.com/whatmryang/AibotOps-Community",
+      "github_repo": "whatmryang/AibotOps-Community",
+      "hf_repo": null,
+      "open_source": true,
+      "stars": 0,
+      "pushed_at": "2027-01-02",
+      "archived": false,
+      "lifecycle": "active",
+      "status_reason": "github_active_within_365d",
+      "has_image": true,
+      "image_url": "https://www.jyops.cn/assets/img/jy-ops-26124007c3.png",
+      "image_source": "site_og",
+      "license": "Apache-2.0",
+      "summary": "核验日期：2027-01-02 · 来源：GitHub Issue #137（晋元网络开发团队自荐；已核验开源仓库最新 README 与官网介绍，未本地 Docker 部署实测）",
+      "source_channel": "issue",
+      "checked_at": "2027-01-02"
     },
     {
       "id": "0.nav::github-issue-4",

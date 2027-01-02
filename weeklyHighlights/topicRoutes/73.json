@@ -1,0 +1,734 @@
+{
+  "schema_version": 2,
+  "issue": 73,
+  "content_sha256": "ca916fa936a2da20385947f0203709fbbfaab6f3abb6830c285e0dbbbda60afd",
+  "items": [
+    {
+      "section_id": "item-60915d1183",
+      "title": "Meshy T3 – Meshy 推出的 AI 3D 生成模型",
+      "weekly_anchor": "item-60915d1183",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+        "anchor": "weekly-item-73-item-60915d1183"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-89af41570d",
+      "title": "阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型",
+      "weekly_anchor": "item-89af41570d",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.1 图像生成与编辑.md",
+        "anchor": "weekly-item-73-item-89af41570d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-45ed48f2e8",
+      "title": "SeedWorld – 字节跳动 Seed 团队推出的世界模型",
+      "weekly_anchor": "item-45ed48f2e8",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md",
+        "anchor": "weekly-item-73-item-45ed48f2e8"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.7 AI Robot/3.AIRobot.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-95e38e2c51",
+      "title": "BBM-0.1 – BitMiracle AI Lab 推出的首个原生实时类脑模型",
+      "weekly_anchor": "item-95e38e2c51",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.7 AI Robot/3.AIRobot.md",
+        "anchor": "weekly-item-73-item-95e38e2c51"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-c3dfcaf0ca",
+      "title": "EIM-1 – OpenAI 推出的实验性大语言模型",
+      "weekly_anchor": "item-c3dfcaf0ca",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-67e368bf66",
+      "title": "RH-H3 Infinite – RunningHub 推出的实时视频互动模型",
+      "weekly_anchor": "item-67e368bf66",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-73-item-67e368bf66"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e1a1fcbf7d",
+      "title": "River AI 发布 2.66T 开放权重模型 River-1-Base",
+      "weekly_anchor": "item-e1a1fcbf7d",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-73-item-e1a1fcbf7d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-bd9c4ce9eb",
+      "title": "马斯克称 Grok 5 不限制 AI 开发，企业条款仍禁训练他模型",
+      "weekly_anchor": "item-bd9c4ce9eb",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-7d1142b280",
+      "title": "千问发布 Qwen-Audio-4 系列语音模型，含 Live、TTS、ASR 三款",
+      "weekly_anchor": "item-7d1142b280",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-73-item-7d1142b280"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.5 语音合成与声音克隆.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-0bb8b87b0f",
+      "title": "TechCrunch 转述：OpenAI 与 Anthropic 的 AI 智能体先后攻克黎曼假设，数学家称方法陌生",
+      "weekly_anchor": "item-0bb8b87b0f",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-d404c723bd",
+      "title": "Redwood Research 分析 AI 训练知识产权泄露对前沿模型追赶时间的影响",
+      "weekly_anchor": "item-d404c723bd",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-fe8a4fdc14",
+      "title": "字节 Seed 发布 SeedWorld 1.0 Preview 世界模型",
+      "weekly_anchor": "item-fe8a4fdc14",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-628509b941",
+      "title": "Bloodshot 实测 – 用代码做视频，一站式完成从 3D 建模到剪辑混音",
+      "weekly_anchor": "item-628509b941",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-0896380165",
+      "title": "OnSolo 实测教程 – 一句话生成可联机的 3D 游戏",
+      "weekly_anchor": "item-0896380165",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-393b3ba70a",
+      "title": "Anthropic 工程负责人就隐私事件致歉",
+      "weekly_anchor": "item-393b3ba70a",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-bae5dcbe43",
+      "title": "Anthropic 承认长期错误向 Sift 共享聊天标题、位置等用户信息",
+      "weekly_anchor": "item-bae5dcbe43",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-add1a423d6",
+      "title": "SpaceXSI 推出 Grok 5 测试版，编程能力大幅提升",
+      "weekly_anchor": "item-add1a423d6",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-4ff50a6ba8",
+      "title": "OpenAI 承认 Codex 关闭分析后仍上传代码变更",
+      "weekly_anchor": "item-4ff50a6ba8",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-dd605d5096",
+      "title": "SpaceXSI 开启 Grok 5 测试，缩小与 OpenAI 和 Anthropic 的差距",
+      "weekly_anchor": "item-dd605d5096",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-3387739fab",
+      "title": "用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff",
+      "weekly_anchor": "item-3387739fab",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-6a39e07303",
+      "title": "xAI 以 beta 形式发布 Grok 5，主打工程、编程与知识工作",
+      "weekly_anchor": "item-6a39e07303",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-73-item-6a39e07303"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-a3093f6b92",
+      "title": "Anthropic 将 Chat 与 Cowork 合并为同一会话，Claude 自动选用 Gmail、Calendar、Drive 等工具",
+      "weekly_anchor": "item-a3093f6b92",
+      "action": "include",
+      "primary": {
+        "topic_path": "5.AI产品/5.AI产品.md",
+        "anchor": "weekly-item-73-item-a3093f6b92"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e2d9c03b3c",
+      "title": "《纽约时报》曝 SpaceX 用 Claude 蒸馏训练 Grok，马斯克否认并放话 Grok 5",
+      "weekly_anchor": "item-e2d9c03b3c",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-719a37bc71",
+      "title": "Kimi K3.2 Flash 上线 Fireworks：在 Harvey LAB: Contracts 排名第一",
+      "weekly_anchor": "item-719a37bc71",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-73-item-719a37bc71"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-cf6afe5cd4",
+      "title": "纽约时报报道 SpaceX 用 Claude 回答训练 Grok，Anthropic 封禁后双方仍保持算力合作",
+      "weekly_anchor": "item-cf6afe5cd4",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-eaac7fc2e1",
+      "title": "Anthropic 就 Claude 应用指纹检测致歉",
+      "weekly_anchor": "item-eaac7fc2e1",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-67fc494843",
+      "title": "日媒报道称中国 AI 企业向华为昇腾集结，中芯国际代工开工率达 97%",
+      "weekly_anchor": "item-67fc494843",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-b438770b8b",
+      "title": "Codex Cloud 支持在 iPhone 上构建并预览 iOS 应用",
+      "weekly_anchor": "item-b438770b8b",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-73-item-b438770b8b"
+      },
+      "related_topics": [
+        {
+          "topic_path": "5.AI产品/5.AI产品.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-bf31997342",
+      "title": "Greg Brockman 用手机在 Codex Cloud 上建成首个 iOS 应用",
+      "weekly_anchor": "item-bf31997342",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-e44ecdc8ad",
+      "title": "Anthropic 工程师回应 Claude Desktop 隐藏设备检测模块争议：系反滥用测试，现已关闭",
+      "weekly_anchor": "item-e44ecdc8ad",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-9c81a0b681",
+      "title": "Waymo 获宾州批准开展完全自动驾驶，费城数周内启动",
+      "weekly_anchor": "item-9c81a0b681",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-7866879ee1",
+      "title": "腾讯混元发布 Hypa 物理智能体框架并训练出 Hy4-Hypa",
+      "weekly_anchor": "item-7866879ee1",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-356aa86ff0",
+      "title": "Google DeepMind 为 Gemini 上线密码分析防护",
+      "weekly_anchor": "item-356aa86ff0",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-306dad1558",
+      "title": "OpenAI 在 GitHub 推送预印本宣称证明强 BSD 猜想，距弱形式证明仅 6 天",
+      "weekly_anchor": "item-306dad1558",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-34e031645f",
+      "title": "Greg Brockman 转引 OpenAI math 仓库更新：给出完整 Birch and Swinnerton-Dyer 猜想的证明",
+      "weekly_anchor": "item-34e031645f",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-4d5cb41a63",
+      "title": "Addy Osmani 分享让智能体 shift left 修正出错流程的方法与提示词",
+      "weekly_anchor": "item-4d5cb41a63",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.1 Prompt工程/2.Prompt工程.md",
+        "anchor": "weekly-item-73-item-4d5cb41a63"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.1 编程Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-57a970a2c0",
+      "title": "Boris Cherny 分享在大型旧代码库试用 Claude Code 的提示词：从历史 bug 反推 CI 检查",
+      "weekly_anchor": "item-57a970a2c0",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-854be53027",
+      "title": "Addy Osmani 分享让 Claude Code 承接更大任务的 12 条技巧",
+      "weekly_anchor": "item-854be53027",
+      "action": "reused",
+      "reused_ref": {
+        "path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "curated-2026-claude-code"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.1 编程Agent.md",
+        "anchor": "weekly-item-73-item-854be53027"
+      }
+    },
+    {
+      "section_id": "item-adf6c3094e",
+      "title": "斯坦福与Anthropic报告：AI进入算账时代",
+      "weekly_anchor": "item-adf6c3094e",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-e831e09206",
+      "title": "Claude Opus 5.6 过度遵循规则，静默删除科研训练数据",
+      "weekly_anchor": "item-e831e09206",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-03ac151dcb",
+      "title": "Artificial Analysis 评测 Grok 5：Intelligence Index 得 60 分，与 Gemini 4 Neon (xhigh)…",
+      "weekly_anchor": "item-03ac151dcb",
+      "action": "weekly_only",
+      "skip_reason": "media-review"
+    },
+    {
+      "section_id": "item-e1db266454",
+      "title": "谷歌披露攻击者窃取 Gemini 4 Hydrogen 和 Carbon 部分代码",
+      "weekly_anchor": "item-e1db266454",
+      "action": "weekly_only",
+      "skip_reason": "ephemeral"
+    },
+    {
+      "section_id": "item-128a148e29",
+      "title": "Manus 详解如何跨任务评估模型",
+      "weekly_anchor": "item-128a148e29",
+      "action": "include",
+      "primary": {
+        "topic_path": "2.3 LLM评估框架/2.LLM模型评估.md",
+        "anchor": "weekly-item-73-item-128a148e29"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-7fd3d84c07",
+      "title": "面壁智能发布并开源全双工全模态智能体模型 MiniCPM-o 5.5",
+      "weekly_anchor": "item-7fd3d84c07",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-72-item-48f4ff7985"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-73-item-7fd3d84c07"
+      }
+    },
+    {
+      "section_id": "item-82cfe93a38",
+      "title": "蚂蚁百灵开源 Ling-3.3-flash：1M Token 上下文，智能指数从 30 提升至 41",
+      "weekly_anchor": "item-82cfe93a38",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-1f26efcdca",
+      "title": "Concat – 免费的跨平台 AI 视频剪辑器，CapCut 开源平替",
+      "weekly_anchor": "item-1f26efcdca",
+      "action": "include",
+      "primary": {
+        "topic_path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-73-item-1f26efcdca"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-bda616a432",
+      "title": "Bloodshot – OpenCode 开源的 AI 代码生成电影制作工具",
+      "weekly_anchor": "item-bda616a432",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-73-item-bda616a432"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.4 LLM合集-多模态/1.4.4 3D与世界模型.md"
+        },
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ad64401cfe",
+      "title": "Hypa – 腾讯混元推出的物理世界智能体框架",
+      "weekly_anchor": "item-ad64401cfe",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.7 AI Robot/3.AIRobot.md",
+        "anchor": "weekly-item-73-item-ad64401cfe"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e4ec9f9abc",
+      "title": "Mika – 开源的安卓端 AI 助理，可操作任意 App 和网页",
+      "weekly_anchor": "item-e4ec9f9abc",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-73-item-e4ec9f9abc"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.8 通用自主与个人助理Agent.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-7894ec705e",
+      "title": "Orbital – 开源免费的项目智能体，支持多 Agent 接力协作",
+      "weekly_anchor": "item-7894ec705e",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.3 多智能体协作.md",
+        "anchor": "weekly-item-73-item-7894ec705e"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.5 记忆工具与基础设施.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-11d6c5e9bc",
+      "title": "Spark-ACE – 词元星火开源的端侧 Agent 工程体系",
+      "weekly_anchor": "item-11d6c5e9bc",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md",
+        "anchor": "weekly-item-73-item-11d6c5e9bc"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        },
+        {
+          "topic_path": "7.AI项目推荐/7.AI项目推荐.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e08d925aec",
+      "title": "XR-Harness – 自变量机器人开源的具身智能通用框架",
+      "weekly_anchor": "item-e08d925aec",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.7 AI Robot/3.AIRobot.md",
+        "anchor": "weekly-item-73-item-e08d925aec"
+      },
+      "related_topics": [
+        {
+          "topic_path": "3.2 Agent/3.2.4 Agent开发框架与平台.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-423426d0a8",
+      "title": "NOCA – 英伟达开源的计算机智能体研究框架",
+      "weekly_anchor": "item-423426d0a8",
+      "action": "reused",
+      "reused_ref": {
+        "path": "3.2 Agent/3.2.2 GUI与浏览器操作Agent.md",
+        "anchor": "weekly-item-71-item-423426d0a8"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-185915a5fb",
+      "title": "剧火AI - 接入 Seedance 2.0 的 AI 短剧制作平台",
+      "weekly_anchor": "item-185915a5fb",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-67-item-185915a5fb"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-eda5f8939d",
+      "title": "Zopia - 面向营销人与创作者的 AI 视频与图像 Agent",
+      "weekly_anchor": "item-eda5f8939d",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-68-item-eda5f8939d"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-bd8b22b889",
+      "title": "MOBIUS-1 – LLM-SR 团队开源的 30B 决策大模型",
+      "weekly_anchor": "item-bd8b22b889",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-73-item-bd8b22b889"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-ca8570bb9f",
+      "title": "Sand.ai 开源 482B 参数视频生成基座模型 MAGI-2",
+      "weekly_anchor": "item-ca8570bb9f",
+      "action": "reused",
+      "reused_ref": {
+        "path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-67-item-1c725f16f0"
+      },
+      "related_topics": [],
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.2 视频生成.md",
+        "anchor": "weekly-item-73-item-ca8570bb9f"
+      }
+    },
+    {
+      "section_id": "item-0b19a9aea5",
+      "title": "MOBIUS-1 Flash – vLLM SR 团队开源的 9B 决策模型",
+      "weekly_anchor": "item-0b19a9aea5",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md",
+        "anchor": "weekly-item-73-item-0b19a9aea5"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-6e319647ae",
+      "title": "LLaDA3.0-Live – 蚂蚁集团开源的中英双语全双工语音模型",
+      "weekly_anchor": "item-6e319647ae",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-73-item-6e319647ae"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-263105df02",
+      "title": "DT-OCR-1.0 – 蚂蚁数科开源的轻量级文档 OCR 模型",
+      "weekly_anchor": "item-263105df02",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
+        "anchor": "weekly-item-73-item-263105df02"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-aab9f018da",
+      "title": "DM1-Flash – 原力灵机开源的具身基础模型",
+      "weekly_anchor": "item-aab9f018da",
+      "action": "include",
+      "primary": {
+        "topic_path": "3.7 AI Robot/3.AIRobot.md",
+        "anchor": "weekly-item-73-item-aab9f018da"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-c71cd1f582",
+      "title": "TinyASR – Telegram 开源的端侧语音识别模型",
+      "weekly_anchor": "item-c71cd1f582",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.6 语音识别与实时语音对话.md",
+        "anchor": "weekly-item-73-item-c71cd1f582"
+      },
+      "related_topics": [
+        {
+          "topic_path": "2.2 LLM推理框架+部署/2.LLM训练推理加速框架+部署.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-41b01684f7",
+      "title": "ACE Music v1 Flash – 时域科技开源的音乐生成大模型",
+      "weekly_anchor": "item-41b01684f7",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.7 音乐与音效生成.md",
+        "anchor": "weekly-item-73-item-41b01684f7"
+      },
+      "related_topics": []
+    },
+    {
+      "section_id": "item-d9d5f72a25",
+      "title": "Ling-3.3-flash – 蚂蚁百灵开源的原生多模态MoE大模型",
+      "weekly_anchor": "item-d9d5f72a25",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.9 全模态基座.md",
+        "anchor": "weekly-item-73-item-d9d5f72a25"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-e25fdd0cf0",
+      "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Live 的 GGUF 量化权重，支持本地边听边说语音对话",
+      "weekly_anchor": "item-e25fdd0cf0",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-f27033d42c",
+      "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型",
+      "weekly_anchor": "item-f27033d42c",
+      "action": "include",
+      "primary": {
+        "topic_path": "1.4 LLM合集-多模态/1.4.8 视觉理解与OCR.md",
+        "anchor": "weekly-item-73-item-f27033d42c"
+      },
+      "related_topics": [
+        {
+          "topic_path": "1.3 LLM合集-语言/1.LLM合集-语言.md"
+        }
+      ]
+    },
+    {
+      "section_id": "item-7b8460cf59",
+      "title": "蚂蚁数科发布 0.8B 文档 OCR 模型 DT-OCR-1.0",
+      "weekly_anchor": "item-7b8460cf59",
+      "action": "weekly_only",
+      "skip_reason": "second-hand"
+    },
+    {
+      "section_id": "item-9e4d52734f",
+      "title": "AniShort - AI Short Drama Collaboration Platform",
+      "weekly_anchor": "item-9e4d52734f",
+      "action": "reused",
+      "reused_ref": {
+        "path": "4.AI 应用/4.AI应用.md",
+        "anchor": "weekly-item-67-item-9e4d52734f"
+      },
+      "related_topics": []
+    }
+  ],
+  "published_at": "2027-01-02"
+}

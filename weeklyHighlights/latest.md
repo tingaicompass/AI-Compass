@@ -1,19 +1,19 @@
 ---
 id: weekly-highlights-latest
 type: pointer
-latest_issue: 72
-latest_file: ./72.md
-latest_title: AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线
-published_at: 2026-12-25
-last_updated: 2026-12-25
+latest_issue: 73
+latest_file: ./73.md
+latest_title: AI Compass前沿速览：DM1-Flash与Ling-3.3-flash指向推理与灵巧操作统一、1M上下文原生多模态；TinyASR与Spark-ACE把语音识别和Agent工程压到端侧办公电脑
+published_at: 2027-01-02
+last_updated: 2027-01-02
 ---
 
 # weeklyHighlights 最新一期
 
-- 最新期数：72
-- 发布时间：2026-12-25
-- 文件入口：[72.md](./72.md)
-- 标题：AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线
+- 最新期数：73
+- 发布时间：2027-01-02
+- 文件入口：[73.md](./73.md)
+- 标题：AI Compass前沿速览：DM1-Flash与Ling-3.3-flash指向推理与灵巧操作统一、1M上下文原生多模态；TinyASR与Spark-ACE把语音识别和Agent工程压到端侧办公电脑
 
 ## AI 使用建议
 

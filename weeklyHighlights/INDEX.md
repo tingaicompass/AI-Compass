@@ -2,7 +2,7 @@
 id: weekly-highlights-index
 type: catalog
 scope: weeklyHighlights
-last_updated: 2026-12-25
+last_updated: 2027-01-02
 ---
 
 # weeklyHighlights 索引
@@ -92,6 +92,7 @@ last_updated: 2026-12-25
 | 70 | 前沿速览 | [70.md](./70.md) | AI Compass前沿速览：MiniCPM5-15B-A2.5B 与 Mage-VL-Cowork 把端侧智能体与电脑操作带入轻量化，Qwen-SVG 与 BluePixel 把多模态生成与图像编辑分别对齐到代码与4K |
 | 71 | 前沿速览 | [71.md](./71.md) | AI Compass前沿速览：Claude Opus 5.6、Mistral 5 与 Muse Glimmer 1.5 把推理与开放权重拉回可控成本，GPT-6.2 Cyber 与 Opensky 把智能体安全推入攻防 |
 | 72 | 前沿速览 | [72.md](./72.md) | AI Compass前沿速览：GLM-5.4、Hy4.1 flash 与 Agent-Venus 借循环架构与稀疏 MoE 重塑开源性价比，Thinking Machines 与 JFrog 直击智能体安全防线 |
+| 73 | 前沿速览 | [73.md](./73.md) | AI Compass前沿速览：DM1-Flash与Ling-3.3-flash指向推理与灵巧操作统一、1M上下文原生多模态；TinyASR与Spark-ACE把语音识别和Agent工程压到端侧办公电脑 |
 
 ## 给 AI 的使用约定
 
